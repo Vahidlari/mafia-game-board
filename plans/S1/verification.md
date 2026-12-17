@@ -45,3 +45,6 @@ reported separately; the user's "all fine" is taken as covering it.
 - Architecture "Protocol" section needs the amendment above (separate session).
 - S2 must write Persian text for refusal keys (stale, notAllowed, badCommand, noTimer, timerRunning, timerPaused)
   and the unpaired statuses.
+
+**Verifier:** PASS
+**Human check:** done
