@@ -1,3 +1,19 @@
 # A tweak may not touch these (path prefixes). /derive-plan adds the engine, filtering, protocol and
 # sync code; check-tweak.sh fails while product code exists and none is listed.
 docs/design/rules.md
+# Added by /derive-plan 2026-12-17 (architecture "Paths protected from /tweak", plus client sync code, D6).
+src/engine/
+src/views/
+src/protocol/
+src/server/gateway/
+src/server/sessions/
+src/server/store/
+src/server/timers/
+src/client/shared/net/
+tests/engine/
+tests/views/
+tests/protocol/
+tests/fixtures/
+eslint.config.js
+vitest.config.ts
+docs/architecture/architecture.md

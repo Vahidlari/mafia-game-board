@@ -128,7 +128,7 @@ mkdir -p web; echo 1 > web/x.css
 expect pass "PASS: tweak" "harmless tweak" bash scripts/check-tweak.sh
 mkdir -p docs/design; echo x > docs/design/rules.md
 expect fail "use /build-step" "tweak touching rules" bash scripts/check-tweak.sh
-reset; echo '{}' > package.json
+reset; echo '{}' > package.json; printf 'docs/design/rules.md\n' > scripts/protected-paths
 expect fail "lists no code paths" "protected paths not filled" bash scripts/check-tweak.sh; reset
 
 # Stop hook

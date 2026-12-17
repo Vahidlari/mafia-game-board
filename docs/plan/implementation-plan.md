@@ -1,0 +1,1041 @@
+**Latest implemented step:** (none)
+**Latest completed wave:** (none)
+**Status:** Approved 2026-12-17
+
+# Mafia Nights: implementation plan
+
+Written by `/derive-plan` on 2026-12-17 from the approved `docs/design/ux-spec.md` (UX#),
+`docs/design/rules.md` (R#), `docs/architecture/architecture.md` (A#), `docs/plan/master-plan.md`, the spec
+(`Mafia Nights companion app implementation spec.md`) and the gate in `scripts/`. Readers are agents that saw
+no conversation: every step below says what to read, what to build, and how it is judged.
+
+Precedence: `rules.md` wins on game rules, `ux-spec.md` on behaviour and looks, `architecture.md` on technical
+matters, then this plan, then the spec. If this plan contradicts any of them, stop and report it.
+
+Progress lines (lines 1 and 2) are updated by `/build-step` only: "Latest implemented step" names the last step
+whose `plans/<id>/verification.md` was committed; "Latest completed wave" names the last wave whose steps are all
+verified.
+
+## Deadline and cut order
+
+**Dates** (confirmed by the user on 2026-12-17 at approval):
+- **Trial game:** 2027-01-15, a full game with the group on theme B.
+- **First real game night:** 2027-01-22 or later.
+
+**Must have for the trial (S1 to S14):** phones on the Wi-Fi, the full rules engine, secrecy, lobby to end of
+game on theme B, all Persian content. S12 (emblem art) is wanted but falls back to the styled card if late.
+
+**After the trial, before the real night (S15 to S18):** themes A and C, recap and history, motion polish.
+
+**Cut order** (first to go first). A cut step moves after the real night; it is not deleted from the plan.
+1. Session history list (S17, the history half).
+2. Recap timeline (S17, the recap half; the end screen still reveals every role, R34).
+3. Extra animation (S18; the motion in S10, S11, S14 stays: role card, card flip, ≤ 4 s scenes).
+4. Theme C (S16).
+5. Theme A (S15). The game is then theme B only; the theme picker shows B alone.
+6. Emblem art (S12). Roles and cards show the styled fallback card with the role name.
+
+Never cut: anything in a `core` step, secrecy, reconnect, undo, Persian-only screens.
+
+**Checkpoints** (the orchestrator compares on each `/build-step` start and tells the user):
+- 2026-12-24: M1 human check done (S1, S2).
+- 2027-01-04: S3 to S8 verified.
+- 2027-01-09: S9 to S12 verified. If S11 is not verified by then, S12 and S15 to S18 move after the trial.
+- 2027-01-14: S13, S14 verified and the M4 human check done. If not, the trial moves; the core is not trimmed.
+
+## Traced facts
+
+Checked on 2026-12-17 in this repository and on this Mac. A step that relies on one re-checks it first.
+
+### T1 — Node 24 and npm are installed
+`node -v` → `v24.24.0`, `npm -v` → `11.21.3`, found through `scripts/env.sh`
+(`/opt/homebrew/opt/node@24/bin`). Node 24 has a global `WebSocket` and `fetch` (`node -e` printed
+`function function`), so Node-side tests can open real WebSocket clients without a library.
+
+### T2 — Machine limits
+`sysctl hw.memsize` → 8 GiB; `df -h /` → 20 GiB free. macOS 26.5.2. One browser and one heavy job at a time.
+
+### T3 — Playwright browsers are not installed
+`~/Library/Caches/ms-playwright` does not exist. S2 installs Chromium and WebKit (master plan approved about
+1 GB, estimate). npm registry reachable at planning time (`npm view @playwright/test version` → `1.66.0`,
+`vitest` → `5.1.2`, `react` → `19.3.1`). Versions are pinned by the step that installs them.
+
+### T4 — Tools for the keep-awake video
+`ffmpeg` is absent; `/usr/bin/swift` and `/usr/bin/avconvert` exist (Command Line Tools installed). A tiny silent
+H.264 MP4 can be produced locally with a Swift AVAssetWriter script. **Unverified** that such a file plays muted,
+inline and looped on iPhone Safari and Android Chrome over plain HTTP (architecture unverified fact 1).
+
+### T5 — `caffeinate` exists
+`/usr/bin/caffeinate`. **Unverified** that `caffeinate -dims -w <pid>` keeps this Mac and its display awake on
+battery and on mains (architecture unverified fact 7); S1's human check settles it.
+
+### T6 — LAN address now
+`ipconfig getifaddr en0` → `192.168.2.100`. **Unverified** that the router lets phones reach the laptop
+(client isolation, architecture unverified fact 9); S2's human check settles it, with the hotspot fallback.
+
+### T7 — The gate as built
+- `scripts/verify.sh <id>` runs the armed checks in the order integrity, toolchain, screenshots,
+  strings-static, strings-rendered, offline, rules-coverage, secrecy, then `scripts/checks/<id>.sh`, which
+  must exist.
+- Armed = `scripts/checks/armed` now ∪ at the base commit (a removed line still runs).
+- `integrity.mjs`:
+  - fails on a change outside the owned paths listed in `plans/ACTIVE`; always allowed: `plans/<id>/`,
+    `scripts/checks/<id>.sh`, `scripts/checks/armed`, `docs/plan/implementation-plan.md`;
+  - fails on any change under `scripts/` or to `.claude/settings.json` that is not listed under
+    `**Gate changes:**` in `plans/<id>/plan.md` at the base commit;
+  - fails when a check named on the step's `**Arms:**` line is not in `scripts/checks/armed`. That line must
+    hold check names only.
+- `scripts/selftest.sh` → `PASS: selftest` on 2026-12-17.
+
+### T8 — What the string checks accept
+`strings-static.mjs` treats **every** file whose basename is `fa.json` as a string file (all values must be
+free of Latin letters after removing `{placeholders}`), treats `content/**/*.json` keys ending in `_fa` the same
+way, and fails on any Persian letter in any other product source file. Files under `tests/`, `e2e/`,
+`fixtures/`, `docs/`, `scripts/`, `plans/`, and `package*.json`/`tsconfig*.json` are not product source
+(`lib.mjs` `NOT_PRODUCT`, `TEST_FILE`). So Persian fixture names in `tests/` are fine; Persian in an SVG under
+`assets/` is not scanned (the `.svg` extension is not in `CODE`), which is why S16 must not put text in SVGs.
+
+### T9 — What `strings-rendered` reads
+`strings-rendered.mjs` only reads `plans/<id>/shots/visible-text.json`; the screenshot runner decides what to
+leave out (elements with `data-latin`). The check fails on any Latin letter. Today its header names only
+`data-latin="address"`; architecture requires S2 to extend the header to `data-latin="name"` as a listed gate
+change. The verifier must confirm the runner leaves out only `data-latin` elements.
+
+### T10 — What `offline` and `screenshots` demand
+- `offline.mjs` fails on any `http(s)://` or `ws(s)://` address in product source except local ranges,
+  `www.w3.org`, a `${` template or a `[` (so even a URL in a code comment fails). It scans built files in
+  `dist/` for loading patterns only.
+- Once `screenshots` is armed, `offline` also needs `plans/<id>/shots/external-requests.json`.
+- `screenshots.mjs` needs `npm run shots` to write a non-empty `<view>-<size>[-<state>].png` for each of
+  `player`, `god`, `public` × `phone`, `tv` (`scripts/checks/config.json`). Every UI step must keep all six.
+
+### T11 — How rule and secrecy tests are counted
+`rules-coverage.mjs` reads every JUnit XML in `reports/` and needs, for every `R#` on the `**Rules:**` line of
+the active step and of every step with a `plans/<id>/verification.md`, a passed test case whose
+`classname + name` contains `[R#]`. `secrecy.mjs` needs passed cases containing `[SECRECY:player]` and
+`[SECRECY:public]`. A skipped case counts as failing.
+
+### T12 — Fonts are in the repo with licences
+`docs/design/mockups/fonts/` holds `Vazirmatn.woff2`, `Lalezar.woff2`, `aref-ruqaa-arabic-{400,700}-normal.woff2`,
+`markazi-text-arabic-{400,700}-normal.woff2` and four `OFL-*.txt` licence files.
+
+### T13 — Ignored runtime paths
+`.gitignore` ignores `node_modules/`, `dist/`, `reports/`, `data/`, `plans/ACTIVE`, `plans/.gate-*`,
+`plans/*/shots/`. Tests must write game data under a temporary `DATA_DIR`, never `data/`.
+
+### T14 — Architecture facts still unverified
+The ten items in architecture "Unverified facts" are settled by: 1, 2, 3, 9 → S2 human check (3 again in S14);
+4 → S8 test with a measured time; 5 → S10 human check; 6 → S1 test; 7 → S1 human check; 8 → S10 and S14
+human checks (WebKit shots against real iPhones); 10 is a judgment and is not tested.
+
+## Design decisions
+
+### D1 — Order: phones, then the whole engine, then screens; theme B first
+M1 proves the network and reconnect on real phones. M2 builds the complete rules engine (S3 to S7) before any
+game screen, then wires the server and the lobby-to-role-card screens so the milestone ends on phones. M3 and
+M4 add night and day screens. Themes A and C come after the trial.
+**Rejected:** feature slices per spec 11 (engine and screens together per milestone): rule bugs would surface
+late, inside UI steps run by a cheaper model.
+
+### D2 — Theme B is the only theme before the trial
+B «کاشی و ستاره» is the pre-selected theme of the first game (UX13). S10, S11 and S14 build B's player and public
+layouts; the God console is one layout for all themes (UX10). S2 defines all three token sets so the God console
+already re-skins. Until S15/S16 land, the theme picker offers A and C greyed with a short Persian "coming soon"
+label.
+**Rejected:** building each screen in all three themes at once (triples UI work before the trial).
+
+### D3 — Four sequential engine steps
+S3 foundation (types for every event and command in the architecture, role data, `decide`/`evolve`/`fold`,
+lobby, setup, seating, dealing, introduction night, `winCheck`), S4 night, S6 day, S7 last-move cards (draw and
+every card effect, including their night effects). Each owns all of `src/engine/` and `tests/engine/` in turn.
+**Rejected:** one engine step (too large to verify rule by rule); night and day in parallel (they share types,
+and R19, R25, R27 cross both).
+
+### D4 — Rules that span engine and views are listed twice
+R1, R3 and R31 appear on an engine step (their engine examples) and on S8 (their "what a screen receives"
+examples). R25 appears on S4 (night examples: targets, fake wake) and S6 (day examples). The step's In scope
+says which examples it owns; each step writes `[R#]` tests only for its own examples.
+**Rejected:** assigning such a rule only to its last step (the earlier step would build untested behaviour).
+
+### D5 — The connection spike stays as a network check mode
+S1 builds the real gateway, protocol, sessions, pairing and timer service around a small `Room` interface
+(`viewFor(audience)`, `decide(command)`). S1 adds a throwaway-sized `netcheck` room (a demo timer God can start,
+pause and extend, and a count of connected devices); S8 adds the game room. `npm run netcheck` keeps working
+afterwards, so the owner can test a new Wi-Fi before a game night.
+**Rejected:** a separate prototype project (proves nothing about the real code); waiting for the engine before
+touching phones (the biggest risk found last).
+
+### D6 — Client sync code is core tier and lives in `src/client/shared/net/`
+Connection, reconnect with backoff, clock offset, the God command queue and resend are built in S1 and tested in
+Node against the real server. UI steps use it and do not change it; a needed change goes through a core step or
+is reported as `BLOCKED:`.
+**Rejected:** building them inside the UI shell (S2), where a standard-tier agent would own sync.
+
+### D7 — One string file, so steps that add UI strings run one at a time
+`src/client/fa.json` is the only UI string file (architecture). Every UI step edits it, so UI steps are never in
+the same wave. Parallel waves pair a UI or engine step only with a step that owns other files (content S5, art
+S12).
+**Rejected:** one `fa.json` per folder (the check would allow it, but it departs from the architecture and makes
+duplicate keys likely).
+
+### D8 — Terminal lines are Persian, from `content/terminal.json`
+The terminal is read by the owner, so its labels are Persian like every other text, kept in a content file
+(`_fa` keys) because Persian may not appear in server code (T8). Each label sits on its own short line; the
+address, the port and the PIN sit on separate lines in Latin characters, so a terminal with weak right-to-left
+support stays readable. If Terminal.app renders them badly at S1's human check, the user may ask for English
+terminal lines through `/tweak`.
+**Rejected:** English terminal text (breaks "all user-facing text is Persian" without the user's say-so).
+
+### D9 — Screenshot runner and fixtures
+S2 writes the runner (`tests/shots/`, `npm run shots`) and the fixture format: `tests/fixtures/games/<name>.json`
+holds `{ events, clock, seed }` that the server loads from a temporary `DATA_DIR`. Each later UI step adds its
+own named states (fixture plus route plus actions) to `tests/shots/states/` and keeps all six base images. The
+runner aborts and records every request not to the test server, uses one browser at a time, and leaves out of
+`visible-text.json` only elements carrying a `data-latin` attribute.
+**Rejected:** screenshots from a live scripted run each time (slow on 8 GB, flaky timing).
+
+### D10 — Persian content is one core step, run beside the night engine
+S5 writes `content/roles.json`, `cards.json`, `narration.json`, `glossary.json` with Opus (`implementer-core`):
+every rule text must match `rules.md`. It needs only the role and card ids from S3 and defines the narration
+keys that the screens use. It runs in wave W4 next to S4 (disjoint paths).
+**Rejected:** each UI step writing its own content (inconsistent voice, Sonnet writing Persian prose).
+
+### D11 — Vote input is counters only
+God enters a number of raised hands per player (R21, R22). The optional spec 6A mode of tapping each voter's
+name is not built.
+**Rejected:** name tapping (more taps for God during the busiest moment; nothing in the rules needs it).
+
+### D12 — Each UI step ships with Playwright e2e on Chromium and WebKit, one browser at a time
+`npm run e2e` runs `tests/e2e/` with one worker. Step checks run only that step's specs (`--grep @S<n>`), so
+a verify run stays within memory and time.
+**Rejected:** e2e inside `npm test` (memory, architecture A9).
+
+### D13 — Milestone ends are the only device checks that block
+Every step lists a human check, but only the last step of a milestone requires it done (or waived by the user)
+before the next milestone starts. Other steps' device checks may be batched into the milestone check.
+**Rejected:** a device session after every step (costs the user an evening each time).
+
+## Step matrix
+
+Gate column: the on-disk condition a dependent step checks before it starts. `V(Sn)` means
+`plans/Sn/verification.md` exists and contains a line `**Verifier:** PASS`. `H(Sn)` means it also contains
+`**Human check:** done` or `**Human check:** waived`. Steps in one wave may run in parallel only with the
+user's approval at `/build-step` (at most two, worktrees, see Global rules).
+
+| Step | Name | Milestone | Wave | Depends on | Tier | Owned paths | Gate for dependents |
+|---|---|---|---|---|---|---|---|
+| S1 | Toolchain, server and connection core | M1 | W1 | — | core | `package.json`, `package-lock.json`, `tsconfig.json`, `eslint.config.js`, `vitest.config.ts`, `README.md`, `src/protocol/`, `src/server/`, `src/client/shared/net/`, `content/terminal.json`, `tests/protocol/`, `tests/helpers/` | V(S1) |
+| S2 | Client shell, network check screens, browser tooling | M1 | W2 | S1 | standard | `package.json`, `package-lock.json`, `vite.config.ts`, `playwright.config.ts`, `src/client/` except `src/client/shared/net/`, `src/server/http/`, `assets/fonts/`, `assets/keepawake.mp4`, `tests/shots/`, `tests/e2e/`, `tests/fixtures/games/`, `scripts/checks/global/strings-rendered.mjs` | H(S2) |
+| S3 | Engine foundation: state, setup, seating, dealing | M2 | W3 | S2 | core | `src/engine/`, `tests/engine/`, `tests/fixtures/` | V(S3) |
+| S4 | Night engine | M2 | W4 | S3 | core | `src/engine/`, `tests/engine/`, `tests/fixtures/` | V(S4) |
+| S5 | Persian content | M2 | W4 | S3 | core | `content/` except `content/terminal.json`, `tests/content/` | V(S5) |
+| S6 | Day engine | M2 | W5 | S4 | core | `src/engine/`, `tests/engine/`, `tests/fixtures/` | V(S6) |
+| S7 | Last-move card engine | M2 | W6 | S6 | core | `src/engine/`, `tests/engine/`, `tests/fixtures/` | V(S7) |
+| S8 | Server wiring, views and secrecy | M2 | W7 | S7 | core | `src/views/`, `src/protocol/`, `src/server/`, `src/client/shared/net/`, `tests/views/`, `tests/protocol/`, `tests/helpers/`, `tests/fixtures/`, `tests/shots/`, `package.json`, `package-lock.json` | V(S8) |
+| S9 | God console: pairing, lobby, setup, seating, dealing | M2 | W8 | S5, S8 | standard | `src/client/god/`, `src/client/shared/` except `net/`, `src/client/fa.json`, `tests/e2e/`, `tests/shots/`, `tests/fixtures/games/` | V(S9) |
+| S10 | Player and public: join, lobby, role card (theme B) | M2 | W9 | S9 | standard | `src/client/player/`, `src/client/public/`, `src/client/themes/b/`, `src/client/shared/` except `net/`, `src/client/fa.json`, `tests/e2e/`, `tests/shots/`, `tests/fixtures/games/` | H(S10) |
+| S11 | Night and morning screens | M3 | W10 | S10 | standard | `src/client/god/`, `src/client/player/`, `src/client/public/`, `src/client/themes/b/`, `src/client/shared/` except `net/`, `src/client/fa.json`, `tests/e2e/`, `tests/shots/`, `tests/fixtures/games/` | V(S11) |
+| S12 | Emblems, card backs and avatars | M3 | W10 | S10 | standard | `assets/emblems/`, `assets/cardbacks/`, `assets/avatars/`, `assets/manifest.json`, `tests/assets/` | H(S12) |
+| S13 | God day console | M4 | W11 | S11, S12 | standard | `src/client/god/`, `src/client/shared/` except `net/`, `src/client/fa.json`, `tests/e2e/`, `tests/shots/`, `tests/fixtures/games/` | V(S13) |
+| S14 | Player and public day, cards and end (theme B) | M4 | W12 | S13 | standard | `src/client/player/`, `src/client/public/`, `src/client/themes/b/`, `src/client/shared/` except `net/`, `src/client/fa.json`, `tests/e2e/`, `tests/shots/`, `tests/fixtures/games/` | H(S14) |
+| S15 | Theme A layouts | M5 | W13 | S14 | standard | `src/client/themes/a/`, `src/client/fa.json`, `tests/e2e/`, `tests/shots/` | V(S15) |
+| S16 | Theme C layouts | M5 | W14 | S15 | standard | `src/client/themes/c/`, `src/client/fa.json`, `tests/e2e/`, `tests/shots/` | H(S16) |
+| S17 | Recap and session history | M6 | W15 | S14 | core | `src/engine/recap.ts`, `tests/engine/recap/`, `src/views/`, `src/server/store/`, `src/client/god/`, `src/client/player/`, `src/client/public/`, `src/client/themes/`, `src/client/fa.json`, `content/narration.json`, `tests/views/`, `tests/protocol/`, `tests/e2e/`, `tests/shots/`, `tests/fixtures/games/` | V(S17) |
+| S18 | Motion and finish | M6 | W16 | S16, S17 | standard | `src/client/` except `src/client/shared/net/`, `README.md`, `tests/e2e/`, `tests/shots/` | H(S18) |
+
+"Except" entries are not prefixes the gate understands: `plans/ACTIVE` lists the allowed prefixes (for example
+`src/client/god/`, `src/client/shared/ui/`), and the verifier fails a step that changed an excepted path.
+
+## Step S1 — Toolchain, server and connection core
+**Milestone:** M1 — Phones on the Wi-Fi
+**Tier:** core
+**Rules:** —
+**UX:** UX7
+**Owned paths:** `package.json`, `package-lock.json`, `tsconfig.json`, `eslint.config.js`, `vitest.config.ts`, `README.md`, `src/protocol/`, `src/server/`, `src/client/shared/net/`, `content/terminal.json`, `tests/protocol/`, `tests/helpers/`
+**Arms:** toolchain, offline
+**Goal.** One command starts a server on the LAN that phones and the laptop reach over plain HTTP and one
+WebSocket each; God pairs by QR or PIN; a server-owned demo timer stays in step on every client; dropped and
+locked clients come back on their own. Everything later is built on this code.
+**In scope.**
+- npm project: TypeScript (strict), ESLint flat config with typescript-eslint, `no-restricted-imports` for the
+  module table in architecture "Module layout" (rules written now for folders that do not exist yet), and in
+  `src/engine/` a ban on `Date`, `Math.random`, `setTimeout`, `setInterval` and Node or DOM imports. Vitest
+  with the JUnit reporter to `reports/vitest.xml`. Scripts `typecheck`, `lint`, `test`, `build`, `start`,
+  `netcheck` (`build`, `e2e`, `shots` may be stubs that exit non-zero with a clear message until S2).
+- `src/protocol/`: frame types and zod schemas for every client → server frame in architecture "Protocol"
+  (`hello`, `join`, `command`, `pairRequest`, `pairDecision`, `ping`) and server → client frames (`view`, `ack`,
+  `pong`). `command.at` addresses a step; a mismatch is refused with `stale`.
+- `src/server/`: `main.ts` (bind all interfaces, port from `PORT`, default 8080), HTTP static serving of
+  `dist/` with `/`, `/god`, `/screen` mapped to their HTML entries, `/ws` gateway with audience bound by token
+  only, the `Room` interface (D5), duplicate command ids answered from stored acks, server ping every 10 s and
+  dropping silent sockets, `sessions/` (God tokens, player tokens, `data/sessions.json`), pairing per A10 (one-time
+  code in a QR URL `/god#pair=<code>` and the same secret as a 6-digit PIN; `pairRequest` approved by a paired
+  God; the `g` key prints a fresh code when no God is connected), `timers/` (one `setTimeout` for the running
+  timer, internal command on expiry, re-arm from state after restart, ends at once if overdue), LAN address
+  detection, terminal output (QR as text through the npm `qrcode` package, address, PIN; labels from
+  `content/terminal.json`, D8), `caffeinate -dims -w <pid>` on macOS, `DATA_DIR` (default `data/`).
+- The `netcheck` room: demo timer (start 60 s, pause, resume, +15 s) commanded by God, connected-device count
+  per audience, nothing else.
+- `src/client/shared/net/`: browser-and-Node connection module: `hello` with stored token, reconnect on close,
+  on `visibilitychange` to visible and on `online` with backoff 0.5, 1, 2, then 3 s repeating; full view on
+  every connect; clock offset = median of the 5 lowest-RTT of the samples taken after connect, then one sample
+  every 30 s; God command queue kept until acked and resent in order after reconnect; `remainingMs(timer,
+  offset)`.
+- `README.md`: one command to start, how to read the address, how to allow the port through the macOS firewall,
+  the hotspot fallback, `npm run netcheck`. Persian or English is the user's choice at plan approval; it is not
+  served by the app.
+**Out of scope.** Any game rule or engine code; browser UI (S2); profiles, join and avatar upload (S8).
+**Mandatory reading.** `CLAUDE.md`; architecture sections "Components", "Data flow", "Module layout",
+"Protocol", "Timers", "Persistence and undo" (sessions only), "Test strategy" (gate contract), A4, A5, A8, A9,
+A10, A11; ux-spec UX7; this plan T1, T2, T5, T7, T10, T13, D5, D6, D8.
+**Tasks.**
+1. Write `tests/protocol/` first: real server on a random port with a temporary `DATA_DIR`, real Node
+   `WebSocket` clients. Name connection tests `[A4] …`.
+2. Build the toolchain and server; arm `toolchain` and `offline`; write `scripts/checks/S1.sh` (runs
+   `npm run build` if defined beyond the stub, and `node` smoke: start the server, fetch `/`, connect `/ws`, stop).
+3. Write `content/terminal.json` labels (Persian, `_fa` keys) in the plan's string table.
+**Acceptance.**
+- [ ] `npm run typecheck`, `npm run lint`, `npm test` pass and `reports/vitest.xml` holds passed cases.
+- [ ] ESLint fails on a fixture file under `tests/helpers/lint-fixtures/` that imports `node:fs` or calls
+  `Date.now()` as if it were in `src/engine/` (tested by running ESLint on it with the engine rules).
+- [ ] A client whose `hello` carries no token on `/screen` gets a public view; a player token gets a player view;
+  a God token gets a God view; a client cannot name its own audience (a `hello` with an `audience` field is
+  refused by the schema).
+- [ ] The pairing code works once: a second use is refused; the PIN pairs as the code does; `pairRequest` from a
+  new device reaches a paired God and an `allow` gives the new device a God token.
+- [ ] A command sent twice with the same id is applied once and both sends get the same ack; a command with a
+  stale `at` gets `refused{stale}` and changes nothing.
+- [ ] After the server is stopped and restarted with the same `DATA_DIR`, the God and player tokens still work
+  and a running demo timer resumes with the right remaining time (or ends at once if it ran out meanwhile).
+- [ ] The net module, driven in Node: after the socket is closed by the server it reconnects with the backoff
+  sequence (fake timers) and receives a fresh full view; queued God commands are resent in order and applied
+  once.
+- [ ] Clock offset test: with an injected server clock 5 s ahead, the computed remaining time of a timer is
+  within 50 ms of the truth.
+- [ ] A socket that does not answer pings is dropped within 25 s (fake timers).
+- [ ] `qrcode` renders the pairing URL to terminal text and to SVG in a test with `fetch` replaced by a function
+  that throws.
+- [ ] `npm run start` prints the address, the QR and the PIN with labels from `content/terminal.json`; no Persian
+  string appears in `src/`.
+**Verification.** `scripts/verify.sh S1` (integrity, toolchain, offline, `scripts/checks/S1.sh`).
+**Human check.** On the laptop: `npm run start`; the terminal shows the address, QR and PIN and the labels read
+correctly. Unplug power, leave the laptop untouched 10 minutes past its display-sleep time: screen still on
+(T5). Plug in, repeat for 10 minutes. Phones come in S2.
+
+## Step S2 — Client shell, network check screens, browser tooling
+**Milestone:** M1 — Phones on the Wi-Fi
+**Tier:** standard
+**Rules:** —
+**UX:** UX7, UX9, UX10, UX12
+**Owned paths:** `package.json`, `package-lock.json`, `vite.config.ts`, `playwright.config.ts`, `src/client/` (not `src/client/shared/net/`), `src/server/http/`, `assets/fonts/`, `assets/keepawake.mp4`, `tests/shots/`, `tests/e2e/`, `tests/fixtures/games/`, `scripts/checks/global/strings-rendered.mjs`
+**Arms:** screenshots, strings-static, strings-rendered
+**Goal.** The three browser views exist as real React shells in Persian, right to left, with the theme tokens
+and fonts, and show the network check: phones show a synced timer, God starts it, the laptop shows the QR, the
+address and who is connected. The screenshot and e2e tooling the later steps rely on is in place.
+**In scope.**
+- Vite + React 19 build with three entries (`index.html` player, `god.html`, `screen.html`) under
+  `src/client/`; `npm run build` to `dist/`; the server mapping in `src/server/http/` if S1 needs adjusting.
+- Shared shell: view store via `useSyncExternalStore` over the S1 net module; `t(key, params)` over
+  `src/client/fa.json`; `toFaDigits()` in `shared/format.ts`; `<html lang="fa" dir="rtl">`, logical CSS only;
+  `<bdi>` with `unicode-bidi: isolate` and `data-latin="name"` for player names; the address box `dir="ltr"`
+  `data-latin="address"` with its Persian label (UX9).
+- Tokens for themes A, B and C exactly as the ux-spec "Design tokens" table, as CSS custom properties on
+  `<html data-theme>`; shared spacing, touch targets, God primary button 62 px; fonts copied from
+  `docs/design/mockups/fonts/` to `assets/fonts/` with their OFL files, loaded with `@font-face`.
+- Keep-awake (A11): `assets/keepawake.mp4` produced locally (T4: Swift AVAssetWriter, black frames, no audio
+  track, about 1 s); started muted, inline, looping on the first tap; restarted on `visibilitychange`. No
+  NoSleep.js package.
+- Network check screens rendered when `view.kind === 'netcheck'`: player (connection state dot, large synced
+  timer in theme B ring style with last-10-s colour), God (pair by `#pair=` from the QR or by typing the PIN;
+  start, pause, +15 s for the demo timer; allow or reject a pairing request), public (QR SVG, address box,
+  connected count per audience, the timer).
+- Playwright with Chromium and WebKit installed (`npx playwright install chromium webkit`), `workers: 1`, JUnit
+  to `reports/e2e.xml`; `npm run e2e`.
+- `npm run shots` per D9 and architecture "Gate contract": six base images of the netcheck screens plus states,
+  `visible-text.json`, `external-requests.json`.
+- **Gate change** (list under `**Gate changes:**` in `plans/S2/plan.md`): the header comment of
+  `scripts/checks/global/strings-rendered.mjs` names `data-latin="name"` as well as `"address"` (architecture
+  "Gate contract"); no logic change.
+- No `<audio>`, `AudioContext` or sound file anywhere (UX12).
+**Out of scope.** Any game screen; profiles and join; theme-specific layouts beyond the netcheck screens.
+**Mandatory reading.** `CLAUDE.md`; ux-spec "Goals", "Visual direction", "Design tokens", "Typography",
+"Motion", UX7, UX9, UX10, UX12; mockup `docs/design/mockups/b-tile.html`; architecture "Client", "Test strategy"
+(gate contract, `npm run shots`), A7, A11; this plan T3, T4, T8 to T10, D6, D9, D12.
+**Tasks.**
+1. Plan the string table (all netcheck labels, the address label, "coming soon"), then the e2e specs tagged
+   `@S2`.
+2. Build the shell, tokens, fonts, keep-awake, netcheck screens; produce the video.
+3. Install Playwright browsers, write the runner and states; `scripts/checks/S2.sh` runs
+   `npm run build && npm run e2e -- --grep @S2`.
+**Acceptance.**
+- [ ] `scripts/verify.sh S2` passes with `screenshots`, `strings-static`, `strings-rendered` armed: six base
+  images exist and `visible-text.json` has no Latin letter outside `data-latin` elements.
+- [ ] e2e (Chromium and WebKit): God pairs with the PIN, starts the demo timer; the player page and public page
+  show remaining times within 300 ms of each other (read from the DOM); after the player page's socket is closed
+  by the test, it reconnects and shows the timer again.
+- [ ] e2e: a player name `Sara` inside a Persian sentence renders inside a `bdi` with `data-latin="name"`; the
+  address renders in an LTR box with Latin digits; every other number on the screens is in Persian digits.
+- [ ] `<html>` has `lang="fa"`, `dir="rtl"` and `data-theme`; switching `data-theme` to `a` or `c` in a test
+  changes the computed `--bg` to `#0a0a0c` or `#ece2cb`.
+- [ ] `external-requests.json` is an empty list; fonts load from the server (checked by the runner).
+- [ ] `grep -rE "AudioContext|<audio|new Audio\\(" src/` finds nothing (part of `scripts/checks/S2.sh`).
+- [ ] `assets/keepawake.mp4` exists, under 20 KB, with no audio track (checked by a Node test reading the MP4
+  boxes, or by `avconvert`/`mdls` in `S2.sh`).
+**Verification.** `scripts/verify.sh S2`; `ui-reviewer` on `plans/S2/shots/`.
+**Human check.** M1 device session, needs at least one iPhone, one Android phone and the laptop browser on the
+real Wi-Fi (T6):
+1. `npm run netcheck`; God phone scans the terminal QR and pairs; two more phones open the player page; the
+   laptop opens `/screen` full screen.
+2. God starts the timer: all screens agree to within about half a second by eye (architecture fact 3).
+3. Lock one iPhone and one Android phone for 60 s, unlock: each shows the current timer within 3 s without a
+   tap (fact 2).
+4. Leave a phone untouched for 5 minutes after its first tap with the page open: the screen stays on (fact 1).
+5. If phones cannot reach the laptop: repeat on the laptop's hotspot and write which network worked (fact 9).
+6. A second phone asks to be God; the first allows it.
+Record results per phone model and browser in `plans/S2/verification.md`.
+
+## Step S3 — Engine foundation: state, setup, seating, dealing
+**Milestone:** M2 — Rules engine, lobby to role card
+**Tier:** core
+**Rules:** R30, R31, R32, R33
+**UX:** UX2, UX3
+**Owned paths:** `src/engine/`, `tests/engine/`, `tests/fixtures/`
+**Arms:** rules-coverage
+**Goal.** The pure engine skeleton every later step extends: all ids, the full state, every event and command
+type, role data, and the rules for setup, seating, dealing and the introduction night.
+**In scope.**
+- Types per architecture "Data and event schema": ids, `Game`, `Player`, `Settings`, `NightRecord`, `Published`,
+  `Timer`, every event in the events table and the command union (implementations for night, day and cards come
+  in S4, S6, S7: `decide` refuses them with `notYet` until then).
+- `src/engine/roles.ts`: the "Role data points" table as typed data (side, season, default night step, action
+  kind, uses, self uses, targets, passives, fixed order); fixed role order list; card ids.
+- `decide(state, command, env)`, `evolve`, `fold`; `env = { now, random }` supplied by the caller; refusals as
+  `{ key, params }`.
+- Lobby and setup: `GameCreated`, `ThemeChanged` (refused after dealing, UX13), `PlayerAdded`,
+  `PlayerRemoved`, `ClaimReleased`, `AvatarChanged`, `SettingsChanged`, `SetupConfirmed` with
+  `validateSetup` (R32 refusals and warnings, the ⌊players ÷ 3⌋ suggestion, Joker-before-Detective order).
+- Seating (R33): `SeatsSet{order}` from clockwise taps; moving a player shifts the seats between.
+- Dealing (R31): automatic `RolesDealt{assignments}` from `env.random`; `DeckShuffled{order}` of the enabled
+  cards; manual `RoleRegistered{playerId, roleId|null}` during the introduction night with mismatch selector
+  (`registrationIssues`: duplicate special role, "mafia: n of m"), day 1 refused until it matches; corrections
+  any time.
+- Introduction night (R30): its script selector (automatic: one mafia step; manual: mafia, then each dealt
+  special role in night order) and the two other first-night settings stored in `Settings.firstNight`.
+- `winCheck(state)` selector (R1 formula, citizen check first). Its `[R1]` tests come in S6 (D4).
+- Fixture helpers in `tests/fixtures/` to build games from events with Persian player names.
+**Out of scope.** Night script beyond the introduction night (S4); day (S6); cards' effects (S7); views (S8).
+**Mandatory reading.** `CLAUDE.md`; rules.md intro, R1, R30 to R33, "Role data points"; ux-spec UX2, UX3, UX13;
+architecture "Data and event schema", "Data flow", A1, A2, A8; this plan D3, D4, T11.
+**Tasks.** Tests first, one per given/when/then example of R30 to R33, named `[R30] …`; show them failing; then
+implement. `scripts/checks/S3.sh` runs `npm test -- tests/engine` (already covered by toolchain; the script may
+only echo that it has nothing extra).
+**Acceptance.**
+- [ ] Every example in R30, R31, R32, R33 has its own passing `[R#]` test.
+- [ ] `validateSetup` refuses each case in R32's refused list and warns for each warning case (one test per
+  case, including the Joker-before-Detective order).
+- [ ] `fold(events)` equals step-by-step `evolve` for a 12-player lobby-to-deal fixture; folding twice gives
+  deep-equal states.
+- [ ] Automatic dealing with the same `env.random` gives the same assignments; with another seed another one.
+- [ ] Manual registration: day 1 is refused while `registrationIssues` is not empty; a later correction is an
+  event that appears in the log.
+- [ ] ESLint passes on `src/engine/` with the purity rules (no `Date`, `Math.random`, timers, I/O).
+- [ ] `roles.ts` data matches the "Role data points" table row by row (a test compares against a literal copy
+  of the table in the test file).
+**Verification.** `scripts/verify.sh S3`; `verifier` with the rules checklist.
+**Human check.** None on devices. The user reads the `[R30]` to `[R33]` test names listed in
+`plans/S3/verification.md` and says if any reads wrong.
+
+## Step S4 — Night engine
+**Milestone:** M2 — Rules engine, lobby to role card
+**Tier:** core
+**Rules:** R2, R4, R5, R6, R7, R8, R9, R10, R11, R12, R13, R25, R28, R29
+**UX:** UX6
+**Owned paths:** `src/engine/`, `tests/engine/`, `tests/fixtures/`
+**Arms:** —
+**Goal.** God's whole night is computed by the engine: the script with fake wakes, valid targets with reasons,
+the advisor chips, the simultaneous resolution with reasons per line, overrides, confirmation and the morning
+items.
+**In scope.**
+- `nightScript(state)` (R29): every dealt role called in night order whether alive, dead, used up or bought,
+  dropped only when dead and public; mafia team step while any mafia lives; fake-wake marking with reasons
+  (dead, no uses, bought "ability sold" R12, Sleepwalker night R13); `NightStarted{n, script,
+  fakeWakePausesMs}` with each pause drawn 5 to 9 s from `env.random`.
+- Targets and advisor (`advise`): valid targets per role (R5 no mafia for the mafia shot, R7, R9, R11 including
+  Joker self-mark, R12 no self, R25 no self, Die-hard inquiry count), disabled tiles with reason keys, amber and
+  neutral chips from spec 6A's advisor table that concern the night, all as `{ key, params }`.
+- `resolveNight(state)` (R4 simultaneous): mafia shot and Godfather final say (R5), Die-hard shield (R6),
+  Doctor (R7), Professional (R8), Dr. Lecter (R9), Bodyguard redirect and shield (R10), Detective answer with
+  Joker flip and Godfather (R11), Seller purchase effective next morning (R12), Sleepwalker voiding mafia-side
+  actions but not passives (R13), Psychiatrist silence for the next day (R25 night part), Die-hard inquiry list in
+  fixed role order with dealt roles (R28). Output: lines `{ subject, outcome, reason }`.
+- `OutcomeOverridden`, `NightConfirmed{effects, lines}` applying deaths, shield breaks, spent uses, silence,
+  purchase, inquiry list; Sleepwalker eliminated at confirmation (R2); morning items prepared in order (end,
+  dead, silenced, bought, inquiry) and `MorningItemPublished`.
+- Night-only R25 examples (targets, used-up fake wake). The day examples of R25 are S6's.
+**Out of scope.** Card effects at night (Final Shot, Dizziness, Insomnia: S7, which extends these selectors);
+day; views.
+**Mandatory reading.** `CLAUDE.md`; rules.md R2, R4 to R13, R25, R28, R29, "Role data points"; spec section 5
+and 6A "Night step anatomy" and "Rule advisor"; ux-spec F2, F3, UX6; architecture "Data and event schema", A1,
+A2; this plan D3, D4.
+**Tasks.** Tests first, one per example (R25: the two night examples), failing output kept; then implement.
+`scripts/checks/S4.sh` as in S3.
+**Acceptance.**
+- [ ] Every example of R2, R4 to R13, R28, R29 and the night examples of R25 has a passing `[R#]` test.
+- [ ] The resolver switches on `action.kind` and `passives`, not on role ids (a test adds a fake role reusing
+  `save` with another id and checks it saves; `grep` in `S4.sh` finds no `'doctor'` string literal in the
+  resolver file).
+- [ ] An override changes the confirmed effect and is recorded as `OutcomeOverridden` with the original line.
+- [ ] A night with the Seller buying the Godfather: the Detective's answer that night is "citizen", the next
+  night "mafia" (R12 examples 3 and 4 together in one fixture).
+- [ ] The fake-wake pauses in `NightStarted` are all between 5000 and 9000 ms and deterministic for a seed.
+- [ ] Reason and chip keys used by the engine are listed in one exported constant (the screens' string table
+  must cover them; S9/S11 check that list against `fa.json`).
+**Verification.** `scripts/verify.sh S4`; `verifier` with the rules checklist.
+**Human check.** None on devices; the user reads the test names in `plans/S4/verification.md`.
+
+## Step S5 — Persian content
+**Milestone:** M2 — Rules engine, lobby to role card
+**Tier:** core
+**Rules:** —
+**UX:** UX14
+**Owned paths:** `content/` (not `content/terminal.json`), `tests/content/`
+**Arms:** —
+**Goal.** All long Persian text exists, in the approved voice, matching the rules exactly: role cards and
+reference pages, last-move cards, narrator lines, glossary.
+**In scope.**
+- `content/roles.json`: for each of the 14 role ids: `name_fa` (from the ux-spec vocabulary), `prompt_fa` (God's
+  wake line), `card_fa` (one-line ability for the role card, "تو" voice), `reference_fa` (ability and limits,
+  exact to rules.md), `example_fa` (an example of play).
+- `content/cards.json`: for each of the 6 card ids: `name_fa`, `effect_fa`, `todo_fa` (what the drawer does,
+  "say aloud who you choose"), `publish_fa` (line for the public screen).
+- `content/narration.json`: keys for every narrator event in ux-spec F2 to F5 (night fall, each role's wake and
+  sleep, fake wake uses the role's own lines, card drawer, Sleepwalker, morning with deaths, quiet morning,
+  silenced, bought, inquiry, elimination by vote, by Mayor, by lottery, midday sleep, end per side, lobby
+  waiting), at least three variants each, one sentence, `{name}` placeholders; humour per UX14, never mocking an
+  eliminated player or hinting at a role.
+- `content/glossary.json`: the general terms from the ux-spec vocabulary with one-line definitions.
+- `tests/content/`: ids equal the engine's `RoleId`/`CardId`; every field present and non-empty; ≥ 3
+  variants per narration key; no Latin in `_fa` values; placeholders limited to a declared set.
+**Out of scope.** UI strings (`fa.json`, each UI step); terminal text (S1); art.
+**Mandatory reading.** `CLAUDE.md`; rules.md in full; ux-spec F1 to F5, "Screens", UX14, "Persian vocabulary";
+spec sections 3 and 8; this plan D10, T8.
+**Tasks.** The planner writes the full Persian text into `plans/S5/plan.md` as tables for the user's review;
+the implementer copies it into JSON and writes the tests.
+**Acceptance.**
+- [ ] `tests/content/` passes and fails if any role or card id is missing or a narration key has fewer than
+  three variants.
+- [ ] Every role's `reference_fa` covers each bullet of its rules.md entry (the verifier checks role by role
+  and lists any gap).
+- [ ] Every vocabulary term in ux-spec is used exactly as written (no synonyms for role or card names).
+- [ ] `strings-static` passes on `content/`.
+**Verification.** `scripts/verify.sh S5`; `verifier` checks each reference text against rules.md.
+**Human check.** The user reads all content in `plans/S5/plan.md` (or the JSON) and approves or lists changes.
+No device needed.
+
+## Step S6 — Day engine
+**Milestone:** M2 — Rules engine, lobby to role card
+**Tier:** core
+**Rules:** R1, R21, R22, R23, R24, R25, R26, R27
+**UX:** UX1
+**Owned paths:** `src/engine/`, `tests/engine/`, `tests/fixtures/`
+**Arms:** —
+**Goal.** The whole day in the engine: speaking order, challenges and timers, both votes with thresholds and
+visibility, defense, Mayor, death lottery, eliminations and the win hint.
+**In scope.**
+- `speakingOrder` from the start seat, skipping eliminated and silenced (R26, R25 day part); `DayStarted`,
+  `SpeakerStarted`, `ChallengeStarted` with the one-granted and one-taken limits and reasons; timers as events
+  (`TimerPaused`, `TimerResumed`, `TimerExtended`, `TimerElapsed` from the system) with the paused long turn
+  resumed after a challenge (R26).
+- `VoteOpened{kind, visibility, accused}`, `VoteCountsSet`, `thresholds` (⌈living ÷ 2⌉ accusation,
+  ⌈eligible ÷ 2⌉ one-accused), several-accused plurality and tie (R21, R22), the sum-check warning, defense
+  order from the start seat, visibility defaults and per-vote switch (R24), `TallyPosted` and outcome publishing
+  rules, `VoteApplied`.
+- Mayor (R27): call when two or more in defense, fake call cases, cancel or eliminate, no vote after.
+- Death lottery (R23): `LotteryShuffled{redIndex}`, `LotteryPicked`, physical-card path.
+- `Eliminated{playerId, cause}` and `winCheck` after every elimination and after night confirmation; `[R1]`
+  engine examples (the last R1 example, about screens, is S8's); `GameEnded{winner}` on God's command only.
+- `NightCalled`.
+- Dizzy voters' hands not counted and Green Path / Red Carpet effects are S7 (they need cards); S6 provides the
+  hooks (`excludedFromAccusation`, `addedToDefense`, `uncountedVoters`) as empty sets.
+**Out of scope.** Card draw and effects (S7); views.
+**Mandatory reading.** `CLAUDE.md`; rules.md R1, R21 to R27, R34 intro; spec 6A "Day inputs"; ux-spec F4, UX1,
+UX6; architecture "Timers", "Data and event schema"; this plan D3, D4, D11.
+**Tasks.** Tests first per example (R1: all but the last; R25: the day examples); then implement.
+**Acceptance.**
+- [ ] Every example of R21 to R24, R26, R27, the day examples of R25 and the engine examples of R1 has a passing
+  `[R#]` test.
+- [ ] Thresholds use living (accusation) and eligible (elimination) counts as in R21/R22, never the counted
+  hands; a test with 10 living checks 5 needed.
+- [ ] A long-turn timer paused for a challenge resumes with the same remaining ms (time from `env.now`).
+- [ ] `winCheck` runs after night confirmation and after each `Eliminated`; it never emits `GameEnded`.
+- [ ] The Mayor call is offered whenever two or more are in defense and the Mayor is dealt, unless dead and
+  public; with the Mayor bought, dead or in defense the call is marked no-effect.
+**Verification.** `scripts/verify.sh S6`; `verifier` with the rules checklist.
+**Human check.** None on devices; the user reads the test names.
+
+## Step S7 — Last-move card engine
+**Milestone:** M2 — Rules engine, lobby to role card
+**Tier:** core
+**Rules:** R3, R14, R15, R16, R17, R18, R19, R20
+**UX:** UX1
+**Owned paths:** `src/engine/`, `tests/engine/`, `tests/fixtures/`
+**Arms:** —
+**Goal.** The six cards work end to end in the engine, including their effects on the next night and day.
+**In scope.**
+- Deck (R16): shuffled at dealing, each card once, empty deck draws nothing, drawn by a day elimination (vote,
+  lottery or Mayor) only, after the win hint (R3); `CardDrawn`, `CardChoiceSet`, `CardPublished`.
+- R3: the hint first; if God ends the game no card is drawn; otherwise the draw proceeds.
+- Green Path and Red Carpet (R17, R18) via S6's hooks; no effect if the chosen player died in between.
+- Final Shot (R14) and Dizziness (R19) as the first night step; the mafia step offers no shot on a Final Shot
+  night; Final Shot resolution rules (Doctor stops it, Die-hard shield applies, Lecter and redirect do not,
+  Sleepwalker voids it); dizziness making night actions and next-day powers and votes ineffective, uses still
+  spent, passives kept, the Detective's fixed "citizen" answer with a God-only note.
+- Insomnia (R15): no script, no uses, next day has no night deaths and no silence.
+- Beautiful Mind (R20): mafia drawer offered citizen-side roles only; right guess returns the drawer with role
+  and uses and makes the named role public (`publicRoles`); wrong guess changes nothing; win check again; a
+  public dead role's step is dropped (R29 interplay).
+**Out of scope.** Views; recap.
+**Mandatory reading.** `CLAUDE.md`; rules.md R3, R13, R14 to R20, R29; ux-spec F4 (last-move part), UX1;
+this plan D3, D4.
+**Tasks.** Tests first per example (R3: the engine examples; the public-screen part is S8's); then implement.
+**Acceptance.**
+- [ ] Every example of R14 to R20 and the engine examples of R3 has a passing `[R#]` test.
+- [ ] A full-game fixture draws each enabled card at most once; with the deck switched off at setup no card is
+  ever drawn.
+- [ ] A player who dies at night never draws (R16 example 4).
+- [ ] Dizziness of the Professional: no death from his shot, he lives (R19); of the Sleepwalker: mafia act, use
+  spent.
+- [ ] Undoing `CardDrawn` by re-folding without it and redrawing gives a new draw from the same remaining deck.
+**Verification.** `scripts/verify.sh S7`; `verifier` with the rules checklist.
+**Human check.** None on devices; the user reads the test names.
+
+## Step S8 — Server wiring, views and secrecy
+**Milestone:** M2 — Rules engine, lobby to role card
+**Tier:** core
+**Rules:** R1, R3, R31, R34
+**UX:** UX5, UX7, UX8
+**Owned paths:** `src/views/`, `src/protocol/`, `src/server/`, `src/client/shared/net/`, `tests/views/`, `tests/protocol/`, `tests/helpers/`, `tests/fixtures/`, `tests/shots/`, `package.json`, `package-lock.json`
+**Arms:** secrecy
+**Goal.** The real game runs on the server: commands go through the engine, every client receives only its
+allow-listed view, the game survives restarts, undo works, profiles and avatars are stored.
+**In scope.**
+- `src/views/`: `viewFor(state, audience)` for god, player and public exactly as architecture "Audience
+  filtering", built field by field; `PlayerView` and `PublicView` types holding roles only in `ownRole?` and
+  `publicRole?`; the public lobby includes the QR SVG and address; night shows only `night` to players.
+- Game room in the gateway: command zod schemas for every engine command, `decide` → append → save → `evolve`;
+  views sent only on change, `v` per client; acks stored per command id across restarts (in the events).
+- Store: `data/games/<id>.json` written to a temp file then renamed; load an unfinished game at start; refuse an
+  incompatible file with a terminal message; undo = drop last God event and following system events, re-fold,
+  save (UX5); `data/profiles.json`, `data/avatars/`, `data/prefs.json` (last theme).
+- Join and profiles (UX8): profile list view for an unjoined phone, `join` with an existing profile or a new
+  one (name ≤ 12, unique in the game, refusal key for duplicate), player token, God release of a claim; God
+  edits or deletes profiles; phoneless players added by God; `POST /api/avatar` (token, JPEG/WebP magic bytes,
+  300 KB cap).
+- Timers wired: the timer service issues `timerElapsed` for the engine's running timer and re-arms after
+  restart.
+- Fixture games in `tests/fixtures/games/` for the screenshot runner (lobby, dealt, night, morning, day, vote,
+  end) produced by the engine; the shots runner loads them.
+- Measure folding 1,000 events (architecture fact 4) and record the number in the test output.
+**Out of scope.** Screens (S9 onward); recap and history file (S17).
+**Mandatory reading.** `CLAUDE.md`; rules.md R1, R3, R31, R34; ux-spec UX5, UX7, UX8, F6; architecture in full;
+this plan D4, D5, D6, T7, T11, T13.
+**Tasks.** Tests first: `tests/views/` unit tests (`[SECRECY:player]`, `[SECRECY:public]`), then
+`tests/protocol/` scripted full games over real sockets recording every frame (automatic and manual dealing,
+every role, dizziness, purchase, inquiry, Beautiful Mind, end) asserting each frame's role ids ⊆ own role ∪
+public roles at that moment and no secret keys (`dizzy`, `shield`, `uses`, `inputs`, `marks`). Then implement.
+**Acceptance.**
+- [ ] `[SECRECY:player]` and `[SECRECY:public]` tests pass in `tests/views/` and over real sockets in
+  `tests/protocol/`; one of them fails if `viewFor` is changed to spread the full player record (the verifier
+  tries it).
+- [ ] During a whole night of God steps, each player socket receives no frame (send-only-on-change), and the
+  public socket receives only the night scene change.
+- [ ] `[R31]`: with automatic dealing each phone's frames contain exactly its own role; the public socket none.
+- [ ] `[R34]`: every R34 example as a test, including the eliminated player's reconnect snapshot and the dizzy
+  player absent from the public snapshot.
+- [ ] `[R1]` last example and `[R3]` public part: a reached win changes no player or public frame until
+  `GameEnded`; after it every screen gets every role.
+- [ ] Restart mid-night and mid-timer: clients reconnect to the same view; the timer ends on time.
+- [ ] Undo of a published morning item returns the public view to the earlier state.
+- [ ] Duplicate name in one game is refused; avatar upload over 300 KB or with PNG bytes named `.jpg` is
+  refused.
+- [ ] `npm run netcheck` still works (S1 tests still pass).
+**Verification.** `scripts/verify.sh S8` (now with `secrecy`); `verifier` with the leak checklist.
+**Human check.** None on devices (no new screens); batched into the M2 check at S10.
+
+## Step S9 — God console: pairing, lobby, setup, seating, dealing
+**Milestone:** M2 — Rules engine, lobby to role card
+**Tier:** standard
+**Rules:** —
+**UX:** UX2, UX3, UX5, UX7, UX8, UX13, UX14
+**Owned paths:** `src/client/god/`, `src/client/shared/` (not `net/`), `src/client/fa.json`, `tests/e2e/`, `tests/shots/`, `tests/fixtures/games/`
+**Arms:** —
+**Goal.** God prepares a whole game from his phone: pairs, approves other God devices, picks the theme, manages
+the lobby and profiles, sets up the game with live refusals and warnings, seats players by tapping, and deals
+automatically or registers physical cards during the introduction night.
+**In scope.**
+- One God layout on the tokens (UX10), status ribbon, 56 px targets, 62 px primary button at the bottom, undo
+  toast (~5 s) on every action (UX5).
+- Pairing approvals sheet (UX7); create game with three large theme previews, B pre-selected for the first game,
+  last theme after (UX13; A and C greyed until S15/S16, D2).
+- Lobby: joined and claimed profiles, add a phoneless player (existing or new profile), release a claim,
+  replace or remove an avatar, edit or delete a profile (UX8).
+- Setup: player count, mafia count with the suggestion, role list in fixed role order, dealing mode, long,
+  challenge and defense times, accusation visibility default, first-night mode, each card on or off, fast mode;
+  refusals block "confirm", warnings do not (engine `validateSetup`).
+- Seating (UX3, R33): tap clockwise, numbered chips, undo last, move a player.
+- Dealing: automatic deal; manual registration on the introduction night (UX2, R31): mafia step tapping every
+  mafia, then each special role; mismatch chips; day 1 disabled until it matches; corrections. "Show one role"
+  full-screen card with press-and-hold for a phoneless player (UX8).
+- Every engine reason and chip key used by these screens is in `fa.json`.
+**Out of scope.** Night script after the introduction night (S11); day (S13); player and public screens (S10).
+**Mandatory reading.** `CLAUDE.md`; ux-spec F1, "God console", UX2, UX3, UX5, UX7, UX8, UX13, UX14, "Design
+tokens", "Persian vocabulary"; rules.md R30 to R33; mockups (God console panels in all three); architecture
+"Client"; this plan D2, D7, D9, D12.
+**Tasks.** String table first; e2e specs `@S9`: pair, create game, add six profiles (two phoneless), setup with
+a refusal then a valid setup, seat, deal automatic; second spec manual registration with a mismatch. Shots
+states for each screen at phone size.
+**Acceptance.**
+- [ ] e2e `@S9` passes on Chromium and WebKit.
+- [ ] Setup with 8 players and 4 mafia shows the refusal and the confirm button is disabled; 12 players with 2
+  mafia confirms with the warning visible.
+- [ ] Seating taps C, A, F, B, E, D give seat chips 1 to 6 in that order; undo removes D.
+- [ ] Manual registration with 3 of 4 mafia tapped shows "mafia: ۳ of ۴" (in Persian) and day 1 is disabled.
+- [ ] Every key in the engine's exported reason and chip list used by setup and dealing exists in `fa.json`
+  (a test reads both).
+- [ ] No role name appears on the lobby or seating screens; the "show one role" card hides on release.
+**Verification.** `scripts/verify.sh S9`; `verifier`; `ui-reviewer` on God shots.
+**Human check.** Batched into the M2 check at S10.
+
+## Step S10 — Player and public: join, lobby, role card (theme B)
+**Milestone:** M2 — Rules engine, lobby to role card
+**Tier:** standard
+**Rules:** —
+**UX:** UX4, UX8, UX9, UX11
+**Owned paths:** `src/client/player/`, `src/client/public/`, `src/client/themes/b/`, `src/client/shared/` (not `net/`), `src/client/fa.json`, `tests/e2e/`, `tests/shots/`, `tests/fixtures/games/`
+**Arms:** —
+**Goal.** Players scan the QR, claim or create a profile with an avatar or photo, wait in the lobby, and see
+their own role on a press-and-hold card with a reference page. The public screen shows the lobby. All in theme
+B as in the mockup.
+**In scope.**
+- Player (theme B, "تو" voice): join (profile tiles, claimed greyed, last profile first, new player with name ≤
+  12 and avatar from the manifest set or photo resized on a canvas to ≤ 512 px JPEG and uploaded), lobby (own
+  avatar, joined players, backdrop), role card (press and hold to reveal in 200 to 300 ms, hide on release,
+  auto-hide after 4 s; theme B card back as CSS until S12), reference page (ability, limits, example, glossary,
+  and a list of all roles with their emblems), roster in seat order with public roles only, dark night screen,
+  keep-awake on the first tap.
+- Public (theme B): lobby with QR, address box (UX9), joined avatars, a waiting line from narration; a plain
+  night screen until S11.
+- Emblem and avatar loading through `assets/manifest.json` with the styled fallback card (role name on the
+  theme frame) and the first-letter avatar fallback (UX11, UX8).
+- Phones never ask for input during play (UX4): no game controls on the player view.
+**Out of scope.** Night scene, morning, day, cards, end (S11, S14); emblem art itself (S12).
+**Mandatory reading.** `CLAUDE.md`; ux-spec "Player phone", "Public screen", "Visual direction", "Design
+tokens", "Typography", "Motion", UX4, UX8, UX9, UX11; mockup `b-tile.html`; rules.md R34; architecture
+"Client"; this plan D2, D9, D12.
+**Tasks.** String table; e2e `@S10`: join with a new profile, duplicate name refused with «این نام گرفته شده»,
+photo upload, claim greyed on a second phone, role card reveal and hide after deal, reload returns to the role
+screen. Shots of join, lobby, role card hidden and shown, reference, public lobby.
+**Acceptance.**
+- [ ] e2e `@S10` passes on Chromium and WebKit.
+- [ ] After automatic dealing, a player page shows its own role on press and hold and never renders another
+  role (the test searches the DOM for every other role name).
+- [ ] The role card hides on pointer release and by itself after 4 s.
+- [ ] Reloading the player page returns to the same screen without rejoining.
+- [ ] A missing manifest entry shows the fallback card with the role name.
+- [ ] Public lobby shows the QR SVG and the address in an LTR box with Latin digits; no PIN anywhere.
+**Verification.** `scripts/verify.sh S10`; `verifier`; `ui-reviewer` against `b-tile.html`.
+**Human check.** M2 device session (iPhone, Android, laptop on the real Wi-Fi): God pairs; at least four phones
+join by QR (one with a camera photo from an iPhone, fact 5); one phoneless player added; setup, seating,
+automatic deal; each phone shows only its own role; then a second game with manual dealing and registration on
+the introduction night; restart the server during the lobby and check every phone comes back on its own.
+Compare the WebKit shots with the iPhone screens (fact 8).
+
+## Step S11 — Night and morning screens
+**Milestone:** M3 — Night, morning and art
+**Tier:** standard
+**Rules:** —
+**UX:** UX1, UX5, UX6, UX14
+**Owned paths:** `src/client/god/`, `src/client/player/`, `src/client/public/`, `src/client/themes/b/`, `src/client/shared/` (not `net/`), `src/client/fa.json`, `tests/e2e/`, `tests/shots/`, `tests/fixtures/games/`
+**Arms:** —
+**Goal.** God runs a whole night one step per screen in the dark, sees the private resolution with reasons,
+overrides if needed, confirms, and publishes the morning item by item; the public screen plays the night and
+dawn scenes and shows only what God publishes.
+**In scope.**
+- God night (always `night-bg`/`night-ink`, no flashes): ribbon with step n of m and living count per side;
+  each step: narrator line (random variant), who wakes (name, seat, emblem), target tiles in seat order with
+  advisor chips, disabled tiles with reasons, "no action" (mafia: «بدون شلیک»), Next; fake wakes marked with the
+  pause bar from `NightStarted`; card drawer step; Sleepwalker; Die-hard inquiry with uses left; Detective
+  answer shown large; fast mode (tap advances after a short delay with undo); overview with roles (UX6, night).
+- Resolution screen: each line with its reason, override per line, confirm; then the win banner if reached
+  (UX1, never blocking).
+- Morning publish panel: the five items in order, one tap each, each with its narrator line.
+- Event log with undo; press-and-hold about 1.5 s to undo a published item (UX5).
+- Insomnia night: the God console goes straight to the next day.
+- Public (theme B): night scene (slow star twinkle), dawn scene, morning items as published, inquiry list as
+  roles only; scenes ≤ 4 s, only on God's trigger, reduced-motion fades.
+- Player: dark screen all night; morning updates the roster only.
+**Out of scope.** Day screens (S13, S14); themes A and C.
+**Mandatory reading.** `CLAUDE.md`; ux-spec F2, F3, F6, "God console", "Public screen", "Motion", UX1, UX5,
+UX6, UX14; spec 6A; rules.md R2, R4 to R15, R19, R28, R29; mockups (God night console in each);
+`content/narration.json`; this plan D7, D9, D12.
+**Tasks.** String table (every engine reason and chip key for the night); e2e `@S11` driving a scripted
+12-player night with a Doctor save, a Die-hard shield, a Joker mark, a Seller purchase, then the morning
+publish; shots of each step type, resolution, morning items, public night and dawn.
+**Acceptance.**
+- [ ] e2e `@S11` passes on Chromium and WebKit.
+- [ ] Every engine reason and chip key exists in `fa.json` (the S9 test now covers the night list).
+- [ ] The public page shows no death name until God taps the "dead" item; the player pages receive no frame
+  during the night steps (frame count checked in the test).
+- [ ] A fake-wake step shows the pause bar for the duration stored in `NightStarted`.
+- [ ] Overriding a line changes the morning's dead list; undoing a published item needs a 1.5 s hold and the
+  public page returns to the earlier state.
+- [ ] God night screens use only `night-bg`/`night-ink` derived colours (a computed-style check finds no
+  `#fff`/white text or background).
+**Verification.** `scripts/verify.sh S11`; `verifier`; `ui-reviewer` (quiet night screen, mockups).
+**Human check.** Batched into the M3 check below (after S12).
+
+## Step S12 — Emblems, card backs and avatars
+**Milestone:** M3 — Night, morning and art
+**Tier:** standard
+**Rules:** —
+**UX:** UX11
+**Owned paths:** `assets/emblems/`, `assets/cardbacks/`, `assets/avatars/`, `assets/manifest.json`, `tests/assets/`
+**Arms:** —
+**Goal.** Original line emblems for 14 roles and 6 cards, a card back per theme, and 16 avatars, all in one
+style, wired through the manifest.
+**In scope.**
+- SVGs per the ux-spec "Artwork brief": 160 × 160 viewBox, round caps and joins, stroke 4 to 5, at most one filled
+  accent shape, `currentColor` so themes tint them, the motif table for roles and cards; card backs A (amber
+  wax seal), B (eight-point star), C (manila folder; the «محرمانه» stamp is not in the SVG, S16 overlays it from
+  `fa.json`, T8); 16 avatars (animal or object motifs) in the same line style.
+- `assets/manifest.json`: `roles`, `cards`, `cardbacks`, `avatars` maps from id to file.
+- `tests/assets/`: every role and card id has an entry and a file; each SVG has the viewBox, no `<image>`, no
+  `<text>`, no external reference, no script, stroke widths within 4 to 5.
+**Out of scope.** Wiring code (S10 already reads the manifest); raster art.
+**Mandatory reading.** `CLAUDE.md`; ux-spec "Artwork brief", UX11, "Visual direction"; the three mockups;
+this plan T8.
+**Tasks.** Draw, test, then regenerate shots so the role card, reference list and avatar picker show the art.
+**Acceptance.**
+- [ ] `tests/assets/` passes and fails if an id lacks a file.
+- [ ] No emblem shows a muzzle mask, clown face, red cross, gore, logo or text (the verifier opens each SVG).
+- [ ] The reference page shot shows all 14 role emblems tinted in theme B colours.
+**Verification.** `scripts/verify.sh S12`; `ui-reviewer` on the shots and SVGs.
+**Human check.** M3 device session: a full night with God on a phone in a dim room (screen stays dark), the
+public screen on the laptop, the morning published item by item; then look at the role cards and avatars on
+phones and say which emblems need redrawing.
+
+## Step S13 — God day console
+**Milestone:** M4 — Day, cards and end
+**Tier:** standard
+**Rules:** —
+**UX:** UX1, UX5, UX6
+**Owned paths:** `src/client/god/`, `src/client/shared/` (not `net/`), `src/client/fa.json`, `tests/e2e/`, `tests/shots/`, `tests/fixtures/games/`
+**Arms:** —
+**Goal.** God runs the whole day from one hand: speaking round with challenges and timers, votes with live
+thresholds, defense, the Mayor call, the death lottery, elimination, the last-move card and the end of game.
+**In scope.**
+- Start seat picker, Start; speaker tiles in seat order with spoke, challenge used and silenced icons; Next
+  starts the next timer and previews the following name; challenge by tapping the timer icon (disabled with
+  reasons); pause and +15 s; silenced turn skipped with the chip.
+- Accusation vote sheet: a counter per player in seat order from the start seat, Green Path player absent,
+  live threshold «۵ از ۹», dizzy voter's neutral dot (no role words, UX6), visibility toggle, post tally.
+- Defense list (Red Carpet included) and defense timers in seat order; one accused: open vote; two or more:
+  midday sleep, Mayor call (real or fake marked), eyes-closed vote; sum-check warning; outcome as one Apply tap.
+- Death lottery: shuffle, tap the called number, flip; physical-card path.
+- Elimination, win banner (UX1) with "End game"; last-move card shown to God, choices (Green Path, Red Carpet,
+  Beautiful Mind player and role with the mafia filter), publish card; "night" button.
+- Eye-hold overview by day (roles and secret state only while held, UX6); event log undo with press-and-hold for
+  published items (UX5); settings during play (pause, extend, fast mode).
+**Out of scope.** Player and public day (S14); recap (S17).
+**Mandatory reading.** `CLAUDE.md`; ux-spec F4, F5, "God console", UX1, UX5, UX6; spec 6A "Day inputs" and the
+day rows of the advisor table; rules.md R1, R3, R16 to R27; this plan D7, D11, D12.
+**Tasks.** String table; e2e `@S13`: a day with a challenge during a long turn, an accusation vote sending two
+to defense, the Mayor fake call, a tie and a lottery, a card draw (Beautiful Mind right guess), the win banner
+and End game. Shots of each screen.
+**Acceptance.**
+- [ ] e2e `@S13` passes on Chromium and WebKit.
+- [ ] No role name or secret-state word is in the DOM of a day screen unless the eye control is held (test reads
+  the DOM with and without the hold).
+- [ ] Challenge icons disable with the R26 reasons; a long-turn timer pauses during a challenge and resumes with
+  the same remaining time on screen.
+- [ ] With 9 living, the threshold label shows Persian «۵» and the counts sum warning appears when 6 of 7 are
+  entered.
+- [ ] After End game, the God console shows all roles and the winners.
+**Verification.** `scripts/verify.sh S13`; `verifier`; `ui-reviewer`.
+**Human check.** Batched into the M4 check at S14.
+
+## Step S14 — Player and public day, cards and end (theme B)
+**Milestone:** M4 — Day, cards and end
+**Tier:** standard
+**Rules:** —
+**UX:** UX1, UX4, UX9, UX12
+**Owned paths:** `src/client/player/`, `src/client/public/`, `src/client/themes/b/`, `src/client/shared/` (not `net/`), `src/client/fa.json`, `tests/e2e/`, `tests/shots/`, `tests/fixtures/games/`
+**Arms:** —
+**Goal.** The day as players and the room see it: the speaker's own timer on his phone, the public stage with
+the big timer, queue and roster, published tallies, the lottery, the last-move card flip, and the end scene with
+every role.
+**In scope.**
+- Player: own timer ring (long, challenge, defense) synced, colour change in the last 10 s, vibration at the end
+  where allowed (best effort); others' turns: who is speaking, no timer; roster with public role tags;
+  last-move card flip on the drawer's phone with name and what to do; "you are out" state; end: own role,
+  winners, every role.
+- Public (theme B): current speaker with the large ring, challenged player, speaking queue, roster alive and
+  out, posted open tallies, closed votes as outcome only, midday sleep scene, lottery cards and flip, published
+  card, public role tags (Beautiful Mind, inquiry roles without names), the end scene of the winning side and all
+  roles revealed (scenes ≤ 4 s).
+- A phoneless player's own timer is visible on the public screen (UX8 note).
+**Out of scope.** Recap timeline and history (S17); themes A and C.
+**Mandatory reading.** `CLAUDE.md`; ux-spec F4, F5, "Player phone", "Public screen", "Motion", UX1, UX4,
+UX9, UX12; mockup `b-tile.html`; rules.md R16, R20, R23, R24, R34; architecture "Timers"; this plan D9, D12.
+**Tasks.** String table; e2e `@S14`: the remaining times on speaker phone, God and public within 300 ms;
+tally posting; lottery flip; card flip on the drawer's page only; end reveal; and a lobby-to-win run of a game
+with only Simple citizens and Simple mafia (spec 11 cross-cutting check).
+**Acceptance.**
+- [ ] e2e `@S14` passes on Chromium and WebKit, including the Simple-roles-only game from lobby to end.
+- [ ] The public page shows no tally of a closed vote, only its outcome; an open tally only after God posts it.
+- [ ] Only the drawer's page shows the last-move card before God publishes it.
+- [ ] Before `GameEnded` no public or player page contains a role other than its own and the public ones; after
+  it every page shows every role.
+- [ ] Timer colour changes at 10 s remaining (computed style read at 11 s and 9 s).
+**Verification.** `scripts/verify.sh S14`; `verifier`; `ui-reviewer` against `b-tile.html`.
+**Human check.** M4 device session = trial dress rehearsal: a full game with at least 8 people (or the user
+with several phones) on theme B, lobby to end; three screens' countdowns agree within about half a second
+(fact 3); lock and unlock phones mid-day; restart the server once mid-day. Write what felt slow or confusing;
+small points go to `/tweak`.
+
+## Step S15 — Theme A layouts
+**Milestone:** M5 — Themes A and C
+**Tier:** standard
+**Rules:** —
+**UX:** UX10
+**Owned paths:** `src/client/themes/a/`, `src/client/fa.json`, `tests/e2e/`, `tests/shots/`
+**Arms:** —
+**Goal.** Theme A «شب نوآر» has its own player and public layouts for every screen built in S10, S11 and S14,
+and God can pick it.
+**In scope.** Layouts per `a-noir.html`: spotlight frame, film grain, Lalezar display, ring timer, amber wax seal
+card back, slow fades and light swelling; enable A in the theme picker. Same data, rules and secrecy as B.
+**Out of scope.** Theme C; any behaviour change.
+**Mandatory reading.** `CLAUDE.md`; ux-spec "Visual direction", "Design tokens", "Typography", "Motion", UX10;
+mockup `a-noir.html`; the theme B layouts in `src/client/themes/b/`; this plan D2, D7, D9.
+**Tasks.** Shots of every player and public state in theme A; e2e `@S15` runs the S14 flow in theme A.
+**Acceptance.**
+- [ ] e2e `@S15` passes; shots exist for every state the B layouts have, with a `-a` suffix.
+- [ ] Theme A is selectable at game creation and stays fixed after dealing.
+**Verification.** `scripts/verify.sh S15`; `ui-reviewer` against `a-noir.html`.
+**Human check.** Batched into the M5 check at S16.
+
+## Step S16 — Theme C layouts
+**Milestone:** M5 — Themes A and C
+**Tier:** standard
+**Rules:** —
+**UX:** UX10
+**Owned paths:** `src/client/themes/c/`, `src/client/fa.json`, `tests/e2e/`, `tests/shots/`
+**Arms:** —
+**Goal.** Theme C «پرونده» has its own layouts: case file, polaroid roster, burning fuse timer.
+**In scope.** Layouts per `c-dossier.html`; Markazi Text display; fuse bar timer with the last-10-s colour; paper
+slides and the stamp thump (scale 1.15 to 1 in 180 ms); the «محرمانه» stamp as HTML text from `fa.json` over the
+manila card back; enable C in the picker.
+**Out of scope.** Behaviour changes.
+**Mandatory reading.** `CLAUDE.md`; ux-spec "Visual direction", "Design tokens", "Typography", "Motion", UX10;
+mockup `c-dossier.html`; theme B and A layouts; this plan D7, D9, T8.
+**Tasks.** As S15 with `-c` shots and e2e `@S16`.
+**Acceptance.**
+- [ ] e2e `@S16` passes; shots for every state with a `-c` suffix.
+- [ ] The fuse bar shrinks with the remaining time (width read at two times) and changes colour in the last 10 s.
+**Verification.** `scripts/verify.sh S16`; `ui-reviewer` against `c-dossier.html`.
+**Human check.** M5 device session: one short game in A and one in C on real phones and the laptop; say which
+theme reads best across the room.
+
+## Step S17 — Recap and session history
+**Milestone:** M6 — Recap, history and polish
+**Tier:** core
+**Rules:** —
+**UX:** UX8
+**Owned paths:** `src/engine/recap.ts`, `tests/engine/recap/`, `src/views/`, `src/server/store/`, `src/client/god/`, `src/client/player/`, `src/client/public/`, `src/client/themes/`, `src/client/fa.json`, `content/narration.json`, `tests/views/`, `tests/protocol/`, `tests/e2e/`, `tests/shots/`, `tests/fixtures/games/`
+**Arms:** —
+**Goal.** After the end, every screen can show a timeline of the game, and finished games are listed on the
+laptop with winners, rosters and roles.
+**In scope.**
+- `recap(events)` pure selector: nights and days in order with who was shot, saved, checked (with the given
+  answer), silenced, bought, voted out, Joker marks, Sleepwalker, cards and their choices, Mayor decisions.
+- On `GameEnded`, write `data/history/<date>-<gameId>.json` per architecture; history list on the God console
+  (game creation screen) and a per-profile games count (UX8 "later his game history").
+- Recap views: only after `GameEnded`, for every audience (R34 allows every role then); timeline screens on
+  public and player in all built themes.
+**Out of scope.** Replay of finished games; editing history.
+**Mandatory reading.** `CLAUDE.md`; ux-spec F5; spec 8 recap and history; architecture "Persistence and undo",
+"Audience filtering"; rules.md R34.
+**Tasks.** Recap tests on the S8 full-game fixtures first; a `[SECRECY:player]`/`[SECRECY:public]` test that no
+recap data reaches a client before `GameEnded`; then screens.
+**Acceptance.**
+- [ ] The recap of a fixture game lists every event kind above in the right night or day.
+- [ ] No recap field is in any player or public frame before `GameEnded` (tagged secrecy test).
+- [ ] After a game ends, `data/history/` (under the test `DATA_DIR`) holds its summary and the God history list
+  shows it after a server restart.
+**Verification.** `scripts/verify.sh S17`; `verifier` (leak checklist); `ui-reviewer`.
+**Human check.** Batched into the M6 check at S18.
+
+## Step S18 — Motion and finish
+**Milestone:** M6 — Recap, history and polish
+**Tier:** standard
+**Rules:** —
+**UX:** UX10, UX14
+**Owned paths:** `src/client/` (not `src/client/shared/net/`), `README.md`, `tests/e2e/`, `tests/shots/`
+**Arms:** —
+**Goal.** The scenes feel finished in every theme without breaking the "helper, not the star" budget, and the
+owner has a short guide for game night.
+**In scope.** Night fall, dawn, elimination and end scenes per theme within the ux-spec motion budget (≤ 4 s,
+only on God's trigger, nothing looping for attention), reduced-motion fades, card flip polish, the lobby waiting
+lines rotating from narration; `README.md` game-night checklist (start, pair, firewall, hotspot, netcheck).
+**Out of scope.** Sound (UX12); new behaviour.
+**Mandatory reading.** `CLAUDE.md`; ux-spec "Goals", "Motion", UX10, UX12, UX14; the three mockups.
+**Tasks.** e2e `@S18` measures each scene's duration from the animation events; shots with reduced motion on.
+**Acceptance.**
+- [ ] Every scene ends within 4 s (e2e reads `animationend`/Web Animations `finished`).
+- [ ] With `prefers-reduced-motion: reduce`, no transform animation runs (only opacity).
+- [ ] No animation runs on the public screen without a God command in the preceding second.
+**Verification.** `scripts/verify.sh S18`; `ui-reviewer`.
+**Human check.** M6 device session: the real game night rehearsal in the chosen theme; the user confirms it is
+ready for the real night.
+
+## Out of scope
+- Sound of any kind, the audio aid for God (UX12, spec 6A); vibration stays.
+- Night actions, votes, challenge requests or role entry on player phones (UX4).
+- Season 5 and 6 roles, the Pedarkhande scenario, internet play, accounts, passwords, native apps.
+- HTTPS, service worker, PWA install, Web Push, Screen Wake Lock, camera API (spec 7, A11).
+- Tapping voters' names in a vote (D11).
+- Replay of finished games, event versioning, snapshots, SQLite (A1, A6).
+- Server-side image processing (A12); NoSleep.js or any client library beyond React (A7, A11).
+- More than one game running at a time on one server.
+- TV show logos, footage, cast photos or copied artwork.
+- Any language other than Persian on screen, except the LAN address and player names (UX9).
+
+## Global rules
+- Read `CLAUDE.md` first. Commit on `main` only after the user's yes; never push.
+- One step at a time unless the user approves a parallel wave at `/build-step`: at most two steps, disjoint
+  owned paths, each in its own worktree, merged into `main` before verifying. Steps that edit
+  `src/client/fa.json` never run in parallel (D7).
+- Owned paths: change nothing outside the step's owned paths and the always-allowed files (T7). "Except" paths
+  in the matrix are enforced by the verifier. A needed change outside them is a `BLOCKED:` line.
+- Gate files (`scripts/`, `.claude/settings.json`) change only when the approved step plan lists them under
+  `**Gate changes:**` with a reason. Never weaken a test, check or npm script to pass.
+- Engine: pure functions; no `Date`, `Math.random`, timers or I/O; time and randomness come in `env`; every
+  random draw is stored in its event (A1). Rule tests come from rules.md examples, written before the code and
+  named `[R#]`. Never guess a rule: stop and ask.
+- Secrecy: clients receive data only through `viewFor`; new view fields are added to the allow-list on purpose
+  and covered by a `[SECRECY:*]` test. No log line, error message, ack or timing reveals a role or night input.
+- Text: every UI string in `src/client/fa.json`, long Persian text in `content/*.json` (`_fa` keys). Planners
+  write new strings in their plan as a table; implementers copy them exactly. Numbers in Persian digits except
+  the address (UX9). Player names inside `<bdi data-latin="name">`; the address in `dir="ltr"
+  data-latin="address"`.
+- Nothing is loaded from the internet at run time; npm packages are installed at build time only. New npm
+  dependencies are named in the step plan.
+- UI steps keep the six base screenshots working, add their own states, and pass `ui-reviewer`. Browser runs use
+  one worker and one browser at a time (8 GB machine).
+- Tests write data only under a temporary `DATA_DIR`. Fixture player names in `tests/` are Persian.
+- `plans/<id>/verification.md` contains: the real output of `scripts/verify.sh <id>`, a line
+  `**Verifier:** PASS` (or FAIL with findings), a line `**Human check:** done | waived | pending` with what was
+  checked on which devices, and deviations. Never invent a result; an unreachable device is a `BLOCKED:` line
+  naming what the user must do.
+- `/tweak` may not touch `scripts/protected-paths` entries (engine, views, protocol, gateway, sessions, store,
+  timers, client net code, their tests and fixtures, lint and test config, the architecture).
