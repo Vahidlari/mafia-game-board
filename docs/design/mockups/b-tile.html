@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جهت ب — کاشی و ستاره</title>
+<style>
+@font-face{font-family:"Vazirmatn";src:url(fonts/Vazirmatn.woff2) format("woff2");font-weight:100 900;font-display:block}
+@font-face{font-family:"Aref Ruqaa";src:url(fonts/aref-ruqaa-arabic-400-normal.woff2) format("woff2");font-weight:400;font-display:block}
+@font-face{font-family:"Aref Ruqaa";src:url(fonts/aref-ruqaa-arabic-700-normal.woff2) format("woff2");font-weight:700;font-display:block}
+
+:root{
+  --bg:#0b1533; --lapis:#13245a; --lapis-2:#1a2f6e; --turq:#36c2b7; --gold:#dcbb67; --gold-dim:#7d6a3a;
+  --saffron:#f3a542; --ink:#f4eddc; --muted:#9aa6c6; --rose:#d65a6c;
+  --night:#060a18; --night-ink:#7f8bab;
+  --r-card:22px; --r-tile:12px;
+  --display:"Aref Ruqaa","Vazirmatn",serif; --body:"Vazirmatn",sans-serif;
+  /* eight-point star (khatam) tile, drawn here, original */
+  --girih:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'><g fill='none' stroke='%23dcbb67' stroke-opacity='.16' stroke-width='1.2'><rect x='20' y='20' width='24' height='24'/><rect x='20' y='20' width='24' height='24' transform='rotate(45 32 32)'/><path d='M0 32h8M56 32h8M32 0v8M32 56v8'/><rect x='-12' y='-12' width='24' height='24' transform='rotate(45 0 0)'/><rect x='52' y='-12' width='24' height='24' transform='rotate(45 64 0)'/><rect x='-12' y='52' width='24' height='24' transform='rotate(45 0 64)'/><rect x='52' y='52' width='24' height='24' transform='rotate(45 64 64)'/></g></svg>");
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#10131d;color:var(--ink);font-family:var(--body);padding:32px 40px 60px;direction:rtl}
+.doc{direction:ltr;font-family:-apple-system,Helvetica,sans-serif;color:#bbb;font-size:13px;line-height:1.5;max-width:1400px}
+.doc h1{font-size:20px;color:#fff;margin-bottom:4px}
+.doc p{margin-bottom:6px}
+.doc a{color:var(--turq)}
+.row{display:flex;gap:36px;flex-wrap:wrap;align-items:flex-start;margin-top:28px}
+.cap{direction:ltr;font:12px -apple-system,Helvetica,sans-serif;color:#888;margin:10px 4px 0}
+
+.frame{position:relative;overflow:hidden;background:var(--bg)}
+.tv{width:960px;height:540px;border-radius:8px;box-shadow:0 0 0 10px #05070d,0 20px 60px rgba(0,0,0,.6)}
+.phone{width:360px;height:740px;border-radius:40px;box-shadow:0 0 0 9px #05070d,0 0 0 10px #2c3550,0 20px 50px rgba(0,0,0,.6)}
+.phone .notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:110px;height:28px;background:#000;border-radius:16px;z-index:5}
+.tiled{background-image:var(--girih),linear-gradient(170deg,var(--lapis),var(--bg) 70%);background-size:64px 64px,auto}
+.border-band{position:absolute;inset:14px;border:2px solid var(--gold-dim);border-radius:6px;pointer-events:none}
+.border-band::after{content:"";position:absolute;inset:5px;border:1px solid rgba(220,187,103,.25);border-radius:4px}
+
+/* ---------- public: day ---------- */
+.pub-top{position:absolute;top:34px;width:100%;text-align:center}
+.pub-top .phase{font-family:var(--display);font-weight:700;font-size:40px;color:var(--gold)}
+.pub-top .meta{color:var(--muted);font-size:15px;margin-top:-4px}
+.arch{position:absolute;top:118px;left:50%;transform:translateX(-50%);width:300px;height:300px;
+  border-radius:150px 150px 26px 26px;background:radial-gradient(ellipse at 50% 30%,#1f3a86,#0d1a42 70%);
+  border:2px solid var(--gold);box-shadow:0 0 0 6px rgba(220,187,103,.12),0 20px 50px rgba(0,0,0,.5);
+  display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring{position:absolute;inset:18px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .track{stroke:rgba(255,255,255,.08)}
+.ring .bar{stroke:var(--turq);stroke-linecap:round;animation:drain 60s linear infinite, warn 60s steps(1) infinite}
+@keyframes drain{from{stroke-dashoffset:0}to{stroke-dashoffset:754}}
+@keyframes warn{0%{stroke:var(--turq)}84%{stroke:var(--saffron)}}
+.arch .who{font-family:var(--display);font-weight:700;font-size:56px;line-height:1;position:relative}
+.arch .time{font-size:44px;font-weight:300;color:var(--ink);position:relative;margin-top:6px}
+.arch .seat{color:var(--muted);font-size:14px;position:relative}
+.side-l,.side-r{position:absolute;top:170px;width:230px}
+.side-r{right:56px}.side-l{left:56px}
+.side-r h4,.side-l h4{font-family:var(--display);font-size:22px;color:var(--gold);margin-bottom:8px;font-weight:400}
+.chal{display:flex;align-items:center;gap:10px;background:rgba(54,194,183,.10);border:1px solid rgba(54,194,183,.45);border-radius:12px;padding:10px 14px;font-size:17px}
+.chal small{color:var(--muted);font-size:13px;display:block}
+.side-l li{list-style:none;font-size:19px;padding:6px 0;display:flex;gap:10px;align-items:center}
+.side-l li span{width:26px;height:26px;border-radius:50%;border:1px solid var(--gold-dim);font-size:13px;display:flex;align-items:center;justify-content:center;color:var(--gold)}
+.roster{position:absolute;bottom:34px;right:40px;left:40px;display:flex;justify-content:center;gap:10px}
+.av{width:62px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.av i{width:52px;height:60px;border-radius:26px 26px 8px 8px;display:flex;align-items:center;justify-content:center;font-style:normal;
+  font-size:22px;font-weight:700;background:linear-gradient(#244394,#142659);border:1.5px solid var(--gold-dim);color:var(--ink)}
+.av b{font-weight:400;font-size:12px;color:#c9cfe2}
+.av.on i{border-color:var(--turq);box-shadow:0 0 0 3px rgba(54,194,183,.25)}
+.av.out i{background:#151a2c;color:#4a5371;border-color:#2a3150}
+.av.out b{color:#4e5776}
+
+/* ---------- public: morning ---------- */
+.pub-morn{width:470px;height:264px;border-radius:6px;box-shadow:0 0 0 8px #05070d;
+  background:radial-gradient(ellipse 90% 70% at 50% 110%,#f3a542 0%,#c25b54 30%,#3b2f6b 60%,#0b1533 85%)}
+.stars{position:absolute;inset:0;background-image:radial-gradient(1.2px 1.2px at 20% 20%,#fff,transparent),radial-gradient(1px 1px at 70% 12%,#fff,transparent),
+  radial-gradient(1px 1px at 40% 35%,#fff,transparent),radial-gradient(1.4px 1.4px at 85% 30%,#fff,transparent),radial-gradient(1px 1px at 10% 45%,#fff,transparent),
+  radial-gradient(1px 1px at 55% 8%,#fff,transparent);opacity:.7}
+.dome{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:200px;height:70px;background:#0a0f24;border-radius:100px 100px 0 0}
+.dome::before{content:"";position:absolute;left:50%;top:-26px;width:3px;height:28px;background:#0a0f24;transform:translateX(-50%)}
+.pub-morn .t1{position:absolute;top:34px;width:100%;text-align:center;color:#dfe3f2;font-size:14px}
+.pub-morn .t2{position:absolute;top:60px;width:100%;text-align:center;font-family:var(--display);font-weight:700;font-size:44px;color:#fff6e2;text-shadow:0 2px 12px rgba(0,0,0,.4)}
+.pub-morn .t3{position:absolute;top:130px;width:100%;text-align:center;font-size:16px;color:#fff0d9}
+
+/* ---------- phone: role card ---------- */
+.ph-pad{position:absolute;inset:56px 22px 26px;display:flex;flex-direction:column}
+.ph-head{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:14px}
+.ph-head .me{display:flex;gap:8px;align-items:center;color:var(--ink)}
+.ph-head .me i{width:30px;height:34px;border-radius:15px 15px 5px 5px;background:#244394;border:1px solid var(--gold-dim);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:14px}
+.card{margin:26px auto 0;width:290px;height:450px;position:relative;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:none}
+.card .back,.card .face{position:absolute;inset:0;border-radius:145px 145px var(--r-card) var(--r-card);transition:opacity .3s ease, transform .3s ease}
+.card .back{background-image:var(--girih),linear-gradient(#1c3477,#0e1b46);background-size:48px 48px,auto;border:2px solid var(--gold);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+.star8{width:120px;height:120px}
+.card .back p{color:#d8ddef;font-size:15px}
+.card .face{opacity:0;transform:scale(.98);background:radial-gradient(ellipse at 50% 25%,#2a4fa8,#0d1a45 75%);border:2px solid var(--gold);
+  display:flex;flex-direction:column;align-items:center;padding:52px 24px 24px}
+.card.show .face{opacity:1;transform:none}.card.show .back{opacity:0}
+.card .face svg{width:140px;height:140px}
+.card .rname{font-family:var(--display);font-weight:700;font-size:50px;margin-top:6px;color:#fff4dc}
+.card .side{font-size:13px;padding:3px 14px;border-radius:999px;background:rgba(54,194,183,.15);color:var(--turq);margin-top:2px}
+.card .ab{font-size:15px;line-height:1.9;text-align:center;color:#dfe4f4;margin-top:16px}
+.hint{margin-top:auto;text-align:center;font-size:13px;color:var(--muted)}
+.ref{margin:18px auto 0;color:var(--gold);font-size:15px;border:1px solid var(--gold-dim);border-radius:999px;padding:6px 18px}
+
+/* ---------- phone: my turn ---------- */
+.turn .label{position:absolute;top:76px;width:100%;text-align:center;font-family:var(--display);font-weight:700;font-size:40px;color:var(--gold)}
+.turn .arch{top:160px;width:290px;height:320px;border-radius:145px 145px 24px 24px}
+.turn .arch .time{font-size:70px;font-weight:300}
+.turn .sub{position:absolute;top:512px;width:100%;text-align:center;color:var(--muted);font-size:15px;line-height:2}
+.turn .sub b{color:var(--ink);font-weight:600}
+
+/* ---------- god: night step ---------- */
+.god{background:var(--night);color:var(--night-ink)}
+.ribbon{position:absolute;top:52px;right:18px;left:18px;display:flex;justify-content:space-between;font-size:12px;color:#56607e}
+.dots{position:absolute;top:76px;right:18px;display:flex;gap:6px}
+.dots i{width:16px;height:4px;border-radius:2px;background:#161d36}
+.dots i.d{background:#2e4a8a}.dots i.c{background:var(--turq);opacity:.6}
+.nar{position:absolute;top:96px;right:20px;left:20px;font-family:var(--display);font-size:24px;line-height:1.6;color:#aeb7d3}
+.wake{position:absolute;top:174px;right:16px;left:16px;font-size:12px;color:#65708f;line-height:1.8}
+.wake b{color:#8f9ac0;font-weight:500}
+.tiles{position:absolute;top:214px;right:16px;left:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.tile{height:74px;border-radius:var(--r-tile);background:#0b1124;border:1px solid #18213f;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.tile b{font-size:17px;font-weight:600;color:#9aa5c6}
+.tile span{font-size:11px;color:#4f5a7a}
+.tile.sel{border-color:var(--turq);background:#0a1f2a}
+.tile.sel b{color:var(--turq)}
+.chip{position:absolute;top:484px;right:16px;left:16px;border-radius:12px;background:#1d160a;border:1px solid #5a4318;padding:10px 12px;font-size:13px;line-height:1.8;color:#e3ad57}
+.next{position:absolute;bottom:26px;right:16px;left:16px;height:62px;border-radius:31px;background:#0f2a3a;border:1px solid #1f5560;
+  display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;color:#6fd6cc}
+.undo{position:absolute;bottom:100px;left:16px;font-size:13px;color:#4f5a7a}
+</style>
+</head>
+<body>
+
+<div class="doc">
+  <h1>Direction B — «کاشی و ستاره» (Tiles and stars)</h1>
+  <p>Mood: a Persian night under a tiled dome. Lapis blue, turquoise and gold leaf; an eight-point star pattern drawn for the
+  app; arched (mihrab-shaped) frames for cards, avatars and the timer. Calligraphic display face (Aref Ruqaa) for titles and names,
+  Vazirmatn for text. Dawn on the public screen is a saffron sky over a dome silhouette. Motion: soft scale-and-fade, slow
+  star twinkle at night.</p>
+  <p>Try: press and hold the role card. Timers turn saffron in the last 10 seconds.
+  Other directions: <a href="a-noir.html">A — noir</a> · <a href="c-dossier.html">C — dossier</a> · <a href="index.html">index</a></p>
+</div>
+
+<div class="row">
+  <div>
+    <div class="frame tv tiled">
+      <div class="border-band"></div>
+      <div class="pub-top"><div class="phase">روز دوم</div><div class="meta">دور صحبت · ۱۰ نفر در بازی</div></div>
+      <div class="side-r"><h4>چالش</h4><div class="chal">⚡<div>نیما<small>بعد از نوبت علی</small></div></div></div>
+      <div class="arch">
+        <div class="ring"><svg viewBox="0 0 260 260"><circle class="track" cx="130" cy="130" r="120" fill="none" stroke-width="6"/>
+          <circle class="bar" cx="130" cy="130" r="120" fill="none" stroke-width="6" stroke-dasharray="754"/></svg></div>
+        <div class="who">علی</div><div class="time">۰:۴۲</div><div class="seat">صندلی ۴</div>
+      </div>
+      <div class="side-l"><h4>نوبت‌های بعد</h4>
+        <ul><li><span>۵</span>رضا</li><li><span>۶</span>لیلا</li><li><span>۸</span>امید</li><li><span>۹</span>نگار</li></ul></div>
+      <div class="roster">
+        <div class="av"><i>س</i><b>سارا</b></div><div class="av"><i>ن</i><b>نیما</b></div><div class="av"><i>م</i><b>مینا</b></div>
+        <div class="av on"><i>ع</i><b>علی</b></div><div class="av"><i>ر</i><b>رضا</b></div><div class="av"><i>ل</i><b>لیلا</b></div>
+        <div class="av out"><i>ک</i><b>کاوه</b></div><div class="av"><i>ا</i><b>امید</b></div><div class="av"><i>ن</i><b>نگار</b></div>
+        <div class="av out"><i>پ</i><b>پریا</b></div><div class="av"><i>ب</i><b>بهرام</b></div><div class="av"><i>ش</i><b>شیرین</b></div>
+      </div>
+    </div>
+    <div class="cap">Public screen, day: arched timer at centre, challenge and queue either side, roster in arches.</div>
+  </div>
+  <div>
+    <div class="frame pub-morn"><div class="stars"></div><div class="dome"></div>
+      <div class="t1">صبح روز سوم</div>
+      <div class="t2">کاوه دیگر با ما نیست</div>
+      <div class="t3">آفتاب برآمد؛ یک صندلی خالی ماند.</div>
+    </div>
+    <div class="cap">Public screen, morning reveal (published by God, name only).</div>
+  </div>
+</div>
+
+<div class="row">
+  <div>
+    <div class="frame phone tiled"><div class="notch"></div>
+      <div class="ph-pad">
+        <div class="ph-head"><div class="me"><i>ن</i>نگار · صندلی ۹</div><div>روز دوم</div></div>
+        <div class="card" id="card">
+          <div class="back">
+            <svg class="star8" viewBox="0 0 120 120"><g fill="none" stroke="#dcbb67" stroke-width="2.5">
+              <rect x="30" y="30" width="60" height="60"/><rect x="30" y="30" width="60" height="60" transform="rotate(45 60 60)"/>
+              <circle cx="60" cy="60" r="14"/></g></svg>
+            <p>برای دیدن نقش، نگه دار</p>
+          </div>
+          <div class="face">
+            <svg viewBox="0 0 160 160" fill="none" stroke="#dcbb67" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 80q60-56 120 0q-60 56-120 0z"/><circle cx="80" cy="80" r="22"/>
+              <circle cx="80" cy="80" r="9" fill="#36c2b7" stroke="none"/><path d="M80 20v14M80 126v14M36 40l9 10M124 40l-9 10"/>
+            </svg>
+            <div class="rname">کارآگاه</div>
+            <div class="side">شهروند</div>
+            <div class="ab">هر شب از گرداننده می‌پرسی یک نفر مافیاست یا نه.<br>پدرخوانده را شهروند می‌بینی.</div>
+          </div>
+        </div>
+        <div class="ref">راهنمای نقش من</div>
+        <div class="hint">با رها کردن، کارت پنهان می‌شود</div>
+      </div>
+    </div>
+    <div class="cap">Player phone: role card in an arch, press and hold.</div>
+  </div>
+  <div>
+    <div class="frame phone turn tiled"><div class="notch"></div>
+      <div class="label">نوبت توست</div>
+      <div class="arch">
+        <div class="ring"><svg viewBox="0 0 260 260"><circle class="track" cx="130" cy="130" r="120" fill="none" stroke-width="7"/>
+          <circle class="bar" cx="130" cy="130" r="120" fill="none" stroke-width="7" stroke-dasharray="754"/></svg></div>
+        <div class="time">۰:۴۲</div><div class="seat">نوبت اصلی</div>
+      </div>
+      <div class="sub">بعد از تو: <b>لیلا</b><br>چالش را با صدای بلند بده؛ گرداننده ثبتش می‌کند.</div>
+    </div>
+    <div class="cap">Player phone: own long turn (no input).</div>
+  </div>
+  <div>
+    <div class="frame phone god"><div class="notch"></div>
+      <div class="ribbon"><span>شب دوم · گام ۲ از ۹</span><span>مافیا ۳ · شهروند ۷</span></div>
+      <div class="dots"><i class="d"></i><i class="c"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="nar">«مافیا بیدار شوند… و هدف امشب را نشان دهند.»</div>
+      <div class="wake">بیدار: <b>پدرخوانده</b> بهرام ۱۱ · <b>دکتر لکتر</b> سارا ۱ · <b>ساده</b> امید ۸</div>
+      <div class="tiles">
+        <div class="tile"><b>نیما</b><span>۲</span></div>
+        <div class="tile"><b>مینا</b><span>۳</span></div>
+        <div class="tile"><b>علی</b><span>۴</span></div>
+        <div class="tile sel"><b>رضا</b><span>۵ · جان‌سخت</span></div>
+        <div class="tile"><b>لیلا</b><span>۶</span></div>
+        <div class="tile"><b>نگار</b><span>۹</span></div>
+        <div class="tile"><b>شیرین</b><span>۱۲</span></div>
+        <div class="tile"><b>بدون شلیک</b></div>
+      </div>
+      <div class="chip">جان‌سخت با سپر: این شلیک را زنده می‌ماند و خبردار نمی‌شود. سپرش همین حالا می‌شکند.</div>
+      <div class="undo">↶ واگرد</div>
+      <div class="next">بعدی ←</div>
+    </div>
+    <div class="cap">God console, night: same content as A, dark lapis.</div>
+  </div>
+</div>
+
+<script>
+const c=document.getElementById('card');let t;
+const show=e=>{e.preventDefault();c.classList.add('show');clearTimeout(t);t=setTimeout(hide,4000)};
+const hide=()=>{c.classList.remove('show');clearTimeout(t)};
+c.addEventListener('pointerdown',show);['pointerup','pointerleave','pointercancel'].forEach(v=>c.addEventListener(v,hide));
+</script>
+</body>
+</html>

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جهت الف — شب نوآر</title>
+<style>
+@font-face{font-family:"Vazirmatn";src:url(fonts/Vazirmatn.woff2) format("woff2");font-weight:100 900;font-display:block}
+@font-face{font-family:"Lalezar";src:url(fonts/Lalezar.woff2) format("woff2");font-weight:400;font-display:block}
+
+:root{
+  --bg:#0a0a0c; --panel:#141418; --panel-2:#1c1b20; --ink:#efe6d8; --muted:#8c8478;
+  --amber:#f0a646; --amber-dim:#7a5524; --blood:#c8323c; --line:rgba(240,166,70,.18);
+  --night:#050506; --night-ink:#8f877b;
+  --r-card:18px; --r-tile:14px;
+  --display:"Lalezar","Vazirmatn",sans-serif; --body:"Vazirmatn",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#1a1a1d;color:var(--ink);font-family:var(--body);padding:32px 40px 60px;direction:rtl}
+.doc{direction:ltr;font-family:-apple-system,Helvetica,sans-serif;color:#bbb;font-size:13px;line-height:1.5;max-width:1400px}
+.doc h1{font-size:20px;color:#fff;margin-bottom:4px}
+.doc p{margin-bottom:6px}
+.doc a{color:var(--amber)}
+.row{display:flex;gap:36px;flex-wrap:wrap;align-items:flex-start;margin-top:28px}
+.cap{direction:ltr;font:12px -apple-system,Helvetica,sans-serif;color:#888;margin:10px 4px 0}
+
+/* frames */
+.frame{position:relative;overflow:hidden;background:var(--bg)}
+.tv{width:960px;height:540px;border-radius:8px;box-shadow:0 0 0 10px #050505,0 20px 60px rgba(0,0,0,.6)}
+.phone{width:360px;height:740px;border-radius:40px;box-shadow:0 0 0 9px #050505,0 0 0 10px #333,0 20px 50px rgba(0,0,0,.6)}
+.phone .notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:110px;height:28px;background:#000;border-radius:16px;z-index:5}
+.grain::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.10;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+
+/* ---------- public: day ---------- */
+.pub-day{background:radial-gradient(ellipse 55% 80% at 70% 35%,rgba(240,166,70,.20),transparent 60%),
+  radial-gradient(ellipse 120% 90% at 50% 120%,#000 30%,transparent 70%),var(--bg)}
+.pub-top{position:absolute;top:22px;right:32px;left:32px;display:flex;justify-content:space-between;align-items:baseline}
+.pub-top .phase{font-family:var(--display);font-size:30px;color:var(--amber);letter-spacing:.5px}
+.pub-top .meta{color:var(--muted);font-size:16px}
+.stage{position:absolute;top:84px;right:70px;display:flex;align-items:center;gap:40px}
+.ring{position:relative;width:250px;height:250px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .track{stroke:rgba(255,255,255,.07)}
+.ring .bar{stroke:var(--amber);stroke-linecap:round;animation:drain 60s linear infinite, warn 60s steps(1) infinite}
+@keyframes drain{from{stroke-dashoffset:0}to{stroke-dashoffset:754}}
+@keyframes warn{0%{stroke:var(--amber)}84%{stroke:var(--blood)}}
+.ring .center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .time{font-family:var(--display);font-size:74px;line-height:1;color:var(--ink)}
+.ring .lbl{font-size:15px;color:var(--muted);margin-top:6px}
+.speaker .who{font-family:var(--display);font-size:64px;line-height:1.1}
+.speaker .seat{color:var(--muted);font-size:18px;margin-top:4px}
+.speaker .chal{margin-top:18px;display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);
+  padding:6px 14px;border-radius:999px;color:var(--amber);font-size:15px}
+.queue{position:absolute;top:120px;left:50px;width:220px}
+.queue h4{font-weight:500;color:var(--muted);font-size:14px;margin-bottom:10px}
+.queue li{list-style:none;font-size:20px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06);display:flex;justify-content:space-between}
+.queue li span{color:var(--muted);font-size:14px}
+.roster{position:absolute;bottom:26px;right:32px;left:32px;display:flex;gap:14px;justify-content:center}
+.av{display:flex;flex-direction:column;align-items:center;gap:6px;width:60px}
+.av i{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;
+  font-size:22px;font-weight:700;background:linear-gradient(160deg,#3a342c,#1b1915);border:2px solid #4a4033;color:#e9dcc4}
+.av b{font-weight:400;font-size:12px;color:#bdb3a3;white-space:nowrap}
+.av.on i{border-color:var(--amber);box-shadow:0 0 18px rgba(240,166,70,.45)}
+.av.out i{filter:grayscale(1) brightness(.45)}
+.av.out b{color:#5d574f;text-decoration:line-through}
+.av .sp{font-size:10px;color:var(--amber);height:12px}
+
+/* ---------- public: morning ---------- */
+.pub-morn{width:470px;height:264px;border-radius:6px;box-shadow:0 0 0 8px #050505;
+  background:radial-gradient(ellipse 80% 60% at 50% 100%,rgba(240,166,70,.28),transparent 65%),linear-gradient(#060608,#120e0a)}
+.pub-morn .t1{position:absolute;top:44px;width:100%;text-align:center;color:var(--muted);font-size:15px;letter-spacing:.5px}
+.pub-morn .t2{position:absolute;top:80px;width:100%;text-align:center;font-family:var(--display);font-size:40px;color:var(--ink)}
+.pub-morn .t3{position:absolute;top:150px;width:100%;text-align:center;font-size:17px;color:#cdbfa8}
+.pub-morn .smoke{position:absolute;inset:0;background:radial-gradient(circle at 20% 70%,rgba(255,255,255,.05),transparent 40%),radial-gradient(circle at 80% 30%,rgba(255,255,255,.04),transparent 40%)}
+
+/* ---------- phone: role card ---------- */
+.ph-pad{position:absolute;inset:56px 22px 26px;display:flex;flex-direction:column}
+.ph-head{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:14px}
+.ph-head .me{display:flex;gap:8px;align-items:center;color:var(--ink)}
+.ph-head .me i{width:30px;height:30px;border-radius:50%;background:#2a251f;border:1px solid var(--amber-dim);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:14px}
+.card{margin:26px auto 0;width:290px;height:440px;border-radius:var(--r-card);position:relative;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:none}
+.card .back,.card .face{position:absolute;inset:0;border-radius:var(--r-card);transition:opacity .25s ease}
+.card .back{background:repeating-linear-gradient(135deg,#17150f 0 10px,#1d1a13 10px 20px);border:1px solid var(--amber-dim);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+.seal{width:110px;height:110px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffcf85,#c27a22 55%,#5c370c);
+  box-shadow:inset 0 -6px 14px rgba(0,0,0,.45),0 10px 24px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;
+  font-family:var(--display);font-size:46px;color:#3b2207}
+.card .back p{color:var(--muted);font-size:15px}
+.card .face{opacity:0;background:radial-gradient(ellipse 70% 55% at 50% 0%,rgba(240,166,70,.38),transparent 70%),#0d0c0e;
+  border:1px solid var(--amber);display:flex;flex-direction:column;align-items:center;padding:30px 24px}
+.card.show .face{opacity:1}.card.show .back{opacity:0}
+.card .face svg{width:150px;height:150px;margin-top:10px}
+.card .rname{font-family:var(--display);font-size:48px;margin-top:12px}
+.card .side{font-size:13px;padding:3px 12px;border-radius:999px;border:1px solid var(--line);color:var(--amber);margin-top:4px}
+.card .ab{font-size:15px;line-height:1.9;text-align:center;color:#d6cab7;margin-top:18px}
+.hint{margin-top:auto;text-align:center;font-size:13px;color:var(--muted)}
+.ref{margin:16px auto 0;color:var(--amber);font-size:15px;border-bottom:1px dashed var(--amber-dim)}
+
+/* ---------- phone: my turn ---------- */
+.turn{background:radial-gradient(ellipse 90% 60% at 50% 40%,rgba(240,166,70,.16),transparent 70%),var(--bg)}
+.turn .big{position:absolute;top:120px;left:50%;transform:translateX(-50%);width:290px;height:290px}
+.turn .label{position:absolute;top:70px;width:100%;text-align:center;font-family:var(--display);font-size:34px;color:var(--amber)}
+.turn .sub{position:absolute;top:440px;width:100%;text-align:center;color:var(--muted);font-size:15px;line-height:2}
+.turn .sub b{color:var(--ink);font-weight:600}
+
+/* ---------- god: night step ---------- */
+.god{background:var(--night);color:var(--night-ink)}
+.ribbon{position:absolute;top:52px;right:18px;left:18px;display:flex;justify-content:space-between;font-size:12px;color:#6d665c}
+.ribbon .prog{position:absolute;top:22px;right:0;left:0;height:3px;background:#17161a;border-radius:2px}
+.ribbon .prog i{position:absolute;right:0;top:0;bottom:0;width:33%;background:var(--amber-dim);border-radius:2px}
+.nar{position:absolute;top:88px;right:20px;left:20px;font-family:var(--display);font-size:21px;line-height:1.5;color:#b5a993}
+.wake{position:absolute;top:158px;right:16px;left:16px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px}
+.wake .pill{border:1px solid #2a2720;border-radius:999px;padding:3px 9px;color:#8f877b;white-space:nowrap}
+.tiles{position:absolute;top:200px;right:16px;left:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.tile{height:74px;border-radius:var(--r-tile);background:#101013;border:1px solid #1e1d22;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.tile b{font-size:17px;font-weight:600;color:#a69c8c}
+.tile span{font-size:11px;color:#5d574f}
+.tile.sel{border-color:var(--amber);background:#1a140c}
+.tile.sel b{color:var(--amber)}
+.tile.off{opacity:.35}
+.tile.none b{font-size:14px}
+.chip{position:absolute;top:470px;right:16px;left:16px;border-radius:12px;background:#1a140c;border:1px solid #4d3516;padding:10px 12px;font-size:13px;line-height:1.8;color:#d9a45c}
+.chip:before{content:"⚠  ";}
+.next{position:absolute;bottom:26px;right:16px;left:16px;height:62px;border-radius:16px;background:#2a1d0c;border:1px solid #5b3e17;
+  display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;color:#e0a650}
+.undo{position:absolute;bottom:100px;left:16px;font-size:13px;color:#5d574f}
+</style>
+</head>
+<body>
+
+<div class="doc">
+  <h1>Direction A — «شب نوآر» (Noir night)</h1>
+  <p>Mood: a smoky room after midnight, one warm tungsten lamp. Near-black surfaces, amber light, a single blood-red for
+  danger and the last seconds. Poster-style display face (Lalezar) for names and numbers, Vazirmatn for everything else.
+  Film grain at 10%. Motion: slow fades and light swelling, nothing bouncy.</p>
+  <p>Try: press and hold the role card. The timer rings run a 60-second loop and turn red in the last 10 seconds.
+  Other directions: <a href="b-tile.html">B — tiles and stars</a> · <a href="c-dossier.html">C — dossier</a> · <a href="index.html">index</a></p>
+</div>
+
+<div class="row">
+  <div>
+    <div class="frame tv pub-day grain">
+      <div class="pub-top"><div class="phase">روز دوم · دور صحبت</div><div class="meta">۱۰ نفر در بازی · ۲ نفر بیرون</div></div>
+      <div class="stage">
+        <div class="ring">
+          <svg viewBox="0 0 260 260"><circle class="track" cx="130" cy="130" r="120" fill="none" stroke-width="10"/>
+            <circle class="bar" cx="130" cy="130" r="120" fill="none" stroke-width="10" stroke-dasharray="754"/></svg>
+          <div class="center"><div class="time">۰:۴۲</div><div class="lbl">نوبت اصلی</div></div>
+        </div>
+        <div class="speaker">
+          <div class="who">علی</div>
+          <div class="seat">صندلی ۴</div>
+          <div class="chal">⚡ چالش بعد از نوبت: نیما</div>
+        </div>
+      </div>
+      <div class="queue"><h4>نفرات بعدی</h4>
+        <ul><li>رضا<span>۵</span></li><li>لیلا<span>۶</span></li><li>امید<span>۸</span></li><li>نگار<span>۹</span></li></ul></div>
+      <div class="roster">
+        <div class="av"><i>س</i><b>سارا</b><span class="sp">✓</span></div>
+        <div class="av"><i>ن</i><b>نیما</b><span class="sp">✓</span></div>
+        <div class="av"><i>م</i><b>مینا</b><span class="sp">✓</span></div>
+        <div class="av on"><i>ع</i><b>علی</b><span class="sp">●</span></div>
+        <div class="av"><i>ر</i><b>رضا</b><span class="sp"></span></div>
+        <div class="av"><i>ل</i><b>لیلا</b><span class="sp"></span></div>
+        <div class="av out"><i>ک</i><b>کاوه</b><span class="sp"></span></div>
+        <div class="av"><i>ا</i><b>امید</b><span class="sp"></span></div>
+        <div class="av"><i>ن</i><b>نگار</b><span class="sp"></span></div>
+        <div class="av out"><i>پ</i><b>پریا</b><span class="sp"></span></div>
+        <div class="av"><i>ب</i><b>بهرام</b><span class="sp"></span></div>
+        <div class="av"><i>ش</i><b>شیرین</b><span class="sp"></span></div>
+      </div>
+    </div>
+    <div class="cap">Public screen, day: speaker, synced ring, challenge, queue, roster (no roles ever).</div>
+  </div>
+  <div>
+    <div class="frame pub-morn grain">
+      <div class="smoke"></div>
+      <div class="t1">سپیده‌دمِ روز سوم</div>
+      <div class="t2">شهر، کاوه را از دست داد</div>
+      <div class="t3">دیشب یک نفر دیگر به خانه برنگشت.</div>
+    </div>
+    <div class="cap">Public screen, morning reveal (published by God, name only).</div>
+  </div>
+</div>
+
+<div class="row">
+  <div>
+    <div class="frame phone grain"><div class="notch"></div>
+      <div class="ph-pad">
+        <div class="ph-head"><div class="me"><i>ن</i>نگار · صندلی ۹</div><div>روز دوم</div></div>
+        <div class="card" id="card">
+          <div class="back"><div class="seal">م</div><p>برای دیدن نقش، نگه دار</p></div>
+          <div class="face">
+            <svg viewBox="0 0 160 160" fill="none" stroke="#f0a646" stroke-width="5" stroke-linecap="round">
+              <circle cx="68" cy="68" r="40"/><path d="M98 98l38 38"/>
+              <path d="M44 68q24-22 48 0q-24 22-48 0z" stroke-width="3.5"/><circle cx="68" cy="68" r="7" fill="#f0a646" stroke="none"/>
+            </svg>
+            <div class="rname">کارآگاه</div>
+            <div class="side">شهروند</div>
+            <div class="ab">هر شب از گرداننده می‌پرسی یک نفر مافیاست یا نه.<br>پدرخوانده را شهروند می‌بینی.</div>
+          </div>
+        </div>
+        <div class="ref">راهنمای نقش من</div>
+        <div class="hint">با رها کردن، کارت پنهان می‌شود</div>
+      </div>
+    </div>
+    <div class="cap">Player phone: role card, press and hold.</div>
+  </div>
+  <div>
+    <div class="frame phone turn grain"><div class="notch"></div>
+      <div class="label">نوبت توست</div>
+      <div class="ring big">
+        <svg viewBox="0 0 260 260"><circle class="track" cx="130" cy="130" r="120" fill="none" stroke-width="12"/>
+          <circle class="bar" cx="130" cy="130" r="120" fill="none" stroke-width="12" stroke-dasharray="754"/></svg>
+        <div class="center"><div class="time">۰:۴۲</div><div class="lbl">نوبت اصلی</div></div>
+      </div>
+      <div class="sub">بعد از تو: <b>لیلا</b><br>چالش را با صدای بلند بده؛ گرداننده ثبتش می‌کند.</div>
+    </div>
+    <div class="cap">Player phone: own long turn (no input).</div>
+  </div>
+  <div>
+    <div class="frame phone god"><div class="notch"></div>
+      <div class="ribbon"><span>شب دوم · گام ۲ از ۹</span><span>مافیا ۳ · شهروند ۷</span><div class="prog"><i></i></div></div>
+      <div class="nar">«مافیا بیدار شوند… و هدف امشب را نشان دهند.»</div>
+      <div class="wake"><span class="pill">پدرخوانده · بهرام ۱۱</span><span class="pill">دکتر لکتر · سارا ۱</span><span class="pill">ساده · امید ۸</span></div>
+      <div class="tiles">
+        <div class="tile"><b>نیما</b><span>۲</span></div>
+        <div class="tile"><b>مینا</b><span>۳</span></div>
+        <div class="tile"><b>علی</b><span>۴</span></div>
+        <div class="tile sel"><b>رضا</b><span>۵ · جان‌سخت</span></div>
+        <div class="tile"><b>لیلا</b><span>۶</span></div>
+        <div class="tile"><b>نگار</b><span>۹</span></div>
+        <div class="tile"><b>شیرین</b><span>۱۲</span></div>
+        <div class="tile none"><b>بدون شلیک</b></div>
+      </div>
+      <div class="chip">جان‌سخت با سپر: این شلیک را زنده می‌ماند و خبردار نمی‌شود. سپرش همین حالا می‌شکند.</div>
+      <div class="undo">↶ واگرد</div>
+      <div class="next">بعدی ←</div>
+    </div>
+    <div class="cap">God console, night: mafia step, advisor chip. Near-black, dim.</div>
+  </div>
+</div>
+
+<script>
+// press and hold to reveal; hides on release and after 4 seconds
+const c=document.getElementById('card');let t;
+const show=e=>{e.preventDefault();c.classList.add('show');clearTimeout(t);t=setTimeout(hide,4000)};
+const hide=()=>{c.classList.remove('show');clearTimeout(t)};
+c.addEventListener('pointerdown',show);['pointerup','pointerleave','pointercancel'].forEach(v=>c.addEventListener(v,hide));
+</script>
+</body>
+</html>

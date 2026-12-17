@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جهت ج — پرونده</title>
+<style>
+@font-face{font-family:"Vazirmatn";src:url(fonts/Vazirmatn.woff2) format("woff2");font-weight:100 900;font-display:block}
+@font-face{font-family:"Markazi";src:url(fonts/markazi-text-arabic-400-normal.woff2) format("woff2");font-weight:400;font-display:block}
+@font-face{font-family:"Markazi";src:url(fonts/markazi-text-arabic-700-normal.woff2) format("woff2");font-weight:700;font-display:block}
+
+:root{
+  --paper:#ece2cb; --paper-2:#e2d5b8; --manila:#d6bd86; --ink:#1f1c17; --ink-2:#4b443a; --muted:#7c7262;
+  --stamp:#b3261e; --stamp-2:#8d1d17; --pencil:#2e4a6b;
+  --carbon:#14130f; --carbon-2:#1c1a15; --carbon-ink:#8d8472;
+  --r-card:6px; --r-tile:8px;
+  --display:"Markazi","Vazirmatn",serif; --body:"Vazirmatn",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#2a2621;color:var(--ink);font-family:var(--body);padding:32px 40px 60px;direction:rtl}
+.doc{direction:ltr;font-family:-apple-system,Helvetica,sans-serif;color:#c8bfae;font-size:13px;line-height:1.5;max-width:1400px}
+.doc h1{font-size:20px;color:#fff;margin-bottom:4px}
+.doc p{margin-bottom:6px}
+.doc a{color:#e7c27a}
+.row{display:flex;gap:36px;flex-wrap:wrap;align-items:flex-start;margin-top:28px}
+.cap{direction:ltr;font:12px -apple-system,Helvetica,sans-serif;color:#9a9182;margin:10px 4px 0}
+
+.frame{position:relative;overflow:hidden}
+.paper{background:radial-gradient(ellipse at 30% 20%,rgba(255,255,255,.35),transparent 60%),
+  repeating-linear-gradient(0deg,rgba(0,0,0,.018) 0 1px,transparent 1px 3px),var(--paper)}
+.tv{width:960px;height:540px;border-radius:8px;box-shadow:0 0 0 10px #0d0c0a,0 20px 60px rgba(0,0,0,.6)}
+.phone{width:360px;height:740px;border-radius:40px;box-shadow:0 0 0 9px #0d0c0a,0 0 0 10px #4a4338,0 20px 50px rgba(0,0,0,.6)}
+.phone .notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:110px;height:28px;background:#000;border-radius:16px;z-index:5}
+.stampbox{display:inline-block;border:3px solid var(--stamp);color:var(--stamp);padding:2px 14px;font-family:var(--display);font-weight:700;
+  transform:rotate(-4deg);border-radius:4px;opacity:.88;letter-spacing:1px}
+
+/* ---------- public: day ---------- */
+.pub-head{position:absolute;top:0;right:0;left:0;height:64px;border-bottom:2px solid var(--ink);display:flex;align-items:center;justify-content:space-between;padding:0 36px}
+.pub-head .phase{font-family:var(--display);font-weight:700;font-size:38px}
+.pub-head .meta{font-size:15px;color:var(--ink-2)}
+.file{position:absolute;top:92px;right:36px;width:520px;height:300px;background:var(--manila);border-radius:4px 4px 6px 6px;box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.file::before{content:"";position:absolute;top:-16px;right:24px;width:160px;height:20px;background:var(--manila);border-radius:6px 6px 0 0}
+.file .tab{position:absolute;top:-14px;right:36px;font-size:12px;color:var(--ink-2)}
+.file .photo{position:absolute;top:30px;right:30px;width:150px;height:180px;background:#cfc4ad;border:6px solid #f6f0e2;box-shadow:0 3px 8px rgba(0,0,0,.25);transform:rotate(2deg);
+  display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:700;font-size:80px;color:#6b604d}
+.file .clip{position:absolute;top:18px;right:96px;width:16px;height:46px;border:3px solid #8c8c8c;border-radius:8px;transform:rotate(8deg)}
+.file .who{position:absolute;top:36px;right:210px;font-family:var(--display);font-weight:700;font-size:64px;line-height:1}
+.file .seat{position:absolute;top:110px;right:212px;font-size:16px;color:var(--ink-2)}
+.file .chal{position:absolute;top:150px;right:212px;font-size:16px;color:var(--pencil);border-bottom:2px solid var(--pencil);padding-bottom:2px}
+.file .time{position:absolute;bottom:20px;left:30px;font-family:var(--display);font-weight:700;font-size:72px;line-height:1;color:var(--ink)}
+.fuse{position:absolute;bottom:42px;right:30px;left:200px;height:10px;background:rgba(0,0,0,.12);border-radius:5px;overflow:hidden}
+.fuse i{position:absolute;inset:0;background:var(--ink);transform-origin:left;animation:burn 60s linear infinite, warn 60s steps(1) infinite}
+@keyframes burn{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+@keyframes warn{0%{background:var(--ink)}84%{background:var(--stamp)}}
+.queue{position:absolute;top:96px;left:40px;width:300px}
+.queue h4{font-family:var(--display);font-weight:700;font-size:24px;border-bottom:1px solid var(--ink);margin-bottom:6px}
+.queue li{list-style:none;font-size:19px;padding:6px 0;border-bottom:1px dotted #a99c82;display:flex;justify-content:space-between}
+.queue li span{color:var(--muted);font-size:14px}
+.roster{position:absolute;bottom:22px;right:36px;left:36px;display:flex;gap:8px;justify-content:center}
+.pol{width:64px;background:#f7f1e3;padding:4px 4px 6px;box-shadow:0 2px 5px rgba(0,0,0,.2);text-align:center;position:relative}
+.pol:nth-child(odd){transform:rotate(-2deg)}.pol:nth-child(even){transform:rotate(1.5deg)}
+.pol i{display:flex;height:48px;align-items:center;justify-content:center;background:#c9bda3;font-style:normal;font-weight:700;font-size:22px;color:#5d5444}
+.pol b{display:block;font-weight:500;font-size:12px;margin-top:3px}
+.pol.on{outline:3px solid var(--pencil)}
+.pol.out i{filter:grayscale(1) brightness(.75)}
+.pol.out::after{content:"";position:absolute;left:4px;right:4px;top:28px;border-top:3px solid var(--stamp);transform:rotate(-20deg)}
+
+/* ---------- public: morning ---------- */
+.pub-morn{width:470px;height:264px;border-radius:6px;box-shadow:0 0 0 8px #0d0c0a}
+.pub-morn .paperline{position:absolute;top:26px;right:30px;left:30px;border-bottom:1px solid var(--ink);padding-bottom:6px;display:flex;justify-content:space-between;font-size:13px;color:var(--ink-2)}
+.pub-morn .t2{position:absolute;top:70px;right:30px;left:30px;font-family:var(--display);font-weight:700;font-size:44px;line-height:1.1}
+.pub-morn .t3{position:absolute;top:130px;right:30px;font-size:16px;color:var(--ink-2)}
+.pub-morn .stampbox{position:absolute;bottom:30px;left:40px;font-size:30px}
+
+/* ---------- phone: role card ---------- */
+.ph-pad{position:absolute;inset:56px 22px 26px;display:flex;flex-direction:column}
+.ph-head{display:flex;justify-content:space-between;align-items:center;color:var(--ink-2);font-size:14px}
+.ph-head .me{display:flex;gap:8px;align-items:center;color:var(--ink);font-weight:600}
+.ph-head .me i{width:30px;height:30px;background:#c9bda3;border:2px solid #f7f1e3;box-shadow:0 1px 3px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:14px}
+.card{margin:30px auto 0;width:290px;height:440px;position:relative;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:none}
+.card .back,.card .face{position:absolute;inset:0;border-radius:var(--r-card);transition:opacity .2s ease}
+.card .back{background:var(--manila);box-shadow:0 8px 20px rgba(0,0,0,.25);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px}
+.card .back .stampbox{font-size:40px;padding:4px 22px}
+.card .back p{color:var(--ink-2);font-size:15px}
+.card .back .lines{position:absolute;top:30px;right:30px;left:30px;font-size:12px;color:var(--ink-2);line-height:2;border-bottom:1px solid rgba(0,0,0,.25)}
+.card .face{opacity:0;background:#f7f1e3;box-shadow:0 8px 20px rgba(0,0,0,.25);padding:24px 26px;display:flex;flex-direction:column}
+.card.show .face{opacity:1}.card.show .back{opacity:0}
+.card .face .kv{font-size:12px;color:var(--muted);border-bottom:1px solid rgba(0,0,0,.2);padding-bottom:6px;display:flex;justify-content:space-between}
+.card .face svg{width:130px;height:130px;margin:18px auto 0}
+.card .rname{font-family:var(--display);font-weight:700;font-size:58px;text-align:center;line-height:1.1;margin-top:6px}
+.card .side{align-self:center;font-size:13px;color:var(--pencil);border:1.5px solid var(--pencil);padding:1px 12px;border-radius:3px}
+.card .ab{font-size:15px;line-height:1.9;text-align:center;color:var(--ink-2);margin-top:14px}
+.card .face .stampbox{position:absolute;bottom:22px;left:20px;font-size:20px}
+.hint{margin-top:auto;text-align:center;font-size:13px;color:var(--muted)}
+.ref{margin:18px auto 0;color:var(--pencil);font-size:15px;border-bottom:2px solid var(--pencil)}
+
+/* ---------- phone: my turn ---------- */
+.turn .label{position:absolute;top:80px;right:28px;font-family:var(--display);font-weight:700;font-size:48px}
+.turn .label small{display:block;font-family:var(--body);font-weight:400;font-size:14px;color:var(--ink-2)}
+.turn .bigtime{position:absolute;top:220px;width:100%;text-align:center;font-family:var(--display);font-weight:700;font-size:150px;line-height:1}
+.turn .fuse{top:420px;bottom:auto;right:28px;left:28px;height:14px;border-radius:7px}
+.turn .sub{position:absolute;top:470px;right:28px;left:28px;color:var(--ink-2);font-size:15px;line-height:2;border-top:1px dotted #a99c82;padding-top:10px}
+.turn .sub b{color:var(--ink)}
+
+/* ---------- god: night step (carbon copy) ---------- */
+.god{background:var(--carbon);color:var(--carbon-ink)}
+.ribbon{position:absolute;top:52px;right:18px;left:18px;display:flex;justify-content:space-between;font-size:12px;color:#625b4d;border-bottom:1px dashed #2e2a22;padding-bottom:8px}
+.nar{position:absolute;top:86px;right:20px;left:20px;font-family:var(--display);font-size:27px;line-height:1.35;color:#b3a88f}
+.wake{position:absolute;top:160px;right:18px;left:18px;font-size:12px;color:#6b6352;line-height:1.8}
+.wake b{color:#9a907b;font-weight:500}
+.tiles{position:absolute;top:204px;right:16px;left:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.tile{height:74px;border-radius:var(--r-tile);background:var(--carbon-2);border:1px solid #2a271f;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.tile b{font-size:17px;font-weight:600;color:#a39a86}
+.tile span{font-size:11px;color:#5d5647}
+.tile.sel{border:2px solid #8d3a2f;background:#1f1512}
+.tile.sel b{color:#d9806e}
+.chip{position:absolute;top:474px;right:16px;left:16px;border-radius:8px;background:#211c12;border:1px dashed #6a5525;padding:10px 12px;font-size:13px;line-height:1.8;color:#d2aa5d}
+.next{position:absolute;bottom:26px;right:16px;left:16px;height:62px;border-radius:10px;background:#2a2419;border:1px solid #4d4330;
+  display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;color:#d6c7a5}
+.undo{position:absolute;bottom:100px;left:16px;font-size:13px;color:#5d5647}
+</style>
+</head>
+<body>
+
+<div class="doc">
+  <h1>Direction C — «پرونده» (The dossier)</h1>
+  <p>Mood: a detective's desk. Cream paper, ink, manila folders, polaroid portraits, a red rubber stamp. Daylight screens are
+  paper-bright; at night God's console turns to "carbon copy" charcoal so it never lights the room. Naskh display face
+  (Markazi Text) for titles, names and numbers, Vazirmatn for text. The timer is a burning fuse rather than a ring.
+  Motion: paper slides and a stamp thump; no glow.</p>
+  <p>Try: press and hold the role card. The fuse runs a 60-second loop and turns red in the last 10 seconds.
+  Other directions: <a href="a-noir.html">A — noir</a> · <a href="b-tile.html">B — tiles and stars</a> · <a href="index.html">index</a></p>
+</div>
+
+<div class="row">
+  <div>
+    <div class="frame tv paper">
+      <div class="pub-head"><div class="phase">روز دوم — دور صحبت</div><div class="meta">۱۰ نفر در بازی · ۲ نفر بیرون</div></div>
+      <div class="file"><span class="tab">پروندهٔ شمارهٔ ۴</span>
+        <div class="photo">ع</div><div class="clip"></div>
+        <div class="who">علی</div><div class="seat">صندلی ۴ · در حال صحبت</div>
+        <div class="chal">چالش بعد از نوبت: نیما</div>
+        <div class="time">۰:۴۲</div><div class="fuse"><i></i></div>
+      </div>
+      <div class="queue"><h4>نوبت‌های بعد</h4>
+        <ul><li>رضا<span>صندلی ۵</span></li><li>لیلا<span>صندلی ۶</span></li><li>امید<span>صندلی ۸</span></li><li>نگار<span>صندلی ۹</span></li></ul></div>
+      <div class="roster">
+        <div class="pol"><i>س</i><b>سارا</b></div><div class="pol"><i>ن</i><b>نیما</b></div><div class="pol"><i>م</i><b>مینا</b></div>
+        <div class="pol on"><i>ع</i><b>علی</b></div><div class="pol"><i>ر</i><b>رضا</b></div><div class="pol"><i>ل</i><b>لیلا</b></div>
+        <div class="pol out"><i>ک</i><b>کاوه</b></div><div class="pol"><i>ا</i><b>امید</b></div><div class="pol"><i>ن</i><b>نگار</b></div>
+        <div class="pol out"><i>پ</i><b>پریا</b></div><div class="pol"><i>ب</i><b>بهرام</b></div><div class="pol"><i>ش</i><b>شیرین</b></div>
+      </div>
+    </div>
+    <div class="cap">Public screen, day: the speaker's case file with a burning fuse; polaroid roster, crossed out when eliminated.</div>
+  </div>
+  <div>
+    <div class="frame pub-morn paper">
+      <div class="paperline"><span>گزارش صبح</span><span>روز سوم</span></div>
+      <div class="t2">کاوه از بازی بیرون رفت</div>
+      <div class="t3">دیشب در شهر آرام نبود.</div>
+      <div class="stampbox">بیرون</div>
+    </div>
+    <div class="cap">Public screen, morning reveal: a stamped report (name only).</div>
+  </div>
+</div>
+
+<div class="row">
+  <div>
+    <div class="frame phone paper"><div class="notch"></div>
+      <div class="ph-pad">
+        <div class="ph-head"><div class="me"><i>ن</i>نگار · صندلی ۹</div><div>روز دوم</div></div>
+        <div class="card" id="card">
+          <div class="back"><div class="lines">نام: نگار<br>صندلی: ۹</div><div class="stampbox">محرمانه</div><p>برای دیدن نقش، نگه دار</p></div>
+          <div class="face">
+            <div class="kv"><span>نقش</span><span>فقط برای نگار</span></div>
+            <svg viewBox="0 0 160 160" fill="none" stroke="#1f1c17" stroke-width="4" stroke-linecap="round">
+              <circle cx="66" cy="66" r="38"/><path d="M94 94l40 40" stroke-width="9"/>
+              <path d="M48 58q18-16 36 0" stroke-width="3"/>
+            </svg>
+            <div class="rname">کارآگاه</div>
+            <div class="side">شهروند</div>
+            <div class="ab">هر شب از گرداننده می‌پرسی یک نفر مافیاست یا نه.<br>پدرخوانده را شهروند می‌بینی.</div>
+          </div>
+        </div>
+        <div class="ref">راهنمای نقش من</div>
+        <div class="hint">با رها کردن، کارت پنهان می‌شود</div>
+      </div>
+    </div>
+    <div class="cap">Player phone: a sealed folder, press and hold to open.</div>
+  </div>
+  <div>
+    <div class="frame phone turn paper"><div class="notch"></div>
+      <div class="label">نوبت توست<small>نوبت اصلی · روز دوم</small></div>
+      <div class="bigtime">۰:۴۲</div>
+      <div class="fuse"><i></i></div>
+      <div class="sub">بعد از تو: <b>لیلا</b><br>چالش را با صدای بلند بده؛ گرداننده ثبتش می‌کند.</div>
+    </div>
+    <div class="cap">Player phone: own long turn, big number and fuse.</div>
+  </div>
+  <div>
+    <div class="frame phone god"><div class="notch"></div>
+      <div class="ribbon"><span>شب دوم · گام ۲ از ۹</span><span>مافیا ۳ · شهروند ۷</span></div>
+      <div class="nar">«مافیا بیدار شوند… و هدف امشب را نشان دهند.»</div>
+      <div class="wake">بیدار: <b>پدرخوانده</b> بهرام ۱۱ · <b>دکتر لکتر</b> سارا ۱ · <b>ساده</b> امید ۸</div>
+      <div class="tiles">
+        <div class="tile"><b>نیما</b><span>۲</span></div>
+        <div class="tile"><b>مینا</b><span>۳</span></div>
+        <div class="tile"><b>علی</b><span>۴</span></div>
+        <div class="tile sel"><b>رضا</b><span>۵ · جان‌سخت</span></div>
+        <div class="tile"><b>لیلا</b><span>۶</span></div>
+        <div class="tile"><b>نگار</b><span>۹</span></div>
+        <div class="tile"><b>شیرین</b><span>۱۲</span></div>
+        <div class="tile"><b>بدون شلیک</b></div>
+      </div>
+      <div class="chip">جان‌سخت با سپر: این شلیک را زنده می‌ماند و خبردار نمی‌شود. سپرش همین حالا می‌شکند.</div>
+      <div class="undo">↶ واگرد</div>
+      <div class="next">بعدی ←</div>
+    </div>
+    <div class="cap">God console, night: carbon-copy charcoal.</div>
+  </div>
+</div>
+
+<script>
+const c=document.getElementById('card');let t;
+const show=e=>{e.preventDefault();c.classList.add('show');clearTimeout(t);t=setTimeout(hide,4000)};
+const hide=()=>{c.classList.remove('show');clearTimeout(t)};
+c.addEventListener('pointerdown',show);['pointerup','pointerleave','pointercancel'].forEach(v=>c.addEventListener(v,hide));
+</script>
+</body>
+</html>
