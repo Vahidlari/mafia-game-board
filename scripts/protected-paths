@@ -1,0 +1,3 @@
+# A tweak may not touch these (path prefixes). /derive-plan adds the engine, filtering, protocol and
+# sync code; check-tweak.sh fails while product code exists and none is listed.
+docs/design/rules.md

@@ -1,0 +1,3 @@
+# Global checks that run in every verify. Steps add names; nothing is removed.
+# Available: integrity toolchain screenshots strings-static strings-rendered offline rules-coverage secrecy
+integrity

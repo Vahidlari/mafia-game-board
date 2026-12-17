@@ -1,0 +1,34 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run *)",
+      "Bash(npm test *)",
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(scripts/verify.sh *)",
+      "Bash(scripts/check-gate.sh *)",
+      "Bash(scripts/check-plan.sh *)",
+      "Bash(scripts/check-tweak.sh *)",
+      "Bash(scripts/selftest.sh *)"
+    ],
+    "deny": ["Bash(git push *)"]
+  },
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "bash \"$CLAUDE_PROJECT_DIR\"/scripts/gate.sh", "timeout": 600 }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "matcher": "implementer|implementer-core",
+        "hooks": [
+          { "type": "command", "command": "bash \"$CLAUDE_PROJECT_DIR\"/scripts/gate.sh", "timeout": 600 }
+        ]
+      }
+    ]
+  }
+}

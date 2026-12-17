@@ -1,0 +1,16 @@
+node_modules/
+dist/
+build/
+reports/
+coverage/
+# games, player photos, God PIN
+data/
+*.pin
+.env
+.env.*
+# gate state and screenshots
+plans/ACTIVE
+plans/.gate-*
+plans/*/shots/
+.claude/settings.local.json
+.DS_Store

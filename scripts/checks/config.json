@@ -1,0 +1,7 @@
+{
+  "stringFileName": "fa.json",
+  "contentDirs": ["content/"],
+  "buildDir": "dist",
+  "views": ["player", "god", "public"],
+  "sizes": ["phone", "tv"]
+}
