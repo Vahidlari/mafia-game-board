@@ -1,0 +1,21 @@
+{
+  "started": "Game server started.",
+  "modeNetcheck": "Network check mode: a demo timer only, no game.",
+  "address": "Game address; open this on the phones:",
+  "godQr": "God, scan this code with your phone camera:",
+  "godPin": "Or type this 6-digit code on the God page:",
+  "pinOnce": "This code works only once.",
+  "newCodeKey": "If God's phone is lost, press {key} for a new code.",
+  "newCode": "New God code:",
+  "godPaired": "A phone is now connected as God.",
+  "godStillConnected": "A God phone is still connected; approve the new phone from it.",
+  "codeLocked": "Too many wrong God codes; the code is void. Press {key} for a new code.",
+  "noBuild": "The screens are not built yet. First run:",
+  "noNetwork": "The laptop is not on any network. Connect Wi-Fi or turn on a phone hotspot, then start the server again.",
+  "portBusy": "Port {port} is used by another program. Close it, or start the server on another port.",
+  "keepAwake": "While the server runs, the laptop and its display will not sleep.",
+  "keepAwakeFailed": "Could not keep the laptop awake; turn off automatic sleep in System Settings.",
+  "sessionsReset": "The saved connections file was unreadable; everyone must connect again.",
+  "quit": "To stop the server, press {keys}.",
+  "stopped": "Server stopped. Good night!"
+}

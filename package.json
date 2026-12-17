@@ -1,0 +1,34 @@
+{
+  "name": "mafia-nights",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "start": "node src/server/main.ts",
+    "netcheck": "node src/server/main.ts --room=netcheck",
+    "build": "node -e \"console.error('build: not available until S2'); process.exit(1)\"",
+    "e2e": "node -e \"console.error('e2e: not available until S2'); process.exit(1)\"",
+    "shots": "node -e \"console.error('shots: not available until S2'); process.exit(1)\""
+  },
+  "dependencies": {
+    "qrcode": "1.5.4",
+    "ws": "8.23.3",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "24.19.5",
+    "@types/qrcode": "1.5.6",
+    "@types/ws": "8.18.2",
+    "eslint": "10.17.0",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.76.0",
+    "vitest": "5.1.2"
+  }
+}
