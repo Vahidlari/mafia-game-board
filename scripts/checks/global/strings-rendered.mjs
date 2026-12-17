@@ -1,6 +1,7 @@
 // No English reaches the screen. The browser run writes visible-text.json:
 // [{"view": "...", "size": "...", "texts": ["..."]}] with visible text, titles, labels and placeholders,
-// leaving out elements marked data-latin="address" (the LAN address).
+// leaving out elements (and their descendants) marked data-latin="address" (the LAN address) or
+// data-latin="name" (a player name); the runner does the leaving-out.
 import path from 'node:path';
 import { config, fail, pass, read } from '../../lib.mjs';
 

@@ -1,0 +1,38 @@
+[data-theme='b'] {
+  --bg: #0b1533;
+  --surface: #13245a;
+  --ink: #f4eddc;
+  --muted: #9aa6c6;
+  --accent: #dcbb67;
+  --accent-2: #36c2b7;
+  --danger: #d65a6c;
+  --danger-timer: #f3a542;
+  --night-bg: #060a18;
+  --night-ink: #7f8bab;
+  --caution: #e3ad57;
+  --caution-bg: #1d160a;
+  --radius-card: 22px;
+  --radius-tile: 12px;
+  --font-display: 'Aref Ruqaa', 'Vazirmatn', serif;
+  --font-timer: 'Vazirmatn', sans-serif;
+  --timer-weight: 300;
+  --ring: var(--accent-2);
+  --dot-open: var(--accent-2);
+  --dot-glow: rgba(54, 194, 183, 0.2);
+  --field-bg: rgba(6, 10, 24, 0.55);
+  --card-bg: rgba(19, 36, 90, 0.55);
+  --btn-primary-bg: var(--accent-2);
+  --btn-primary-ink: var(--bg);
+  --btn-primary-border: var(--accent-2);
+  --track: rgba(255, 255, 255, 0.08);
+  --surface-2: #1a2f6e;
+  --accent-dim: #7d6a3a;
+  --texture: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'><g fill='none' stroke='%23dcbb67' stroke-opacity='.16' stroke-width='1.2'><rect x='20' y='20' width='24' height='24'/><rect x='20' y='20' width='24' height='24' transform='rotate(45 32 32)'/><path d='M0 32h8M56 32h8M32 0v8M32 56v8'/><rect x='-12' y='-12' width='24' height='24' transform='rotate(45 0 0)'/><rect x='52' y='-12' width='24' height='24' transform='rotate(45 64 0)'/><rect x='-12' y='52' width='24' height='24' transform='rotate(45 0 64)'/><rect x='52' y='52' width='24' height='24' transform='rotate(45 64 64)'/></g></svg>");
+  --texture-size: 64px 64px;
+  --page-bg: var(--texture), linear-gradient(170deg, var(--surface), var(--bg) 70%);
+  --page-bg-size: var(--texture-size), auto;
+  --frame-radius: 999px 999px var(--radius-card) var(--radius-card);
+  --frame-bg: radial-gradient(ellipse at 50% 30%, #1f3a86, #0d1a42 70%);
+  --frame-border: 2px solid var(--accent);
+  --frame-shadow: 0 0 0 6px rgba(220, 187, 103, 0.12), 0 20px 50px rgba(0, 0, 0, 0.5);
+}

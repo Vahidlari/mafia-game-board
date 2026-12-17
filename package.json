@@ -12,23 +12,29 @@
     "test": "vitest run",
     "start": "node src/server/main.ts",
     "netcheck": "node src/server/main.ts --room=netcheck",
-    "build": "node -e \"console.error('build: not available until S2'); process.exit(1)\"",
-    "e2e": "node -e \"console.error('e2e: not available until S2'); process.exit(1)\"",
-    "shots": "node -e \"console.error('shots: not available until S2'); process.exit(1)\""
+    "build": "vite build",
+    "e2e": "playwright test",
+    "shots": "node tests/shots/run.ts"
   },
   "dependencies": {
     "qrcode": "1.5.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "ws": "8.23.3",
     "zod": "4.6.7"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
+    "@playwright/test": "1.66.0",
     "@types/node": "24.19.5",
     "@types/qrcode": "1.5.6",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
     "@types/ws": "8.18.2",
     "eslint": "10.17.0",
     "typescript": "6.0.3",
     "typescript-eslint": "8.76.0",
+    "vite": "8.4.4",
     "vitest": "5.1.2"
   }
 }

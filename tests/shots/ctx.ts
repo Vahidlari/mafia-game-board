@@ -1,0 +1,246 @@
+// What a screenshot state can use: a real server with a controllable clock, a Node God client that sends
+// real commands, and helpers that open browser pages on the phone and tv sizes.
+import { mkdtemp, realpath, rm } from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import type { Browser, BrowserContext, Page } from '@playwright/test';
+import { startServer, type RunningServer } from '../../src/server/app.ts';
+import { connect, type Connection, type NetEvent } from '../../src/client/shared/net/index.ts';
+
+export type Size = 'phone' | 'tv';
+export type View = 'player' | 'god' | 'public';
+
+export const SIZES: Record<Size, { width: number; height: number; phone: boolean }> = {
+  phone: { width: 390, height: 844, phone: true },
+  tv: { width: 1280, height: 720, phone: false },
+};
+const ROUTES: Record<View, string> = { player: '/', god: '/god', public: '/screen' };
+
+export type OpenOptions = {
+  /** Put the God token in localStorage so the page is paired. */
+  god?: boolean;
+  init?: (page: Page) => Promise<void>;
+};
+
+export type Ctx = {
+  readonly url: string;
+  /** The server's clock (settable). */
+  readonly clock: { now(): number; advance(ms: number): void };
+  /** The newest 6-digit God code printed in the terminal. */
+  code(): string;
+  /** The Node God client: pairs on first use, then sends real commands. */
+  godCommand(type: 'start' | 'pause' | 'resume' | 'extend'): Promise<void>;
+  /** Pairs a Node client as God and returns its token. */
+  godToken(): Promise<string>;
+  /** Closes the Node God client (the token stays valid), so counts show only the pages. */
+  releaseGod(): void;
+  /** The paired Node God connection (pairs it first if needed). */
+  godConn(): Promise<Connection>;
+  /** Drops the server and starts another on the same data, `ms` later on the clock. */
+  restart(advanceMs: number): Promise<void>;
+  /** Opens a page in its own context. */
+  open(view: View, size: Size, opts?: OpenOptions): Promise<Page>;
+  /** Opens the other two kinds of device (small), so the counts show one of each. */
+  others(view: View): Promise<void>;
+  /** Raw protocol access for states that need a second phone. */
+  connectNode(entry: 'god' | 'player' | 'screen'): { conn: Connection; storage: Map<string, string> };
+  /** Waits for a connection's view to satisfy `pred`. */
+  until(conn: Connection, pred: (view: unknown) => boolean, ms?: number): Promise<void>;
+  /** Called by the runner for each request that is not to the test origin. */
+  external: string[];
+};
+
+export type State = {
+  view: View;
+  size: Size;
+  state?: string;
+  /** Fonts that must load for this shot (`document.fonts.load` finds a face and it is loaded). */
+  fonts?: string[];
+  /** Builds the scene and returns the page to photograph. */
+  setup(ctx: Ctx): Promise<Page>;
+};
+
+const memStorage = () => {
+  const m = new Map<string, string>();
+  return {
+    m,
+    api: {
+      getItem: (k: string) => m.get(k) ?? null,
+      setItem: (k: string, v: string) => void m.set(k, v),
+      removeItem: (k: string) => void m.delete(k),
+    },
+  };
+};
+
+export async function createCtx(browser: Browser, external: string[]): Promise<{ ctx: Ctx; close(): Promise<void> }> {
+  const tmp = await realpath(os.tmpdir());
+  const dataDir = await mkdtemp(path.join(tmp, 'mafia-shots-'));
+  let clockNow = 1_800_000_000_000;
+  const lines: string[] = [];
+  let server: RunningServer;
+  let url = '';
+  const contexts: BrowserContext[] = [];
+  const conns: Connection[] = [];
+  let god: { conn: Connection; storage: Map<string, string> } | null = null;
+  let token: string | null = null;
+
+  const boot = async () => {
+    server = await startServer({
+      port: 0,
+      host: '127.0.0.1',
+      dataDir,
+      distDir: 'dist',
+      now: () => clockNow,
+      keepAwake: false,
+      room: 'netcheck',
+      lanAddress: '127.0.0.1',
+      out: (line) => lines.push(...line.split('\n')),
+    });
+    url = `http://127.0.0.1:${server.port}`;
+  };
+  await boot();
+
+  const until = (conn: Connection, pred: (view: unknown) => boolean, ms = 8000) =>
+    new Promise<void>((resolve, reject) => {
+      if (conn.view !== null && pred(conn.view)) return resolve();
+      const timer = setTimeout(() => {
+        off();
+        reject(new Error(`view did not match within ${ms} ms: ${JSON.stringify(conn.view)}`));
+      }, ms);
+      const off = conn.subscribe((e: NetEvent) => {
+        if (e.kind === 'view' && pred(e.view)) {
+          clearTimeout(timer);
+          off();
+          resolve();
+        }
+      });
+    });
+
+  const connectNode = (entry: 'god' | 'player' | 'screen') => {
+    const { m, api } = memStorage();
+    const conn = connect({ url: `ws://127.0.0.1:${server.port}/ws`, entry, storage: api });
+    conns.push(conn);
+    return { conn, storage: m };
+  };
+
+  const code = () => {
+    const all = lines.map((l) => l.trim()).filter((l) => /^\d{6}$/.test(l));
+    if (!all.length) throw new Error('no pairing code printed');
+    return all[all.length - 1];
+  };
+
+  const godToken = async () => {
+    if (token) return token;
+    if (!god) {
+      god = connectNode('god');
+      await until(god.conn, (v) => (v as { kind?: string }).kind === 'unpaired');
+      god.conn.pair(code());
+      await until(god.conn, (v) => (v as { kind?: string }).kind === 'netcheck');
+    }
+    token = god.storage.get('mafia.token.god') ?? null;
+    if (!token) throw new Error('God client got no token');
+    return token;
+  };
+
+  const ctx: Ctx = {
+    get url() {
+      return url;
+    },
+    clock: {
+      now: () => clockNow,
+      advance: (ms) => {
+        clockNow += ms;
+      },
+    },
+    code,
+    godToken,
+    async godConn() {
+      await godToken();
+      if (!god) throw new Error('the Node God client was released');
+      return god.conn;
+    },
+    releaseGod() {
+      god?.conn.close();
+      god = null;
+    },
+    async godCommand(type) {
+      await godToken();
+      if (!god) throw new Error('the Node God client was released');
+      const g = god;
+      const view = g.conn.view as { step: string };
+      const before = JSON.stringify((g.conn.view as { timer: unknown }).timer);
+      const id = g.conn.command(type, {}, view.step);
+      await new Promise<void>((resolve, reject) => {
+        const timer = setTimeout(() => reject(new Error(`no ack for ${type}`)), 5000);
+        const off = g.conn.subscribe((e) => {
+          if (e.kind === 'ack' && e.ack.id === id) {
+            clearTimeout(timer);
+            off();
+            if (e.ack.ok) resolve();
+            else reject(new Error(`${type} refused: ${e.ack.refused.key}`));
+          }
+        });
+      });
+      // The ack comes before the new view; the next command must name the new step.
+      await until(g.conn, (v) => JSON.stringify((v as { timer: unknown }).timer) !== before);
+    },
+    async restart(advanceMs) {
+      for (const c of conns) c.close();
+      conns.length = 0;
+      god = null;
+      // The token stays valid: sessions are saved with the data.
+      await server.close();
+      clockNow += advanceMs;
+      await boot();
+    },
+    async open(view, size, opts = {}) {
+      const s = SIZES[size];
+      const context = await browser.newContext({
+        viewport: { width: s.width, height: s.height },
+        deviceScaleFactor: s.phone ? 2 : 1,
+        isMobile: s.phone,
+        hasTouch: s.phone,
+        locale: 'fa-IR',
+      });
+      contexts.push(context);
+      const origin = url;
+      await context.route('**/*', (route) => {
+        const target = route.request().url();
+        if (target.startsWith(origin + '/') || target === origin) return route.continue();
+        external.push(target);
+        return route.abort();
+      });
+      if (opts.god) {
+        const token = await godToken();
+        await context.addInitScript((t) => localStorage.setItem('mafia.token.god', t), token);
+      }
+      const page = await context.newPage();
+      page.on('websocket', (ws) => {
+        if (!ws.url().startsWith(`ws://127.0.0.1:${server.port}/`)) external.push(ws.url());
+      });
+      if (opts.init) await opts.init(page);
+      await page.goto(`${url}${ROUTES[view]}`);
+      return page;
+    },
+    async others(view) {
+      for (const v of ['god', 'player', 'public'] as const) {
+        if (v === view) continue;
+        const page = await ctx.open(v, 'phone', { god: v === 'god' });
+        await page.waitForSelector('[data-view="netcheck"]');
+      }
+    },
+    connectNode,
+    until,
+    external,
+  };
+
+  return {
+    ctx,
+    async close() {
+      for (const c of conns) c.close();
+      for (const c of contexts) await c.close().catch(() => undefined);
+      await server.close();
+      await rm(dataDir, { recursive: true, force: true });
+    },
+  };
+}

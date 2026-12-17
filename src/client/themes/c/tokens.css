@@ -1,0 +1,39 @@
+[data-theme='c'] {
+  --bg: #ece2cb;
+  --surface: #d6bd86;
+  --ink: #1f1c17;
+  --muted: #7c7262;
+  --accent: #2e4a6b;
+  --accent-2: #d6bd86;
+  --danger: #b3261e;
+  --danger-timer: #b3261e;
+  --night-bg: #14130f;
+  --night-ink: #8d8472;
+  --caution: #d2aa5d;
+  --caution-bg: #211c12;
+  --radius-card: 6px;
+  --radius-tile: 8px;
+  --font-display: 'Markazi Text', 'Vazirmatn', serif;
+  --font-timer: 'Markazi Text', 'Vazirmatn', serif;
+  --timer-weight: 700;
+  --ring: var(--accent);
+  --dot-open: var(--accent);
+  --dot-glow: rgba(46, 74, 107, 0.2);
+  --field-bg: rgba(255, 255, 255, 0.35);
+  --card-bg: var(--surface);
+  --btn-primary-bg: var(--accent);
+  --btn-primary-ink: var(--bg);
+  --btn-primary-border: var(--accent);
+  --track: rgba(31, 28, 23, 0.14);
+  --surface-2: #e2d5b8;
+  --accent-dim: #4b443a;
+  --texture: repeating-linear-gradient(92deg, rgba(75, 68, 58, 0.04) 0 1px, transparent 1px 5px),
+    repeating-linear-gradient(178deg, rgba(75, 68, 58, 0.03) 0 1px, transparent 1px 7px);
+  --texture-size: auto;
+  --page-bg: var(--texture), var(--bg);
+  --page-bg-size: auto;
+  --frame-radius: var(--radius-card);
+  --frame-bg: var(--surface-2);
+  --frame-border: 1px solid var(--accent-dim);
+  --frame-shadow: 0 6px 18px rgba(31, 28, 23, 0.25);
+}

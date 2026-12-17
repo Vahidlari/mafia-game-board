@@ -1,0 +1,39 @@
+[data-theme='a'] {
+  --bg: #0a0a0c;
+  --surface: #141418;
+  --ink: #efe6d8;
+  --muted: #8c8478;
+  --accent: #f0a646;
+  --accent-2: #7a5524;
+  --danger: #c8323c;
+  --danger-timer: #c8323c;
+  --night-bg: #050506;
+  --night-ink: #8f877b;
+  --caution: #d9a45c;
+  --caution-bg: #1a140c;
+  --radius-card: 18px;
+  --radius-tile: 14px;
+  --font-display: 'Lalezar', 'Vazirmatn', sans-serif;
+  --font-timer: 'Lalezar', 'Vazirmatn', sans-serif;
+  --timer-weight: 400;
+  --ring: var(--accent);
+  --dot-open: var(--accent);
+  --dot-glow: rgba(240, 166, 70, 0.22);
+  --field-bg: rgba(0, 0, 0, 0.4);
+  --card-bg: rgba(20, 20, 24, 0.8);
+  --btn-primary-bg: var(--accent);
+  --btn-primary-ink: var(--bg);
+  --btn-primary-border: var(--accent);
+  --track: rgba(255, 255, 255, 0.1);
+  --surface-2: #1c1b20;
+  --accent-dim: #7a5524;
+  --texture: radial-gradient(ellipse 120% 90% at 50% 120%, #000 30%, transparent 70%),
+    repeating-radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 3px);
+  --texture-size: auto;
+  --page-bg: var(--texture), var(--bg);
+  --page-bg-size: auto;
+  --frame-radius: var(--radius-card);
+  --frame-bg: var(--surface);
+  --frame-border: 1px solid rgba(240, 166, 70, 0.18);
+  --frame-shadow: 0 0 40px rgba(240, 166, 70, 0.12);
+}
