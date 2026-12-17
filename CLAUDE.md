@@ -15,6 +15,7 @@ memory between sessions: write for a reader who saw no conversation.
 | `/arch-session` | `/model opus`, `/effort high` | `docs/architecture/architecture.md` (A#) |
 | `/derive-plan` | `/model opus`, `/effort high` | `docs/plan/implementation-plan.md` |
 | `/build-step <ids>` | `/model sonnet`, `/effort medium` | code, `plans/<id>/` |
+| `/build-range <S3 \| S3 S5 \| S3..S8>` | `/model sonnet`, `/effort medium` | same as `/build-step`, every phase in spawned agents |
 | `/tweak <change>` | `/model sonnet`, `/effort medium` | small fix, `docs/tweaks.md` |
 
 Where `rules.md` differs from the spec, `rules.md` wins.
