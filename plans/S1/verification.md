@@ -41,8 +41,7 @@ reported separately; the user's "all fine" is taken as covering it.
 - `scripts/` added to ESLint ignores. TypeScript pinned to 6.0.3.
 
 ## Open
-- BLOCKED (gate): `scripts/selftest.sh` fails case "step without checks" because scripts/checks/S1.sh exists.
-  Needs a gate change (use an id with no checks file, e.g. S99). Not approved yet.
+- RESOLVED after the S1 commit (user approved): selftest.sh case "step without checks" now uses S99; `scripts/selftest.sh` prints PASS.
 - Architecture "Protocol" section needs the amendment above (separate session).
 - S2 must write Persian text for refusal keys (stale, notAllowed, badCommand, noTimer, timerRunning, timerPaused)
   and the unpaired statuses.

@@ -25,7 +25,7 @@ reset() { git checkout -q . && git clean -qfdx; }
 check() { node "scripts/checks/global/$1.mjs" "${2:-S1}"; }
 
 expect pass "PASS: tweak" "clean tree verifies" bash scripts/verify.sh tweak
-expect fail "no checks defined" "step without checks" bash scripts/verify.sh S1
+expect fail "no checks defined" "step without checks" bash scripts/verify.sh S99
 
 # integrity
 echo "# x" >> scripts/checks/global/secrecy.mjs
