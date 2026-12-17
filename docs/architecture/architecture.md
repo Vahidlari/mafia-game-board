@@ -1,6 +1,6 @@
 # Mafia Nights: architecture
 
-**Status:** Draft
+**Status:** Approved 2026-12-17
 
 Written in the architecture session (2026-12-17). Inputs: `Mafia Nights companion app implementation spec.md`
 ("the spec", section 7 is the starting point), `docs/design/ux-spec.md` (UX#), `docs/design/rules.md` (R#),
