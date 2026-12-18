@@ -33,9 +33,11 @@ export function Shell({ entry, titleKey, screens, keepAwake, wide, theme, onRead
   useEffect(() => {
     onReady?.(conn);
   }, []);
+  const themed = snapshot.view as { theme?: string; game?: { theme: string } | null; lastTheme?: string } | null;
+  const shownTheme = theme ?? themed?.theme ?? themed?.game?.theme ?? themed?.lastTheme ?? 'b';
   useEffect(() => {
-    document.documentElement.dataset.theme = theme ?? 'b';
-  }, [theme]);
+    document.documentElement.dataset.theme = shownTheme;
+  }, [shownTheme]);
   useEffect(() => {
     if (!keepAwake) return;
     return armKeepAwake(() => setTapped(true));

@@ -8,7 +8,7 @@ import type { Browser, BrowserContext, Page } from '@playwright/test';
 import { startServer, type RunningServer } from '../../src/server/app.ts';
 import { connect, type Connection, type NetEvent } from '../../src/client/shared/net/index.ts';
 import { seeded } from '../fixtures/engine.ts';
-import { fixtureFile, type FixtureGame, type FixtureName } from '../fixtures/games/build.ts';
+import { fixtureFile, type FixtureGame, type FixtureName, type S9FixtureName } from '../fixtures/games/build.ts';
 
 export type Size = 'phone' | 'tv';
 export type View = 'player' | 'god' | 'public';
@@ -53,7 +53,13 @@ export type Ctx = {
    * Restarts the server as the game room on a fixture game (tests/fixtures/games/), at its clock and seed. An ended
    * fixture is loaded without its last event and ended by a real `endGame` (ended games are never reloaded).
    */
-  startGame(name: FixtureName): Promise<void>;
+  startGame(name: FixtureName | S9FixtureName): Promise<void>;
+  /** Restarts the server as the game room with no game. */
+  noGame(): Promise<void>;
+  /** Sends a game-room command as the Node God and waits for its ack and the next view. */
+  god(type: string, payload?: unknown): Promise<void>;
+  /** A Node phone claims this player's profile. */
+  claim(playerId: string): Promise<void>;
   /** A player token for a fixture's player (put it in the phone page's storage). */
   playerToken(playerId: string): string;
   /** Called by the runner for each request that is not to the test origin. */
@@ -247,6 +253,43 @@ export async function createCtx(browser: Browser, external: string[]): Promise<{
     },
     connectNode: (entry) => connectNode(entry),
     until,
+    async noGame() {
+      for (const c of conns) c.close();
+      conns.length = 0;
+      god = null;
+      await server.close();
+      room = 'game';
+      await boot();
+    },
+    async god(type, payload = {}) {
+      const conn = await ctx.godConn();
+      await until(conn, (v) => (v as { audience?: string }).audience === 'god');
+      const view = () => conn.view as { step: string };
+      const before = JSON.stringify(view());
+      const id = conn.command(type, payload, view().step);
+      await new Promise<void>((resolve, reject) => {
+        const timer = setTimeout(() => reject(new Error(`no ack for ${type}`)), 5000);
+        const off = conn.subscribe((e) => {
+          if (e.kind !== 'ack' || e.ack.id !== id) return;
+          clearTimeout(timer);
+          off();
+          if (e.ack.ok) resolve();
+          else reject(new Error(`${type} refused: ${e.ack.refused.key}`));
+        });
+      });
+      await until(conn, (v) => JSON.stringify(v) !== before);
+    },
+    async claim(playerId) {
+      const godConn = await ctx.godConn();
+      await until(godConn, (v) => !!(v as { game?: unknown }).game);
+      const players = (godConn.view as { game: { players: { id: string; profileId: string }[] } }).game.players;
+      const profileId = players.find((p) => p.id === playerId)?.profileId;
+      if (!profileId) throw new Error(`no player ${playerId}`);
+      const { conn } = connectNode('player');
+      await until(conn, (v) => (v as { kind?: string }).kind === 'join');
+      conn.join({ profileId });
+      await until(godConn, (v) => (v as { claimed: string[] }).claimed.includes(playerId));
+    },
     async startGame(name) {
       const f = JSON.parse(readFileSync(fixtureFile(name), 'utf8')) as FixtureGame;
       const ended = f.events.at(-1)?.type === 'GameEnded';

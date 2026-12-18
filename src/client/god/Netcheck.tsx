@@ -4,6 +4,7 @@ import { ConnDot } from '../shared/ConnDot.tsx';
 import { t } from '../shared/i18n.ts';
 import type { ScreenProps } from '../shared/Shell.tsx';
 import { TimerRing } from '../shared/TimerRing.tsx';
+import { PairRequests } from './PairRequests.tsx';
 import { Counts } from '../shared/Counts.tsx';
 
 export function GodNetcheck({ view, snapshot, conn, tapped }: ScreenProps) {
@@ -19,19 +20,7 @@ export function GodNetcheck({ view, snapshot, conn, tapped }: ScreenProps) {
         <h1 className="title">{t('netcheck.title')}</h1>
         <ConnDot status={snapshot.status} />
       </header>
-      {v.pairRequests.map((r) => (
-        <section className="card request" key={r.requestId}>
-          <p>{t('pair.requestTitle')}</p>
-          <div className="request__buttons">
-            <button className="btn btn--god btn--allow" type="button" onClick={() => conn.decidePair(r.requestId, true)}>
-              {t('pair.allow')}
-            </button>
-            <button className="btn btn--god btn--reject" type="button" onClick={() => conn.decidePair(r.requestId, false)}>
-              {t('pair.reject')}
-            </button>
-          </div>
-        </section>
-      ))}
+      <PairRequests requests={v.pairRequests} conn={conn} />
       <div className="god-scroll">
         <Counts counts={v.connected} />
         <TimerRing timer={timer} offsetMs={snapshot.offsetMs} />

@@ -3,11 +3,14 @@
 // `{ events, clock, seed }`: `clock` is the server time to start at, `seed` the server's random seed after loading.
 import { writeFileSync } from 'node:fs';
 import { morningItems, speakingOrder, type GameEvent, type Settings } from '../../../src/engine/index.ts';
-import { cmd, env, more, seatedGame, T0 } from '../engine.ts';
+import { cmd, env, lobby, more, pid, seatedGame, T0 } from '../engine.ts';
 import { BASE, confirm, night, who, type G } from '../night.ts';
 
 export const FIXTURE_NAMES = ['lobby', 'dealt', 'night', 'morning', 'day', 'vote', 'end'] as const;
 export type FixtureName = (typeof FIXTURE_NAMES)[number];
+/** God-console moments (S9), kept apart from S8's seven. */
+export const S9_FIXTURES = ['lobbyOpen', 'introManual'] as const;
+export type S9FixtureName = (typeof S9_FIXTURES)[number];
 export type FixtureGame = { events: GameEvent[]; clock: number; seed: number };
 
 /** The seed of the deal, and of the server's random source after loading. */
@@ -70,9 +73,25 @@ export function buildFixtureGames(): Record<FixtureName, FixtureGame> {
   };
 }
 
-export const fixtureFile = (name: FixtureName) => new URL(`./${name}.json`, import.meta.url);
+export function buildS9FixtureGames(): Record<S9FixtureName, FixtureGame> {
+  // Lobby: twelve players, seven seated, the setup not confirmed.
+  const open = lobby(12);
+  const openG = more(open, [cmd('setSeats', { order: open.state.players.slice(0, 7).map((p) => p.id) })]);
+  // Manual dealing: the introduction night at the mafia step, three of four mafia registered.
+  const introG = more(seatedGame(12, { dealing: 'manual' }), [
+    cmd('deal', {}),
+    cmd('startNight', {}),
+    ...[2, 5, 9].map((i) => cmd('registerRole', { playerId: pid(i), roleId: 'simpleMafia' as const })),
+  ]);
+  const out = (x: G): FixtureGame => ({ events: renumber(x.events), clock: FIXTURE_CLOCK, seed: FIXTURE_SEED });
+  return { lobbyOpen: out(openG), introManual: out(introG) };
+}
+
+export const fixtureFile = (name: FixtureName | S9FixtureName) => new URL(`./${name}.json`, import.meta.url);
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const games = buildFixtureGames();
   for (const name of FIXTURE_NAMES) writeFileSync(fixtureFile(name), `${JSON.stringify(games[name], null, 1)}\n`);
+  const s9 = buildS9FixtureGames();
+  for (const name of S9_FIXTURES) writeFileSync(fixtureFile(name), `${JSON.stringify(s9[name], null, 1)}\n`);
 }

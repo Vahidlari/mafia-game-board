@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { t } from './i18n.ts';
+import { reasonText } from './reason.ts';
 import type { Snapshot } from './store.ts';
 
 export const TOAST_MS = 3000;
@@ -16,7 +16,7 @@ export function Toast({ refusal }: { refusal: Snapshot['lastRefusal'] }) {
   if (!shown) return null;
   return (
     <div className="toast" role="status" data-refusal={shown.key}>
-      {t(`refusal.${shown.key}`)}
+      {reasonText('refusal', shown)}
     </div>
   );
 }

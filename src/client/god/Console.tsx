@@ -1,0 +1,88 @@
+// The God console: top bar with the menu, the status ribbon, pairing requests, the screen of the current phase,
+// the undo toast and the claim hint. Night 1 onward is built by later steps.
+import { useEffect, useState } from 'react';
+import type { GodView } from '../../views/index.ts';
+import { ConnDot } from '../shared/ConnDot.tsx';
+import { t } from '../shared/i18n.ts';
+import type { ScreenProps } from '../shared/Shell.tsx';
+import { ClaimHint } from './ClaimHint.tsx';
+import { Create } from './Create.tsx';
+import { Dealt } from './Dealt.tsx';
+import { Intro } from './Intro.tsx';
+import { Lobby } from './Lobby.tsx';
+import { Menu } from './Menu.tsx';
+import { PairRequests } from './PairRequests.tsx';
+import { Ribbon } from './Ribbon.tsx';
+import { UndoToast } from './UndoToast.tsx';
+import { useClaimHint, useGod, type God } from './useGod.ts';
+
+const NOTICE_MS = 4000;
+
+function Screen({ god, toast }: { god: God; toast: React.ReactNode }) {
+  const game = god.view.game;
+  if (!game) return <Create god={god} />;
+  const g = { ...god, game };
+  if (!game.ended && game.phase === 'lobby') return <Lobby god={g} toast={toast} />;
+  if (!game.ended && game.phase === 'dealt') return <Dealt god={g} toast={toast} />;
+  if (!game.ended && game.phase === 'night' && game.night?.n === 0) return <Intro god={g} toast={toast} />;
+  return (
+    <>
+      <div className="god-scroll" data-screen="unbuilt">
+        <p className="status">{t('app.unknownView')}</p>
+      </div>
+      <div className="god-actions">{toast}</div>
+    </>
+  );
+}
+
+export function GodConsole({ view, snapshot, conn }: ScreenProps) {
+  const v = view as GodView;
+  const { god, last } = useGod(v, conn);
+  const claims = useClaimHint(v);
+  const [menu, setMenu] = useState(false);
+  const [closed, setClosed] = useState(false);
+  const night = v.game?.phase === 'night' && !v.game.ended;
+
+  useEffect(() => {
+    document.documentElement.toggleAttribute('data-night', night);
+    return () => document.documentElement.removeAttribute('data-night');
+  }, [night]);
+
+  const closedNow = last?.type === 'closeGame' && snapshot.lastOk?.id === last.id;
+  useEffect(() => {
+    if (closedNow) setClosed(true);
+  }, [closedNow]);
+  useEffect(() => {
+    if (!closed) return;
+    const h = setTimeout(() => setClosed(false), NOTICE_MS);
+    return () => clearTimeout(h);
+  }, [closed]);
+
+  useEffect(() => {
+    if (!v.game) setMenu(false);
+  }, [v.game]);
+
+  return (
+    <>
+      <header className="topbar">
+        <h1 className="title title--god">{t('app.title')}</h1>
+        <ConnDot status={snapshot.status} />
+        {v.game && (
+          <button className="btn menu-btn" type="button" onClick={() => setMenu(true)}>
+            {t('god.menu')}
+          </button>
+        )}
+      </header>
+      {v.game && <Ribbon game={v.game} />}
+      <PairRequests requests={v.pairRequests} conn={conn} />
+      {v.game && <ClaimHint game={v.game} ids={claims.ids} dismiss={claims.dismiss} />}
+      {closed && !v.game && (
+        <p className="notice" role="status">
+          {t('god.gameClosed')}
+        </p>
+      )}
+      <Screen god={god} toast={<UndoToast god={god} last={last} />} />
+      {menu && v.game && <Menu god={{ ...god, game: v.game }} onClose={() => setMenu(false)} />}
+    </>
+  );
+}
