@@ -1,5 +1,6 @@
 // decide(state, command, env) → events or a refusal (A1). Pure: time and randomness come only through env.
 import { NOT_YET_COMMANDS, type Command } from './commands.ts';
+import { planDay } from './day/decide.ts';
 import type { Actor, EventPayloads, EventType, GameEvent } from './events.ts';
 import { isCardId, isRoleId, isThemeId, type PlayerId } from './ids.ts';
 import { introScript } from './intro.ts';
@@ -96,6 +97,8 @@ function plan(state: Game | null, command: Command, env: Env): Draft[] | Reason 
     return [draft('GameCreated', { gameId: c.payload.gameId, theme: c.payload.theme })];
   }
   if (!state) return { key: 'noGame' };
+  // After God ends the game nothing is accepted (UX1).
+  if (state.ended) return { key: 'gameOver' };
   if ((NOT_YET_COMMANDS as readonly string[]).includes(c.type)) return { key: 'notYet' };
   if (!isObject(c.payload)) return { key: 'badCommand' };
 
@@ -182,7 +185,8 @@ function plan(state: Game | null, command: Command, env: Env): Draft[] | Reason 
       return out;
     }
     case 'startNight': {
-      // The introduction night (S3); night 1 of a full first night and every later night are S4's.
+      // From dealing only: the introduction night (S3) or a full first night (S4). Later nights, and night 1
+      // after an introduction day, are called from the day (callNight, S6).
       if (state.phase === 'dealt' && state.settings.firstNight === 'intro') {
         return [draft('NightStarted', { n: 0, script: introScript(state), fakeWakePausesMs: [] })];
       }
@@ -208,16 +212,18 @@ function plan(state: Game | null, command: Command, env: Env): Draft[] | Reason 
       return [draft('RoleRegistered', { playerId, roleId })];
     }
     case 'startDay': {
-      // From the introduction night, or from the morning after a confirmed night (items need not be done).
+      // From the introduction night, from the morning after a confirmed night (items need not be done), or from
+      // dealing with an introduction day (S6 decision 10: no registration check, roles are registered on night 1).
       const fromIntro = state.phase === 'night' && state.night?.n === 0;
-      if (!fromIntro && state.phase !== 'morning') return { key: 'wrongPhase' };
+      const introDay = state.phase === 'dealt' && state.settings.firstNight === 'introDay';
+      if (!fromIntro && !introDay && state.phase !== 'morning') return { key: 'wrongPhase' };
       const { startSeat } = c.payload;
       if (!isPosInt(startSeat) || startSeat > state.seats.length) return { key: 'badCommand' };
-      if (registrationIssues(state).length) return { key: 'registrationMismatch' };
+      if (!introDay && registrationIssues(state).length) return { key: 'registrationMismatch' };
       return [draft('DayStarted', { startSeat })];
     }
     default:
-      return { key: 'badCommand' };
+      return planDay(state, c, env) ?? { key: 'badCommand' };
   }
 }
 

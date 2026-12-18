@@ -1,4 +1,4 @@
-// Every reason key the engine returns. The Persian text is in plans/S3/plan.md and plans/S4/plan.md and goes
+// Every reason key the engine returns. The Persian text is in plans/S3, S4 and S6 plan.md and goes
 // to fa.json as `<group>.<key>`. `badCommand` is already in fa.json. No key repeats across groups.
 export const ENGINE_KEYS = {
   refusal: [
@@ -32,11 +32,21 @@ export const ENGINE_KEYS = {
     'stepsNotDone',
     'badOverride',
     'notNextItem',
+    // S6
+    'wrongStage',
+    'notASpeaker',
+    'noRunningTimer',
+    'timerNotDue',
+    'voteClosed',
+    'mayorFirst',
+    'cardTaken',
+    'noWin',
+    'gameOver',
   ],
   warning: ['mafiaSuggestion', 'bodyguardWithoutGodfather', 'jokerWithoutDetective', 'lecterWithoutProfessional'],
   registration: ['mafiaCount', 'roleTapped', 'roleMissing'],
   // S4: greyed tiles, fake wakes, advisor chips, resolution lines and outcomes.
-  disabled: ['selfSaveUsed', 'citizenMarkUsed', 'mafiaMarkUsed'],
+  disabled: ['selfSaveUsed', 'citizenMarkUsed', 'mafiaMarkUsed', 'speakerGranted', 'challengeTaken', 'silencedToday', 'isSpeaker'],
   fake: ['dead', 'noUses', 'abilitySold', 'sleepwalkerNight'],
   chip: [
     'dieHardShieldWhole',
@@ -53,6 +63,20 @@ export const ENGINE_KEYS = {
     'inquiriesLeft',
     'godfatherDecides',
     'mafiaAgree',
+    // S6: day chips (no role named)
+    'threshold',
+    'toDefense',
+    'eliminated',
+    'stays',
+    'tie',
+    'sumMismatch',
+    'notEligible',
+    'silencedSkip',
+    'silentDefense',
+    'challengeAfterSpoke',
+    'noDefense',
+    'mayorCall',
+    'mayorNoEffect',
   ],
   line: [
     'mafiaShot',

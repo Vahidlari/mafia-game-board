@@ -68,13 +68,11 @@ test('[A1] a refused command returns no events', () => {
   });
 });
 
-test('[A1] day and card commands are refused with notYet', () => {
+test('[A1] card commands are refused with notYet', () => {
   const s = more(dealtGame(12), [cmd('startNight', {})]).state;
-  for (const type of ['startSpeaker', 'openVote', 'callMayor', 'eliminate', 'callNight', 'drawCard', 'endGame']) {
-    expect(NOT_YET_COMMANDS).toContain(type);
-  }
-  // The night and morning commands are S4's.
-  for (const type of ['setNightInput', 'overrideOutcome', 'confirmNight', 'publishMorningItem']) {
+  // The day commands are S6's; the card commands are S7's.
+  expect([...NOT_YET_COMMANDS]).toEqual(['drawCard', 'setCardChoice', 'publishCard']);
+  for (const type of ['setNightInput', 'confirmNight', 'publishMorningItem', 'startSpeaker', 'openVote', 'callMayor', 'eliminate', 'callNight', 'endGame']) {
     expect(NOT_YET_COMMANDS).not.toContain(type);
   }
   for (const type of NOT_YET_COMMANDS) {

@@ -2,7 +2,7 @@
 // role; behaviour follows action kinds and passives.
 import type { PlayerId, RoleId, Side } from '../ids.ts';
 import { roleOf } from '../registration.ts';
-import { ROLES, type Action, type ActionKind, type Passive, type RoleData } from '../roles.ts';
+import { DAY_POWER, ROLES, type Action, type ActionKind, type Passive, type RoleData } from '../roles.ts';
 import type { Game, Player } from '../types.ts';
 
 export type Roles = Readonly<Record<RoleId, RoleData>>;
@@ -14,6 +14,7 @@ const USE_KEYS: Partial<Record<ActionKind, string[]>> = {
   buy: ['buy'],
   sacrifice: ['sacrifice'],
   mark: ['markCitizen', 'markMafia'],
+  [DAY_POWER]: [DAY_POWER],
 };
 
 /** The (first) player holding a role. */

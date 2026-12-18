@@ -1,6 +1,6 @@
 // Game state (architecture "Game state"), with the deltas reported in plans/S3/plan.md: `seq`, `confirmed`,
 // night order slots that include the mafia team step. S4 adds the morning phase, the night action steps and
-// the resolution lines (plans/S4/plan.md); S6 and S7 extend the day types.
+// the resolution lines (plans/S4/plan.md); S6 the day record, outcomes and timers (plans/S6/plan.md).
 import type { CardId, PlayerId, ProfileId, RoleId, Side, ThemeId } from './ids.ts';
 import type { NightEffects } from './events.ts';
 import type { NightSlot } from './roles.ts';
@@ -82,16 +82,68 @@ export type NightRecord = {
   confirmed?: { effects: NightEffects; lines: Line[] };
 };
 
-export type DayRecord = { n: number; startSeat: number };
+/** The day's stage (S6 decision 2). Out-of-order commands are refused `wrongStage`. */
+export type DayStage = 'speaking' | 'accusation' | 'defense' | 'elimination' | 'lottery' | 'over';
+
+/** The result of a vote or of an effective Mayor call (S6 decisions 3, 6). */
+export type DayOutcome =
+  | { kind: 'defense'; players: PlayerId[] }
+  | { kind: 'nobody' }
+  | { kind: 'eliminated' | 'stays'; playerId: PlayerId }
+  | { kind: 'tie'; players: PlayerId[] }
+  | { kind: 'mayorEliminated'; playerId: PlayerId }
+  | { kind: 'mayorCancel' };
+
+export type MayorChoice = 'pass' | 'cancel' | { eliminate: PlayerId };
+
+export type LotteryPick = { playerId: PlayerId; card: number | null; red: boolean };
+
+export type DayVote = {
+  /** The seq of its VoteOpened event. */
+  id: number;
+  kind: 'accusation' | 'elimination';
+  visibility: 'open' | 'closed';
+  accused: PlayerId[];
+  /** Counted hands per accused, as God entered them. */
+  counts: Record<PlayerId, number>;
+  posted: boolean;
+  applied: boolean;
+};
+
+export type DayRecord = {
+  n: number;
+  startSeat: number;
+  /** The introduction day (R30): speaking and challenges only. */
+  intro: boolean;
+  stage: DayStage;
+  /** The current or last speaker (long turn or defense turn); challenges belong to him. */
+  speaker?: PlayerId;
+  /** Long turns given. */
+  spoke: PlayerId[];
+  /** Speakers who granted their challenge. */
+  granted: PlayerId[];
+  /** Players who took a challenge this round. */
+  taken: PlayerId[];
+  vote?: DayVote;
+  /** Sent to defense by the accusation vote (with any player added by a card), seat order from the start seat. */
+  defense: PlayerId[];
+  /** Defense turns given. */
+  defended: PlayerId[];
+  mayor?: { choice: MayorChoice; effective: boolean };
+  lottery?: { tied: PlayerId[]; redIndex?: number; picks: LotteryPick[] };
+  /** The day elimination (vote, lottery or Mayor) that S7 draws the card for. */
+  eliminated?: { playerId: PlayerId; cause: 'vote' | 'lottery' | 'mayor' };
+};
 
 export type MorningItem = 'end' | 'dead' | 'silenced' | 'bought' | 'inquiry';
 
+/** What the public may see (S8 builds the views from it): the tally only after God posts it, never `redIndex`. */
 export type Published = {
   morning: MorningItem[];
   tally?: Record<PlayerId, number>;
-  outcome?: Outcome;
+  outcome?: DayOutcome;
   card?: CardId;
-  lottery?: { picked: PlayerId[] };
+  lottery?: { tied: PlayerId[]; picks: LotteryPick[] };
 };
 
 export type TimerKind = 'long' | 'challenge' | 'defense';

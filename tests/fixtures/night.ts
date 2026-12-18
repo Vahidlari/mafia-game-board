@@ -54,9 +54,9 @@ export type G = { state: Game; events: GameEvent[] };
 
 /**
  * A game with `roles[i]` on seat i + 1 (player p<i+1>), dealt manually, every seat registered, the
- * introduction night walked and day 1 started from seat 1.
+ * introduction night walked and day 1 started from `startSeat` (seat 1 by default).
  */
-export function cast(roles: RoleId[], patch: Partial<Settings> = {}): G {
+export function cast(roles: RoleId[], patch: Partial<Settings> = {}, startSeat = 1): G {
   const roleList = roles.filter((r) => r !== 'simpleCitizen');
   const d = dealtGame(roles.length, { dealing: 'manual', roleList, ...patch });
   const n = more(d, [cmd('startNight', {})]);
@@ -65,7 +65,7 @@ export function cast(roles: RoleId[], patch: Partial<Settings> = {}): G {
     roles.flatMap((r, i) => (r === 'simpleCitizen' ? [] : [cmd('registerRole', { playerId: pid(i), roleId: r })])),
   );
   const steps = reg.state.night?.steps.length ?? 0;
-  return more(reg, [...Array.from({ length: steps }, () => cmd('advanceStep', {})), cmd('startDay', { startSeat: 1 })]);
+  return more(reg, [...Array.from({ length: steps }, () => cmd('advanceStep', {})), cmd('startDay', { startSeat })]);
 }
 
 /** The id of the k-th (from 0) player holding a role. */
@@ -97,11 +97,11 @@ export function keyOf(state: Game, slot: RoleId | 'mafia'): string {
 }
 
 /**
- * Starts the next night, sets the inputs on their steps as God reaches them and walks every step; with
- * `until`, stops on that step (its input set, not advanced past).
+ * Calls the next night from the day (S6 `callNight`), sets the inputs on their steps as God reaches them and
+ * walks every step; with `until`, stops on that step (its input set, not advanced past).
  */
 export function night(g: G, inputs: NightInputs = {}, until?: RoleId | 'mafia', seed = 1): G {
-  let s = more(g, [cmd('startNight', {})], env(seed));
+  let s = more(g, [cmd('callNight', {})], env(seed));
   for (const slot of Object.keys(inputs) as (RoleId | 'mafia')[]) {
     if (stepIndex(s.state, slot) < 0) throw new Error(`night ${s.state.night?.n}: no ${slot} step`);
   }
@@ -136,7 +136,7 @@ export function toNextNight(g: G): G {
 /** A whole night with these inputs, confirmed, its morning published and the next day started. */
 export const fullNight = (g: G, inputs: NightInputs = {}): G => toNextNight(confirm(night(g, inputs)));
 
-/** Appends one event directly (only for `Eliminated`, whose command is S6's). */
+/** Appends one event directly (S4 fixtures: `Eliminated` without running a day). */
 export function inject<T extends EventType>(g: G, type: T, payload: EventPayloads[T]): G {
   const ev = { seq: g.state.seq, at: 0, type, payload, commandId: 'inject', actor: 'system' } as GameEvent;
   return { state: evolve(g.state, ev), events: [...g.events, ev] };

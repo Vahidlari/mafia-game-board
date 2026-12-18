@@ -18,3 +18,8 @@ export * from './night/script.ts';
 export * from './night/advise.ts';
 export * from './night/resolve.ts';
 export * from './night/morning.ts';
+export * from './day/hooks.ts';
+export * from './day/order.ts';
+export * from './day/vote.ts';
+export * from './day/mayor.ts';
+export * from './day/timer.ts';

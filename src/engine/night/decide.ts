@@ -25,21 +25,20 @@ const ALLOWED: Record<string, Outcome[]> = {
   inquiry: [{ key: 'inquiryGiven' }, { key: 'none' }],
 };
 
+/**
+ * The next night (n + 1). The first night with actions (no night before it: a full first night, or night 1 after
+ * an introduction day) adds the registration steps first with manual dealing (R30).
+ */
+export function nightStarted(state: Game, env: NightEnv): Draft {
+  const n = (state.night?.n ?? 0) + 1;
+  const script = [...(!state.night && state.settings.dealing === 'manual' ? introScript(state) : []), ...nightScript(state)];
+  return draft('NightStarted', { n, script, fakeWakePausesMs: script.map(() => drawPause(env.random)) });
+}
+
+/** From dealing with a full first night only: later nights are called from the day (`callNight`, S6). */
 function startNight(state: Game, env: NightEnv): Draft[] | Reason {
-  let n: number;
-  let script;
-  if (state.phase === 'dealt') {
-    // The introduction night is decide.ts's; the introduction day is S6's.
-    if (state.settings.firstNight !== 'full') return { key: 'notYet' };
-    n = 1;
-    script = [...(state.settings.dealing === 'manual' ? introScript(state) : []), ...nightScript(state)];
-  } else if (state.phase === 'day') {
-    n = (state.night?.n ?? 0) + 1;
-    script = nightScript(state);
-  } else {
-    return { key: 'wrongPhase' };
-  }
-  return [draft('NightStarted', { n, script, fakeWakePausesMs: script.map(() => drawPause(env.random)) })];
+  if (state.phase !== 'dealt' || state.settings.firstNight !== 'full') return { key: 'wrongPhase' };
+  return [nightStarted(state, env)];
 }
 
 function setNightInput(state: Game, payload: Record<string, unknown>): Draft[] | Reason {

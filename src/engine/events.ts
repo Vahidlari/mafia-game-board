@@ -1,11 +1,13 @@
 // Every event of the architecture "Events" table. An event records what was decided, results included (A1).
-// S3 emits the lobby, setup, dealing and introduction-night events; S4, S6, S7 emit the rest.
+// S3 emits the lobby, setup, dealing and introduction-night events; S4 the night, S6 the day, S7 the cards.
 import type { CardId, PlayerId, ProfileId, RoleId, Side, ThemeId } from './ids.ts';
 import type {
   Choice,
   ConfirmedSettings,
+  DayOutcome,
   Line,
   LineKey,
+  MayorChoice,
   MorningItem,
   Outcome,
   Reason,
@@ -33,6 +35,8 @@ export type NightEffects = {
 export type VoteKind = 'accusation' | 'elimination';
 export type Visibility = 'open' | 'closed';
 export type EliminationCause = 'vote' | 'mayor' | 'lottery' | 'card' | 'other';
+/** The cause of an elimination by the day power (R27); day/ code names no role id, so it uses this constant. */
+export const DAY_POWER_CAUSE = 'mayor' as const satisfies EliminationCause;
 
 export type EventPayloads = {
   // Lobby, setup
@@ -64,14 +68,15 @@ export type EventPayloads = {
   TimerPaused: Record<string, never>;
   TimerResumed: Record<string, never>;
   TimerExtended: { ms: number };
-  TimerElapsed: { kind?: TimerKind };
+  TimerElapsed: { kind: TimerKind };
   VoteOpened: { kind: VoteKind; visibility: Visibility; accused: PlayerId[] };
-  VoteCountsSet: { counts?: Record<PlayerId, number>; hands?: Record<PlayerId, PlayerId[]> };
-  VoteApplied: { outcome: Outcome };
+  VoteCountsSet: { counts: Record<PlayerId, number> };
+  VoteApplied: { outcome: DayOutcome };
   TallyPosted: Record<string, never>;
-  MayorCalled: { choice: 'cancel' | { eliminate: PlayerId }; effective: boolean };
+  MayorCalled: { choice: MayorChoice; effective: boolean };
   LotteryShuffled: { redIndex: number };
-  LotteryPicked: { playerId: PlayerId; card: 'red' | 'white' };
+  /** `card`: the number called (app cards) or null (physical cards: God taps the eliminated player). */
+  LotteryPicked: { playerId: PlayerId; card: number | null; red: boolean };
   Eliminated: { playerId: PlayerId; cause: EliminationCause };
   CardDrawn: { playerId: PlayerId; card: CardId };
   CardChoiceSet: { choice: Choice };

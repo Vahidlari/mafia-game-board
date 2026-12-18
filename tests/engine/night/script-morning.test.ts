@@ -157,19 +157,19 @@ test('[R29] a fake wake\'s pause is between 5 and 9 seconds', () => {
 
 test('[R29] one pause per step, all 5000–9000 ms, same seed same pauses', () => {
   const g = cast(ALL);
-  const start = (seed: number) => more(g, [cmd('startNight', {})], env(seed)).state.night;
+  const start = (seed: number) => more(g, [cmd('callNight', {})], env(seed)).state.night;
   const a = start(7);
   expect(a?.fakeWakePausesMs).toHaveLength(a?.steps.length ?? -1);
   expect(a?.fakeWakePausesMs.every((ms) => Number.isInteger(ms) && ms >= 5000 && ms <= 9000)).toBe(true);
   expect(start(7)?.fakeWakePausesMs).toEqual(a?.fakeWakePausesMs);
   expect(start(8)?.fakeWakePausesMs).not.toEqual(a?.fakeWakePausesMs);
   // Edge draws: random 0 gives 5000, random just under 1 gives 9000.
-  const edge = (r: number) => decide(g.state, cmd('startNight', {}), { now: 0, random: () => r });
+  const edge = (r: number) => decide(g.state, cmd('callNight', {}), { now: 0, random: () => r });
   const lo = edge(0);
   const hi = edge(0.9999999);
-  if (!lo.ok || !hi.ok || lo.events[0].type !== 'NightStarted' || hi.events[0].type !== 'NightStarted') throw new Error('refused');
-  expect(new Set(lo.events[0].payload.fakeWakePausesMs)).toEqual(new Set([5000]));
-  expect(new Set(hi.events[0].payload.fakeWakePausesMs)).toEqual(new Set([9000]));
+  if (!lo.ok || !hi.ok || lo.events[1].type !== 'NightStarted' || hi.events[1].type !== 'NightStarted') throw new Error('refused');
+  expect(new Set(lo.events[1].payload.fakeWakePausesMs)).toEqual(new Set([5000]));
+  expect(new Set(hi.events[1].payload.fakeWakePausesMs)).toEqual(new Set([9000]));
 });
 
 test('[R29] morning items in order: end, dead in seat order, silenced, bought, inquiry; out of order is refused', () => {
@@ -219,7 +219,7 @@ test('[R4] an override changes the confirmed effect and is logged with the origi
 
 test('[R4] confirm is refused until every step is walked; inputs only on reached steps', () => {
   const g = cast(BASE);
-  const s = more(g, [cmd('startNight', {})]);
+  const s = more(g, [cmd('callNight', {})]);
   expect(s.state.night?.n).toBe(1);
   expect(tryCmd(s, cmd('confirmNight', {}))).toEqual({ ok: false, refused: { key: 'stepsNotDone', params: { done: 0, total: 7 } } });
   // Step 3 (Doctor) is not reached; step 0 (mafia) is.
@@ -362,12 +362,22 @@ test('[R30] full first night: night 1 has the action steps; manual adds the regi
   const c = confirm(w);
   expect(c.state.night?.confirmed?.effects.deaths).toEqual(['p9']);
   const day = toNextNight(c);
-  expect(day.state.day).toEqual({ n: 1, startSeat: 1 });
+  expect(day.state.day).toEqual({
+    n: 1,
+    startSeat: 1,
+    intro: false,
+    stage: 'speaking',
+    spoke: [],
+    granted: [],
+    taken: [],
+    defense: [],
+    defended: [],
+  });
   expect(player(day, 'p9').alive).toBe(false);
-  // The introduction day is still to come (S6).
+  // With an introduction day, night 1 is called from day 1 (S6), never started from dealing.
   expect(decide(dealtGame(10, { firstNight: 'introDay' }).state, cmd('startNight', {}), env())).toEqual({
     ok: false,
-    refused: { key: 'notYet' },
+    refused: { key: 'wrongPhase' },
   });
 });
 

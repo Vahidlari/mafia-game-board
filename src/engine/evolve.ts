@@ -1,7 +1,11 @@
 // evolve(state, event) → the next state (A1). Applies what the event recorded; decides nothing; never mutates.
+import { dayPowerHolder } from './day/mayor.ts';
+import { challengeTimer, elapseTimer, extendTimer, pauseTimer, resumeTimer, startTimer } from './day/timer.ts';
 import type { GameEvent } from './events.ts';
+import { DAY_POWER } from './roles.ts';
 import { DEFAULT_SETTINGS, mergeSettings } from './setup.ts';
-import type { Game, Player } from './types.ts';
+import type { DayRecord, Game, Player, Published, Timer } from './types.ts';
+import { winCheck } from './win.ts';
 
 const withSeats = (players: Player[], seats: string[]): Player[] =>
   players.map((p) => {
@@ -20,6 +24,31 @@ const unconfirmed = (state: Game): Game => {
   delete next.confirmed;
   return next;
 };
+
+/** R1: the private win hint, recomputed after a confirmed night and after every elimination (S6 decision 9). */
+function withWinHint(state: Game): Game {
+  const hint = winCheck(state);
+  if (hint) return { ...state, winHint: hint };
+  if (!state.winHint) return state;
+  const next = { ...state };
+  delete next.winHint;
+  return next;
+}
+
+/** The state with this timer, or none. */
+function withTimer(state: Game, timer: Timer | undefined): Game {
+  const next = { ...state };
+  if (timer) next.timer = timer;
+  else delete next.timer;
+  return next;
+}
+
+function needDay(state: Game, type: string): DayRecord {
+  if (!state.day) throw new Error(`evolve: ${type} without a day`);
+  return state.day;
+}
+
+const withDay = (state: Game, change: Partial<DayRecord>): Game => ({ ...state, day: { ...needDay(state, 'day'), ...change } });
 
 function newGame(gameId: string, theme: Game['theme']): Game {
   return {
@@ -140,26 +169,139 @@ function apply(state: Game | null, event: GameEvent): Game {
           ...(silenced ? { silencedDay: nextDay } : {}),
         };
       });
-      return {
+      return withWinHint({
         ...state,
         phase: 'morning',
         players,
         inquiryLists: effects.inquiry ? [...state.inquiryLists, effects.inquiry] : state.inquiryLists,
         night: { ...state.night, confirmed: { effects, lines } },
-      };
+      });
     }
     case 'MorningItemPublished':
       return { ...state, published: { ...state.published, morning: [...state.published.morning, event.payload.item] } };
-    case 'Eliminated':
-      // The eliminate command is S6's; S4 applies the event (R28 fixtures).
-      return { ...state, players: updatePlayer(state, event.payload.playerId, { alive: false }) };
+    case 'Eliminated': {
+      const { playerId, cause } = event.payload;
+      let next: Game = { ...state, players: updatePlayer(state, playerId, { alive: false }) };
+      // The day's elimination (S7 draws its card) ends the day's votes.
+      if (next.day && (cause === 'vote' || cause === 'lottery' || cause === 'mayor')) {
+        next = withDay(next, { eliminated: { playerId, cause }, stage: 'over' });
+      }
+      return withWinHint(next);
+    }
     case 'NightStepAdvanced':
       if (!state.night) throw new Error('evolve: NightStepAdvanced without a night');
       return { ...state, night: { ...state.night, cursor: state.night.cursor + 1 } };
-    case 'DayStarted':
-      return { ...state, phase: 'day', day: { n: (state.day?.n ?? 0) + 1, startSeat: event.payload.startSeat } };
+    case 'DayStarted': {
+      const day: DayRecord = {
+        n: (state.day?.n ?? 0) + 1,
+        startSeat: event.payload.startSeat,
+        // Day 1 straight from dealing is the introduction day (R30).
+        intro: state.phase === 'dealt',
+        stage: 'speaking',
+        spoke: [],
+        granted: [],
+        taken: [],
+        defense: [],
+        defended: [],
+      };
+      const published: Published = { morning: state.published.morning };
+      if (state.published.card) published.card = state.published.card;
+      return withTimer({ ...state, phase: 'day', day, published }, undefined);
+    }
+    case 'SpeakerStarted': {
+      const day = needDay(state, event.type);
+      const { playerId } = event.payload;
+      const kind = day.stage === 'defense' ? 'defense' : 'long';
+      const timer = startTimer(kind, playerId, state.settings.timersSec[kind] * 1000, event.at);
+      const change: Partial<DayRecord> =
+        kind === 'defense' ? { speaker: playerId, defended: [...day.defended, playerId] } : { speaker: playerId, spoke: [...day.spoke, playerId] };
+      return withTimer(withDay(state, change), timer);
+    }
+    case 'ChallengeStarted': {
+      const day = needDay(state, event.type);
+      const speaker = day.speaker;
+      if (!speaker) throw new Error('evolve: ChallengeStarted without a speaker');
+      const { playerId } = event.payload;
+      const timer = challengeTimer(state.timer, speaker, playerId, state.settings.timersSec.challenge * 1000, event.at);
+      return withTimer(withDay(state, { granted: [...day.granted, speaker], taken: [...day.taken, playerId] }), timer);
+    }
+    case 'TimerPaused':
+      return withTimer(state, state.timer && pauseTimer(state.timer, event.at));
+    case 'TimerResumed':
+      return withTimer(state, state.timer && resumeTimer(state.timer, event.at));
+    case 'TimerExtended':
+      return withTimer(state, state.timer && extendTimer(state.timer, event.payload.ms));
+    case 'TimerElapsed':
+      return withTimer(state, state.timer && elapseTimer(state.timer, event.at));
+    case 'VoteOpened': {
+      needDay(state, event.type);
+      const { kind, visibility, accused } = event.payload;
+      const vote = { id: event.seq, kind, visibility, accused: [...accused], counts: {}, posted: false, applied: false };
+      const published: Published = { ...state.published };
+      delete published.tally;
+      return { ...withDay(state, { vote, stage: kind }), published };
+    }
+    case 'VoteCountsSet': {
+      const vote = needDay(state, event.type).vote;
+      if (!vote) throw new Error('evolve: VoteCountsSet without a vote');
+      return withDay(state, { vote: { ...vote, counts: { ...vote.counts, ...event.payload.counts } } });
+    }
+    case 'TallyPosted': {
+      const vote = needDay(state, event.type).vote;
+      if (!vote) throw new Error('evolve: TallyPosted without a vote');
+      const tally = Object.fromEntries(vote.accused.map((id) => [id, vote.counts[id] ?? 0]));
+      return { ...withDay(state, { vote: { ...vote, posted: true } }), published: { ...state.published, tally } };
+    }
+    case 'VoteApplied': {
+      const day = needDay(state, event.type);
+      if (!day.vote) throw new Error('evolve: VoteApplied without a vote');
+      const outcome = structuredClone(event.payload.outcome);
+      const published: Published = { ...state.published, outcome };
+      const change: Partial<DayRecord> = { vote: { ...day.vote, applied: true }, stage: 'over' };
+      if (outcome.kind === 'defense') {
+        change.stage = 'defense';
+        change.defense = [...outcome.players];
+      } else if (outcome.kind === 'tie') {
+        change.stage = 'lottery';
+        change.lottery = { tied: [...outcome.players], picks: [] };
+        published.lottery = { tied: [...outcome.players], picks: [] };
+      }
+      return { ...withDay(state, change), published };
+    }
+    case 'MayorCalled': {
+      needDay(state, event.type);
+      const { choice, effective } = structuredClone(event.payload);
+      let next = withDay(state, { mayor: { choice, effective } });
+      if (!effective || choice === 'pass') return next;
+      // An effective cancel or elimination spends the power; the elimination itself is the next event.
+      const holder = dayPowerHolder(state);
+      if (holder) {
+        next = { ...next, players: updatePlayer(next, holder.id, { uses: { ...holder.uses, [DAY_POWER]: (holder.uses[DAY_POWER] ?? 0) + 1 } }) };
+      }
+      if (choice === 'cancel') {
+        return { ...withDay(next, { stage: 'over' }), published: { ...next.published, outcome: { kind: 'mayorCancel' } } };
+      }
+      return { ...next, published: { ...next.published, outcome: { kind: 'mayorEliminated', playerId: choice.eliminate } } };
+    }
+    case 'LotteryShuffled': {
+      const lottery = needDay(state, event.type).lottery;
+      if (!lottery) throw new Error('evolve: LotteryShuffled without a lottery');
+      return withDay(state, { lottery: { ...lottery, redIndex: event.payload.redIndex } });
+    }
+    case 'LotteryPicked': {
+      const lottery = needDay(state, event.type).lottery;
+      if (!lottery) throw new Error('evolve: LotteryPicked without a lottery');
+      const pick = { ...event.payload };
+      const picks = [...lottery.picks, pick];
+      const published: Published = { ...state.published, lottery: { tied: [...lottery.tied], picks: picks.map((p) => ({ ...p })) } };
+      return { ...withDay(state, { lottery: { ...lottery, picks } }), published };
+    }
+    case 'NightCalled':
+      return withTimer(withDay(state, { stage: 'over' }), undefined);
+    case 'GameEnded':
+      return withTimer({ ...state, ended: { winner: event.payload.winner } }, undefined);
     default:
-      // Day, cards and end come in S6, S7.
+      // The card events come in S7.
       throw new Error(`evolve: ${event.type} is not implemented yet`);
   }
 }

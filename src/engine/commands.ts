@@ -1,8 +1,8 @@
 // The command union. S3 implements lobby, setup, seating, dealing and the introduction night; S4 the night
-// and the morning; every other command is declared here and refused `notYet` until S6 or S7 implements it.
+// and the morning; S6 the day and the end; the card commands are refused `notYet` until S7 implements them.
 import type { Actor, EliminationCause, Profile, VoteKind, Visibility } from './events.ts';
 import type { PlayerId, RoleId, ThemeId } from './ids.ts';
-import type { Choice, LineKey, MorningItem, Outcome, Settings, StepKey } from './types.ts';
+import type { Choice, LineKey, MayorChoice, MorningItem, Outcome, Settings, StepKey } from './types.ts';
 
 type Empty = Record<string, never>;
 
@@ -36,13 +36,15 @@ export type CommandPayloads = {
   resumeTimer: Empty;
   extendTimer: { ms: number };
   timerElapsed: Empty;
-  openVote: { kind: VoteKind; visibility: Visibility; accused: PlayerId[] };
-  setVoteCounts: { counts?: Record<PlayerId, number>; hands?: Record<PlayerId, PlayerId[]> };
+  /** The engine fills the accused; `visibility` defaults per R24. */
+  openVote: { kind: VoteKind; visibility?: Visibility };
+  setVoteCounts: { counts: Record<PlayerId, number> };
   applyVote: Empty;
   postTally: Empty;
-  callMayor: { choice: 'cancel' | { eliminate: PlayerId } };
+  callMayor: { choice: MayorChoice };
   shuffleLottery: Empty;
-  pickLottery: { playerId: PlayerId };
+  /** With `card` (1..n) the app cards; without it physical cards (God taps the eliminated player). */
+  pickLottery: { playerId: PlayerId; card?: number };
   eliminate: { playerId: PlayerId; cause: EliminationCause };
   callNight: Empty;
   // Cards (S7)
@@ -60,24 +62,4 @@ export type Command = {
 }[CommandType];
 
 /** Declared commands that later steps implement; refused `notYet` until then. */
-export const NOT_YET_COMMANDS = [
-  'startSpeaker',
-  'startChallenge',
-  'pauseTimer',
-  'resumeTimer',
-  'extendTimer',
-  'timerElapsed',
-  'openVote',
-  'setVoteCounts',
-  'applyVote',
-  'postTally',
-  'callMayor',
-  'shuffleLottery',
-  'pickLottery',
-  'eliminate',
-  'callNight',
-  'drawCard',
-  'setCardChoice',
-  'publishCard',
-  'endGame',
-] as const satisfies readonly CommandType[];
+export const NOT_YET_COMMANDS = ['drawCard', 'setCardChoice', 'publishCard'] as const satisfies readonly CommandType[];

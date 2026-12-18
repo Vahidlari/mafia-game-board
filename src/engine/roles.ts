@@ -14,6 +14,9 @@ export type ActionKind =
   | 'mark'
   | 'mayor';
 
+/** The day power's action kind: day/ and night/ code find its holder by this kind, never by a role id. */
+export const DAY_POWER: ActionKind = 'mayor';
+
 export type Passive = 'readsCitizen' | 'mafiaShotShield' | 'redirectFromGodfather' | 'professionalShield' | 'finalSay';
 
 export type Targets = 'living' | 'livingOthers' | 'livingMafia' | 'defendant' | 'none';
