@@ -104,15 +104,62 @@ function apply(state: Game | null, event: GameEvent): Game {
         ...state,
         phase: 'night',
         night: { n, steps: script, cursor: 0, inputs: {}, overrides: {}, fakeWakePausesMs },
+        published: { ...state.published, morning: [] },
       };
     }
+    case 'NightInputSet': {
+      if (!state.night) throw new Error('evolve: NightInputSet without a night');
+      const inputs = { ...state.night.inputs, [event.payload.step]: structuredClone(event.payload.choice) };
+      return { ...state, night: { ...state.night, inputs } };
+    }
+    case 'OutcomeOverridden': {
+      if (!state.night) throw new Error('evolve: OutcomeOverridden without a night');
+      const overrides = { ...state.night.overrides, [event.payload.line]: structuredClone(event.payload.outcome) };
+      return { ...state, night: { ...state.night, overrides } };
+    }
+    case 'NightConfirmed': {
+      if (!state.night) throw new Error('evolve: NightConfirmed without a night');
+      const { effects, lines } = structuredClone(event.payload);
+      // Decision 1: the silence covers the day after this night.
+      const nextDay = (state.day?.n ?? 0) + 1;
+      const players = state.players.map((p) => {
+        const spent = effects.spentUses.filter((u) => u.playerId === p.id);
+        const dies = effects.deaths.includes(p.id);
+        const breaks = effects.shieldBreaks.includes(p.id);
+        const silenced = effects.silenced.includes(p.id);
+        const bought = effects.purchase === p.id;
+        if (!spent.length && !dies && !breaks && !silenced && !bought) return p;
+        const uses = { ...p.uses };
+        for (const u of spent) uses[u.kind] = (uses[u.kind] ?? 0) + u.count;
+        return {
+          ...p,
+          uses,
+          alive: dies ? false : p.alive,
+          shieldBroken: breaks || p.shieldBroken,
+          bought: bought || p.bought,
+          ...(silenced ? { silencedDay: nextDay } : {}),
+        };
+      });
+      return {
+        ...state,
+        phase: 'morning',
+        players,
+        inquiryLists: effects.inquiry ? [...state.inquiryLists, effects.inquiry] : state.inquiryLists,
+        night: { ...state.night, confirmed: { effects, lines } },
+      };
+    }
+    case 'MorningItemPublished':
+      return { ...state, published: { ...state.published, morning: [...state.published.morning, event.payload.item] } };
+    case 'Eliminated':
+      // The eliminate command is S6's; S4 applies the event (R28 fixtures).
+      return { ...state, players: updatePlayer(state, event.payload.playerId, { alive: false }) };
     case 'NightStepAdvanced':
       if (!state.night) throw new Error('evolve: NightStepAdvanced without a night');
       return { ...state, night: { ...state.night, cursor: state.night.cursor + 1 } };
     case 'DayStarted':
       return { ...state, phase: 'day', day: { n: (state.day?.n ?? 0) + 1, startSeat: event.payload.startSeat } };
     default:
-      // Night actions, morning, day, cards and end come in S4, S6, S7.
+      // Day, cards and end come in S6, S7.
       throw new Error(`evolve: ${event.type} is not implemented yet`);
   }
 }

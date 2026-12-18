@@ -4,6 +4,7 @@ import type { CardId, PlayerId, ProfileId, RoleId, Side, ThemeId } from './ids.t
 import type {
   Choice,
   ConfirmedSettings,
+  Line,
   LineKey,
   MorningItem,
   Outcome,
@@ -18,7 +19,7 @@ export type Actor = 'system' | `god:${string}`;
 
 export type Profile = { profileId: ProfileId; name: string; avatar: string | null };
 
-/** Night effects as God confirmed them (S4 fills them). */
+/** Night effects as God confirmed them; `spentUses` kinds are `Player.uses` keys. */
 export type NightEffects = {
   deaths: PlayerId[];
   shieldBreaks: PlayerId[];
@@ -52,8 +53,8 @@ export type EventPayloads = {
   NightStarted: { n: number; script: ScriptStep[]; fakeWakePausesMs: number[] };
   NightInputSet: { step: StepKey; choice: Choice };
   NightStepAdvanced: Record<string, never>;
-  OutcomeOverridden: { line: LineKey; outcome: Outcome };
-  NightConfirmed: { effects: NightEffects; lines: Outcome[] };
+  OutcomeOverridden: { line: LineKey; outcome: Outcome; original: Line };
+  NightConfirmed: { effects: NightEffects; lines: Line[] };
   // Morning
   MorningItemPublished: { item: MorningItem };
   // Day

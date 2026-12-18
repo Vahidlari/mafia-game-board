@@ -14,10 +14,10 @@ test('[R30] automatic dealing: the introduction night has one mafia step, no inp
   });
   expect(n.state.phase).toBe('night');
   expect(n.state.night).toMatchObject({ n: 0, steps: [{ kind: 'introMafia' }], cursor: 0, inputs: {} });
-  // Night inputs do not exist yet; day 1 follows.
+  // The introduction night takes no inputs; day 1 follows.
   expect(decide(n.state, cmd('setNightInput', { step: '0:introMafia', choice: { target: null } }), env())).toEqual({
     ok: false,
-    refused: { key: 'notYet' },
+    refused: { key: 'stepHasNoInput' },
   });
   const day = more(n, [cmd('advanceStep', {}), cmd('startDay', { startSeat: 3 })]);
   expect(day.state.phase).toBe('day');
@@ -82,7 +82,7 @@ test('[R30] the introduction night starts only from dealing, and day 1 only from
   const n = more(d, [cmd('startNight', {})]);
   expect(decide(n.state, cmd('startNight', {}), env())).toEqual({ ok: false, refused: { key: 'wrongPhase' } });
   expect(decide(n.state, cmd('startDay', { startSeat: 13 }), env())).toEqual({ ok: false, refused: { key: 'badCommand' } });
-  // The other first-night settings need the night and day engines (S4, S6).
-  const full = dealtGame(12, { firstNight: 'full' });
-  expect(decide(full.state, cmd('startNight', {}), env())).toEqual({ ok: false, refused: { key: 'notYet' } });
+  // The introduction day needs the day engine (S6).
+  const introDay = dealtGame(12, { firstNight: 'introDay' });
+  expect(decide(introDay.state, cmd('startNight', {}), env())).toEqual({ ok: false, refused: { key: 'notYet' } });
 });

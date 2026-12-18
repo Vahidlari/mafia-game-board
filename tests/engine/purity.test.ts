@@ -30,7 +30,9 @@ test('[A8] lint: globalThis.Date and console in the engine fail', async () => {
 });
 
 test('[UX14] every reason key the engine can return is in ENGINE_KEYS', () => {
-  const listed = new Set<string>([...ENGINE_KEYS.refusal, ...ENGINE_KEYS.warning, ...ENGINE_KEYS.registration]);
+  const groups: readonly (readonly string[])[] = Object.values(ENGINE_KEYS);
+  expect(Object.keys(ENGINE_KEYS)).toEqual(['refusal', 'warning', 'registration', 'disabled', 'fake', 'chip', 'line', 'outcome']);
+  const listed = new Set<string>(groups.flat());
   const found = new Set<string>();
   for (const f of engineFiles) {
     for (const m of readFileSync(f, 'utf8').matchAll(/\bkey:\s*['"]([A-Za-z]+)['"]/g)) found.add(m[1]);
@@ -40,5 +42,5 @@ test('[UX14] every reason key the engine can return is in ENGINE_KEYS', () => {
   // And nothing listed is unused.
   expect([...listed].filter((k) => !found.has(k))).toEqual([]);
   // No key in two groups.
-  expect(listed.size).toBe(ENGINE_KEYS.refusal.length + ENGINE_KEYS.warning.length + ENGINE_KEYS.registration.length);
+  expect(listed.size).toBe(groups.reduce((n, g) => n + g.length, 0));
 });
