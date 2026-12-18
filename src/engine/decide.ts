@@ -3,6 +3,7 @@ import { NOT_YET_COMMANDS, type Command } from './commands.ts';
 import type { Actor, EventPayloads, EventType, GameEvent } from './events.ts';
 import { isCardId, isRoleId, isThemeId, type PlayerId } from './ids.ts';
 import { introScript } from './intro.ts';
+import { planNight } from './night/decide.ts';
 import { registrationIssues } from './registration.ts';
 import { DEFAULT_NIGHT_ORDER } from './roles.ts';
 import { moveSeat } from './seating.ts';
@@ -181,31 +182,35 @@ function plan(state: Game | null, command: Command, env: Env): Draft[] | Reason 
       return out;
     }
     case 'startNight': {
-      if (state.phase !== 'dealt') return { key: 'wrongPhase' };
-      // Night 1 and the introduction day need the night and day engines (plan decision 4).
-      if (state.settings.firstNight !== 'intro') return { key: 'notYet' };
-      return [draft('NightStarted', { n: 0, script: introScript(state), fakeWakePausesMs: [] })];
+      // The introduction night (S3); night 1 of a full first night and every later night are S4's.
+      if (state.phase === 'dealt' && state.settings.firstNight === 'intro') {
+        return [draft('NightStarted', { n: 0, script: introScript(state), fakeWakePausesMs: [] })];
+      }
+      return planNight(state, c, env) ?? { key: 'badCommand' };
     }
-    case 'advanceStep': {
-      if (state.phase !== 'night' || !state.night) return { key: 'wrongPhase' };
-      if (state.night.n !== 0) return { key: 'notYet' };
-      if (state.night.cursor >= state.night.steps.length) return { key: 'wrongPhase' };
-      return [draft('NightStepAdvanced', {})];
-    }
+    case 'advanceStep':
+    case 'setNightInput':
+    case 'overrideOutcome':
+    case 'confirmNight':
+    case 'publishMorningItem':
+      return planNight(state, c, env) ?? { key: 'badCommand' };
     case 'registerRole': {
       if (lobby) return { key: 'wrongPhase' };
       if (state.settings.dealing !== 'manual') return { key: 'notManual' };
       const { playerId, roleId } = c.payload;
       if (!player(playerId)) return { key: 'unknownPlayer' };
       if (roleId !== null && !isRoleId(roleId)) return { key: 'badCommand' };
-      if (roleId !== null && !dealList(state.settings, state.players.length).includes(roleId)) {
+      // Tapping a player on the mafia step registers a Simple mafia even with none in the list (S4 decision 8);
+      // registrationIssues reports any leftover.
+      if (roleId !== null && roleId !== 'simpleMafia' && !dealList(state.settings, state.players.length).includes(roleId)) {
         return { key: 'roleNotInGame', params: { role: roleId } };
       }
       return [draft('RoleRegistered', { playerId, roleId })];
     }
     case 'startDay': {
-      if (state.phase !== 'night' || !state.night) return { key: 'wrongPhase' };
-      if (state.night.n !== 0) return { key: 'notYet' };
+      // From the introduction night, or from the morning after a confirmed night (items need not be done).
+      const fromIntro = state.phase === 'night' && state.night?.n === 0;
+      if (!fromIntro && state.phase !== 'morning') return { key: 'wrongPhase' };
       const { startSeat } = c.payload;
       if (!isPosInt(startSeat) || startSeat > state.seats.length) return { key: 'badCommand' };
       if (registrationIssues(state).length) return { key: 'registrationMismatch' };

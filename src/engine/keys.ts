@@ -1,5 +1,5 @@
-// Every reason key the engine returns. The Persian text is in plans/S3/plan.md and goes to fa.json (S9)
-// as `refusal.<key>`, `warning.<key>` and `registration.<key>`. `badCommand` is already in fa.json.
+// Every reason key the engine returns. The Persian text is in plans/S3/plan.md and plans/S4/plan.md and goes
+// to fa.json as `<group>.<key>`. `badCommand` is already in fa.json. No key repeats across groups.
 export const ENGINE_KEYS = {
   refusal: [
     'notYet',
@@ -24,7 +24,62 @@ export const ENGINE_KEYS = {
     'tooManyPlayers',
     'detectiveBeforeJoker',
     'badCommand',
+    // S4
+    'stepNotReached',
+    'stepHasNoInput',
+    'notATarget',
+    'tileDisabled',
+    'stepsNotDone',
+    'badOverride',
+    'notNextItem',
   ],
   warning: ['mafiaSuggestion', 'bodyguardWithoutGodfather', 'jokerWithoutDetective', 'lecterWithoutProfessional'],
   registration: ['mafiaCount', 'roleTapped', 'roleMissing'],
+  // S4: greyed tiles, fake wakes, advisor chips, resolution lines and outcomes.
+  disabled: ['selfSaveUsed', 'citizenMarkUsed', 'mafiaMarkUsed'],
+  fake: ['dead', 'noUses', 'abilitySold', 'sleepwalkerNight'],
+  chip: [
+    'dieHardShieldWhole',
+    'dieHardShieldBroken',
+    'bodyguardTakesShot',
+    'bodyguardShieldWhole',
+    'professionalDiesOnCitizen',
+    'lecterSavedTarget',
+    'markNoEffectGodfather',
+    'mafiaCannotAct',
+    'answerMafia',
+    'answerCitizen',
+    'jokerFlipped',
+    'inquiriesLeft',
+    'godfatherDecides',
+    'mafiaAgree',
+  ],
+  line: [
+    'mafiaShot',
+    'doctorSaved',
+    'mafiaVoid',
+    'dieHardShield',
+    'professionalHitMafia',
+    'professionalHitCitizen',
+    'lecterSaved',
+    'bodyguardTookShot',
+    'bodyguardShield',
+    'sacrifice',
+    'silence',
+    'purchase',
+    'inquiry',
+    'detectiveAnswer',
+  ],
+  outcome: [
+    'dies',
+    'lives',
+    'shieldBreaks',
+    'shieldHolds',
+    'silenced',
+    'bought',
+    'inquiryGiven',
+    'none',
+    'saysMafia',
+    'saysCitizen',
+  ],
 } as const;

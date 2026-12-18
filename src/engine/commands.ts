@@ -1,5 +1,5 @@
-// The command union. S3 implements lobby, setup, seating, dealing and the introduction night; every other
-// command is declared here and refused `notYet` until S4, S6 or S7 implements it.
+// The command union. S3 implements lobby, setup, seating, dealing and the introduction night; S4 the night
+// and the morning; every other command is declared here and refused `notYet` until S6 or S7 implements it.
 import type { Actor, EliminationCause, Profile, VoteKind, Visibility } from './events.ts';
 import type { PlayerId, RoleId, ThemeId } from './ids.ts';
 import type { Choice, LineKey, MorningItem, Outcome, Settings, StepKey } from './types.ts';
@@ -61,10 +61,6 @@ export type Command = {
 
 /** Declared commands that later steps implement; refused `notYet` until then. */
 export const NOT_YET_COMMANDS = [
-  'setNightInput',
-  'overrideOutcome',
-  'confirmNight',
-  'publishMorningItem',
   'startSpeaker',
   'startChallenge',
   'pauseTimer',
