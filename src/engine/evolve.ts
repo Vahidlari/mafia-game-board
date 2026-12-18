@@ -4,7 +4,7 @@ import { challengeTimer, elapseTimer, extendTimer, pauseTimer, resumeTimer, star
 import type { GameEvent } from './events.ts';
 import { DAY_POWER } from './roles.ts';
 import { DEFAULT_SETTINGS, mergeSettings } from './setup.ts';
-import type { DayRecord, Game, Player, Published, Timer } from './types.ts';
+import type { DayRecord, Game, LastMove, Player, Published, Timer } from './types.ts';
 import { winCheck } from './win.ts';
 
 const withSeats = (players: Player[], seats: string[]): Player[] =>
@@ -50,6 +50,13 @@ function needDay(state: Game, type: string): DayRecord {
 
 const withDay = (state: Game, change: Partial<DayRecord>): Game => ({ ...state, day: { ...needDay(state, 'day'), ...change } });
 
+/** The draws with a change to the latest one. */
+function withLastMove(state: Game, change: Partial<LastMove>): LastMove[] {
+  const last = state.lastMoves.at(-1);
+  if (!last) throw new Error('evolve: a card event without a draw');
+  return [...state.lastMoves.slice(0, -1), { ...last, ...change }];
+}
+
 function newGame(gameId: string, theme: Game['theme']): Game {
   return {
     id: gameId,
@@ -61,6 +68,7 @@ function newGame(gameId: string, theme: Game['theme']): Game {
     seats: [],
     deck: [],
     drawn: [],
+    lastMoves: [],
     publicRoles: {},
     inquiryLists: [],
     published: { morning: [] },
@@ -128,11 +136,11 @@ function apply(state: Game | null, event: GameEvent): Game {
     case 'DeckShuffled':
       return { ...state, phase: state.phase === 'lobby' ? 'dealt' : state.phase, deck: [...event.payload.order], drawn: [] };
     case 'NightStarted': {
-      const { n, script, fakeWakePausesMs } = structuredClone(event.payload);
+      const { n, script, fakeWakePausesMs, insomnia } = structuredClone(event.payload);
       return {
         ...state,
         phase: 'night',
-        night: { n, steps: script, cursor: 0, inputs: {}, overrides: {}, fakeWakePausesMs },
+        night: { n, steps: script, cursor: 0, inputs: {}, overrides: {}, fakeWakePausesMs, ...(insomnia ? { insomnia } : {}) },
         published: { ...state.published, morning: [] },
       };
     }
@@ -157,7 +165,8 @@ function apply(state: Game | null, event: GameEvent): Game {
         const breaks = effects.shieldBreaks.includes(p.id);
         const silenced = effects.silenced.includes(p.id);
         const bought = effects.purchase === p.id;
-        if (!spent.length && !dies && !breaks && !silenced && !bought) return p;
+        const dizzy = effects.dizziness === p.id;
+        if (!spent.length && !dies && !breaks && !silenced && !bought && !dizzy) return p;
         const uses = { ...p.uses };
         for (const u of spent) uses[u.kind] = (uses[u.kind] ?? 0) + u.count;
         return {
@@ -167,6 +176,8 @@ function apply(state: Game | null, event: GameEvent): Game {
           shieldBroken: breaks || p.shieldBroken,
           bought: bought || p.bought,
           ...(silenced ? { silencedDay: nextDay } : {}),
+          // R19: dizzy for this night (already resolved) and the day after.
+          ...(dizzy ? { dizzyUntil: { night: state.night?.n ?? 0, day: nextDay } } : {}),
         };
       });
       return withWinHint({
@@ -270,11 +281,15 @@ function apply(state: Game | null, event: GameEvent): Game {
     }
     case 'MayorCalled': {
       needDay(state, event.type);
-      const { choice, effective } = structuredClone(event.payload);
+      const { choice, effective, spent } = structuredClone(event.payload);
       let next = withDay(state, { mayor: { choice, effective } });
+      const holder = dayPowerHolder(state);
+      // A dizzy Mayor's cancel or elimination has no effect but spends the power (R19).
+      if (spent && holder) {
+        return { ...next, players: updatePlayer(next, holder.id, { uses: { ...holder.uses, [DAY_POWER]: (holder.uses[DAY_POWER] ?? 0) + 1 } }) };
+      }
       if (!effective || choice === 'pass') return next;
       // An effective cancel or elimination spends the power; the elimination itself is the next event.
-      const holder = dayPowerHolder(state);
       if (holder) {
         next = { ...next, players: updatePlayer(next, holder.id, { uses: { ...holder.uses, [DAY_POWER]: (holder.uses[DAY_POWER] ?? 0) + 1 } }) };
       }
@@ -298,11 +313,29 @@ function apply(state: Game | null, event: GameEvent): Game {
     }
     case 'NightCalled':
       return withTimer(withDay(state, { stage: 'over' }), undefined);
+    case 'CardDrawn': {
+      const { playerId, card } = event.payload;
+      const draw: LastMove = { day: needDay(state, event.type).n, playerId, card, published: false };
+      return { ...state, drawn: [...state.drawn, card], lastMoves: [...state.lastMoves, draw] };
+    }
+    case 'CardChoiceSet':
+      return { ...state, lastMoves: withLastMove(state, { choice: structuredClone(event.payload.choice) }) };
+    case 'CardPublished': {
+      const last = state.lastMoves.at(-1);
+      if (!last) throw new Error('evolve: CardPublished without a draw');
+      const next: Game = {
+        ...state,
+        lastMoves: withLastMove(state, { published: true }),
+        published: { ...state.published, card: last.card },
+      };
+      const { returns, reveals } = event.payload;
+      if (!returns) return next;
+      // R20: a right guess brings the drawer back and makes the named role public; the win check runs again (R1).
+      const publicRoles = reveals ? { ...state.publicRoles, [reveals.playerId]: reveals.role } : state.publicRoles;
+      return withWinHint({ ...next, players: updatePlayer(next, returns, { alive: true }), publicRoles });
+    }
     case 'GameEnded':
       return withTimer({ ...state, ended: { winner: event.payload.winner } }, undefined);
-    default:
-      // The card events come in S7.
-      throw new Error(`evolve: ${event.type} is not implemented yet`);
   }
 }
 

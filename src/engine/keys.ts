@@ -1,4 +1,4 @@
-// Every reason key the engine returns. The Persian text is in plans/S3, S4 and S6 plan.md and goes
+// Every reason key the engine returns. The Persian text is in plans/S3, S4, S6 and S7 plan.md and goes
 // to fa.json as `<group>.<key>`. `badCommand` is already in fa.json. No key repeats across groups.
 export const ENGINE_KEYS = {
   refusal: [
@@ -42,12 +42,22 @@ export const ENGINE_KEYS = {
     'cardTaken',
     'noWin',
     'gameOver',
+    // S7
+    'noDrawer',
+    'cardDrawn',
+    'deckEmpty',
+    'noCard',
+    'noChoiceNeeded',
+    'cardPublished',
+    'choiceFirst',
+    'cardPending',
+    'roleNotOffered',
   ],
   warning: ['mafiaSuggestion', 'bodyguardWithoutGodfather', 'jokerWithoutDetective', 'lecterWithoutProfessional'],
   registration: ['mafiaCount', 'roleTapped', 'roleMissing'],
   // S4: greyed tiles, fake wakes, advisor chips, resolution lines and outcomes.
   disabled: ['selfSaveUsed', 'citizenMarkUsed', 'mafiaMarkUsed', 'speakerGranted', 'challengeTaken', 'silencedToday', 'isSpeaker'],
-  fake: ['dead', 'noUses', 'abilitySold', 'sleepwalkerNight'],
+  fake: ['dead', 'noUses', 'abilitySold', 'dizzy', 'sleepwalkerNight'],
   chip: [
     'dieHardShieldWhole',
     'dieHardShieldBroken',
@@ -77,6 +87,10 @@ export const ENGINE_KEYS = {
     'noDefense',
     'mayorCall',
     'mayorNoEffect',
+    // S7
+    'noMafiaShot',
+    'answerNotReal',
+    'mayorDizzy',
   ],
   line: [
     'mafiaShot',
@@ -93,6 +107,13 @@ export const ENGINE_KEYS = {
     'purchase',
     'inquiry',
     'detectiveAnswer',
+    // S7
+    'finalShot',
+    'finalShotSaved',
+    'finalShotShield',
+    'finalShotVoid',
+    'dizziness',
+    'dizzyAnswer',
   ],
   outcome: [
     'dies',
@@ -105,5 +126,7 @@ export const ENGINE_KEYS = {
     'none',
     'saysMafia',
     'saysCitizen',
+    // S7
+    'dizzied',
   ],
 } as const;

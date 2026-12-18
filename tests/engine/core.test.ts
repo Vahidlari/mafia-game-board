@@ -1,10 +1,10 @@
-// A1 decide/evolve/fold properties, lobby rules (UX8, UX13), notYet commands and the win check selector.
+// A1 decide/evolve/fold properties, lobby rules (UX8, UX13) and the win check selector. The notYet test moved to
+// tests/engine/cards/deck.test.ts as `[A1] every declared command is implemented: none is refused with notYet` (S7).
 import { expect, test } from 'vitest';
 import {
   decide,
   evolve,
   fold,
-  NOT_YET_COMMANDS,
   winCheck,
   type Command,
   type Game,
@@ -66,19 +66,6 @@ test('[A1] a refused command returns no events', () => {
     ok: false,
     refused: { key: 'badCommand' },
   });
-});
-
-test('[A1] card commands are refused with notYet', () => {
-  const s = more(dealtGame(12), [cmd('startNight', {})]).state;
-  // The day commands are S6's; the card commands are S7's.
-  expect([...NOT_YET_COMMANDS]).toEqual(['drawCard', 'setCardChoice', 'publishCard']);
-  for (const type of ['setNightInput', 'confirmNight', 'publishMorningItem', 'startSpeaker', 'openVote', 'callMayor', 'eliminate', 'callNight', 'endGame']) {
-    expect(NOT_YET_COMMANDS).not.toContain(type);
-  }
-  for (const type of NOT_YET_COMMANDS) {
-    const r = decide(s, { id: `n-${type}`, type, payload: {}, actor: 'god:test' } as unknown as Command, env());
-    expect(r, type).toEqual({ ok: false, refused: { key: 'notYet' } });
-  }
 });
 
 test('[UX13] theme changes until dealing and is refused after', () => {

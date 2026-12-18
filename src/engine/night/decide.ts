@@ -1,5 +1,6 @@
 // Night and morning commands (S4): start a night, walk its steps, set inputs, override outcomes, confirm,
 // publish the morning. Returns event drafts or a refusal; decide.ts adds the envelopes.
+import { nightCardStep } from '../cards/effects.ts';
 import type { Command } from '../commands.ts';
 import type { EventPayloads, EventType } from '../events.ts';
 import { introScript } from '../intro.ts';
@@ -7,8 +8,8 @@ import { ROLES } from '../roles.ts';
 import type { Game, Outcome, Reason } from '../types.ts';
 import { detectiveAnswer, offeredTiles } from './advise.ts';
 import { MORNING_ITEMS, morningItems } from './morning.ts';
-import { lineKind, resolveNight } from './resolve.ts';
-import { drawPause, nightScript, stepKey } from './script.ts';
+import { emptyEffects, lineKind, resolveNight } from './resolve.ts';
+import { drawPause, nightScript, stepKey, stepStatus } from './script.ts';
 
 export type Draft = { [T in EventType]: { type: T; payload: EventPayloads[T] } }[EventType];
 type NightEnv = { random: () => number };
@@ -27,12 +28,27 @@ const ALLOWED: Record<string, Outcome[]> = {
 
 /**
  * The next night (n + 1). The first night with actions (no night before it: a full first night, or night 1 after
- * an introduction day) adds the registration steps first with manual dealing (R30).
+ * an introduction day) adds the registration steps first with manual dealing (R30). The day's Final Shot or
+ * Dizziness puts the drawer's step before the action steps (R14, R19).
  */
 export function nightStarted(state: Game, env: NightEnv): Draft {
   const n = (state.night?.n ?? 0) + 1;
-  const script = [...(!state.night && state.settings.dealing === 'manual' ? introScript(state) : []), ...nightScript(state)];
+  const card = nightCardStep(state);
+  const script = [
+    ...(!state.night && state.settings.dealing === 'manual' ? introScript(state) : []),
+    ...(card ? [card] : []),
+    ...nightScript(state),
+  ];
   return draft('NightStarted', { n, script, fakeWakePausesMs: script.map(() => drawPause(env.random)) });
+}
+
+/** An Insomnia night (R15, S7 decision 7): no steps, confirmed with no effect in the same tap. */
+export function insomniaNight(state: Game): Draft[] {
+  const n = (state.night?.n ?? 0) + 1;
+  return [
+    draft('NightStarted', { n, script: [], fakeWakePausesMs: [], insomnia: true }),
+    draft('NightConfirmed', { effects: emptyEffects(), lines: [] }),
+  ];
 }
 
 /** From dealing with a full first night only: later nights are called from the day (`callNight`, S6). */
@@ -63,9 +79,11 @@ function setNightInput(state: Game, payload: Record<string, unknown>): Draft[] |
     if (tile.disabled) return { key: 'tileDisabled' };
   }
   if (option === 'use') return [draft('NightInputSet', { step, choice: { target: null, option } })];
-  // The Detective's answer is given by gesture now and recorded with the input (plan decision 6).
+  // The Detective's answer is given by gesture now and recorded with the input (plan decision 6); a dizzy
+  // Detective is given a fixed "citizen" (R19).
   const asks = s.kind === 'role' && ROLES[s.roleId].action?.kind === 'ask' && target !== null;
-  return [draft('NightInputSet', { step, choice: asks ? { target, answer: detectiveAnswer(state, target) } : { target } })];
+  const answer = stepStatus(state, i)?.key === 'dizzy' ? 'citizen' : asks ? detectiveAnswer(state, target) : undefined;
+  return [draft('NightInputSet', { step, choice: asks && answer ? { target, answer } : { target } })];
 }
 
 function overrideOutcome(state: Game, payload: Record<string, unknown>): Draft[] | Reason {

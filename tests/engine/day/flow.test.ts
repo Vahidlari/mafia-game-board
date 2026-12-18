@@ -4,6 +4,7 @@ import { evolve, fold, type Game, type RoleId } from '../../../src/engine/index.
 import { cmd, dealtGame, env, more, pid } from '../../fixtures/engine.ts';
 import { at, speak, typesSince, vote } from '../../fixtures/day.ts';
 import { BASE, confirm, cast, night, toNextNight, tryCmd, type G } from '../../fixtures/night.ts';
+import { finishCard } from '../../fixtures/cards.ts';
 
 const refused = (key: string) => ({ ok: false, refused: { key } });
 const steps = (g: G) =>
@@ -85,7 +86,7 @@ test('[A1] fold equals step-by-step evolve over a full day: speaking, challenge,
   const white = red === 1 ? 2 : 1;
   g = more(g, [cmd('pickLottery', { playerId: 'p7', card: white }), cmd('pickLottery', { playerId: 'p8', card: red })]);
   expect(g.state.day?.eliminated).toEqual({ playerId: 'p8', cause: 'lottery' });
-  g = toNextNight(confirm(night(g, { mafia: 'p9' })));
+  g = toNextNight(confirm(night(finishCard(g), { mafia: 'p9' })));
   let s: Game | null = null;
   for (const e of g.events) s = evolve(s, e);
   expect(fold(g.events)).toEqual(s);

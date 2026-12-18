@@ -1,8 +1,8 @@
 // The command union. S3 implements lobby, setup, seating, dealing and the introduction night; S4 the night
-// and the morning; S6 the day and the end; the card commands are refused `notYet` until S7 implements them.
+// and the morning; S6 the day and the end; S7 the last-move cards. Every declared command is implemented.
 import type { Actor, EliminationCause, Profile, VoteKind, Visibility } from './events.ts';
 import type { PlayerId, RoleId, ThemeId } from './ids.ts';
-import type { Choice, LineKey, MayorChoice, MorningItem, Outcome, Settings, StepKey } from './types.ts';
+import type { CardChoice, Choice, LineKey, MayorChoice, MorningItem, Outcome, Settings, StepKey } from './types.ts';
 
 type Empty = Record<string, never>;
 
@@ -49,7 +49,7 @@ export type CommandPayloads = {
   callNight: Empty;
   // Cards (S7)
   drawCard: { playerId: PlayerId };
-  setCardChoice: { choice: Choice };
+  setCardChoice: { choice: CardChoice };
   publishCard: Empty;
   // End
   endGame: Empty;
@@ -61,5 +61,5 @@ export type Command = {
   [T in CommandType]: { id: string; type: T; payload: CommandPayloads[T]; actor: Actor };
 }[CommandType];
 
-/** Declared commands that later steps implement; refused `notYet` until then. */
-export const NOT_YET_COMMANDS = ['drawCard', 'setCardChoice', 'publishCard'] as const satisfies readonly CommandType[];
+/** Declared commands that later steps implement; refused `notYet` until then (none since S7; the guard stays). */
+export const NOT_YET_COMMANDS: readonly CommandType[] = [];

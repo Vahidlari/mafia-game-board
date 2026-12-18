@@ -1,4 +1,5 @@
 // decide(state, command, env) → events or a refusal (A1). Pure: time and randomness come only through env.
+import { planCards } from './cards/decide.ts';
 import { NOT_YET_COMMANDS, type Command } from './commands.ts';
 import { planDay } from './day/decide.ts';
 import type { Actor, EventPayloads, EventType, GameEvent } from './events.ts';
@@ -222,6 +223,10 @@ function plan(state: Game | null, command: Command, env: Env): Draft[] | Reason 
       if (!introDay && registrationIssues(state).length) return { key: 'registrationMismatch' };
       return [draft('DayStarted', { startSeat })];
     }
+    case 'drawCard':
+    case 'setCardChoice':
+    case 'publishCard':
+      return planCards(state, c) ?? { key: 'badCommand' };
     default:
       return planDay(state, c, env) ?? { key: 'badCommand' };
   }

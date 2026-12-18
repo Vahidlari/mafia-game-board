@@ -30,6 +30,7 @@ import {
   walkTo,
   type G,
 } from '../../fixtures/night.ts';
+import { finishCard } from '../../fixtures/cards.ts';
 
 const steps = (g: G) =>
   (g.state.night?.steps ?? []).map((s) => (s.kind === 'role' || s.kind === 'introRole' ? s.roleId : s.kind));
@@ -76,9 +77,9 @@ test('[R25] both silences used: the Psychiatrist step is a fake wake', () => {
 test('[R28] inquiry on night 2 lists Godfather, Doctor, Professional, Simple citizen in fixed order, no names', () => {
   // BASE: p1 Godfather, p4 Doctor, p6 Professional, p7 Die-hard, p9 Simple citizen.
   let g = inject(cast(BASE), 'Eliminated', { playerId: 'p9', cause: 'vote' }); // day 1
-  g = fullNight(g, { mafia: 'p4' }); // night 1
+  g = fullNight(finishCard(g), { mafia: 'p4' }); // night 1
   g = inject(g, 'Eliminated', { playerId: 'p1', cause: 'vote' }); // day 2
-  const c = confirm(night(g, { dieHard: 'use', mafia: 'p6' })); // night 2
+  const c = confirm(night(finishCard(g), { dieHard: 'use', mafia: 'p6' })); // night 2
   const list = ['godfather', 'doctor', 'professional', 'simpleCitizen'];
   expect(c.state.night?.confirmed?.effects.inquiry).toEqual(list);
   expect(c.state.inquiryLists).toEqual([list]);
@@ -303,7 +304,7 @@ test('[R5] mafia step note: Godfather decides; dead or bought Godfather: mafia a
     return advise(n.state, stepIndex(n.state, 'mafia')).notes;
   };
   expect(note(g)).toEqual([{ key: 'godfatherDecides', tone: 'neutral' }]);
-  expect(note(inject(g, 'Eliminated', { playerId: 'p1', cause: 'vote' }))).toEqual([{ key: 'mafiaAgree', tone: 'neutral' }]);
+  expect(note(finishCard(inject(g, 'Eliminated', { playerId: 'p1', cause: 'vote' })))).toEqual([{ key: 'mafiaAgree', tone: 'neutral' }]);
   expect(note(fullNight(cast(ALL), { seller: 'p1' }))).toEqual([{ key: 'mafiaAgree', tone: 'neutral' }]);
   // No Godfather in the game: the mafia agree.
   expect(note(cast(BG.map((r) => (r === 'godfather' ? 'simpleMafia' : r))))).toEqual([{ key: 'mafiaAgree', tone: 'neutral' }]);
@@ -396,7 +397,7 @@ test('[R31] tapping a player as mafia registers Simple mafia even with none in t
 test('[A1] fold equals step-by-step evolve over three nights and days', () => {
   let g = cast(ALL);
   g = fullNight(g, { mafia: 'p14', doctor: 'p14', joker: 'p15', psychiatrist: 'p16', detective: 'p15' });
-  g = inject(g, 'Eliminated', { playerId: 'p13', cause: 'vote' });
+  g = finishCard(inject(g, 'Eliminated', { playerId: 'p13', cause: 'vote' }));
   g = fullNight(g, { mafia: 'p9', professional: 'p1', seller: 'p6', dieHard: 'use' });
   g = more(night(g, { sleepwalker: 'use', mafia: 'p15', drLecter: 'p2' }), [
     cmd('overrideOutcome', { line: 'death:p15', outcome: { key: 'dies' } }),

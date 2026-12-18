@@ -2,6 +2,7 @@
 import { expect, test } from 'vitest';
 import { ROLES, advise, resolveNight, type RoleData, type RoleId } from '../../../src/engine/index.ts';
 import { ALL, BASE, BG, alive, cast, confirm, fullNight, inject, night, player, stepIndex, walkTo, who, type G } from '../../fixtures/night.ts';
+import { finishCard } from '../../fixtures/cards.ts';
 
 const lines = (g: G) => resolveNight(g.state).lines;
 const line = (g: G, key: string) => lines(g).find((l) => l.key === key);
@@ -182,7 +183,7 @@ test('[R9] Lecter\'s self-save used: his own tile is disabled "self-save already
 });
 
 test('[R9] the Dr. Lecter step offers only living mafia-side players', () => {
-  const g = inject(cast(BASE), 'Eliminated', { playerId: 'p3', cause: 'vote' });
+  const g = finishCard(inject(cast(BASE), 'Eliminated', { playerId: 'p3', cause: 'vote' }));
   const n = walkTo(g, 'drLecter');
   expect(advise(n.state, stepIndex(n.state, 'drLecter')).tiles.map((t) => t.playerId)).toEqual(['p1', 'p2']);
 });
@@ -219,7 +220,7 @@ test('[R10] direct shot, broken shield, no save: the Bodyguard dies', () => {
 });
 
 test('[R10] Bodyguard dead, no Lecter save: the Godfather dies', () => {
-  const g = inject(cast(BG), 'Eliminated', { playerId: 'p3', cause: 'vote' });
+  const g = finishCard(inject(cast(BG), 'Eliminated', { playerId: 'p3', cause: 'vote' }));
   const n = night(g, { professional: 'p1' });
   expect(deaths(n)).toEqual(['p1']);
 });

@@ -23,3 +23,6 @@ export * from './day/order.ts';
 export * from './day/vote.ts';
 export * from './day/mayor.ts';
 export * from './day/timer.ts';
+export * from './cards/data.ts';
+export * from './cards/deck.ts';
+export * from './cards/effects.ts';

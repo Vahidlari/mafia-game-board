@@ -4,6 +4,7 @@ import { evolve, type Command, type Game, type RoleId } from '../../../src/engin
 import { cmd, more } from '../../fixtures/engine.ts';
 import { leave, speak, toDefense, vote } from '../../fixtures/day.ts';
 import { cast, confirm, fullNight, night, toNextNight, tryCmd, type G } from '../../fixtures/night.ts';
+import { finishCard } from '../../fixtures/cards.ts';
 
 const C = 'simpleCitizen' as const;
 const refused = (key: string) => ({ ok: false, refused: { key } });
@@ -39,7 +40,7 @@ test('[R1] 1 mafia, 2 citizens: the last mafia voted out: the hint says citizens
   let g = fullNight(cast(roles), { mafia: 'p3', professional: 'p4' });
   g = vote(toDefense(g, ['p4']), { p4: 2 }); // 1 against 2: no hint
   expect(g.state.winHint).toBeUndefined();
-  g = fullNight(g, { mafia: null });
+  g = fullNight(finishCard(g), { mafia: null });
   expect(g.state.players.filter((p) => p.alive).map((p) => p.id)).toEqual(['p1', 'p5', 'p6']);
   expect(g.state.winHint).toBeUndefined();
   g = vote(toDefense(g, ['p1']), { p1: 1 });
@@ -51,7 +52,7 @@ test('[R1] 1 mafia, 2 citizens: mafia kill a citizen, the Professional kills the
   const roles: RoleId[] = ['simpleMafia', 'professional', C, C, C, C];
   let g = fullNight(cast(roles), { mafia: 'p3' });
   g = vote(toDefense(g, ['p4']), { p4: 2 });
-  g = fullNight(g, { mafia: 'p5' });
+  g = fullNight(finishCard(g), { mafia: 'p5' });
   expect(g.state.players.filter((p) => p.alive).map((p) => p.id)).toEqual(['p1', 'p2', 'p6']);
   expect(g.state.winHint).toBeUndefined();
   const c = confirm(night(g, { mafia: 'p6', professional: 'p1' }));
@@ -64,7 +65,7 @@ test('[R1] the hint is set after night confirmation and after each Eliminated; n
   g = speak(speak(g, 'p1'), 'p2');
   g = more(g, [cmd('startChallenge', { playerId: 'p5' }), cmd('pauseTimer', {}), cmd('resumeTimer', {})]);
   g = vote(toDefense(g, ['p5', 'p6']), { p5: 2, p6: 1 });
-  g = toNextNight(confirm(night(g, { mafia: null })));
+  g = toNextNight(confirm(night(finishCard(g), { mafia: null })));
   // Walk the whole log: the hint changes only on NightConfirmed and Eliminated.
   let s: Game | null = null;
   const changes: string[] = [];
@@ -89,8 +90,8 @@ test('[UX1] with a hint, play goes on; endGame writes GameEnded with the hinted 
   const g = vote(toDefense(twoAgainstThree(), ['p5']), { p5: 2 });
   expect(g.state.winHint).toBe('mafia');
   expect(g.state.ended).toBeUndefined();
-  // Play goes on: the night can be called.
-  expect(more(g, [cmd('callNight', {})]).state.phase).toBe('night');
+  // Play goes on: the night can be called (after the day's last-move card, S7).
+  expect(more(finishCard(g), [cmd('callNight', {})]).state.phase).toBe('night');
   const end = more(g, [cmd('endGame', {})]);
   expect(end.events.at(-1)).toMatchObject({ type: 'GameEnded', payload: { winner: 'mafia' } });
   expect(end.state.ended).toEqual({ winner: 'mafia' });

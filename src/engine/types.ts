@@ -1,6 +1,7 @@
 // Game state (architecture "Game state"), with the deltas reported in plans/S3/plan.md: `seq`, `confirmed`,
 // night order slots that include the mafia team step. S4 adds the morning phase, the night action steps and
-// the resolution lines (plans/S4/plan.md); S6 the day record, outcomes and timers (plans/S6/plan.md).
+// the resolution lines (plans/S4/plan.md); S6 the day record, outcomes and timers (plans/S6/plan.md); S7 the
+// last-move draws, the card step and the Insomnia night (plans/S7/plan.md).
 import type { CardId, PlayerId, ProfileId, RoleId, Side, ThemeId } from './ids.ts';
 import type { NightEffects } from './events.ts';
 import type { NightSlot } from './roles.ts';
@@ -51,16 +52,18 @@ export type Player = {
  */
 export type ScriptStep =
   | { kind: 'introMafia' }
+  /** The first step of a Final Shot or Dizziness night: the drawer wakes alone (R14, R19); never a fake wake. */
+  | { kind: 'card'; card: CardId; playerId: PlayerId }
   | { kind: 'introRole'; roleId: RoleId }
   | { kind: 'mafia'; fake: Reason | null }
   | { kind: 'role'; roleId: RoleId; fake: Reason | null };
 
-/** `<index>:<roleId | mafia | introMafia | introRole>` of a script step. */
+/** `<index>:<roleId | mafia | card | introMafia | introRole>` of a script step. */
 export type StepKey = string;
 /** A night choice: a target, or null for "no action"; `option: 'use'` for steps without targets. */
 /** `answer`: on the Detective's step, the answer God gave by gesture when the input was set (plan decision 6). */
 export type Choice = { target: PlayerId | null; option?: string; answer?: 'mafia' | 'citizen' };
-/** `death:<id>`, `shield:<id>`, `silence:<id>`, `purchase:<id>`, `inquiry:<id>` or `answer:<id>`. */
+/** `death:<id>`, `shield:<id>`, `silence:<id>`, `purchase:<id>`, `inquiry:<id>`, `answer:<id>` or `dizzy:<id>`. */
 export type LineKey = string;
 /** A line's outcome: `outcome.<key>` in fa.json. */
 export type Outcome = { key: string; params?: Record<string, string | number> };
@@ -80,7 +83,15 @@ export type NightRecord = {
   fakeWakePausesMs: number[];
   /** Set when God confirms the night: the effects applied and the lines as confirmed. */
   confirmed?: { effects: NightEffects; lines: Line[] };
+  /** An Insomnia night (R15): no steps, confirmed with the call. */
+  insomnia?: boolean;
 };
+
+/** The drawer's choice: a living player, and for Beautiful Mind the role named (R17, R18, R20). */
+export type CardChoice = { target: PlayerId; role?: RoleId };
+
+/** One day's draw (S7 decision 9): God-only until S8 builds the views. */
+export type LastMove = { day: number; playerId: PlayerId; card: CardId; choice?: CardChoice; published: boolean };
 
 /** The day's stage (S6 decision 2). Out-of-order commands are refused `wrongStage`. */
 export type DayStage = 'speaking' | 'accusation' | 'defense' | 'elimination' | 'lottery' | 'over';
@@ -171,6 +182,8 @@ export type Game = {
   seats: PlayerId[];
   deck: CardId[];
   drawn: CardId[];
+  /** Every draw of the game, in order (S7 decision 9). */
+  lastMoves: LastMove[];
   publicRoles: Record<PlayerId, RoleId>;
   inquiryLists: RoleId[][];
   night?: NightRecord;

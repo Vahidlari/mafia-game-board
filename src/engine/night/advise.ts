@@ -1,5 +1,7 @@
 // What God sees on a night step (spec 6A): valid targets, greyed tiles with a reason, advisor chips, the fake
 // wake and its pause, and the Detective's answer. Follows action kinds and passives, never role ids.
+import { CARD_DATA } from '../cards/data.ts';
+import { finalShotTonight } from '../cards/effects.ts';
 import type { PlayerId } from '../ids.ts';
 import { ROLES } from '../roles.ts';
 import type { Choice, Chip, Game, Player, Reason, StepKey } from '../types.ts';
@@ -55,13 +57,18 @@ type Offer = { player: Player; disabled?: Reason };
 
 /**
  * The players offered on step i and why a tile is greyed, without chips; reads no input except whether the
- * step is a fake wake. A fake step offers every living player with nothing disabled.
+ * step is a fake wake and the card step. A fake step offers every living player with nothing disabled; a dizzy
+ * step offers its real targets, greyed tiles included (S7 decision 6). The card step offers every living player;
+ * on a Final Shot night the mafia step offers none, even on a Sleepwalker night (S7 decision 5).
  */
 function offers(state: Game, i: number, roles: Roles): Offer[] {
   const step = state.night?.steps[i];
   if (!step || step.kind === 'introMafia' || step.kind === 'introRole') return [];
   const living = livingBySeat(state);
-  if (stepStatus(state, i, roles)) return living.map((player) => ({ player }));
+  if (step.kind === 'card') return living.map((player) => ({ player }));
+  if (step.kind === 'mafia' && finalShotTonight(state)) return [];
+  const status = stepStatus(state, i, roles);
+  if (status && status.key !== 'dizzy') return living.map((player) => ({ player }));
   const side = (p: Player) => sideIn(state, p.id, roles);
   if (step.kind === 'mafia') return living.filter((p) => side(p) === 'citizen').map((player) => ({ player }));
 
@@ -107,7 +114,10 @@ export function validInputAt(state: Game, i: number, roles: Roles = ROLES): Choi
   return offer && !offer.disabled ? input : undefined;
 }
 
-/** The tiles offered on step i; a fake step offers every living player with nothing disabled. */
+/**
+ * The tiles offered on step i; a fake step offers every living player with nothing disabled, a dizzy step its
+ * real targets without chips (its choice has no effect).
+ */
 export function offeredTiles(state: Game, i: number, roles: Roles = ROLES): Tile[] {
   const step = state.night?.steps[i];
   const list = offers(state, i, roles);
@@ -115,7 +125,8 @@ export function offeredTiles(state: Game, i: number, roles: Roles = ROLES): Tile
   if (!step || step.kind === 'introMafia' || step.kind === 'introRole' || stepStatus(state, i, roles)) return tiles();
   const side = (p: Player) => sideIn(state, p.id, roles);
 
-  if (step.kind === 'mafia') {
+  // The mafia shot and the Final Shot follow the same Die-hard shield rule (R6, R14).
+  if (step.kind === 'mafia' || (step.kind === 'card' && CARD_DATA[step.card].effect === 'shot')) {
     return list.map(({ player: p }) => {
       const t: Tile = { playerId: p.id, chips: [] };
       if (activePassive(state, p, 'mafiaShotShield', roles)) {
@@ -124,6 +135,7 @@ export function offeredTiles(state: Game, i: number, roles: Roles = ROLES): Tile
       return t;
     });
   }
+  if (step.kind === 'card') return tiles();
 
   const action = roles[step.roleId].action;
   if (!action) return [];
@@ -175,8 +187,19 @@ export function advise(state: Game, i: number, roles: Roles = ROLES): Advice {
     tiles: offeredTiles(state, i, roles),
     notes: [],
   };
-  if (fake || step.kind === 'introMafia' || step.kind === 'introRole') return advice;
   const input = validInputAt(state, i, roles);
+  // A Final Shot night: the mafia wake without a shot (R14), Sleepwalker night or not.
+  if (step.kind === 'mafia' && finalShotTonight(state)) {
+    advice.notes.push(neutral({ key: 'noMafiaShot' }));
+    return advice;
+  }
+  // A dizzy Detective: God shows a fixed "citizen", the console notes it is not real (R19).
+  if (fake?.key === 'dizzy' && step.kind === 'role' && roles[step.roleId].action?.kind === 'ask') {
+    advice.notes.push(amber({ key: 'answerNotReal' }));
+    if (input?.target) advice.answer = input.answer ?? 'citizen';
+    return advice;
+  }
+  if (fake || step.kind === 'introMafia' || step.kind === 'introRole' || step.kind === 'card') return advice;
 
   if (step.kind === 'mafia') {
     const leader = state.players.some((p) => activePassive(state, p, 'finalSay', roles));

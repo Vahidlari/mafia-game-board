@@ -1,5 +1,6 @@
 // R29 night script: every dealt role with a night step, in night order; fake wakes with their reason; the
 // suggested pauses. No role id is named here.
+import { dizzyStep } from '../cards/effects.ts';
 import type { RoleId } from '../ids.ts';
 import { ROLES } from '../roles.ts';
 import { dealList } from '../setup.ts';
@@ -57,18 +58,28 @@ export const inputAt = (state: Game, i: number): Choice | undefined => {
 const isMafiaSideStep = (step: ScriptStep, roles: Roles) =>
   step.kind === 'mafia' || (step.kind === 'role' && roles[step.roleId].side === 'mafia');
 
-/** A real sacrifice step holds "use" tonight (R13). */
+/** A real sacrifice step holds "use" tonight (R13); a dizzy Sleepwalker's sacrifice has no effect (R19). */
 export function sacrificeTonight(state: Game, roles: Roles = ROLES): boolean {
   return (state.night?.steps ?? []).some(
-    (s, i) => s.kind === 'role' && s.fake === null && roles[s.roleId].action?.kind === 'sacrifice' && inputAt(state, i)?.option === 'use',
+    (s, i) =>
+      s.kind === 'role' &&
+      s.fake === null &&
+      !dizzyStep(state, s) &&
+      roles[s.roleId].action?.kind === 'sacrifice' &&
+      inputAt(state, i)?.option === 'use',
   );
 }
 
-/** The step's fake-wake reason now, or null for a real step (introduction steps are real, without input). */
+/**
+ * The step's fake-wake reason now, or null for a real step (introduction steps are real, without input; the card
+ * step is never fake). A dizzy holder's step is `dizzy` (R19): it offers its real targets and spends what he
+ * chooses, with no effect; dizziness takes precedence over a Sleepwalker night (decision 6).
+ */
 export function stepStatus(state: Game, i: number, roles: Roles = ROLES): Reason | null {
   const step = state.night?.steps[i];
-  if (!step || step.kind === 'introMafia' || step.kind === 'introRole') return null;
+  if (!step || step.kind === 'introMafia' || step.kind === 'introRole' || step.kind === 'card') return null;
   if (step.fake) return step.fake;
+  if (dizzyStep(state, step)) return { key: 'dizzy' };
   if (isMafiaSideStep(step, roles) && sacrificeTonight(state, roles)) return { key: 'sleepwalkerNight' };
   return null;
 }

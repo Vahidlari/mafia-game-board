@@ -77,20 +77,22 @@ export function who(g: G, role: RoleId, k = 0): string {
 }
 
 export type NightInput = string | null | 'use' | Choice;
-export type NightInputs = Partial<Record<RoleId | 'mafia', NightInput>>;
+/** `card`: the first step of a Final Shot or Dizziness night (S7). */
+export type Slot = RoleId | 'mafia' | 'card';
+export type NightInputs = Partial<Record<Slot, NightInput>>;
 
 const toChoice = (x: NightInput): Choice =>
   x === 'use' ? { target: null, option: 'use' } : x === null ? { target: null } : typeof x === 'string' ? { target: x } : x;
 
 /** The script index of a role's step (or the mafia team step) in the current night; -1 when absent. */
-export function stepIndex(state: Game, slot: RoleId | 'mafia'): number {
+export function stepIndex(state: Game, slot: Slot): number {
   return (state.night?.steps ?? []).findIndex((s) =>
-    slot === 'mafia' ? s.kind === 'mafia' : s.kind === 'role' && s.roleId === slot,
+    slot === 'mafia' || slot === 'card' ? s.kind === slot : s.kind === 'role' && s.roleId === slot,
   );
 }
 
 /** The step key of a role's step in the current night. */
-export function keyOf(state: Game, slot: RoleId | 'mafia'): string {
+export function keyOf(state: Game, slot: Slot): string {
   const i = stepIndex(state, slot);
   if (i < 0) throw new Error(`no ${slot} step`);
   return `${i}:${slot}`;
@@ -100,16 +102,16 @@ export function keyOf(state: Game, slot: RoleId | 'mafia'): string {
  * Calls the next night from the day (S6 `callNight`), sets the inputs on their steps as God reaches them and
  * walks every step; with `until`, stops on that step (its input set, not advanced past).
  */
-export function night(g: G, inputs: NightInputs = {}, until?: RoleId | 'mafia', seed = 1): G {
+export function night(g: G, inputs: NightInputs = {}, until?: Slot, seed = 1): G {
   let s = more(g, [cmd('callNight', {})], env(seed));
-  for (const slot of Object.keys(inputs) as (RoleId | 'mafia')[]) {
+  for (const slot of Object.keys(inputs) as Slot[]) {
     if (stepIndex(s.state, slot) < 0) throw new Error(`night ${s.state.night?.n}: no ${slot} step`);
   }
   const stop = until === undefined ? -1 : stepIndex(s.state, until);
   if (until !== undefined && stop < 0) throw new Error(`night ${s.state.night?.n}: no ${until} step`);
   const steps = s.state.night?.steps ?? [];
   for (const [i, step] of steps.entries()) {
-    const slot = step.kind === 'mafia' ? 'mafia' : step.kind === 'role' ? step.roleId : null;
+    const slot = step.kind === 'mafia' || step.kind === 'card' ? step.kind : step.kind === 'role' ? step.roleId : null;
     const input = slot ? inputs[slot] : undefined;
     const cmds = [];
     if (slot && input !== undefined) {
@@ -123,7 +125,7 @@ export function night(g: G, inputs: NightInputs = {}, until?: RoleId | 'mafia', 
 }
 
 /** The night started and walked up to a step: the state God sees on that step. */
-export const walkTo = (g: G, slot: RoleId | 'mafia', inputs: NightInputs = {}) => night(g, inputs, slot);
+export const walkTo = (g: G, slot: Slot, inputs: NightInputs = {}) => night(g, inputs, slot);
 
 export const confirm = (g: G): G => more(g, [cmd('confirmNight', {})]);
 

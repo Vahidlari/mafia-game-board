@@ -2,6 +2,7 @@
 // S3 emits the lobby, setup, dealing and introduction-night events; S4 the night, S6 the day, S7 the cards.
 import type { CardId, PlayerId, ProfileId, RoleId, Side, ThemeId } from './ids.ts';
 import type {
+  CardChoice,
   Choice,
   ConfirmedSettings,
   DayOutcome,
@@ -54,7 +55,7 @@ export type EventPayloads = {
   RoleRegistered: { playerId: PlayerId; roleId: RoleId | null };
   DeckShuffled: { order: CardId[] };
   // Night
-  NightStarted: { n: number; script: ScriptStep[]; fakeWakePausesMs: number[] };
+  NightStarted: { n: number; script: ScriptStep[]; fakeWakePausesMs: number[]; insomnia?: true };
   NightInputSet: { step: StepKey; choice: Choice };
   NightStepAdvanced: Record<string, never>;
   OutcomeOverridden: { line: LineKey; outcome: Outcome; original: Line };
@@ -73,14 +74,16 @@ export type EventPayloads = {
   VoteCountsSet: { counts: Record<PlayerId, number> };
   VoteApplied: { outcome: DayOutcome };
   TallyPosted: Record<string, never>;
-  MayorCalled: { choice: MayorChoice; effective: boolean };
+  /** `spent`: a dizzy Mayor's cancel or elimination: no effect, the power is spent (R19). */
+  MayorCalled: { choice: MayorChoice; effective: boolean; spent?: true };
   LotteryShuffled: { redIndex: number };
   /** `card`: the number called (app cards) or null (physical cards: God taps the eliminated player). */
   LotteryPicked: { playerId: PlayerId; card: number | null; red: boolean };
   Eliminated: { playerId: PlayerId; cause: EliminationCause };
   CardDrawn: { playerId: PlayerId; card: CardId };
-  CardChoiceSet: { choice: Choice };
-  CardPublished: Record<string, never>;
+  CardChoiceSet: { choice: CardChoice };
+  /** A right Beautiful Mind guess: the drawer returns and the named player's role becomes public (R20). */
+  CardPublished: { returns?: PlayerId; reveals?: { playerId: PlayerId; role: RoleId } };
   NightCalled: Record<string, never>;
   // End
   GameEnded: { winner: Side };

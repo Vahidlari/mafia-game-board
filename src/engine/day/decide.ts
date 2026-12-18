@@ -1,10 +1,12 @@
 // Day and end commands (S6): speakers, challenges, timers, both votes, the Mayor's call, the death lottery,
 // eliminations, calling the night and ending the game. Returns event drafts or a refusal; decide.ts adds the
 // envelopes. Time comes only through env.now; the lottery's red card through env.random.
+import { cardPending } from '../cards/deck.ts';
+import { noNightTonight } from '../cards/effects.ts';
 import type { Command } from '../commands.ts';
 import { DAY_POWER_CAUSE, type Actor, type EventPayloads, type EventType } from '../events.ts';
 import { playerById } from '../night/abilities.ts';
-import { nightStarted, type Draft } from '../night/decide.ts';
+import { insomniaNight, nightStarted, type Draft } from '../night/decide.ts';
 import type { DayRecord, Game, MayorChoice, Reason } from '../types.ts';
 import { mayorCall } from './mayor.ts';
 import { dayTiles, defenseOrder, silencedToday } from './order.ts';
@@ -105,7 +107,9 @@ function callMayor(state: Game, day: DayRecord, choice: unknown): Draft[] | Reas
   const call = mayorCall(state);
   if (day.stage !== 'defense' || !call.due || day.mayor) return { key: 'wrongStage' };
   if (typeof clean === 'object' && !defenseOrder(state).includes(clean.eliminate)) return { key: 'notATarget' };
-  const out: Draft[] = [draft('MayorCalled', { choice: clean, effective: call.effective })];
+  // A dizzy Mayor's cancel or elimination has no effect and spends the power (R19); a pass spends nothing.
+  const spent = call.dizzy && clean !== 'pass';
+  const out: Draft[] = [draft('MayorCalled', { choice: clean, effective: call.effective, ...(spent ? { spent: true as const } : {}) })];
   if (call.effective && typeof clean === 'object') out.push(draft('Eliminated', { playerId: clean.eliminate, cause: DAY_POWER_CAUSE }));
   return out;
 }
@@ -149,6 +153,19 @@ function eliminate(state: Game, payload: Record<string, unknown>): Draft[] | Rea
   if (!p) return { key: 'unknownPlayer' };
   if (!p.alive) return { key: 'notATarget' };
   return [draft('Eliminated', { playerId, cause: 'other' })];
+}
+
+function callNight(state: Game, day: DayRecord, env: DayEnv): Draft[] | Reason {
+  // A tie must be settled first (R22); any other stage may be cut short by God. If a tied player left the
+  // table the lottery may be unable to finish, so God decides (no rule is guessed here).
+  if (day.stage === 'lottery' && (day.lottery?.tied ?? []).every((id) => playerById(state, id)?.alive)) {
+    return { key: 'wrongStage' };
+  }
+  // The night waits for the day's card (S7 decision 4); an Insomnia night is skipped in the same tap (R15).
+  const pending = cardPending(state);
+  if (pending) return pending;
+  if (noNightTonight(state)) return [draft('NightCalled', {}), ...insomniaNight(state)];
+  return [draft('NightCalled', {}), nightStarted(state, env)];
 }
 
 /** The day and end commands; null for any other command. */
@@ -215,12 +232,7 @@ export function planDay(state: Game, command: Command, env: DayEnv): Draft[] | R
     case 'pickLottery':
       return pickLottery(state, day, payload);
     case 'callNight':
-      // A tie must be settled first (R22); any other stage may be cut short by God. If a tied player left the
-      // table the lottery may be unable to finish, so God decides (no rule is guessed here).
-      if (day.stage === 'lottery' && (day.lottery?.tied ?? []).every((id) => playerById(state, id)?.alive)) {
-        return { key: 'wrongStage' };
-      }
-      return [draft('NightCalled', {}), nightStarted(state, env)];
+      return callNight(state, day, env);
     default:
       return null;
   }

@@ -16,6 +16,8 @@ export type VoteSheet = {
   /** Votes needed: the accusation threshold, or the one-accused elimination threshold; null for several accused. */
   needed: number | null;
   notEligible: PlayerId[];
+  /** Dizzy voters whose hands God leaves out (R19, R21; S7 decision 1): a plain dot on their tile, no words. */
+  uncounted: PlayerId[];
   /** The sum check of a several-accused elimination vote (a warning only, R22). */
   sum: { entered: number; expected: number } | null;
   outcome: DayOutcome;
@@ -50,6 +52,7 @@ export function voteSheet(state: Game): VoteSheet | null {
   const notes: Chip[] = [];
   // A listed player who left the table since the vote opened is neither shown nor counted.
   const accused = vote.accused.filter((id) => playerById(state, id)?.alive);
+  const dizzy = uncountedVoters(state);
 
   if (vote.kind === 'accusation') {
     const needed = t.accusation;
@@ -63,10 +66,13 @@ export function voteSheet(state: Game): VoteSheet | null {
       count: count(id),
       chips: sent.has(id) ? [{ key: 'toDefense', tone: 'neutral' } as Chip] : [],
     }));
-    return { id: vote.id, kind: vote.kind, visibility: vote.visibility, rows, needed, notEligible: [], sum: null, outcome, notes };
+    const uncounted = livingFromStart(state).filter((id) => dizzy.has(id));
+    return { id: vote.id, kind: vote.kind, visibility: vote.visibility, rows, needed, notEligible: [], uncounted, sum: null, outcome, notes };
   }
 
   const notEligible = defenseOrder(state);
+  // Thresholds never change; a dizzy eligible voter lowers only the expected sum.
+  const uncounted = livingFromStart(state).filter((id) => dizzy.has(id) && !notEligible.includes(id));
   let needed: number | null = null;
   let outcome: DayOutcome;
   let sum: VoteSheet['sum'] = null;
@@ -84,7 +90,6 @@ export function voteSheet(state: Game): VoteSheet | null {
     const tied = accused.filter((id) => count(id) === top);
     outcome = tied.length === 1 ? { kind: 'eliminated', playerId: tied[0] } : { kind: 'tie', players: tied };
     if (outcome.kind === 'tie') notes.push({ key: 'tie', tone: 'amber' });
-    const uncounted = [...uncountedVoters(state)].filter((id) => playerById(state, id)?.alive && !notEligible.includes(id));
     const entered = accused.reduce((n, id) => n + count(id), 0);
     sum = { entered, expected: t.eligible - uncounted.length };
     if (entered !== sum.expected) notes.push({ key: 'sumMismatch', params: { ...sum }, tone: 'amber' });
@@ -95,5 +100,5 @@ export function voteSheet(state: Game): VoteSheet | null {
     else if (outcome.kind !== 'tie' || !outcome.players.includes(id)) chips.push({ key: 'stays', tone: 'neutral' });
     return { playerId: id, count: count(id), chips };
   });
-  return { id: vote.id, kind: vote.kind, visibility: vote.visibility, rows, needed, notEligible, sum, outcome, notes };
+  return { id: vote.id, kind: vote.kind, visibility: vote.visibility, rows, needed, notEligible, uncounted, sum, outcome, notes };
 }
