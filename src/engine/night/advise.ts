@@ -2,7 +2,7 @@
 // wake and its pause, and the Detective's answer. Follows action kinds and passives, never role ids.
 import type { PlayerId } from '../ids.ts';
 import { ROLES } from '../roles.ts';
-import type { Chip, Game, Player, Reason, StepKey } from '../types.ts';
+import type { Choice, Chip, Game, Player, Reason, StepKey } from '../types.ts';
 import { activePassive, holderOf, livingBySeat, playerById, sideIn, type Roles } from './abilities.ts';
 import { inputAt, stepKey, stepStatus } from './script.ts';
 
@@ -24,7 +24,7 @@ export function realTargets(state: Game, kind: string, roles: Roles = ROLES): Pl
   const out: PlayerId[] = [];
   (state.night?.steps ?? []).forEach((s, i) => {
     if (s.kind !== 'role' || roles[s.roleId].action?.kind !== kind || stepStatus(state, i, roles)) return;
-    const target = inputAt(state, i)?.target;
+    const target = validInputAt(state, i, roles)?.target;
     if (target) out.push(target);
   });
   return out;
@@ -51,26 +51,19 @@ export function detectiveAnswer(state: Game, target: PlayerId, roles: Roles = RO
 const answerChip = (answer: 'mafia' | 'citizen'): Chip =>
   answer === 'mafia' ? neutral({ key: 'answerMafia' }) : neutral({ key: 'answerCitizen' });
 
-/** The tiles offered on step i; a fake step offers every living player with nothing disabled. */
-export function offeredTiles(state: Game, i: number, roles: Roles = ROLES): Tile[] {
+type Offer = { player: Player; disabled?: Reason };
+
+/**
+ * The players offered on step i and why a tile is greyed, without chips; reads no input except whether the
+ * step is a fake wake. A fake step offers every living player with nothing disabled.
+ */
+function offers(state: Game, i: number, roles: Roles): Offer[] {
   const step = state.night?.steps[i];
   if (!step || step.kind === 'introMafia' || step.kind === 'introRole') return [];
   const living = livingBySeat(state);
-  const tile = (p: Player): Tile => ({ playerId: p.id, chips: [] });
-  if (stepStatus(state, i, roles)) return living.map(tile);
+  if (stepStatus(state, i, roles)) return living.map((player) => ({ player }));
   const side = (p: Player) => sideIn(state, p.id, roles);
-
-  if (step.kind === 'mafia') {
-    return living
-      .filter((p) => side(p) === 'citizen')
-      .map((p) => {
-        const t = tile(p);
-        if (activePassive(state, p, 'mafiaShotShield', roles)) {
-          t.chips.push(p.shieldBroken ? amber({ key: 'dieHardShieldBroken' }) : amber({ key: 'dieHardShieldWhole' }));
-        }
-        return t;
-      });
-  }
+  if (step.kind === 'mafia') return living.filter((p) => side(p) === 'citizen').map((player) => ({ player }));
 
   const action = roles[step.roleId].action;
   if (!action) return [];
@@ -89,16 +82,56 @@ export function offeredTiles(state: Game, i: number, roles: Roles = ROLES): Tile
     default:
       return [];
   }
-  const lecter = realTargets(state, 'saveMafia', roles);
   return offered.map((p) => {
-    const t = tile(p);
+    let disabled: Reason | undefined;
     if (typeof action.selfUses === 'number' && action.selfUses > 0 && p.id === holder?.id && (p.uses.self ?? 0) >= action.selfUses) {
-      t.disabled = { key: 'selfSaveUsed' };
+      disabled = { key: 'selfSaveUsed' };
     }
+    if (action.kind === 'mark') {
+      if (side(p) === 'mafia' && (holder?.uses.markMafia ?? 0) >= 1) disabled = { key: 'mafiaMarkUsed' };
+      if (side(p) === 'citizen' && (holder?.uses.markCitizen ?? 0) >= 1) disabled = { key: 'citizenMarkUsed' };
+    }
+    return disabled ? { player: p, disabled } : { player: p };
+  });
+}
+
+/**
+ * Step i's stored input if it is still one God could set now, else undefined. An earlier step can change
+ * whether a step is a fake wake (the Sleepwalker's sacrifice set or taken back, R13), and with it the offered
+ * targets: an input that no longer fits counts as no input.
+ */
+export function validInputAt(state: Game, i: number, roles: Roles = ROLES): Choice | undefined {
+  const input = inputAt(state, i);
+  if (!input || input.target === null) return input;
+  const offer = offers(state, i, roles).find((o) => o.player.id === input.target);
+  return offer && !offer.disabled ? input : undefined;
+}
+
+/** The tiles offered on step i; a fake step offers every living player with nothing disabled. */
+export function offeredTiles(state: Game, i: number, roles: Roles = ROLES): Tile[] {
+  const step = state.night?.steps[i];
+  const list = offers(state, i, roles);
+  const tiles = (): Tile[] => list.map(({ player, disabled }) => (disabled ? { playerId: player.id, disabled, chips: [] } : { playerId: player.id, chips: [] }));
+  if (!step || step.kind === 'introMafia' || step.kind === 'introRole' || stepStatus(state, i, roles)) return tiles();
+  const side = (p: Player) => sideIn(state, p.id, roles);
+
+  if (step.kind === 'mafia') {
+    return list.map(({ player: p }) => {
+      const t: Tile = { playerId: p.id, chips: [] };
+      if (activePassive(state, p, 'mafiaShotShield', roles)) {
+        t.chips.push(p.shieldBroken ? amber({ key: 'dieHardShieldBroken' }) : amber({ key: 'dieHardShieldWhole' }));
+      }
+      return t;
+    });
+  }
+
+  const action = roles[step.roleId].action;
+  if (!action) return [];
+  const lecter = realTargets(state, 'saveMafia', roles);
+  return list.map(({ player: p, disabled }) => {
+    const t: Tile = disabled ? { playerId: p.id, disabled, chips: [] } : { playerId: p.id, chips: [] };
     switch (action.kind) {
       case 'mark':
-        if (side(p) === 'mafia' && (holder?.uses.markMafia ?? 0) >= 1) t.disabled = { key: 'mafiaMarkUsed' };
-        if (side(p) === 'citizen' && (holder?.uses.markCitizen ?? 0) >= 1) t.disabled = { key: 'citizenMarkUsed' };
         if (activePassive(state, p, 'readsCitizen', roles)) t.chips.push(amber({ key: 'markNoEffectGodfather' }));
         break;
       case 'shoot': {
@@ -143,7 +176,7 @@ export function advise(state: Game, i: number, roles: Roles = ROLES): Advice {
     notes: [],
   };
   if (fake || step.kind === 'introMafia' || step.kind === 'introRole') return advice;
-  const input = inputAt(state, i);
+  const input = validInputAt(state, i, roles);
 
   if (step.kind === 'mafia') {
     const leader = state.players.some((p) => activePassive(state, p, 'finalSay', roles));
@@ -155,7 +188,8 @@ export function advise(state: Game, i: number, roles: Roles = ROLES): Advice {
   switch (action?.kind) {
     case 'ask':
       if (input?.target) {
-        advice.answer = detectiveAnswer(state, input.target, roles);
+        // The answer already given stays (plan decision 6); computed only for an input without one.
+        advice.answer = input.answer ?? detectiveAnswer(state, input.target, roles);
         advice.notes.push(answerChip(advice.answer));
       }
       break;

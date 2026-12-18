@@ -6,8 +6,8 @@ import { roleOf } from '../registration.ts';
 import { ROLES } from '../roles.ts';
 import type { Game, Line, Outcome, Reason } from '../types.ts';
 import { activePassive, holderOf, playerById, sideIn, type Roles } from './abilities.ts';
-import { detectiveAnswer, realTargets, redirectTo } from './advise.ts';
-import { inputAt, stepStatus } from './script.ts';
+import { detectiveAnswer, realTargets, redirectTo, validInputAt } from './advise.ts';
+import { stepStatus } from './script.ts';
 
 export type Resolution = { lines: Line[]; raw: Line[]; effects: NightEffects };
 
@@ -53,7 +53,7 @@ export function resolveNight(state: Game, roles: Roles = ROLES): Resolution {
   const lecter = realTargets(state, 'saveMafia', roles);
 
   night.steps.forEach((step, i) => {
-    const input = inputAt(state, i);
+    const input = validInputAt(state, i, roles);
     if (!input || step.kind === 'introMafia' || step.kind === 'introRole') return;
     const real = stepStatus(state, i, roles) === null;
     const t = input.target;
@@ -109,8 +109,9 @@ export function resolveNight(state: Game, roles: Roles = ROLES): Resolution {
         break;
       case 'ask':
         if (t) {
-          // The answer as given: computed from the same inputs God saw on the Detective step.
-          const says = detectiveAnswer(state, t, roles);
+          // The answer as given, recorded with the Detective's input (plan decision 6); later changes to the
+          // Joker's mark or the Sleepwalker's input do not rewrite it.
+          const says = input.answer ?? detectiveAnswer(state, t, roles);
           others.push(make('answer', t, says === 'mafia' ? { key: 'saysMafia' } : { key: 'saysCitizen' }, { key: 'detectiveAnswer' }));
         }
         break;

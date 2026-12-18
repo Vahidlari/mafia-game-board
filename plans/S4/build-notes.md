@@ -112,3 +112,36 @@ missing exports (`advise`, `resolveNight`, `morningItems`, `nightScript` undefin
 - Overrides are allowed before every step is walked; only `confirmNight` waits for the walk.
 - `startDay` from the morning also checks `registrationIssues` (empty for automatic dealing).
 - Intro night keeps `fakeWakePausesMs: []` (S3 test); every later night draws one pause per step.
+
+## Fix round 1 (2026-12-18, verifier FAIL: stale inputs after the Sleepwalker input changes; answer recomputed)
+**Failing first** — `npx vitest run tests/engine/night/revalidate.test.ts` before the fix, `Tests  5 failed (5)`:
+```
+× [R5] sacrifice taken back after the mafia pointed at a mafia-side player: the stale target is not shot
+    AssertionError: expected [ 'p5' ] to deeply equal []
+× [R11] citizen mark spent, a citizen marked on a sacrifice night that is taken back: no second citizen mark
+    AssertionError: expected { markCitizen: 2 } to deeply equal { markCitizen: 1 }
+× [R9] self-save spent, a self-save set on a sacrifice night that is taken back: no second self-save
+    AssertionError: expected { Object (key, subject, ...) } to match object { outcome: { key: 'dies' }, …(1) }
+× [R11] the Joker's mark changed after the Detective's answer: the answer is recorded as given
+    AssertionError: expected 'citizen' to be 'mafia'
+× [R13] sacrifice set after the Detective's answer: the answer is recorded as given
+    AssertionError: expected { key: 'saysCitizen' } to deeply equal { key: 'saysMafia' }
+```
+**Fix (re-check at resolve, not clearing):**
+- `advise.ts`: new `validInputAt(state, i, roles)`: a stored input counts only while its target is still offered
+  and not greyed on that step now (same rule `setNightInput` applies). `offeredTiles` is split into a chip-free
+  `offers` (no input read except fake-wake status, so no recursion) plus chips. `realTargets`, `advise` and
+  `resolveNight` read inputs through `validInputAt`. A stale input counts as no input: no line, no spent use.
+  The stored input stays in the log (nothing deleted); if God turns the sacrifice on again it counts again.
+- `types.ts` `Choice` gains `answer?: 'mafia' | 'citizen'`; `setNightInput` on an `ask` step records the answer
+  computed at that moment in `NightInputSet`; `resolveNight` and `advise().answer` use the recorded answer, so a
+  later change of the Joker's mark or the Sleepwalker's input never rewrites what God already gave (decision 6).
+  A new Detective input (another gesture) records a new answer. Schema delta for the architecture:
+  `NightInputSet.choice.answer`.
+- `scripts/checks/S4.sh` check 1 lists the five new titles.
+**Choice for the user (not a game-rule guess, but noted):** with a recorded answer, the Joker's mark changed after
+the answer still spends the Joker's use per the final input, while the answer line keeps what was said.
+**After:** `npx vitest run tests/engine` → 11 files, 126 passed; `npx vitest run` → 22 files, 191 passed;
+`npm run typecheck` and `npm run lint` clean; `bash scripts/checks/S4.sh` → `ok: S4 checks`. The verifier's probe
+(`npx tsx …/probe.ts`) now prints `A deaths [] []` and `B joker uses { markCitizen: 1 }` (npx fetched `tsx`
+into its cache to run it; nothing added to the project). `scripts/verify.sh S4` not run (as instructed).

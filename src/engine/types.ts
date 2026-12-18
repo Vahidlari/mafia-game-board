@@ -58,7 +58,8 @@ export type ScriptStep =
 /** `<index>:<roleId | mafia | introMafia | introRole>` of a script step. */
 export type StepKey = string;
 /** A night choice: a target, or null for "no action"; `option: 'use'` for steps without targets. */
-export type Choice = { target: PlayerId | null; option?: string };
+/** `answer`: on the Detective's step, the answer God gave by gesture when the input was set (plan decision 6). */
+export type Choice = { target: PlayerId | null; option?: string; answer?: 'mafia' | 'citizen' };
 /** `death:<id>`, `shield:<id>`, `silence:<id>`, `purchase:<id>`, `inquiry:<id>` or `answer:<id>`. */
 export type LineKey = string;
 /** A line's outcome: `outcome.<key>` in fa.json. */

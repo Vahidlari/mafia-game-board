@@ -5,7 +5,7 @@ import type { EventPayloads, EventType } from '../events.ts';
 import { introScript } from '../intro.ts';
 import { ROLES } from '../roles.ts';
 import type { Game, Outcome, Reason } from '../types.ts';
-import { offeredTiles } from './advise.ts';
+import { detectiveAnswer, offeredTiles } from './advise.ts';
 import { MORNING_ITEMS, morningItems } from './morning.ts';
 import { lineKind, resolveNight } from './resolve.ts';
 import { drawPause, nightScript, stepKey } from './script.ts';
@@ -63,7 +63,10 @@ function setNightInput(state: Game, payload: Record<string, unknown>): Draft[] |
     if (!tile) return { key: 'notATarget' };
     if (tile.disabled) return { key: 'tileDisabled' };
   }
-  return [draft('NightInputSet', { step, choice: option === 'use' ? { target: null, option } : { target } })];
+  if (option === 'use') return [draft('NightInputSet', { step, choice: { target: null, option } })];
+  // The Detective's answer is given by gesture now and recorded with the input (plan decision 6).
+  const asks = s.kind === 'role' && ROLES[s.roleId].action?.kind === 'ask' && target !== null;
+  return [draft('NightInputSet', { step, choice: asks ? { target, answer: detectiveAnswer(state, target) } : { target } })];
 }
 
 function overrideOutcome(state: Game, payload: Record<string, unknown>): Draft[] | Reason {
