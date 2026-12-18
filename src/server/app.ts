@@ -5,6 +5,8 @@ import type { AddressInfo } from 'node:net';
 import path from 'node:path';
 import { createGateway, type Gateway } from './gateway/gateway.ts';
 import type { Room } from './gateway/room.ts';
+import { createGameRoom, type GameRoom } from './game/room.ts';
+import { createAvatarHandler } from './http/avatar.ts';
 import { createStaticHandler, type StaticHandler } from './http/static.ts';
 import { startKeepAwake, type KeepAwake } from './keepawake.ts';
 import { lanAddress } from './lan.ts';
@@ -12,10 +14,10 @@ import { createNetcheckRoom } from './netcheck/room.ts';
 import { qrSvg, qrTerminal } from './qr.ts';
 import { createSessions } from './sessions/sessions.ts';
 import { readJson, writeJsonAtomic } from './store/json.ts';
-import { createTerminal, type Terminal } from './terminal.ts';
+import { createTerminal, type Terminal, type TerminalKey } from './terminal.ts';
 import { createTimerService } from './timers/timers.ts';
 
-export type RoomName = 'netcheck';
+export type RoomName = 'game' | 'netcheck';
 
 export type ServerOptions = {
   port: number;
@@ -25,6 +27,8 @@ export type ServerOptions = {
   now: () => number;
   keepAwake: boolean;
   room: RoomName;
+  /** The game room's random source (seeded in tests and shots); Math.random otherwise. */
+  random?: () => number;
   out: (line: string) => void;
   /** Overrides the detected LAN address (tests). */
   lanAddress?: string | null;
@@ -35,7 +39,7 @@ export type RunningServer = {
   close(): Promise<void>;
   /** A key pressed in the terminal: `g` makes a fresh God code when no God is connected. */
   keys(key: string): void;
-  /** Player tokens come from `join` in S8; tests use this now. */
+  /** Player tokens come from `join`; tests and shots use this to open a phone as a fixture's player. */
   issuePlayerToken(playerId: string): string;
 };
 
@@ -70,7 +74,9 @@ export async function startServer(o: ServerOptions): Promise<RunningServer> {
   });
 
   let handler: StaticHandler | null = null;
+  let avatars: ((req: import('node:http').IncomingMessage, res: import('node:http').ServerResponse) => boolean) | null = null;
   const http = createServer((req, res) => {
+    if (avatars?.(req, res)) return;
     if (handler) return handler(req, res);
     res.writeHead(404, { 'Content-Length': '0' });
     res.end();
@@ -88,12 +94,26 @@ export async function startServer(o: ServerOptions): Promise<RunningServer> {
   const joinUrl = `http://${host}:${port}/`;
   const pairUrl = (code: string) => `http://${host}:${port}/god#pair=${code}`;
 
-  const room: Room = createNetcheckRoom({
-    load: () => readJson(file('netcheck.json')),
-    save: (data) => writeJsonAtomic(file('netcheck.json'), data),
-    address: joinUrl,
-    joinQrSvg: qrSvg(joinUrl),
-  });
+  // The game room's lines wait until the terminal block has started.
+  let started = false;
+  const roomLines: [TerminalKey, Record<string, string> | undefined][] = [];
+  let gameRoom: GameRoom | null = null;
+  const room: Room =
+    o.room === 'game'
+      ? (gameRoom = createGameRoom({
+          dataDir: o.dataDir,
+          address: joinUrl,
+          joinQrSvg: qrSvg(joinUrl),
+          random: o.random ?? Math.random,
+          sessions,
+          line: (key, vars) => (started ? term.line(key, vars) : roomLines.push([key, vars])),
+        }))
+      : createNetcheckRoom({
+          load: () => readJson(file('netcheck.json')),
+          save: (data) => writeJsonAtomic(file('netcheck.json'), data),
+          address: joinUrl,
+          joinQrSvg: qrSvg(joinUrl),
+        });
 
   const timers = createTimerService({
     now: o.now,
@@ -101,9 +121,14 @@ export async function startServer(o: ServerOptions): Promise<RunningServer> {
     clearTimeout: (h) => clearTimeout(h as ReturnType<typeof setTimeout>),
   });
   let closed = false;
+  /** The end the last timeout fired for: if it is still running (the save failed), try again a second later. */
+  let lastFired: number | null = null;
   const rearm = (): void => {
     if (closed) return;
-    timers.arm(room.runningTimer()?.endsAt ?? null, () => {
+    const endsAt = room.runningTimer()?.endsAt ?? null;
+    const at = endsAt !== null && endsAt === lastFired ? o.now() + 1000 : endsAt;
+    timers.arm(at, () => {
+      lastFired = endsAt;
       room.elapse({ now: o.now() });
       gateway.refresh();
       rearm();
@@ -121,11 +146,26 @@ export async function startServer(o: ServerOptions): Promise<RunningServer> {
     },
   });
   http.on('upgrade', (req, socket, head) => gateway.handleUpgrade(req, socket, head));
-  rearm();
+  const game = gameRoom;
+  if (game) {
+    avatars = createAvatarHandler({
+      dir: path.join(o.dataDir, 'avatars'),
+      audienceOf: (token) => sessions.audienceOf(token),
+      room: game,
+      now: o.now,
+      onChange: () => {
+        gateway.refresh();
+        rearm();
+      },
+    });
+  }
 
   // The terminal block.
   term.line('started');
+  started = true;
   if (o.room === 'netcheck') term.line('modeNetcheck');
+  for (const [key, vars] of roomLines) term.line(key, vars);
+  rearm();
   if (sessions.wasReset) term.line('sessionsReset');
   if (!lan) term.line('noNetwork');
   term.line('address');

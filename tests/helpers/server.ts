@@ -1,8 +1,8 @@
 // In-process test server: port 0 (or the same port on restart), no keep-awake, a temporary DATA_DIR.
-import { mkdtemp, realpath, rm } from 'node:fs/promises';
+import { mkdir, mkdtemp, realpath, rm, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import { startServer, type RunningServer } from '../../src/server/app.ts';
+import { startServer, type RoomName, type RunningServer } from '../../src/server/app.ts';
 
 export type TestServer = {
   readonly port: number;
@@ -21,7 +21,17 @@ export type TestServer = {
   close(): Promise<void>;
 };
 
-export async function startTestServer(opts: { now?: () => number } = {}): Promise<TestServer> {
+export type TestServerOptions = {
+  now?: () => number;
+  /** The room to run; `netcheck` by default (the S1 tests). */
+  room?: RoomName;
+  /** The server's random source (seeded in tests). */
+  random?: () => number;
+  /** Data files written before the first start: path under DATA_DIR -> JSON value, or raw text. */
+  files?: Record<string, unknown>;
+};
+
+export async function startTestServer(opts: TestServerOptions = {}): Promise<TestServer> {
   const tmp = await realTmp();
   const dataDir = await mkdtemp(path.join(tmp, 'mafia-test-'));
   if (!path.resolve(dataDir).startsWith(tmp + path.sep)) throw new Error(`DATA_DIR not under the temp dir: ${dataDir}`);
@@ -29,6 +39,11 @@ export async function startTestServer(opts: { now?: () => number } = {}): Promis
   const lines: string[] = [];
   let running: RunningServer | null = null;
   let port = 0;
+  for (const [name, content] of Object.entries(opts.files ?? {})) {
+    const file = path.join(dataDir, name);
+    await mkdir(path.dirname(file), { recursive: true });
+    await writeFile(file, typeof content === 'string' ? content : `${JSON.stringify(content)}\n`);
+  }
 
   const start = async () => {
     running = await startServer({
@@ -38,7 +53,8 @@ export async function startTestServer(opts: { now?: () => number } = {}): Promis
       distDir,
       now: opts.now ?? Date.now,
       keepAwake: false,
-      room: 'netcheck',
+      room: opts.room ?? 'netcheck',
+      ...(opts.random ? { random: opts.random } : {}),
       out: (line) => lines.push(...line.split('\n')),
     });
     port = running.port;

@@ -17,5 +17,9 @@
   "keepAwakeFailed": "Could not keep the laptop awake; turn off automatic sleep in System Settings.",
   "sessionsReset": "The saved connections file was unreadable; everyone must connect again.",
   "quit": "To stop the server, press {keys}.",
-  "stopped": "Server stopped. Good night!"
+  "stopped": "Server stopped. Good night!",
+  "gameResumed": "Resumed the unfinished game {game}.",
+  "gameFileBad": "The game file {file} could not be read; it was left as it is and not loaded.",
+  "profilesBad": "The saved players file was unreadable; it was renamed profiles.bad.json and the player list starts empty.",
+  "saveFailed": "Could not save to the laptop's disk; the last action was not applied. Check the disk, then tap again."
 }

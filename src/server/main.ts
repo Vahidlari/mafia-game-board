@@ -6,9 +6,9 @@ import { createTerminal } from './terminal.ts';
 const out = (line: string) => process.stdout.write(`${line}\n`);
 
 const roomArg = process.argv.find((a) => a.startsWith('--room='))?.slice('--room='.length);
-// Until the game room exists (S8), every start runs the netcheck room.
-const room: RoomName = 'netcheck';
-if (roomArg !== undefined && roomArg !== 'netcheck') {
+// The game by default; `--room=netcheck` keeps the S1 network check.
+const room: RoomName = roomArg === 'netcheck' ? 'netcheck' : 'game';
+if (roomArg !== undefined && roomArg !== 'netcheck' && roomArg !== 'game') {
   process.stderr.write(`unknown room: ${roomArg}\n`);
   process.exit(1);
 }

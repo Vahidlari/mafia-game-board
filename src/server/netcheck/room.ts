@@ -1,7 +1,7 @@
 // The network-check room (D5): a demo timer God can start (60 s), pause, resume and extend (+15 s), and
 // the count of connected devices. State is saved before each ack is sent.
 import { z } from 'zod';
-import type { Ack, RefusalKey } from '../../protocol/frames.ts';
+import type { Ack, NetcheckRefusalKey } from '../../protocol/frames.ts';
 import {
   DEMO_DURATION_MS,
   DEMO_EXTEND_MS,
@@ -77,7 +77,7 @@ export function createNetcheckRoom(deps: NetcheckRoomDeps): Room {
   const paused = (t: DemoTimer | null): t is DemoTimer & { pausedRemainingMs: number } =>
     !!t && !t.ended && t.pausedRemainingMs !== undefined;
 
-  const apply = (command: RoomCommand, now: number): RefusalKey | null => {
+  const apply = (command: RoomCommand, now: number): NetcheckRefusalKey | null => {
     if (!emptyPayload(command.payload)) return 'badCommand';
     const t = state.timer;
     switch (command.type) {
@@ -146,6 +146,8 @@ export function createNetcheckRoom(deps: NetcheckRoomDeps): Room {
       persist();
       return ack;
     },
+
+    join: (frame) => ({ ack: { id: frame.id, ok: false, refused: { key: 'noGame' } } }),
 
     storedAck: (id) => state.acks.get(id),
 

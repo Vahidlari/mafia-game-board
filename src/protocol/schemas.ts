@@ -25,6 +25,19 @@ export const commandSchema = z
   })
   .strict();
 
+const AVATAR = /^set:[a-z0-9-]{1,32}$/;
+
+export const joinSchema = z.union([
+  z.object({ frame: z.literal('join'), id, profileId: id }).strict(),
+  z
+    .object({
+      frame: z.literal('join'),
+      id,
+      newProfile: z.object({ name: z.string().max(64), avatar: z.string().regex(AVATAR).nullable() }).strict(),
+    })
+    .strict(),
+]);
+
 export const pairRequestSchema = z.object({ frame: z.literal('pairRequest') }).strict();
 
 export const pairDecisionSchema = z
@@ -33,9 +46,10 @@ export const pairDecisionSchema = z
 
 export const pingSchema = z.object({ frame: z.literal('ping'), t0: z.number().finite() }).strict();
 
-export const clientFrameSchema = z.discriminatedUnion('frame', [
+export const clientFrameSchema = z.union([
   helloSchema,
   commandSchema,
+  joinSchema,
   pairRequestSchema,
   pairDecisionSchema,
   pingSchema,

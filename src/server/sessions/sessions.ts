@@ -37,6 +37,12 @@ export type Sessions = {
   tryCode(code: string): CodeResult;
   issueGodToken(): string;
   issuePlayerToken(playerId: string): string;
+  /** Drops every token of this player (God released the claim). */
+  revokePlayer(playerId: string): void;
+  /** Player ids that hold a token (S8 decision 4: claims live here, not in the engine). */
+  claimed(): Set<string>;
+  /** Keeps only the tokens of these players (a new or closed game, a removed or undone player). */
+  prune(playerIds: Iterable<string>): void;
   addRequest(now: number): PairRequest;
   hasRequest(requestId: string): boolean;
   dropRequest(requestId: string): void;
@@ -115,6 +121,17 @@ export function createSessions(deps: SessionDeps): Sessions {
       data = { ...data, playerTokens: [...data.playerTokens, { token: t, playerId }] };
       save();
       return t;
+    },
+    revokePlayer(playerId) {
+      self.prune([...self.claimed()].filter((id) => id !== playerId));
+    },
+    claimed: () => new Set(data.playerTokens.map((p) => p.playerId)),
+    prune(playerIds) {
+      const keep = new Set(playerIds);
+      const playerTokens = data.playerTokens.filter((p) => keep.has(p.playerId));
+      if (playerTokens.length === data.playerTokens.length) return;
+      data = { ...data, playerTokens };
+      save();
     },
     addRequest(now) {
       requestCounter += 1;

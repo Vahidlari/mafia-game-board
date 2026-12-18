@@ -1,0 +1,628 @@
+{
+ "events": [
+  {
+   "seq": 0,
+   "at": 1800000000000,
+   "type": "GameCreated",
+   "payload": {
+    "gameId": "g1",
+    "theme": "b"
+   },
+   "commandId": "f1",
+   "actor": "god:test"
+  },
+  {
+   "seq": 1,
+   "at": 1800000000000,
+   "type": "PlayerAdded",
+   "payload": {
+    "playerId": "p1",
+    "profile": {
+     "profileId": "pr1",
+     "name": "سارا",
+     "avatar": "a1"
+    },
+    "hasPhone": true
+   },
+   "commandId": "f2",
+   "actor": "god:test"
+  },
+  {
+   "seq": 2,
+   "at": 1800000000000,
+   "type": "PlayerAdded",
+   "payload": {
+    "playerId": "p2",
+    "profile": {
+     "profileId": "pr2",
+     "name": "علی",
+     "avatar": "a2"
+    },
+    "hasPhone": true
+   },
+   "commandId": "f3",
+   "actor": "god:test"
+  },
+  {
+   "seq": 3,
+   "at": 1800000000000,
+   "type": "PlayerAdded",
+   "payload": {
+    "playerId": "p3",
+    "profile": {
+     "profileId": "pr3",
+     "name": "مریم",
+     "avatar": "a3"
+    },
+    "hasPhone": true
+   },
+   "commandId": "f4",
+   "actor": "god:test"
+  },
+  {
+   "seq": 4,
+   "at": 1800000000000,
+   "type": "PlayerAdded",
+   "payload": {
+    "playerId": "p4",
+    "profile": {
+     "profileId": "pr4",
+     "name": "رضا",
+     "avatar": "a4"
+    },
+    "hasPhone": true
+   },
+   "commandId": "f5",
+   "actor": "god:test"
+  },
+  {
+   "seq": 5,
+   "at": 1800000000000,
+   "type": "PlayerAdded",
+   "payload": {
+    "playerId": "p5",
+    "profile": {
+     "profileId": "pr5",
+     "name": "نگار",
+     "avatar": "a5"
+    },
+    "hasPhone": true
+   },
+   "commandId": "f6",
+   "actor": "god:test"
+  },
+  {
+   "seq": 6,
+   "at": 1800000000000,
+   "type": "PlayerAdded",
+   "payload": {
+    "playerId": "p6",
+    "profile": {
+     "profileId": "pr6",
+     "name": "امید",
+     "avatar": "a6"
+    },
+    "hasPhone": true
+   },
+   "commandId": "f7",
+   "actor": "god:test"
+  },
+  {
+   "seq": 7,
+   "at": 1800000000000,
+   "type": "PlayerAdded",
+   "payload": {
+    "playerId": "p7",
+    "profile": {
+     "profileId": "pr7",
+     "name": "لیلا",
+     "avatar": "a7"
+    },
+    "hasPhone": true
+   },
+   "commandId": "f8",
+   "actor": "god:test"
+  },
+  {
+   "seq": 8,
+   "at": 1800000000000,
+   "type": "PlayerAdded",
+   "payload": {
+    "playerId": "p8",
+    "profile": {
+     "profileId": "pr8",
+     "name": "حسین",
+     "avatar": "a8"
+    },
+    "hasPhone": true
+   },
+   "commandId": "f9",
+   "actor": "god:test"
+  },
+  {
+   "seq": 9,
+   "at": 1800000000000,
+   "type": "PlayerAdded",
+   "payload": {
+    "playerId": "p9",
+    "profile": {
+     "profileId": "pr9",
+     "name": "پریسا",
+     "avatar": "a9"
+    },
+    "hasPhone": true
+   },
+   "commandId": "f10",
+   "actor": "god:test"
+  },
+  {
+   "seq": 10,
+   "at": 1800000000000,
+   "type": "PlayerAdded",
+   "payload": {
+    "playerId": "p10",
+    "profile": {
+     "profileId": "pr10",
+     "name": "بهرام",
+     "avatar": "a10"
+    },
+    "hasPhone": true
+   },
+   "commandId": "f11",
+   "actor": "god:test"
+  },
+  {
+   "seq": 11,
+   "at": 1800000000000,
+   "type": "SettingsChanged",
+   "payload": {
+    "patch": {
+     "roleList": [
+      "godfather",
+      "drLecter",
+      "simpleMafia",
+      "doctor",
+      "detective",
+      "professional",
+      "dieHard",
+      "psychiatrist"
+     ],
+     "cards": [
+      "greenPath",
+      "beautifulMind",
+      "dizziness"
+     ]
+    }
+   },
+   "commandId": "f12",
+   "actor": "god:test"
+  },
+  {
+   "seq": 12,
+   "at": 1800000000000,
+   "type": "SeatsSet",
+   "payload": {
+    "order": [
+     "p1",
+     "p2",
+     "p3",
+     "p4",
+     "p5",
+     "p6",
+     "p7",
+     "p8",
+     "p9",
+     "p10"
+    ]
+   },
+   "commandId": "f13",
+   "actor": "god:test"
+  },
+  {
+   "seq": 13,
+   "at": 1800000000000,
+   "type": "SetupConfirmed",
+   "payload": {
+    "settings": {
+     "roleList": [
+      "godfather",
+      "drLecter",
+      "simpleMafia",
+      "doctor",
+      "detective",
+      "professional",
+      "dieHard",
+      "psychiatrist"
+     ],
+     "dealing": "auto",
+     "nightOrder": [
+      "sleepwalker",
+      "mafia",
+      "drLecter",
+      "joker",
+      "psychiatrist",
+      "seller",
+      "doctor",
+      "detective",
+      "professional",
+      "dieHard"
+     ],
+     "firstNight": "intro",
+     "cards": [
+      "greenPath",
+      "beautifulMind",
+      "dizziness"
+     ],
+     "timersSec": {
+      "long": 60,
+      "challenge": 30,
+      "defense": 60
+     },
+     "accusationVisibility": "open",
+     "fastMode": false,
+     "playerCount": 10
+    },
+    "warnings": []
+   },
+   "commandId": "f14",
+   "actor": "god:test"
+  },
+  {
+   "seq": 14,
+   "at": 1800000000000,
+   "type": "RolesDealt",
+   "payload": {
+    "assignments": {
+     "p1": "dieHard",
+     "p2": "professional",
+     "p3": "simpleCitizen",
+     "p4": "drLecter",
+     "p5": "simpleMafia",
+     "p6": "doctor",
+     "p7": "detective",
+     "p8": "psychiatrist",
+     "p9": "simpleCitizen",
+     "p10": "godfather"
+    }
+   },
+   "commandId": "f15",
+   "actor": "god:test"
+  },
+  {
+   "seq": 15,
+   "at": 1800000000000,
+   "type": "DeckShuffled",
+   "payload": {
+    "order": [
+     "beautifulMind",
+     "greenPath",
+     "dizziness"
+    ]
+   },
+   "commandId": "f15",
+   "actor": "god:test"
+  },
+  {
+   "seq": 16,
+   "at": 1800000000000,
+   "type": "NightStarted",
+   "payload": {
+    "n": 0,
+    "script": [
+     {
+      "kind": "introMafia"
+     }
+    ],
+    "fakeWakePausesMs": []
+   },
+   "commandId": "f16",
+   "actor": "god:test"
+  },
+  {
+   "seq": 17,
+   "at": 1800000000000,
+   "type": "NightStepAdvanced",
+   "payload": {},
+   "commandId": "f17",
+   "actor": "god:test"
+  },
+  {
+   "seq": 18,
+   "at": 1800000000000,
+   "type": "DayStarted",
+   "payload": {
+    "startSeat": 1
+   },
+   "commandId": "f18",
+   "actor": "god:test"
+  },
+  {
+   "seq": 19,
+   "at": 1800000000000,
+   "type": "NightCalled",
+   "payload": {},
+   "commandId": "f19",
+   "actor": "god:test"
+  },
+  {
+   "seq": 20,
+   "at": 1800000000000,
+   "type": "NightStarted",
+   "payload": {
+    "n": 1,
+    "script": [
+     {
+      "kind": "mafia",
+      "fake": null
+     },
+     {
+      "kind": "role",
+      "roleId": "drLecter",
+      "fake": null
+     },
+     {
+      "kind": "role",
+      "roleId": "psychiatrist",
+      "fake": null
+     },
+     {
+      "kind": "role",
+      "roleId": "doctor",
+      "fake": null
+     },
+     {
+      "kind": "role",
+      "roleId": "detective",
+      "fake": null
+     },
+     {
+      "kind": "role",
+      "roleId": "professional",
+      "fake": null
+     },
+     {
+      "kind": "role",
+      "roleId": "dieHard",
+      "fake": null
+     }
+    ],
+    "fakeWakePausesMs": [
+     7508,
+     5010,
+     7110,
+     8925,
+     8874,
+     6124,
+     7451
+    ]
+   },
+   "commandId": "f19",
+   "actor": "god:test"
+  },
+  {
+   "seq": 21,
+   "at": 1800000000000,
+   "type": "NightInputSet",
+   "payload": {
+    "step": "0:mafia",
+    "choice": {
+     "target": "p3"
+    }
+   },
+   "commandId": "f20",
+   "actor": "god:test"
+  },
+  {
+   "seq": 22,
+   "at": 1800000000000,
+   "type": "NightStepAdvanced",
+   "payload": {},
+   "commandId": "f21",
+   "actor": "god:test"
+  },
+  {
+   "seq": 23,
+   "at": 1800000000000,
+   "type": "NightStepAdvanced",
+   "payload": {},
+   "commandId": "f22",
+   "actor": "god:test"
+  },
+  {
+   "seq": 24,
+   "at": 1800000000000,
+   "type": "NightInputSet",
+   "payload": {
+    "step": "2:psychiatrist",
+    "choice": {
+     "target": "p9"
+    }
+   },
+   "commandId": "f23",
+   "actor": "god:test"
+  },
+  {
+   "seq": 25,
+   "at": 1800000000000,
+   "type": "NightStepAdvanced",
+   "payload": {},
+   "commandId": "f24",
+   "actor": "god:test"
+  },
+  {
+   "seq": 26,
+   "at": 1800000000000,
+   "type": "NightStepAdvanced",
+   "payload": {},
+   "commandId": "f25",
+   "actor": "god:test"
+  },
+  {
+   "seq": 27,
+   "at": 1800000000000,
+   "type": "NightStepAdvanced",
+   "payload": {},
+   "commandId": "f26",
+   "actor": "god:test"
+  },
+  {
+   "seq": 28,
+   "at": 1800000000000,
+   "type": "NightStepAdvanced",
+   "payload": {},
+   "commandId": "f27",
+   "actor": "god:test"
+  },
+  {
+   "seq": 29,
+   "at": 1800000000000,
+   "type": "NightInputSet",
+   "payload": {
+    "step": "6:dieHard",
+    "choice": {
+     "target": null,
+     "option": "use"
+    }
+   },
+   "commandId": "f28",
+   "actor": "god:test"
+  },
+  {
+   "seq": 30,
+   "at": 1800000000000,
+   "type": "NightStepAdvanced",
+   "payload": {},
+   "commandId": "f29",
+   "actor": "god:test"
+  },
+  {
+   "seq": 31,
+   "at": 1800000000000,
+   "type": "NightConfirmed",
+   "payload": {
+    "effects": {
+     "deaths": [
+      "p3"
+     ],
+     "shieldBreaks": [],
+     "spentUses": [
+      {
+       "playerId": "p8",
+       "kind": "silence",
+       "count": 1
+      },
+      {
+       "playerId": "p1",
+       "kind": "inquiry",
+       "count": 1
+      }
+     ],
+     "silenced": [
+      "p9"
+     ],
+     "purchase": null,
+     "dizziness": null,
+     "inquiry": [
+      "simpleCitizen"
+     ]
+    },
+    "lines": [
+     {
+      "key": "death:p3",
+      "subject": "p3",
+      "outcome": {
+       "key": "dies"
+      },
+      "reason": {
+       "key": "mafiaShot"
+      }
+     },
+     {
+      "key": "silence:p9",
+      "subject": "p9",
+      "outcome": {
+       "key": "silenced"
+      },
+      "reason": {
+       "key": "silence"
+      }
+     },
+     {
+      "key": "inquiry:p1",
+      "subject": "p1",
+      "outcome": {
+       "key": "inquiryGiven"
+      },
+      "reason": {
+       "key": "inquiry"
+      }
+     }
+    ]
+   },
+   "commandId": "f30",
+   "actor": "god:test"
+  },
+  {
+   "seq": 32,
+   "at": 1800000000000,
+   "type": "MorningItemPublished",
+   "payload": {
+    "item": "end"
+   },
+   "commandId": "f31",
+   "actor": "god:test"
+  },
+  {
+   "seq": 33,
+   "at": 1800000000000,
+   "type": "MorningItemPublished",
+   "payload": {
+    "item": "dead"
+   },
+   "commandId": "f32",
+   "actor": "god:test"
+  },
+  {
+   "seq": 34,
+   "at": 1800000000000,
+   "type": "MorningItemPublished",
+   "payload": {
+    "item": "silenced"
+   },
+   "commandId": "f33",
+   "actor": "god:test"
+  },
+  {
+   "seq": 35,
+   "at": 1800000000000,
+   "type": "MorningItemPublished",
+   "payload": {
+    "item": "inquiry"
+   },
+   "commandId": "f34",
+   "actor": "god:test"
+  },
+  {
+   "seq": 36,
+   "at": 1800000000000,
+   "type": "DayStarted",
+   "payload": {
+    "startSeat": 1
+   },
+   "commandId": "f35",
+   "actor": "god:test"
+  },
+  {
+   "seq": 37,
+   "at": 1800000000000,
+   "type": "SpeakerStarted",
+   "payload": {
+    "playerId": "p1"
+   },
+   "commandId": "f36",
+   "actor": "god:test"
+  }
+ ],
+ "clock": 1800000010000,
+ "seed": 7
+}

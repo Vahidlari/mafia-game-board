@@ -74,6 +74,11 @@ test('terminal.json holds every planned key, each with English text and no Persi
     'sessionsReset',
     'quit',
     'stopped',
+    // S8: the game room's lines.
+    'gameResumed',
+    'gameFileBad',
+    'profilesBad',
+    'saveFailed',
   ];
   expect(Object.keys(strings).sort()).toEqual([...keys].sort());
   const PERSIAN = /[\u0621-\u064A\u067E\u0686\u0698\u06A9\u06AF\u06CC]/;

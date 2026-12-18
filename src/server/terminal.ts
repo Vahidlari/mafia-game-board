@@ -22,6 +22,11 @@ export const TERMINAL_KEYS = [
   'sessionsReset',
   'quit',
   'stopped',
+  // S8: the game room.
+  'gameResumed',
+  'gameFileBad',
+  'profilesBad',
+  'saveFailed',
 ] as const;
 export type TerminalKey = (typeof TERMINAL_KEYS)[number];
 

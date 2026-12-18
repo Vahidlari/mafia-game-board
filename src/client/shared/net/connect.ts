@@ -72,6 +72,8 @@ export type Connection = {
   subscribe(fn: (event: NetEvent) => void): () => void;
   /** Queues a God command; it is resent after reconnects until acknowledged. Returns its id. */
   command(type: string, payload: unknown, at: string): string;
+  /** A phone claims a profile or makes a new one (UX8); the answer comes as the usual `ack` event, plus a token. */
+  join(req: JoinRequest): string;
   pair(code: string): void;
   requestPair(): void;
   decidePair(requestId: string, allow: boolean): void;
@@ -79,6 +81,8 @@ export type Connection = {
 };
 
 type Queued = { id: string; type: string; payload: unknown; at: string };
+
+export type JoinRequest = { profileId: string } | { newProfile: { name: string; avatar: string | null } };
 
 const defaultTimers: Timers = {
   setTimeout: (fn, ms) => globalThis.setTimeout(fn, ms),
@@ -334,6 +338,11 @@ export function connect(opts: ConnectOptions): Connection {
       const id = uuid(opts.randomBytes);
       queue.push({ id, type, payload, at });
       if (gotView) sendFrame({ frame: 'command', id, type, payload, at });
+      return id;
+    },
+    join(req) {
+      const id = uuid(opts.randomBytes);
+      sendFrame('profileId' in req ? { frame: 'join', id, profileId: req.profileId } : { frame: 'join', id, newProfile: req.newProfile });
       return id;
     },
     pair(code) {

@@ -1,6 +1,7 @@
 // The WebSocket gateway (A3, A4): binds each socket's audience from its token, takes commands from God
 // only, answers duplicates from stored acks, refuses stale steps, and sends each socket its full view
 // only when it changed. Views come only from the room's `viewFor` or the gateway's own unpaired view.
+import { createHash } from 'node:crypto';
 import type { IncomingMessage } from 'node:http';
 import type { Duplex } from 'node:stream';
 import { WebSocketServer, type WebSocket } from 'ws';
@@ -11,6 +12,7 @@ import {
   type ClientFrame,
   type Entry,
   type HelloFrame,
+  type JoinFrame,
   type ServerFrame,
   type UnpairedStatus,
   type UnpairedView,
@@ -25,6 +27,8 @@ type Binding = Audience | { kind: 'unpaired'; status: UnpairedStatus; requestId:
 type Client = {
   ws: WebSocket;
   binding: Binding | null;
+  /** The session token this socket holds (God or player), to name the God actor and re-check player claims. */
+  token: string | null;
   v: number;
   lastJson: string | null;
 };
@@ -69,7 +73,20 @@ export function createGateway(deps: GatewayDeps): Gateway {
       const kind = c.binding?.kind;
       if (kind === 'god' || kind === 'player' || kind === 'public') connected[kind] += 1;
     }
-    return { connected, pairRequests: sessions.requests() };
+    return { connected, pairRequests: sessions.requests(), claimed: sessions.claimed() };
+  };
+
+  /** A player whose token was revoked (claim released, game closed or replaced) goes back to the join view. */
+  const recheckPlayers = () => {
+    for (const c of clients) {
+      const b = c.binding;
+      if (b?.kind !== 'player' || b.playerId === null) continue;
+      const audience = c.token ? sessions.audienceOf(c.token) : null;
+      if (audience?.kind === 'player' && audience.playerId === b.playerId) continue;
+      c.binding = { kind: 'player', playerId: null };
+      c.token = null;
+      send(c, { frame: 'session', token: null });
+    }
   };
 
   const viewOf = (binding: Binding, context: RoomCtx): unknown => {
@@ -81,6 +98,7 @@ export function createGateway(deps: GatewayDeps): Gateway {
   };
 
   const refresh = () => {
+    recheckPlayers();
     const context = ctx();
     for (const c of clients) {
       if (!c.binding) continue;
@@ -116,6 +134,7 @@ export function createGateway(deps: GatewayDeps): Gateway {
     if (result.kind === 'paired') {
       send(c, { frame: 'session', token: result.token });
       c.binding = { kind: 'god' };
+      c.token = result.token;
       deps.onEvent?.('godPaired');
       return;
     }
@@ -128,6 +147,7 @@ export function createGateway(deps: GatewayDeps): Gateway {
       const audience = sessions.audienceOf(hello.token);
       if (audience) {
         c.binding = audience.kind === 'god' ? { kind: 'god' } : { kind: 'player', playerId: audience.playerId };
+        c.token = hello.token;
       } else {
         send(c, { frame: 'session', token: null });
       }
@@ -151,8 +171,27 @@ export function createGateway(deps: GatewayDeps): Gateway {
       ackFrame({ id: frame.id, ok: false, refused: { key: 'stale' } });
       return;
     }
-    const ack = room.handle({ id: frame.id, type: frame.type, payload: frame.payload, at: frame.at }, { now: now() });
+    const actor = `god:${createHash('sha256').update(c.token ?? '').digest('hex').slice(0, 8)}`;
+    const ack = room.handle({ id: frame.id, type: frame.type, payload: frame.payload, at: frame.at }, { now: now() }, actor);
     ackFrame(ack);
+    deps.onRoomChange?.();
+    refresh();
+  };
+
+  const onJoin = (c: Client, frame: JoinFrame) => {
+    const b = c.binding;
+    if (b?.kind !== 'player') {
+      send(c, { frame: 'ack', id: frame.id, ok: false, refused: { key: 'notAllowed' } });
+      return;
+    }
+    const result = room.join(frame, { now: now() }, { current: b.playerId, claimed: sessions.claimed() });
+    if (result.playerId !== undefined) {
+      const token = sessions.issuePlayerToken(result.playerId);
+      c.token = token;
+      c.binding = { kind: 'player', playerId: result.playerId };
+      send(c, { frame: 'session', token });
+    }
+    send(c, { frame: 'ack', ...result.ack });
     deps.onRoomChange?.();
     refresh();
   };
@@ -171,8 +210,10 @@ export function createGateway(deps: GatewayDeps): Gateway {
     const asker = [...clients].find((x) => x.binding?.kind === 'unpaired' && x.binding.requestId === requestId);
     if (asker) {
       if (allow) {
-        send(asker, { frame: 'session', token: sessions.issueGodToken() });
+        const token = sessions.issueGodToken();
+        send(asker, { frame: 'session', token });
         asker.binding = { kind: 'god' };
+        asker.token = token;
         deps.onEvent?.('godPaired');
       } else {
         asker.binding = { kind: 'unpaired', status: 'rejected', requestId: null };
@@ -193,6 +234,8 @@ export function createGateway(deps: GatewayDeps): Gateway {
         return reject(c);
       case 'command':
         return onCommand(c, frame);
+      case 'join':
+        return onJoin(c, frame);
       case 'pairRequest':
         return onPairRequest(c);
       case 'pairDecision':
@@ -203,7 +246,7 @@ export function createGateway(deps: GatewayDeps): Gateway {
   };
 
   wss.on('connection', (ws: WebSocket) => {
-    const c: Client = { ws, binding: null, v: 0, lastJson: null };
+    const c: Client = { ws, binding: null, token: null, v: 0, lastJson: null };
     clients.add(c);
     heartbeat.track(ws);
     ws.on('message', (data, isBinary) => {

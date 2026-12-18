@@ -25,11 +25,16 @@ export type CommandFrame = {
   at: string;
 };
 
+/** A phone claims a saved profile, or makes a new one, for the current game (UX8). Answered by `ack` + `session`. */
+export type JoinFrame =
+  | { frame: 'join'; id: string; profileId: string }
+  | { frame: 'join'; id: string; newProfile: { name: string; avatar: string | null } };
+
 export type PairRequestFrame = { frame: 'pairRequest' };
 export type PairDecisionFrame = { frame: 'pairDecision'; requestId: string; allow: boolean };
 export type PingFrame = { frame: 'ping'; t0: number };
 
-export type ClientFrame = HelloFrame | CommandFrame | PairRequestFrame | PairDecisionFrame | PingFrame;
+export type ClientFrame = HelloFrame | CommandFrame | JoinFrame | PairRequestFrame | PairDecisionFrame | PingFrame;
 
 // ---- Server -> client ----
 
@@ -41,10 +46,16 @@ export type ViewFrame<V = unknown> = {
   serverNow: number;
 };
 
+/** The netcheck room's refusal keys (S1). The game room also uses the engine's keys and `SERVER_KEYS` (keys.ts). */
 export const REFUSAL_KEYS = ['stale', 'notAllowed', 'badCommand', 'noTimer', 'timerRunning', 'timerPaused'] as const;
-export type RefusalKey = (typeof REFUSAL_KEYS)[number];
+export type NetcheckRefusalKey = (typeof REFUSAL_KEYS)[number];
+/** Any refusal key (S8 widened `ack.refused`): the netcheck room's, the engine's, or `SERVER_KEYS`. */
+export type RefusalKey = string;
 
-export type Ack = { id: string; ok: true } | { id: string; ok: false; refused: { key: RefusalKey } };
+/** A refusal: `fa.json` turns `refusal.<key>` into Persian, filled with `params`. */
+export type Refusal = { key: RefusalKey; params?: Record<string, string | number> };
+
+export type Ack = { id: string; ok: true } | { id: string; ok: false; refused: Refusal };
 export type AckFrame = { frame: 'ack' } & Ack;
 
 export type PongFrame = { frame: 'pong'; t0: number; serverNow: number };

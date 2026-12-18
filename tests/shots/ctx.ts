@@ -1,11 +1,14 @@
 // What a screenshot state can use: a real server with a controllable clock, a Node God client that sends
 // real commands, and helpers that open browser pages on the phone and tv sizes.
-import { mkdtemp, realpath, rm } from 'node:fs/promises';
+import { readFileSync } from 'node:fs';
+import { mkdir, mkdtemp, realpath, rm, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import type { Browser, BrowserContext, Page } from '@playwright/test';
 import { startServer, type RunningServer } from '../../src/server/app.ts';
 import { connect, type Connection, type NetEvent } from '../../src/client/shared/net/index.ts';
+import { seeded } from '../fixtures/engine.ts';
+import { fixtureFile, type FixtureGame, type FixtureName } from '../fixtures/games/build.ts';
 
 export type Size = 'phone' | 'tv';
 export type View = 'player' | 'god' | 'public';
@@ -46,6 +49,13 @@ export type Ctx = {
   connectNode(entry: 'god' | 'player' | 'screen'): { conn: Connection; storage: Map<string, string> };
   /** Waits for a connection's view to satisfy `pred`. */
   until(conn: Connection, pred: (view: unknown) => boolean, ms?: number): Promise<void>;
+  /**
+   * Restarts the server as the game room on a fixture game (tests/fixtures/games/), at its clock and seed. An ended
+   * fixture is loaded without its last event and ended by a real `endGame` (ended games are never reloaded).
+   */
+  startGame(name: FixtureName): Promise<void>;
+  /** A player token for a fixture's player (put it in the phone page's storage). */
+  playerToken(playerId: string): string;
   /** Called by the runner for each request that is not to the test origin. */
   external: string[];
 };
@@ -83,6 +93,8 @@ export async function createCtx(browser: Browser, external: string[]): Promise<{
   const conns: Connection[] = [];
   let god: { conn: Connection; storage: Map<string, string> } | null = null;
   let token: string | null = null;
+  let room: 'game' | 'netcheck' = 'netcheck';
+  let random: (() => number) | undefined;
 
   const boot = async () => {
     server = await startServer({
@@ -92,7 +104,8 @@ export async function createCtx(browser: Browser, external: string[]): Promise<{
       distDir: 'dist',
       now: () => clockNow,
       keepAwake: false,
-      room: 'netcheck',
+      room,
+      ...(random ? { random } : {}),
       lanAddress: '127.0.0.1',
       out: (line) => lines.push(...line.split('\n')),
     });
@@ -116,8 +129,9 @@ export async function createCtx(browser: Browser, external: string[]): Promise<{
       });
     });
 
-  const connectNode = (entry: 'god' | 'player' | 'screen') => {
+  const connectNode = (entry: 'god' | 'player' | 'screen', stored?: string) => {
     const { m, api } = memStorage();
+    if (stored && entry !== 'screen') m.set(`mafia.token.${entry}`, stored);
     const conn = connect({ url: `ws://127.0.0.1:${server.port}/ws`, entry, storage: api });
     conns.push(conn);
     return { conn, storage: m };
@@ -135,7 +149,7 @@ export async function createCtx(browser: Browser, external: string[]): Promise<{
       god = connectNode('god');
       await until(god.conn, (v) => (v as { kind?: string }).kind === 'unpaired');
       god.conn.pair(code());
-      await until(god.conn, (v) => (v as { kind?: string }).kind === 'netcheck');
+      await until(god.conn, (v) => (v as { audience?: string }).audience === 'god');
     }
     token = god.storage.get('mafia.token.god') ?? null;
     if (!token) throw new Error('God client got no token');
@@ -156,6 +170,8 @@ export async function createCtx(browser: Browser, external: string[]): Promise<{
     godToken,
     async godConn() {
       await godToken();
+      // After a restart or startGame the token still holds: connect again with it.
+      if (!god && token) god = connectNode('god', token);
       if (!god) throw new Error('the Node God client was released');
       return god.conn;
     },
@@ -229,8 +245,46 @@ export async function createCtx(browser: Browser, external: string[]): Promise<{
         await page.waitForSelector('[data-view="netcheck"]');
       }
     },
-    connectNode,
+    connectNode: (entry) => connectNode(entry),
     until,
+    async startGame(name) {
+      const f = JSON.parse(readFileSync(fixtureFile(name), 'utf8')) as FixtureGame;
+      const ended = f.events.at(-1)?.type === 'GameEnded';
+      const events = ended ? f.events.slice(0, -1) : f.events;
+      const gameId = (f.events[0].payload as { gameId: string }).gameId;
+      await mkdir(path.join(dataDir, 'games'), { recursive: true });
+      await writeFile(path.join(dataDir, 'games', `${gameId}.json`), `${JSON.stringify({ format: 1, events, undone: [] })}\n`);
+      for (const c of conns) c.close();
+      conns.length = 0;
+      god = null;
+      await server.close();
+      clockNow = f.clock;
+      room = 'game';
+      random = seeded(f.seed);
+      await boot();
+      if (!ended) return;
+      // God taps End game on the fixture's win hint.
+      const g = token ? connectNode('god', token) : null;
+      if (g) god = g;
+      await godToken();
+      const conn = god?.conn;
+      if (!conn) throw new Error('no God connection');
+      await until(conn, (v) => (v as { audience?: string }).audience === 'god');
+      const id = conn.command('endGame', {}, (conn.view as { step: string }).step);
+      await new Promise<void>((resolve, reject) => {
+        const timer = setTimeout(() => reject(new Error('no ack for endGame')), 5000);
+        const off = conn.subscribe((e) => {
+          if (e.kind === 'ack' && e.ack.id === id) {
+            clearTimeout(timer);
+            off();
+            if (e.ack.ok) resolve();
+            else reject(new Error(`endGame refused: ${e.ack.refused.key}`));
+          }
+        });
+      });
+      await until(conn, (v) => !!(v as { game?: { ended?: unknown } }).game?.ended);
+    },
+    playerToken: (playerId) => server.issuePlayerToken(playerId),
     external,
   };
 
