@@ -127,6 +127,8 @@ export default tseslint.config(
           'navigator',
           'localStorage',
           'process',
+          'globalThis',
+          'console',
         ].map((name) => ({ name, message: 'The engine is pure: time, randomness and I/O come through env.' })),
       ],
       'no-restricted-properties': [

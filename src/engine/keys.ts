@@ -1,0 +1,30 @@
+// Every reason key the engine returns. The Persian text is in plans/S3/plan.md and goes to fa.json (S9)
+// as `refusal.<key>`, `warning.<key>` and `registration.<key>`. `badCommand` is already in fa.json.
+export const ENGINE_KEYS = {
+  refusal: [
+    'notYet',
+    'noGame',
+    'gameExists',
+    'wrongPhase',
+    'themeLocked',
+    'dealtAlready',
+    'nameTaken',
+    'profileInGame',
+    'unknownPlayer',
+    'setupNotConfirmed',
+    'seatsIncomplete',
+    'notManual',
+    'roleNotInGame',
+    'registrationMismatch',
+    'noMafia',
+    'mafiaNotFewer',
+    'roleTwice',
+    'tooManyRoles',
+    'tooFewPlayers',
+    'tooManyPlayers',
+    'detectiveBeforeJoker',
+    'badCommand',
+  ],
+  warning: ['mafiaSuggestion', 'bodyguardWithoutGodfather', 'jokerWithoutDetective', 'lecterWithoutProfessional'],
+  registration: ['mafiaCount', 'roleTapped', 'roleMissing'],
+} as const;
