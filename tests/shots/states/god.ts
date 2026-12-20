@@ -1,5 +1,7 @@
 // The God console (S9): every screen a reviewer needs, on the phone.
 import type { Page } from '@playwright/test';
+import { speakingOrder } from '../../../src/engine/index.ts';
+import type { Game } from '../../../src/engine/index.ts';
 import type { Ctx, State } from '../ctx.ts';
 
 async function console_(ctx: Ctx, screen: string): Promise<Page> {
@@ -257,5 +259,146 @@ export const godStates: State[] = [
     await page.locator('[data-unseated]').first().click();
     await page.waitForSelector('.undo-toast');
     return page;
+  }),
+];
+
+// The day (S13): day 2 of the ten-player fixture, which has a Mayor, one silenced player and one dizzy player.
+const gameOf = async (ctx: Ctx): Promise<Game> => ((await ctx.godConn()).view as { game: Game }).game;
+
+/** The nth living player in seat order who is not the Mayor. */
+async function plain(ctx: Ctx, n: number): Promise<string> {
+  const g = await gameOf(ctx);
+  const ids = g.seats.filter((id) => {
+    const p = g.players.find((x) => x.id === id);
+    return p?.alive && p.role !== 'mayor';
+  });
+  return ids[n];
+}
+
+async function dayScreen(ctx: Ctx): Promise<Page> {
+  const page = await console_(ctx, 'day');
+  return page;
+}
+
+async function accuse(ctx: Ctx, ids: string[]): Promise<void> {
+  const g = await gameOf(ctx);
+  const needed = Math.ceil(g.players.filter((p) => p.alive).length / 2);
+  await ctx.god('openVote', { kind: 'accusation' });
+  await ctx.god('setVoteCounts', { counts: Object.fromEntries(ids.map((id) => [id, needed])) });
+}
+
+/** Defense with two players sent there and the first defense timer running. */
+async function defense(ctx: Ctx): Promise<string[]> {
+  await ctx.startGame('dayTen');
+  const ids = [await plain(ctx, 0), await plain(ctx, 1)];
+  await accuse(ctx, ids);
+  await ctx.god('applyVote');
+  return ids;
+}
+
+/** The elimination vote with these counts, after the Mayor's pass. */
+async function elimination(ctx: Ctx, counts: number[]): Promise<string[]> {
+  const ids = await defense(ctx);
+  await ctx.god('callMayor', { choice: 'pass' });
+  await ctx.god('openVote', { kind: 'elimination' });
+  await ctx.god('setVoteCounts', { counts: Object.fromEntries(ids.map((id, i) => [id, counts[i]])) });
+  return ids;
+}
+
+const dayState = (name: string, setup: (ctx: Ctx) => Promise<Page>): State => god(`day-${name}`, setup);
+
+/** Out by the lottery's red card (the paper way), so the day is over with an eliminated player. */
+async function outByLottery(ctx: Ctx): Promise<string[]> {
+  const ids = await elimination(ctx, [3, 3]);
+  await ctx.god('applyVote');
+  await ctx.god('pickLottery', { playerId: ids[1] });
+  return ids;
+}
+
+export const dayStates: State[] = [
+  dayState('start', async (ctx) => {
+    await ctx.startGame('dayTen');
+    return dayScreen(ctx);
+  }),
+  dayState('speaking', async (ctx) => {
+    await ctx.startGame('dayTen');
+    await ctx.god('startSpeaker', { playerId: speakingOrder(await gameOf(ctx))[0] });
+    const page = await dayScreen(ctx);
+    await page.waitForSelector('[data-clock]');
+    return page;
+  }),
+  dayState('challenge', async (ctx) => {
+    await ctx.startGame('dayTen');
+    const order = speakingOrder(await gameOf(ctx));
+    await ctx.god('startSpeaker', { playerId: order[0] });
+    await ctx.god('startChallenge', { playerId: order[2] });
+    const page = await dayScreen(ctx);
+    await page.waitForSelector('[data-waiting]');
+    return page;
+  }),
+  dayState('accusation', async (ctx) => {
+    await ctx.startGame('dayTen');
+    await accuse(ctx, [await plain(ctx, 0)]);
+    const page = await console_(ctx, 'day');
+    await page.waitForSelector('[data-stage="accusation"]');
+    return page;
+  }),
+  dayState('defense', async (ctx) => {
+    const ids = await defense(ctx);
+    await ctx.god('startSpeaker', { playerId: ids[0] });
+    const page = await console_(ctx, 'day');
+    await page.waitForSelector('[data-stage="defense"]');
+    await page.waitForSelector('[data-clock]');
+    return page;
+  }),
+  dayState('midday', async (ctx) => {
+    await defense(ctx);
+    const page = await console_(ctx, 'day');
+    await page.locator('[data-action="midday"]').click();
+    await page.waitForSelector('[data-screen="midday"]');
+    return page;
+  }),
+  dayState('elimination', async (ctx) => {
+    await elimination(ctx, [4, 2]);
+    const page = await console_(ctx, 'day');
+    await page.waitForSelector('[data-stage="elimination"]');
+    return page;
+  }),
+  dayState('lottery', async (ctx) => {
+    await elimination(ctx, [3, 3]);
+    await ctx.god('applyVote');
+    await ctx.god('shuffleLottery');
+    const page = await console_(ctx, 'day');
+    await page.waitForSelector('[data-card="1"]');
+    return page;
+  }),
+  dayState('over', async (ctx) => {
+    await outByLottery(ctx);
+    const page = await console_(ctx, 'day');
+    await page.waitForSelector('[data-stage="over"]');
+    return page;
+  }),
+  dayState('card', async (ctx) => {
+    const ids = await outByLottery(ctx);
+    await ctx.god('drawCard', { playerId: ids[1] });
+    const page = await console_(ctx, 'day');
+    await page.waitForSelector('[data-card-panel]');
+    return page;
+  }),
+  dayState('eye', async (ctx) => {
+    await ctx.startGame('dayTen');
+    const page = await dayScreen(ctx);
+    await page.locator('[data-action="eye"]').hover();
+    await page.mouse.down();
+    await page.waitForSelector('[data-sheet="overview"]');
+    return page;
+  }),
+  god('end', async (ctx) => {
+    await ctx.startGame('end');
+    return console_(ctx, 'end');
+  }),
+  god('lobby-avatars', async (ctx) => {
+    await ctx.startGame('lobbyAvatars');
+    return console_(ctx, 'lobby');
   }),
 ];

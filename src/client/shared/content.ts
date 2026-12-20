@@ -15,6 +15,9 @@ export const glossary = (): { id: string; term: string; definition: string }[] =
   Object.entries(glossaryData).map(([id, w]) => ({ id, term: w.term_fa, definition: w.definition_fa }));
 
 export const cardName = (id: CardId): string => cards[id].name_fa;
+/** What the card does, and what its drawer has to do (public rule text). */
+export const cardEffect = (id: CardId): string => cards[id].effect_fa;
+export const cardTodo = (id: CardId): string => cards[id].todo_fa;
 
 /** One of the event's variants; `variant` wraps around. Empty when the event has no lines. */
 export function narration(key: string, variant: number): string {

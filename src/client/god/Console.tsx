@@ -1,5 +1,5 @@
-// The God console: top bar with the menu, the status ribbon, pairing requests, the screen of the current phase,
-// the undo toast, the claim hint and the win banner. The day and the end are built by later steps.
+// The God console: top bar with the menu and, by day and in the morning, the eye; the status ribbon, pairing
+// requests, the screen of the current phase, the undo toast, the claim hint and the win banner.
 import { useEffect, useState } from 'react';
 import type { GodView } from '../../views/index.ts';
 import { ConnDot } from '../shared/ConnDot.tsx';
@@ -7,7 +7,10 @@ import { t } from '../shared/i18n.ts';
 import type { ScreenProps } from '../shared/Shell.tsx';
 import { ClaimHint } from './ClaimHint.tsx';
 import { Create } from './Create.tsx';
+import { Day } from './day/Day.tsx';
 import { Dealt } from './Dealt.tsx';
+import { End } from './End.tsx';
+import { Eye } from './Eye.tsx';
 import { Intro } from './Intro.tsx';
 import { Lobby } from './Lobby.tsx';
 import { Menu } from './Menu.tsx';
@@ -21,7 +24,9 @@ import { WinBanner } from './WinBanner.tsx';
 
 const NOTICE_MS = 4000;
 
-function Screen({ god, last, toast }: { god: God; last: Sent | null; toast: React.ReactNode }) {
+type DayState = { offsetMs: number; midday: boolean; setMidday(on: boolean): void };
+
+function Screen({ god, last, toast, day }: { god: God; last: Sent | null; toast: React.ReactNode; day: DayState }) {
   const game = god.view.game;
   if (!game) return <Create god={god} />;
   const g = { ...god, game };
@@ -30,6 +35,8 @@ function Screen({ god, last, toast }: { god: God; last: Sent | null; toast: Reac
   if (!game.ended && game.phase === 'night' && game.night?.n === 0) return <Intro god={g} toast={toast} />;
   if (!game.ended && game.phase === 'night') return <Night god={g} last={last} toast={toast} />;
   if (!game.ended && game.phase === 'morning') return <Morning god={g} toast={toast} />;
+  if (!game.ended && game.phase === 'day') return <Day god={g} toast={toast} offsetMs={day.offsetMs} midday={day.midday} setMidday={day.setMidday} />;
+  if (game.ended) return <End god={g} toast={toast} />;
   return (
     <>
       <div className="god-scroll" data-screen="unbuilt">
@@ -46,12 +53,20 @@ export function GodConsole({ view, snapshot, conn }: ScreenProps) {
   const claims = useClaimHint(v);
   const [menu, setMenu] = useState(false);
   const [closed, setClosed] = useState(false);
+  const [midday, setMidday] = useState(false);
   const night = v.game?.phase === 'night' && !v.game.ended;
+  const byDay = v.game?.phase === 'day' && !v.game.ended;
+  const sleeping = midday && byDay && v.game?.day?.stage === 'defense';
+  const eye = (byDay || v.game?.phase === 'morning') && !v.game?.ended;
 
   useEffect(() => {
-    document.documentElement.toggleAttribute('data-night', night);
+    document.documentElement.toggleAttribute('data-night', night || sleeping);
     return () => document.documentElement.removeAttribute('data-night');
-  }, [night]);
+  }, [night, sleeping]);
+  // Midday sleep ends with the defense stage.
+  useEffect(() => {
+    if (midday && !sleeping) setMidday(false);
+  }, [midday, sleeping]);
 
   const closedNow = last?.type === 'closeGame' && snapshot.lastOk?.id === last.id;
   useEffect(() => {
@@ -70,8 +85,9 @@ export function GodConsole({ view, snapshot, conn }: ScreenProps) {
   return (
     <>
       <header className="topbar">
-        <h1 className="title title--god">{t('app.title')}</h1>
+        <h1 className={eye ? 'title title--god title--tight' : 'title title--god'}>{t('app.title')}</h1>
         <ConnDot status={snapshot.status} />
+        {v.game && eye && <Eye game={v.game} />}
         {v.game && (
           <button className="btn menu-btn" type="button" onClick={() => setMenu(true)}>
             {t('god.menu')}
@@ -87,7 +103,7 @@ export function GodConsole({ view, snapshot, conn }: ScreenProps) {
         </p>
       )}
       {v.game?.winHint && !v.game.ended && <WinBanner god={god} winner={v.game.winHint} />}
-      <Screen god={god} last={last} toast={<UndoToast god={god} last={last} />} />
+      <Screen god={god} last={last} toast={<UndoToast god={god} last={last} />} day={{ offsetMs: snapshot.offsetMs, midday, setMidday }} />
       {menu && v.game && <Menu god={{ ...god, game: v.game }} onClose={() => setMenu(false)} />}
     </>
   );

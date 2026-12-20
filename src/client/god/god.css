@@ -1169,3 +1169,494 @@ div.line {
     animation: none;
   }
 }
+
+/* The day (S13). One list of tiles per stage, a clock, counters; the dark screens dim the avatars (decision 8). */
+.title--tight {
+  font-size: 20px;
+  white-space: nowrap;
+}
+.eye-btn {
+  display: inline-flex;
+  white-space: nowrap;
+  align-items: center;
+  gap: calc(var(--space) * 2);
+  min-block-size: var(--touch-god);
+  padding-inline: calc(var(--space) * 3);
+  font-size: 12px;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.eye-btn[data-held] {
+  background: var(--accent-dim);
+}
+html[data-night] .avatar {
+  opacity: 0.6;
+}
+
+.day {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space) * 3);
+}
+.day-intro,
+.day-done {
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+}
+.day-done {
+  color: var(--accent);
+}
+.narration--day {
+  font-size: 20px;
+  text-align: center;
+}
+.day-tiles {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space) * 2);
+}
+.day-tile {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--space) * 2) calc(var(--space) * 3);
+  min-block-size: 52px;
+  padding: calc(var(--space) * 2) calc(var(--space) * 3);
+  border-radius: var(--radius-tile);
+  border: 1px solid var(--accent-dim);
+  background: var(--card-bg);
+}
+.day-tile[data-speaking] {
+  border: 2px solid var(--accent-2);
+}
+.day-tile[data-silenced] {
+  opacity: 0.8;
+}
+.who {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--space) * 2);
+  min-inline-size: 0;
+  flex: 1;
+}
+.who__name {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.who--small .avatar {
+  inline-size: 28px;
+  block-size: 33px;
+  border-radius: 14px 14px 5px 5px;
+  font-size: 14px;
+}
+.who--small .seat__n {
+  inline-size: 22px;
+  block-size: 22px;
+  font-size: 11px;
+}
+.day-tile__role,
+.day-tile__chip {
+  padding-inline: calc(var(--space) * 2);
+  border-radius: 999px;
+  border: 1px solid var(--accent-dim);
+  font-size: 12px;
+  color: var(--muted);
+}
+.day-tile__chip[data-tone='amber'] {
+  border-color: var(--caution);
+  color: var(--caution);
+}
+.day-tile__icons,
+.day-tile [data-icon] {
+  display: inline-flex;
+  gap: var(--space);
+  color: var(--accent);
+}
+.day-challenge {
+  inline-size: var(--touch-god);
+  block-size: var(--touch-god);
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  border-radius: 50%;
+  border: 1px solid var(--accent);
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.day-challenge[aria-disabled='true'] {
+  opacity: 0.4;
+  border-color: var(--accent-dim);
+}
+.day-challenge[data-amber]::after {
+  content: '';
+  position: absolute;
+  inset-block-start: 6px;
+  inset-inline-end: 6px;
+  inline-size: 9px;
+  block-size: 9px;
+  border-radius: 50%;
+  background: var(--caution);
+}
+.day-tile > .day-tile__chip:last-child,
+.day-tile > [data-chip] {
+  flex-basis: auto;
+}
+.day-hint {
+  padding: calc(var(--space) * 2) calc(var(--space) * 3);
+  border-radius: var(--radius-tile);
+  border: 1px solid var(--caution);
+  background: var(--caution-bg);
+  color: var(--caution);
+  font-size: 14px;
+  text-align: center;
+}
+
+.day-clock {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: var(--space) calc(var(--space) * 3);
+  padding: calc(var(--space) * 2) calc(var(--space) * 3);
+  border-radius: var(--radius-card);
+  border: 2px solid var(--accent);
+  background: var(--card-bg);
+}
+.day-clock[data-last10] {
+  border-color: var(--danger-timer);
+}
+.day-clock__who {
+  grid-column: 2;
+  font-weight: 700;
+  font-size: 14px;
+  text-align: end;
+}
+.day-clock__digits {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  font-family: var(--font-timer, var(--font-display));
+  font-size: 40px;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.day-clock[data-last10] .day-clock__digits {
+  color: var(--danger-timer);
+}
+.day-clock[data-paused] .day-clock__digits {
+  opacity: 0.6;
+}
+.day-clock__waiting {
+  grid-column: 1 / -1;
+  font-size: 12px;
+  color: var(--muted);
+}
+.day-clock__bar {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: calc(var(--space) * 2);
+}
+.day-clock__bar .btn {
+  flex: 1;
+  min-block-size: var(--touch);
+  padding-inline: calc(var(--space) * 2);
+  font-size: 13px;
+}
+
+.day-chips {
+  max-block-size: none;
+}
+.day-vis {
+  align-self: center;
+}
+.voters ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--space) * 2);
+}
+.voters li {
+  display: inline-flex;
+}
+.voters .avatar {
+  inline-size: 28px;
+  block-size: 33px;
+  border-radius: 14px 14px 5px 5px;
+  font-size: 14px;
+}
+.voters li[data-defense] {
+  opacity: 0.3;
+  filter: grayscale(1);
+}
+.voter-dot {
+  inline-size: 10px;
+  block-size: 10px;
+  margin: 12px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+.vote-rows {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space) * 2);
+}
+.vote-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--space) * 2);
+  padding: calc(var(--space) * 2) calc(var(--space) * 3);
+  border-radius: var(--radius-tile);
+  border: 1px solid var(--accent-dim);
+  background: var(--card-bg);
+}
+.vote-row__chips {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--space);
+  font-size: 12px;
+  color: var(--muted);
+}
+.vote-row__chips [data-tone='amber'] {
+  color: var(--caution);
+}
+.counter {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--space) * 2);
+  margin-inline-start: auto;
+}
+.counter .round {
+  min-inline-size: var(--touch-god);
+  min-block-size: var(--touch-god);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.counter__n {
+  min-inline-size: 36px;
+  text-align: center;
+  font-size: 24px;
+  font-weight: 700;
+}
+.day-outcome {
+  text-align: center;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.midday__holder {
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 24px;
+  color: var(--accent);
+}
+.midday__picks {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space) * 2);
+}
+.midday__picks .tile {
+  inline-size: 100%;
+  flex-direction: row;
+  justify-content: flex-start;
+}
+
+.day-callers .seat,
+.day-callers .tile {
+  inline-size: 100%;
+}
+.day-call {
+  text-align: center;
+  font-size: 18px;
+  font-weight: 700;
+}
+.lottery-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(var(--space) * 3);
+}
+.lottery-card {
+  min-block-size: 110px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space);
+  border-radius: var(--radius-card);
+  border: 2px solid var(--accent);
+  background: var(--card-bg);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  animation: pop 180ms ease-out;
+}
+.lottery-card__n {
+  font-family: var(--font-display);
+  font-size: 40px;
+  color: var(--accent);
+}
+.lottery-card[data-red] {
+  border-color: var(--danger);
+  background: var(--caution-bg);
+}
+.lottery-card[data-red] .lottery-card__face {
+  color: var(--danger);
+}
+.lottery-card[data-safe] {
+  opacity: 0.6;
+}
+.lottery-card:disabled {
+  cursor: default;
+}
+.lottery-card__face {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-weight: 700;
+}
+.lottery-card__face small {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.card-panel {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space) * 3);
+  padding: calc(var(--space) * 4);
+  border-radius: var(--radius-card);
+  border: 1px solid var(--accent-dim);
+  background: var(--card-bg);
+}
+.card-panel__of {
+  font-family: var(--font-display);
+  font-size: 20px;
+  color: var(--accent);
+  text-align: center;
+}
+.card-panel__done {
+  text-align: center;
+  color: var(--accent-2);
+  font-weight: 700;
+}
+.card-art {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--space) * 2);
+  color: var(--accent);
+}
+.card-art__mask {
+  inline-size: 96px;
+  block-size: 96px;
+  background: currentColor;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: contain;
+}
+.card-art__name {
+  font-family: var(--font-display);
+  font-size: 24px;
+}
+.card-art--frame {
+  padding: calc(var(--space) * 4);
+  border-radius: var(--radius-card);
+  border: 2px solid var(--accent);
+}
+.day-picks {
+  max-block-size: 36vh;
+  overflow-y: auto;
+}
+.day-picks .seat {
+  inline-size: 100%;
+}
+.day-roles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(var(--space) * 2);
+}
+
+.end-players {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space) * 2);
+}
+.end-players li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--space) * 2);
+  padding: calc(var(--space) * 2) calc(var(--space) * 3);
+  border-radius: var(--radius-tile);
+  border: 1px solid var(--accent-dim);
+  background: var(--card-bg);
+}
+.end-players li[data-out] {
+  opacity: 0.6;
+}
+.end-players .emblem {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: calc(var(--space) * 2);
+  margin-inline-start: auto;
+  color: var(--accent);
+  font-size: 14px;
+}
+.end-players .emblem__mask {
+  inline-size: 32px;
+  block-size: 32px;
+  background: currentColor;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: contain;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lottery-card {
+    animation: none;
+  }
+}
+.day-callers > .day-tile {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.god-actions__slot {
+  display: contents;
+}
+.vote-row .who {
+  flex: 1 1 auto;
+}
+.vote-row .who__name {
+  white-space: nowrap;
+}
+.vote-row .vote-row__chips {
+  order: 3;
+  flex-basis: 100%;
+}
+.vote-row .vote-row__chips:empty {
+  display: none;
+}
+.day-callers .seat {
+  border-radius: var(--radius-tile);
+}
+.lottery-cards {
+  margin-block-start: auto;
+}

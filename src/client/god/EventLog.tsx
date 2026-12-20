@@ -18,6 +18,25 @@ const LABELLED: readonly string[] = [
   'MorningItemPublished',
   'RoleRegistered',
   'DayStarted',
+  // The day (S13): plain labels, no names and no roles.
+  'SpeakerStarted',
+  'ChallengeStarted',
+  'TimerPaused',
+  'TimerResumed',
+  'TimerExtended',
+  'TimerElapsed',
+  'VoteOpened',
+  'VoteCountsSet',
+  'VoteApplied',
+  'TallyPosted',
+  'MayorCalled',
+  'LotteryShuffled',
+  'LotteryPicked',
+  'Eliminated',
+  'CardDrawn',
+  'CardChoiceSet',
+  'CardPublished',
+  'GameEnded',
 ] satisfies GameEvent['type'][];
 
 /**
@@ -34,7 +53,8 @@ function tags(log: readonly GameEvent[], night: Game['night']): Map<number, stri
   const older = () => (n > 0 ? t('god.phase.night', { n }) : t('god.phase.intro'));
   for (const e of [...log].reverse()) {
     if (e.type === 'NightStepAdvanced') out.set(e.seq, current ? step(cursor-- + 1) : older());
-    else if (e.type === 'NightInputSet') out.set(e.seq, current ? step(parseInt(e.payload.step, 10) + 1) : older());
+    // A choice row names the night only: its step number would hint at the role (S13 decision 9).
+    else if (e.type === 'NightInputSet') out.set(e.seq, older());
     else if (e.type === 'NightStarted') {
       n = e.payload.n;
       out.set(e.seq, older());

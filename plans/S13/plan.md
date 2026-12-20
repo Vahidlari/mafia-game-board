@@ -4,7 +4,7 @@
 **What you get.** God runs the whole day from his phone, one hand, with hints he can ignore:
 - **Speaking:** the start seat (S11's picker), then «شروع با …». One tile per living player in seat order from the
   start seat, with a small avatar and icons for spoke, challenge taken and silenced. «بعدی: …» starts the next timer
-  and names the one after. Pause, «۱۵ ثانیه بیشتر», «تمومش کن». The timer icon on a tile starts a challenge; the
+  and names the one after. Pause, «۱۵ ثانیه بیشتر». The timer icon on a tile starts a challenge; the
   long turn waits and comes back with the same time. A greyed icon says why when tapped.
 - **Votes:** a counter per player (− n +), the live threshold («۵ رأی از ۹ نفر لازمه»), a voter strip (in defense =
   not voting; the dizzy voter has a plain dot, no words), «علنی / چشم‌بسته», «آرا رو روی لپ‌تاپ نشون بده», the
@@ -116,7 +116,7 @@ No gate changes. No new npm dependency. No change to the engine, views, server, 
 1. `[UX14] every key the engine exports (refusal, warning, registration, disabled, fake, chip, line, outcome) has Persian text in fa.json` (browserless)
 2. `[R26] the round runs clockwise from the start seat, skips the silenced player with his chip, and Next names the following speaker`
 3. `[R26] a challenge pauses the long turn and it resumes with the same remaining time on screen; the icons then give the speaker-granted, challenge-taken, is-speaker and silenced reasons and send nothing`
-4. `[R26] pause, «۱۵ ثانیه بیشتر» and «تمومش کن» change the timer on God's screen`
+4. `[R26] pause and «۱۵ ثانیه بیشتر» change the timer on God's screen`
 5. `[R21] with 9 living the sheet reads «۵ رأی از ۹ نفر لازمه»; 5 hands send a player to defense, 4 do not; one Apply sends two to defense`
 6. `[R27] with the Mayor in defense the midday screen is dark, names the Mayor and shows the no-effect chip; «کاری نکرد» opens the eyes-closed vote`
 7. `[R22] with 7 eligible voters, 3 and 3 entered shows «۶ رأی از ۷ وارد شده» and the tie; Apply starts the lottery`
@@ -168,7 +168,7 @@ Copied unchanged: the S6 and S7 rows named in check 3. Reused: `god.setup.fast`,
 | `god.day.toVote` | شروع رأی‌گیری دفاع | primary after the round, secondary before |
 | `god.day.introHint` | روز معارفه‌ست: فقط معرفی و چالش؛ رأی‌گیری نداریم. | introduction day |
 | `god.day.pause` / `god.day.resume` | مکث / ادامه | timer |
-| `god.day.extend` / `god.day.endTurn` | ۱۵ ثانیه بیشتر / تمومش کن | timer |
+| `god.day.extend` | ۱۵ ثانیه بیشتر | timer |
 | `god.day.challenge` / `god.day.challengeOf` | چالش / چالشِ {name} | tile icon / above the timer |
 | `god.day.waiting` | نوبت {name} نگه داشته شده | under a challenge timer |
 | `god.day.spoke` / `god.day.took` / `god.day.silenced` | حرفش رو زده / چالش گرفته / ساکت | tile icons |
@@ -219,3 +219,10 @@ Copied unchanged: the S6 and S7 rows named in check 3. Reused: `god.setup.fast`,
 - **Left open from S11 and S12:** the night step still scrolls at 390x664; the who-wakes wording and the minaret
   line; `hushed` resembles the psychiatrist emblem; emblem detail at 48 px; English captions on the role portraits
   (`assets/portraits/`, unused); the title of S12's art test 5.
+
+## Changed after approval
+- The user dropped «تمومش کن» (round 1). No God command ends a timer early (the server refuses `timerElapsed` from
+  God, S8 decision 10). Removed: the button, the key `god.day.endTurn`, its string-table row, and the last step of
+  test 4 (retitled: pause and «۱۵ ثانیه بیشتر» change the timer). Pause and extend stay. This is a requested change,
+  not a weakened test.
+- Open point: no early-end command for timers (engine has none).

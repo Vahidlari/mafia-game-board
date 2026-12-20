@@ -62,6 +62,18 @@ export const playerStates: State[] = [
     await ctx.startGame('lobbyOpen');
     return tap(await screen(await phoneOf(ctx, 'p3'), 'lobby'));
   }),
+  player('lobby-avatars', async (ctx) => {
+    await ctx.startGame('lobbyAvatars');
+    return tap(await screen(await phoneOf(ctx, 'p3'), 'lobby'));
+  }),
+  player('reference-roles', async (ctx) => {
+    const page = await home(ctx);
+    await page.locator('[data-action="reference"]').click();
+    await screen(page, 'reference');
+    // The roles section from its heading, so the first rows show whole.
+    await page.locator('.b-roles').evaluate((el) => el.previousElementSibling?.scrollIntoView({ block: 'start' }));
+    return page;
+  }),
   player('card', home),
   player('card-shown', async (ctx) => {
     const page = await home(ctx);

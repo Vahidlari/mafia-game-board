@@ -7,6 +7,7 @@ import { toFaDigits } from '../../shared/format.ts';
 import { t } from '../../shared/i18n.ts';
 import { Name } from '../../shared/Name.tsx';
 import { Emblem } from '../../shared/ui/Emblem.tsx';
+import { useFastMode } from '../fast.ts';
 import { NarrationLine } from '../NarrationLine.tsx';
 import { Register } from '../Register.tsx';
 import type { Player } from '../types.ts';
@@ -35,7 +36,8 @@ export function Step({ god, last, toast, tools }: { god: GameGod; last: Sent | n
   const advice = advise(game, i);
   const action = step.kind === 'role' ? ROLES[step.roleId].action : null;
   // Never on a fake wake, the Detective's step (God gestures the answer) or a registration step.
-  useFastAdvance(god, last, game.settings.fastMode && !intro && !advice.fake && action?.kind !== 'ask');
+  const [fast] = useFastMode(game);
+  useFastAdvance(god, last, fast && !intro && !advice.fake && action?.kind !== 'ask');
 
   const players = game.seats.map((id) => game.players.find((p) => p.id === id) as Player);
   const byId = (id: string) => players.find((p) => p.id === id) as Player;

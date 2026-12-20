@@ -47,6 +47,10 @@ export const publicStates: State[] = [
     await ctx.startGame('lobbyOpen');
     return scene(ctx, 'lobby');
   }),
+  tv('lobby-avatars', async (ctx) => {
+    await ctx.startGame('lobbyAvatars');
+    return scene(ctx, 'lobby');
+  }),
   tv('dealt', async (ctx) => {
     await ctx.startGame('dealt');
     return scene(ctx, 'board');

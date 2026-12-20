@@ -41,12 +41,16 @@ test('[UX4] the card shows the own role only while held, hides on release and by
   await phone.mouse.up();
 });
 
-test('[UX11] with no art the role card shows the fallback frame with the role name @S10', async ({ godConsole, nodeGod, device, srv }) => {
+test('[UX11] with art the role card shows the role\'s emblem and its name @S13', async ({ godConsole, nodeGod, device, srv }) => {
   const node = await nodeGod(await godConsole());
   const ids = await dealt(node);
   const phone = await phoneOf(device, srv, ids[0]);
   await press(phone, '[data-role-card]');
-  await expect(face(phone).locator('.emblem--frame')).toHaveText(ownRole(node, ids[0]).name_fa);
+  const emblem = face(phone).locator('.emblem--art');
+  await expect(emblem).toHaveCount(1);
+  await expect(emblem.locator('.emblem__mask')).toBeVisible();
+  await expect(emblem).toContainText(ownRole(node, ids[0]).name_fa);
+  await expect(face(phone).locator('.emblem--frame')).toHaveCount(0);
   await phone.mouse.up();
 });
 

@@ -3,7 +3,22 @@
 import type { GameEvent } from '../../engine/index.ts';
 import type { GodCommandType } from './types.ts';
 
-export const HOLD_COMMANDS: readonly GodCommandType[] = ['deal', 'startNight', 'confirmNight', 'publishMorningItem', 'startDay'];
+export const HOLD_COMMANDS: readonly GodCommandType[] = [
+  'deal',
+  'startNight',
+  'confirmNight',
+  'publishMorningItem',
+  'startDay',
+  // The day (S13): what the laptop, the phones or the night already show.
+  'callNight',
+  'postTally',
+  'applyVote',
+  'callMayor',
+  'pickLottery',
+  'drawCard',
+  'publishCard',
+  'endGame',
+];
 
 /** `DeckShuffled` is the only event of a paper-card deal. */
 export const HOLD_EVENTS: readonly string[] = [
@@ -13,4 +28,12 @@ export const HOLD_EVENTS: readonly string[] = [
   'NightConfirmed',
   'MorningItemPublished',
   'DayStarted',
+  'NightCalled',
+  'TallyPosted',
+  'VoteApplied',
+  'MayorCalled',
+  'LotteryPicked',
+  'CardDrawn',
+  'CardPublished',
+  'GameEnded',
 ] satisfies GameEvent['type'][];

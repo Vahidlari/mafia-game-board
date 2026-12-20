@@ -17,6 +17,9 @@ export type S10FixtureName = (typeof S10_FIXTURES)[number];
 /** Night and morning moments (S11). */
 export const S11_FIXTURES = ['nightTwelve', 'nightCard', 'dayInsomnia', 'dealtManualFull'] as const;
 export type S11FixtureName = (typeof S11_FIXTURES)[number];
+/** Day and lobby moments (S13). */
+export const S13_FIXTURES = ['lobbyAvatars', 'dayTen'] as const;
+export type S13FixtureName = (typeof S13_FIXTURES)[number];
 export type FixtureGame = { events: GameEvent[]; clock: number; seed: number };
 
 /** The seed of the deal, and of the server's random source after loading. */
@@ -133,13 +136,35 @@ export function buildS11FixtureGames(): Record<S11FixtureName, FixtureGame> {
   return { nightTwelve: out(twelve), nightCard: out(card), dayInsomnia: out(dayTwo), dealtManualFull: out(paper) };
 }
 
+/** The ten portrait avatars (S12), then one drawn avatar and one player without. */
+/** Avatars by seat order so that a portrait matches the name: the names alternate woman, man (see `NAMES`). */
+const MATCHED = ['laugher', 'gasper', 'winker', 'smirker', 'braid', 'hushed', 'grandma', 'grumpy', 'cat', 'moustache', null, 'sideeye'].map((a) => (a ? `set:${a}` : null));
+
+export function buildS13FixtureGames(): Record<S13FixtureName, FixtureGame> {
+  const out = (x: G): FixtureGame => ({ events: renumber(x.events), clock: FIXTURE_CLOCK, seed: FIXTURE_SEED });
+  // A lobby of twelve: ten portraits, one drawn avatar, one player with none; four hold a phone.
+  const base = lobby(12);
+  const lobbyG = more(base, MATCHED.map((avatar, i) => cmd('changeAvatar', { playerId: pid(i), avatar })));
+  // Day 2 of ten: the Mayor and the Psychiatrist, Dizziness drawn on day 1 (Beautiful Mind left in the deck), one
+  // Simple citizen dizzy and another silenced.
+  const roleList: RoleId[] = ['godfather', 'drLecter', 'simpleMafia', 'doctor', 'detective', 'mayor', 'psychiatrist'];
+  const settings = { roleList, cards: ['dizziness', 'beautifulMind'] as Settings['cards'] };
+  let seed = 1;
+  while (dealtGame(10, settings, seed).state.deck[0] !== 'dizziness') seed += 1;
+  let g: G = more(dealtGame(10, settings, seed), [...MATCHED.slice(0, 10).map((avatar, i) => cmd('changeAvatar', { playerId: pid(i), avatar })), cmd('startNight', {})]);
+  g = more(walk(g), [cmd('startDay', { startSeat: 1 })]);
+  g = voteOut(g, who(g, 'simpleCitizen', 0));
+  g = more(confirm(night(g, { card: who(g, 'simpleCitizen', 1), psychiatrist: who(g, 'simpleCitizen', 2) })), [cmd('startDay', { startSeat: 1 })]);
+  return { lobbyAvatars: out(lobbyG), dayTen: out(g) };
+}
+
 /** Walks the current night's remaining steps without any input. */
 function walk(g: G): G {
   const n = g.state.night?.steps.length ?? 0;
   return more(g, Array.from({ length: n }, () => cmd('advanceStep', {})));
 }
 
-export const fixtureFile = (name: FixtureName | S9FixtureName | S10FixtureName | S11FixtureName) => new URL(`./${name}.json`, import.meta.url);
+export const fixtureFile = (name: FixtureName | S9FixtureName | S10FixtureName | S11FixtureName | S13FixtureName) => new URL(`./${name}.json`, import.meta.url);
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const games = buildFixtureGames();
@@ -150,4 +175,6 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   for (const name of S10_FIXTURES) writeFileSync(fixtureFile(name), `${JSON.stringify(s10[name], null, 1)}\n`);
   const s11 = buildS11FixtureGames();
   for (const name of S11_FIXTURES) writeFileSync(fixtureFile(name), `${JSON.stringify(s11[name], null, 1)}\n`);
+  const s13 = buildS13FixtureGames();
+  for (const name of S13_FIXTURES) writeFileSync(fixtureFile(name), `${JSON.stringify(s13[name], null, 1)}\n`);
 }

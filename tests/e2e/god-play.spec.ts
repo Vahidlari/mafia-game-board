@@ -55,7 +55,9 @@ test('[UX6] the lobby, seats and dealt screens show no role name; the intro nigh
   await god.locator('[data-action="next"]').click();
   await expect(god.locator('[data-start-seat]')).toHaveCount(12);
   await god.locator('[data-start-seat="3"]').click();
-  await expect(god.locator('[data-screen="unbuilt"]')).toContainText(t('app.unknownView'));
+  // The day is built (S13): the placeholder that stood here is gone.
+  await expect(god.locator('[data-screen="day"]')).toBeVisible();
+  await expect(god.locator('[data-screen="unbuilt"]')).toHaveCount(0);
 });
 
 test('[UX8] show one role: the card shows the role only while held, and release returns to the console @S9', async ({ godConsole, nodeGod }) => {

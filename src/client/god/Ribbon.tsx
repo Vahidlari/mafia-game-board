@@ -28,6 +28,7 @@ export function Ribbon({ game }: { game: Game }) {
     <div className="ribbon">
       <div className="ribbon__row">
         <span className="ribbon__phase">{phaseText(game)}</span>
+        {game.phase === 'day' && !game.ended && game.day && <span data-stage={game.day.stage}>{t(`god.stage.${game.day.intro ? 'intro' : game.day.stage}`)}</span>}
         {game.phase === 'lobby' && !game.ended && <span>{t('god.ribbon.players', { n: game.players.length })}</span>}
         {night && night.steps.length > 0 && <span>{resolving ? t('god.resolve.title') : t('god.ribbon.step', { i: step, n: night.steps.length })}</span>}
         {night && registrationIssues(game).length === 0 && (

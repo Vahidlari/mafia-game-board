@@ -1,0 +1,341 @@
+{
+ "events": [
+  {
+   "seq": 0,
+   "at": 1800000000000,
+   "type": "GameCreated",
+   "payload": {
+    "gameId": "g1",
+    "theme": "b"
+   },
+   "commandId": "f1",
+   "actor": "god:test"
+  },
+  {
+   "seq": 1,
+   "at": 1800000000000,
+   "type": "PlayerAdded",
+   "payload": {
+    "playerId": "p1",
+    "profile": {
+     "profileId": "pr1",
+     "name": "سارا",
+     "avatar": "a1"
+    },
+    "hasPhone": true
+   },
+   "commandId": "f2",
+   "actor": "god:test"
+  },
+  {
+   "seq": 2,
+   "at": 1800000000000,
+   "type": "PlayerAdded",
+   "payload": {
+    "playerId": "p2",
+    "profile": {
+     "profileId": "pr2",
+     "name": "علی",
+     "avatar": "a2"
+    },
+    "hasPhone": true
+   },
+   "commandId": "f3",
+   "actor": "god:test"
+  },
+  {
+   "seq": 3,
+   "at": 1800000000000,
+   "type": "PlayerAdded",
+   "payload": {
+    "playerId": "p3",
+    "profile": {
+     "profileId": "pr3",
+     "name": "مریم",
+     "avatar": "a3"
+    },
+    "hasPhone": true
+   },
+   "commandId": "f4",
+   "actor": "god:test"
+  },
+  {
+   "seq": 4,
+   "at": 1800000000000,
+   "type": "PlayerAdded",
+   "payload": {
+    "playerId": "p4",
+    "profile": {
+     "profileId": "pr4",
+     "name": "رضا",
+     "avatar": "a4"
+    },
+    "hasPhone": true
+   },
+   "commandId": "f5",
+   "actor": "god:test"
+  },
+  {
+   "seq": 5,
+   "at": 1800000000000,
+   "type": "PlayerAdded",
+   "payload": {
+    "playerId": "p5",
+    "profile": {
+     "profileId": "pr5",
+     "name": "نگار",
+     "avatar": "a5"
+    },
+    "hasPhone": true
+   },
+   "commandId": "f6",
+   "actor": "god:test"
+  },
+  {
+   "seq": 6,
+   "at": 1800000000000,
+   "type": "PlayerAdded",
+   "payload": {
+    "playerId": "p6",
+    "profile": {
+     "profileId": "pr6",
+     "name": "امید",
+     "avatar": "a6"
+    },
+    "hasPhone": true
+   },
+   "commandId": "f7",
+   "actor": "god:test"
+  },
+  {
+   "seq": 7,
+   "at": 1800000000000,
+   "type": "PlayerAdded",
+   "payload": {
+    "playerId": "p7",
+    "profile": {
+     "profileId": "pr7",
+     "name": "لیلا",
+     "avatar": "a7"
+    },
+    "hasPhone": true
+   },
+   "commandId": "f8",
+   "actor": "god:test"
+  },
+  {
+   "seq": 8,
+   "at": 1800000000000,
+   "type": "PlayerAdded",
+   "payload": {
+    "playerId": "p8",
+    "profile": {
+     "profileId": "pr8",
+     "name": "حسین",
+     "avatar": "a8"
+    },
+    "hasPhone": true
+   },
+   "commandId": "f9",
+   "actor": "god:test"
+  },
+  {
+   "seq": 9,
+   "at": 1800000000000,
+   "type": "PlayerAdded",
+   "payload": {
+    "playerId": "p9",
+    "profile": {
+     "profileId": "pr9",
+     "name": "پریسا",
+     "avatar": "a9"
+    },
+    "hasPhone": true
+   },
+   "commandId": "f10",
+   "actor": "god:test"
+  },
+  {
+   "seq": 10,
+   "at": 1800000000000,
+   "type": "PlayerAdded",
+   "payload": {
+    "playerId": "p10",
+    "profile": {
+     "profileId": "pr10",
+     "name": "بهرام",
+     "avatar": "a10"
+    },
+    "hasPhone": true
+   },
+   "commandId": "f11",
+   "actor": "god:test"
+  },
+  {
+   "seq": 11,
+   "at": 1800000000000,
+   "type": "PlayerAdded",
+   "payload": {
+    "playerId": "p11",
+    "profile": {
+     "profileId": "pr11",
+     "name": "شیما",
+     "avatar": "a11"
+    },
+    "hasPhone": true
+   },
+   "commandId": "f12",
+   "actor": "god:test"
+  },
+  {
+   "seq": 12,
+   "at": 1800000000000,
+   "type": "PlayerAdded",
+   "payload": {
+    "playerId": "p12",
+    "profile": {
+     "profileId": "pr12",
+     "name": "کاوه",
+     "avatar": "a12"
+    },
+    "hasPhone": true
+   },
+   "commandId": "f13",
+   "actor": "god:test"
+  },
+  {
+   "seq": 13,
+   "at": 1800000000000,
+   "type": "AvatarChanged",
+   "payload": {
+    "playerId": "p1",
+    "avatar": "set:laugher"
+   },
+   "commandId": "f14",
+   "actor": "god:test"
+  },
+  {
+   "seq": 14,
+   "at": 1800000000000,
+   "type": "AvatarChanged",
+   "payload": {
+    "playerId": "p2",
+    "avatar": "set:gasper"
+   },
+   "commandId": "f15",
+   "actor": "god:test"
+  },
+  {
+   "seq": 15,
+   "at": 1800000000000,
+   "type": "AvatarChanged",
+   "payload": {
+    "playerId": "p3",
+    "avatar": "set:winker"
+   },
+   "commandId": "f16",
+   "actor": "god:test"
+  },
+  {
+   "seq": 16,
+   "at": 1800000000000,
+   "type": "AvatarChanged",
+   "payload": {
+    "playerId": "p4",
+    "avatar": "set:smirker"
+   },
+   "commandId": "f17",
+   "actor": "god:test"
+  },
+  {
+   "seq": 17,
+   "at": 1800000000000,
+   "type": "AvatarChanged",
+   "payload": {
+    "playerId": "p5",
+    "avatar": "set:braid"
+   },
+   "commandId": "f18",
+   "actor": "god:test"
+  },
+  {
+   "seq": 18,
+   "at": 1800000000000,
+   "type": "AvatarChanged",
+   "payload": {
+    "playerId": "p6",
+    "avatar": "set:hushed"
+   },
+   "commandId": "f19",
+   "actor": "god:test"
+  },
+  {
+   "seq": 19,
+   "at": 1800000000000,
+   "type": "AvatarChanged",
+   "payload": {
+    "playerId": "p7",
+    "avatar": "set:grandma"
+   },
+   "commandId": "f20",
+   "actor": "god:test"
+  },
+  {
+   "seq": 20,
+   "at": 1800000000000,
+   "type": "AvatarChanged",
+   "payload": {
+    "playerId": "p8",
+    "avatar": "set:grumpy"
+   },
+   "commandId": "f21",
+   "actor": "god:test"
+  },
+  {
+   "seq": 21,
+   "at": 1800000000000,
+   "type": "AvatarChanged",
+   "payload": {
+    "playerId": "p9",
+    "avatar": "set:cat"
+   },
+   "commandId": "f22",
+   "actor": "god:test"
+  },
+  {
+   "seq": 22,
+   "at": 1800000000000,
+   "type": "AvatarChanged",
+   "payload": {
+    "playerId": "p10",
+    "avatar": "set:moustache"
+   },
+   "commandId": "f23",
+   "actor": "god:test"
+  },
+  {
+   "seq": 23,
+   "at": 1800000000000,
+   "type": "AvatarChanged",
+   "payload": {
+    "playerId": "p11",
+    "avatar": null
+   },
+   "commandId": "f24",
+   "actor": "god:test"
+  },
+  {
+   "seq": 24,
+   "at": 1800000000000,
+   "type": "AvatarChanged",
+   "payload": {
+    "playerId": "p12",
+    "avatar": "set:sideeye"
+   },
+   "commandId": "f25",
+   "actor": "god:test"
+  }
+ ],
+ "clock": 1800000010000,
+ "seed": 7
+}
