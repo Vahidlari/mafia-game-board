@@ -237,7 +237,8 @@ user's approval at `/build-step` (at most two, worktrees, see Global rules).
 | S11 | Night and morning screens | M3 | W10 | S10 | standard | `src/client/god/`, `src/client/player/`, `src/client/public/`, `src/client/themes/b/`, `src/client/shared/` except `net/`, `src/client/fa.json`, `tests/e2e/`, `tests/shots/`, `tests/fixtures/games/` | V(S11) |
 | S12 | Emblems, card backs and avatars | M3 | W10 | S10 | standard | `assets/emblems/`, `assets/cardbacks/`, `assets/avatars/`, `assets/manifest.json`, `tests/assets/` | H(S12) |
 | S13 | God day console | M4 | W11 | S11, S12 | standard | `src/client/god/`, `src/client/shared/` except `net/`, `src/client/fa.json`, `tests/e2e/`, `tests/shots/`, `tests/fixtures/games/` | V(S13) |
-| S14 | Player and public day, cards and end (theme B) | M4 | W12 | S13 | standard | `src/client/player/`, `src/client/public/`, `src/client/themes/b/`, `src/client/shared/` except `net/`, `src/client/fa.json`, `tests/e2e/`, `tests/shots/`, `tests/fixtures/games/` | H(S14) |
+| S19 | Day and night number in the views | M4 | W11b | S13 | core | `src/views/`, `src/protocol/`, `tests/views/`, `tests/protocol/` | V(S19) |
+| S14 | Player and public day, cards and end (theme B) | M4 | W12 | S13, S19 | standard | `src/client/player/`, `src/client/public/`, `src/client/themes/b/`, `src/client/shared/` except `net/`, `src/client/fa.json`, `tests/e2e/`, `tests/shots/`, `tests/fixtures/games/` | H(S14) |
 | S15 | Theme A layouts | M5 | W13 | S14 | standard | `src/client/themes/a/`, `src/client/fa.json`, `tests/e2e/`, `tests/shots/` | V(S15) |
 | S16 | Theme C layouts | M5 | W14 | S15 | standard | `src/client/themes/c/`, `src/client/fa.json`, `tests/e2e/`, `tests/shots/` | H(S16) |
 | S17 | Recap and session history | M6 | W15 | S14 | core | `src/engine/recap.ts`, `tests/engine/recap/`, `src/views/`, `src/server/store/`, `src/client/god/`, `src/client/player/`, `src/client/public/`, `src/client/themes/`, `src/client/fa.json`, `content/narration.json`, `tests/views/`, `tests/protocol/`, `tests/e2e/`, `tests/shots/`, `tests/fixtures/games/` | V(S17) |
@@ -864,6 +865,37 @@ and End game. Shots of each screen.
 **Verification.** `scripts/verify.sh S13`; `verifier`; `ui-reviewer`.
 **Human check.** Batched into the M4 check at S14.
 
+## Step S19 — Day and night number in the views
+**Milestone:** M4 — Day, cards and end
+**Tier:** core
+**Rules:** —
+**UX:** —
+**Owned paths:** `src/views/`, `src/protocol/`, `tests/views/`, `tests/protocol/`
+**Arms:** —
+**Goal.** The player and public views carry the number of the current day and of the current night, so S14 can show
+them (the phone header by day and night, the laptop dawn «صبح روز n»). Added after S13 at the user's request
+(2026-12-20); the id S19 is out of order because the check scripts accept only `S<number>`. Run it before S14.
+**In scope.**
+- Add the day number and the night number to `PlayerView` and `PublicView` in every in-game phase where they mean
+  something (night, morning, day), with the types in `src/views/types.ts` and, only if the view types are shared
+  there, `src/protocol/`. Both numbers are public information; no role, no secret state, no new data about any
+  player.
+- View tests for both numbers in each phase, for the player and the public audience.
+**Out of scope.** Any screen or string (S14 draws the numbers); the God view (it has them); a change to what any
+audience may see beyond these two numbers.
+**Mandatory reading.** `CLAUDE.md`; the architecture's sections on views and secrecy; `src/views/` (types first);
+`plans/S10/verification.md` and `plans/S11/verification.md`, the open points about the missing day number.
+**Tasks.** View tests first, seen failing; then the two fields. The secrecy tests (`[SECRECY:player]`,
+`[SECRECY:public]`) must stay armed and pass unchanged.
+**Acceptance.**
+- [ ] The player view and the public view carry the day number and the night number in every phase where they apply
+  (view tests).
+- [ ] The secrecy tests pass unchanged; the diff adds no role and no secret state to any non-God view.
+- [ ] Existing view and protocol tests keep every assertion; exact-shape assertions gain only the two new fields.
+- [ ] No file under `src/client/` changed.
+**Verification.** `scripts/verify.sh S19`; `verifier` (secrecy review).
+**Human check.** None; the numbers are drawn and checked in S14.
+
 ## Step S14 — Player and public day, cards and end (theme B)
 **Milestone:** M4 — Day, cards and end
 **Tier:** standard
@@ -875,6 +907,8 @@ and End game. Shots of each screen.
 the big timer, queue and roster, published tallies, the lottery, the last-move card flip, and the end scene with
 every role.
 **In scope.**
+- Draw the day and night numbers that S19 adds to the views: the phone header (day by day, night by night) and
+  the laptop dawn «صبح روز n» (S11 left that screen with «صبح» only). New strings go in this step's table.
 - Player: own timer ring (long, challenge, defense) synced, colour change in the last 10 s, vibration at the end
   where allowed (best effort); others' turns: who is speaking, no timer; roster with public role tags;
   last-move card flip on the drawer's phone with name and what to do; "you are out" state; end: own role,
