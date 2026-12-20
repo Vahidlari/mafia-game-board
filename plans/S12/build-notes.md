@@ -29,3 +29,35 @@ Choice for the user or the coordinator (`tests/e2e/` is not owned by S12):
 - Redrawn after looking at the sheets: `finalShot`, `psychiatrist`, `samovar`.
 - `app-reference-roles.png` is a screenshot of the whole role list (all 14), which is taller than the phone.
 - The other items for the user are in `plan.md`, "Reported, not adapted".
+
+## Portrait avatars (2026-12-20)
+9 portraits added (see plan.md "Changed after approval"). Sources, all copied from Downloads: laugher = c04b349429808ddf;
+gasper = 26a860f435bb5d9d; moustache = ...-2; smirker = ...-3; grandma = ...-4; hushed = ...-5; winker = ...-6;
+grumpy = ...-7; sideeye = ...-8 (all `Gemini_Generated_Image_*.jpeg`). Ids are single lowercase words because the
+join schema refuses capitals. `S12.sh`: art tests (12), build and sheets ok; e2e fails only on the known stale locator
+(34 passed, 2 failed). Picker sheet checked: all 25 fit as arches, the portraits sit last in the grid.
+
+## Tenth avatar and role portraits (2026-12-20)
+Made as in plan.md "Second request". Missing role portraits: `detective`, `professional`. Typos mapped: `jocker` to
+`joker`, `psychriatrist` to `psychiatrist`. Images only cropped/resized (no crop needed, all 1024 square); all looked at.
+
+Avatar `braid` (`26a860f435bb5d9d-9`): smiling woman with a long braid, purple shirt, pink background. No text, logo or
+watermark; no resemblance noticed; no defects seen (teeth and eyes fine); fits a generic avatar.
+
+Role portraits (every one is a funny character with a baked-in ENGLISH caption, so text appears on all 12; see the
+last line):
+- bodyguard: caption "BODYGUARD" over the jacket; no real-person resemblance (black suit, sunglasses, earpiece, bluebird on shoulder); no defects; fits.
+- dieHard: caption "dieHard"; no resemblance (the name hints at the film, the picture does not); thumb and bandaged hand fine; fits.
+- doctor: caption "doctor"; no resemblance; thermometer in the mouth, hands not shown; fits.
+- drLecter: caption "drLecter"; fork, bow tie and stethoscope nod to Hannibal Lecter as a character, drawn as an original woman; the user should accept that nod or not; fingers slightly stiff on the raised hand; fits.
+- godfather: caption "GODFATHER"; old man in a fedora, pinstripes, rose and ring, a generic nod to the film's look, no cast likeness; fits.
+- joker: caption "JOKER"; a jester with a joker playing card (not the Batman villain); no defects; fits.
+- mayor: caption "mayor"; round glasses, sash and chain, no resemblance; both hands fine; fits.
+- psychiatrist: caption "psychiatrist"; no resemblance; pencil hand and notebook fine; fits.
+- seller: caption "seller"; coat lined with watches and chains, a street seller; fits.
+- simpleCitizen: caption "simpleCitizen"; waving hand has five fingers, slightly long; fits.
+- simpleMafia: caption "simpleMafia"; toothpick, pinstripes, clasped hands (a little tangled); fits.
+- sleepwalker: caption "SLEEPWALKER"; outstretched arms with slightly long fingers; drool bubble and teddy; fits.
+- No watermark or logo (e.g. the Gemini sparkle) is visible in any of the 13 images. The baked-in English captions
+  (and the Latin camel-case ids like "dieHard") clash with the all-Persian UI and cannot be removed without altering
+  the images: the user should regenerate without captions or the theme should crop them off (the lowest 15 percent).

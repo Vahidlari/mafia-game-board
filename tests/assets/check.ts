@@ -3,12 +3,66 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { CARD_IDS, ROLE_IDS, THEME_IDS } from '../../src/engine/ids.ts';
 
-export type ArtFileKind = 'emblem' | 'avatar' | 'cardback-a' | 'cardback-b' | 'cardback-c';
+export type ArtFileKind = 'emblem' | 'avatar' | 'photo-avatar' | 'cardback-a' | 'cardback-b' | 'cardback-c';
 
-export const AVATAR_IDS: readonly string[] = [
+/** The 16 drawn avatars: SVG shapes, the fixed palette. */
+export const DRAWN_AVATAR_IDS: readonly string[] = [
   'hedgehog', 'cat', 'fox', 'rabbit', 'turtle', 'fish', 'sparrow', 'camel',
   'samovar', 'pomegranate', 'kite', 'bicycle', 'boat', 'cactus', 'mountain', 'sun',
 ];
+/** The 10 portrait avatars (plans/S12/plan.md "Changed after approval"): a 256 px WebP inside an SVG wrapper. */
+export const PHOTO_AVATAR_IDS: readonly string[] = [
+  'laugher', 'gasper', 'moustache', 'smirker', 'grandma', 'hushed', 'winker', 'grumpy', 'sideeye', 'braid',
+];
+export const AVATAR_IDS: readonly string[] = [...DRAWN_AVATAR_IDS, ...PHOTO_AVATAR_IDS];
+export const PHOTO_MAX_BYTES = 40 * 1024;
+
+/** Every problem with a portrait avatar's text: the wrapper must be one `<image>` holding a bare 256 × 256 WebP. */
+export function checkPhotoSvg(text: string): string[] {
+  const problems: string[] = [];
+  const m = text.match(/^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" viewBox="0 0 256 256" width="256" height="256"><image width="256" height="256" href="data:image\/webp;base64,([A-Za-z0-9+/]+=*)"\/><\/svg>\s*$/);
+  if (!m) return ['not exactly one 256 × 256 <image> with a base64 WebP data: address in an <svg> with the 0 0 256 256 viewBox'];
+  const bytes = Buffer.from(m[1], 'base64');
+  if (bytes.length > PHOTO_MAX_BYTES) problems.push(`the image is ${bytes.length} bytes, over ${PHOTO_MAX_BYTES}`);
+  if (bytes.toString('latin1', 0, 4) !== 'RIFF' || bytes.toString('latin1', 8, 12) !== 'WEBP') return [...problems, 'the data is not a WebP'];
+  if (bytes.readUInt32LE(4) + 8 !== bytes.length) problems.push('the WebP length field is wrong');
+  const chunks: string[] = [];
+  for (let at = 12; at + 8 <= bytes.length; at += 8 + bytes.readUInt32LE(at + 4) + (bytes.readUInt32LE(at + 4) % 2)) chunks.push(bytes.toString('latin1', at, at + 4));
+  if (chunks.join() !== 'VP8 ') problems.push(`WebP chunks ${chunks.join()} (a bare lossy image has only "VP8 ": no metadata, no alpha)`);
+  else {
+    const width = bytes.readUInt16LE(26) & 0x3fff;
+    const height = bytes.readUInt16LE(28) & 0x3fff;
+    if (width !== 256 || height !== 256) problems.push(`the WebP is ${width} × ${height}, not 256 × 256`);
+  }
+  return problems;
+}
+
+export const PORTRAIT_MAX_BYTES = 80 * 1024;
+
+/** Every problem with one role portrait file (plans/S12/plan.md "Changed after approval"): named by a role id, a bare 512 × 512 WebP, at most 80 KB. */
+export function checkPortrait(file: string, bytes: Buffer): string[] {
+  const problems: string[] = [];
+  const m = file.match(/^([A-Za-z]+)\.webp$/);
+  if (!m || !(ROLE_IDS as readonly string[]).includes(m[1])) problems.push(`${file}: not named <roleId>.webp for one of the 14 role ids`);
+  if (bytes.length > PORTRAIT_MAX_BYTES) problems.push(`${file}: ${bytes.length} bytes, over ${PORTRAIT_MAX_BYTES}`);
+  if (bytes.length < 30 || bytes.toString('latin1', 0, 4) !== 'RIFF' || bytes.toString('latin1', 8, 12) !== 'WEBP') return [...problems, `${file}: not a WebP`];
+  if (bytes.readUInt32LE(4) + 8 !== bytes.length) problems.push(`${file}: the WebP length field is wrong`);
+  const chunks: string[] = [];
+  for (let at = 12; at + 8 <= bytes.length; at += 8 + bytes.readUInt32LE(at + 4) + (bytes.readUInt32LE(at + 4) % 2)) chunks.push(bytes.toString('latin1', at, at + 4));
+  if (chunks.length !== 1 || !['VP8 ', 'VP8L'].includes(chunks[0])) return [...problems, `${file}: WebP chunks ${chunks.join()} (only one bare image chunk: no metadata, no alpha)`];
+  let width: number;
+  let height: number;
+  if (chunks[0] === 'VP8 ') {
+    width = bytes.readUInt16LE(26) & 0x3fff;
+    height = bytes.readUInt16LE(28) & 0x3fff;
+  } else {
+    const bits = bytes.readUInt32LE(21);
+    width = (bits & 0x3fff) + 1;
+    height = ((bits >> 14) & 0x3fff) + 1;
+  }
+  if (width !== 512 || height !== 512) problems.push(`${file}: ${width} × ${height}, not 512 × 512`);
+  return problems;
+}
 
 const NAMESPACE = 'xmlns="http://www.w3.org/2000/svg"';
 const MAX_BYTES = 4096;
@@ -125,8 +179,9 @@ export function checkArt(root: string): string[] {
         problems.push(`${kind}: ${id} has no file ${file}`);
         continue;
       }
-      const fileKind = (kind === 'avatars' ? 'avatar' : kind === 'cardbacks' ? `cardback-${id}` : 'emblem') as ArtFileKind;
-      for (const p of checkSvg(fileKind, readFileSync(path.join(root, file), 'utf8'))) problems.push(`${file}: ${p}`);
+      const fileKind = (kind === 'avatars' ? (PHOTO_AVATAR_IDS.includes(id) ? 'photo-avatar' : 'avatar') : kind === 'cardbacks' ? `cardback-${id}` : 'emblem') as ArtFileKind;
+      const body = readFileSync(path.join(root, file), 'utf8');
+      for (const p of fileKind === 'photo-avatar' ? checkPhotoSvg(body) : checkSvg(fileKind, body)) problems.push(`${file}: ${p}`);
     }
   }
   for (const dir of ['emblems', 'cardbacks', 'avatars']) {

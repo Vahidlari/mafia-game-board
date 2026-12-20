@@ -91,6 +91,17 @@ const avatarSheet = () => {
   return html(`${(['b', 'a', 'c'] as const).map((t) => grid(t, 52, 62, 8)).join('')}${grid('b', 150, 180, 4)}`, '#777', '#111');
 };
 
+/** Every portrait of assets/portraits (not loaded by any theme yet), with its id under it. */
+const PORTRAITS = (): string[] => (existsSync(path.join(assets, 'portraits')) ? readdirSync(path.join(assets, 'portraits')).filter((f) => f.endsWith('.webp')).sort() : []);
+const portraitSheet = () =>
+  html(
+    `<div class="grid" style="grid-template-columns:repeat(4, 240px)">${PORTRAITS().map(
+      (f) => `<div class="cell"><img data-art src="/portraits/${f}" style="inline-size:220px;block-size:220px;border-radius:8px">${label(f.slice(0, -'.webp'.length))}</div>`,
+    ).join('')}</div>`,
+    '#777',
+    '#111',
+  );
+
 const SHEETS: Record<string, () => string> = {
   'emblems-a': () => emblemSheet('a'),
   'emblems-b': () => emblemSheet('b'),
@@ -98,6 +109,7 @@ const SHEETS: Record<string, () => string> = {
   'emblems-sizes': sizeSheet,
   cardbacks: cardbackSheet,
   avatars: avatarSheet,
+  portraits: portraitSheet,
 };
 
 const server = createServer((req, res) => {
@@ -105,7 +117,7 @@ const server = createServer((req, res) => {
   if (SHEETS[name]) return res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }).end(SHEETS[name]());
   const file = path.join(assets, name);
   if (!file.startsWith(assets + path.sep) || !existsSync(file)) return res.writeHead(404).end();
-  const type = file.endsWith('.svg') ? 'image/svg+xml' : file.endsWith('.woff2') ? 'font/woff2' : 'application/octet-stream';
+  const type = file.endsWith('.svg') ? 'image/svg+xml' : file.endsWith('.woff2') ? 'font/woff2' : file.endsWith('.webp') ? 'image/webp' : 'application/octet-stream';
   res.writeHead(200, { 'content-type': type }).end(readFileSync(file));
 });
 
@@ -177,7 +189,7 @@ async function artSheets(browser: Browser, engine: string, url: string, photogra
       await tinted(page, element, colour, `${engine} ${name} ${id}`);
     }
     const images = await page.locator('img[data-art]').count();
-    const expected = name === 'cardbacks' ? 6 : name === 'avatars' ? 64 : 0;
+    const expected = name === 'cardbacks' ? 6 : name === 'avatars' ? AVATAR_IDS.length * 4 : name === 'portraits' ? PORTRAITS().length : 0;
     if (images !== expected) problems.push(`${engine} ${name}: ${images} images, ${expected} expected`);
     await loaded(page, 'img[data-art]', expected, `${engine} ${name}`);
     if (photograph) await shoot(page, name, true);

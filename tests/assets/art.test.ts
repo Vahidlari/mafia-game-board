@@ -6,11 +6,11 @@ import { expect, test } from 'vitest';
 import { resolveArt, type Manifest } from '../../src/client/shared/art.ts';
 import { CARD_IDS, ROLE_IDS } from '../../src/engine/ids.ts';
 import { AVATAR } from '../../src/protocol/game.ts';
-import { AVATAR_IDS, checkArt, checkSvg, type ArtFileKind } from './check.ts';
+import { AVATAR_IDS, DRAWN_AVATAR_IDS, PHOTO_AVATAR_IDS, checkArt, checkPhotoSvg, checkPortrait, checkSvg, type ArtFileKind } from './check.ts';
 
 const assets = path.resolve(import.meta.dirname, '../../assets');
 const DIRS = ['emblems', 'cardbacks', 'avatars'];
-const EXPECTED_AVATARS = 'hedgehog cat fox rabbit turtle fish sparrow camel samovar pomegranate kite bicycle boat cactus mountain sun'.split(' ');
+const EXPECTED_AVATARS = 'hedgehog cat fox rabbit turtle fish sparrow camel samovar pomegranate kite bicycle boat cactus mountain sun laugher gasper moustache smirker grandma hushed winker grumpy sideeye braid'.split(' ');
 const BACKS = ['a', 'b', 'c'];
 
 const manifest = (): Required<Manifest> => JSON.parse(readFileSync(path.join(assets, 'manifest.json'), 'utf8'));
@@ -28,9 +28,13 @@ function svgs(folder: string, count: number): [string, string][] {
   expect(found, `${folder} files`).toHaveLength(count);
   return found.map((f) => [f, read(f)]);
 }
-const all = (): [string, string][] => [...svgs('emblems', 20), ...svgs('cardbacks', 3), ...svgs('avatars', 16)];
+const isPhoto = (file: string) => PHOTO_AVATAR_IDS.includes(path.basename(file, '.svg'));
+/** The 16 drawn avatars; the 10 portraits are `photos()`. */
+const drawn = (): [string, string][] => svgs('avatars', 26).filter(([f]) => !isPhoto(f));
+const photos = (): [string, string][] => svgs('avatars', 26).filter(([f]) => isPhoto(f));
+const all = (): [string, string][] => [...svgs('emblems', 20), ...svgs('cardbacks', 3), ...drawn()];
 
-test('[UX11] the manifest maps all 14 roles, 6 cards, 3 card backs and 16 avatars to files that exist', () => {
+test('[UX11] the manifest maps all 14 roles, 6 cards, 3 card backs and 26 avatars to files that exist', () => {
   const m = manifest();
   expect(Object.keys(m).sort()).toEqual(['avatars', 'cardbacks', 'cards', 'roles']);
   expect(Object.keys(m.roles)).toEqual([...ROLE_IDS]);
@@ -65,7 +69,7 @@ test('[UX11] the check fails when an id lacks a file or a manifest entry', () =>
 test('[UX11] the art folders hold only SVG files, each listed in the manifest', () => {
   const listed = Object.values(manifest()).flatMap((map) => Object.values(map));
   const found = artFiles();
-  expect(found).toHaveLength(39);
+  expect(found).toHaveLength(49);
   for (const file of found) {
     expect(file.endsWith('.svg'), file).toBe(true);
     expect(listed, file).toContain(file);
@@ -104,11 +108,37 @@ test('[UX11] emblems use only currentColor and none, with at most one filled sha
 });
 
 test('[UX11] card backs and avatars use only their palettes; an avatar has one full tile and at most one accent fill', () => {
-  for (const [file, text] of [...svgs('cardbacks', 3), ...svgs('avatars', 16)]) expect(checkSvg(kindOf(file), text), file).toEqual([]);
-  for (const [file, text] of svgs('avatars', 16)) {
+  for (const [file, text] of [...svgs('cardbacks', 3), ...drawn()]) expect(checkSvg(kindOf(file), text), file).toEqual([]);
+  for (const [file, text] of drawn()) {
     expect(text.match(/<rect\b[^>]*\swidth="160"[^>]*\sheight="160"/g), file).toHaveLength(1);
     expect(filled(text).length, file).toBeLessThanOrEqual(2); // the tile and one accent
   }
+});
+
+test('[UX11] each of the 10 portrait avatars is one 256 × 256 bare WebP of at most 40 KB inside a plain SVG wrapper', () => {
+  expect(photos().map(([f]) => path.basename(f, '.svg'))).toEqual([...PHOTO_AVATAR_IDS].sort());
+  for (const [file, text] of photos()) {
+    expect(checkPhotoSvg(text), file).toEqual([]);
+    expect(Buffer.byteLength(text), file).toBeLessThan(60 * 1024);
+    expect(text.replace('xmlns="http://www.w3.org/2000/svg"', ''), file).not.toMatch(/<(script|style|foreignObject|text|title|desc|metadata)\b|<!--|https?:|url\(/i);
+  }
+});
+
+test('[UX11] the portrait checker rejects a wrapper with a remote address, extra markup, metadata or the wrong size', () => {
+  const [, good] = photos()[0];
+  expect(checkPhotoSvg(good)).toEqual([]);
+  expect(checkPhotoSvg(good.replace('data:image/webp', 'http://example.com/a.webp#'))).not.toEqual([]);
+  expect(checkPhotoSvg(good.replace('</svg>', '<script/></svg>'))).not.toEqual([]);
+  expect(checkPhotoSvg(good.replace('<image', '<image onload="x"'))).not.toEqual([]);
+  expect(checkPhotoSvg(good.replace('width="256" height="256"><image', 'width="256" height="256"><image x="9"'))).not.toEqual([]);
+  expect(checkPhotoSvg(good.replace(/base64,[^"]{40}/, 'base64,AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'))).not.toEqual([]);
+  const b64 = good.match(/base64,([^"]+)"/)?.[1] ?? '';
+  expect(b64).not.toBe('');
+  const big = Buffer.concat([Buffer.from(b64, 'base64'), Buffer.alloc(41 * 1024)]);
+  expect(checkPhotoSvg(good.replace(b64, big.toString('base64')))).not.toEqual([]);
+  const exif = Buffer.concat([Buffer.from(b64, 'base64'), Buffer.from('EXIF\x02\x00\x00\x00ab', 'latin1')]);
+  exif.writeUInt32LE(exif.length - 8, 4);
+  expect(checkPhotoSvg(good.replace(b64, exif.toString('base64')))).not.toEqual([]);
 });
 
 const svg = (body: string, attrs = 'fill="none" stroke="currentColor" stroke-width="4.5"') =>
@@ -129,7 +159,8 @@ test('[UX11] the checker rejects a bad SVG', () => {
 test('[UX11] every avatar id fits the join schema as set:<id>', () => {
   expect([...AVATAR_IDS]).toEqual(EXPECTED_AVATARS);
   const ids = Object.keys(manifest().avatars);
-  expect(ids).toHaveLength(16);
+  expect(ids).toHaveLength(26);
+  expect([...DRAWN_AVATAR_IDS, ...PHOTO_AVATAR_IDS]).toEqual(ids);
   for (const id of ids) expect(`set:${id}`).toMatch(AVATAR);
 });
 
@@ -137,4 +168,34 @@ test('[UX11] the art lookup finds every role and card through the real manifest'
   const files = Object.fromEntries(artFiles().map((f) => [f, `/assets/${f}`]));
   for (const id of ROLE_IDS) expect(resolveArt(manifest(), files, 'roles', id), id).toBe(`/assets/emblems/${id}.svg`);
   for (const id of CARD_IDS) expect(resolveArt(manifest(), files, 'cards', id), id).toBe(`/assets/emblems/${id}.svg`);
+});
+
+test('[UX11] every file in assets/portraits is named by a role id, is a 512 × 512 WebP of at most 80 KB and holds no metadata', () => {
+  const dir = path.join(assets, 'portraits');
+  const files = existsSync(dir) ? readdirSync(dir).sort() : [];
+  expect(files.length, 'portraits').toBeGreaterThan(0);
+  for (const f of files) expect(checkPortrait(f, readFileSync(path.join(dir, f))), f).toEqual([]);
+  // The set is still being collected: a missing role is reported, not a failure.
+  const missing = ROLE_IDS.filter((id) => !files.includes(`${id}.webp`));
+  if (missing.length) console.warn(`portraits: ${files.length} of ${ROLE_IDS.length} roles have one; missing: ${missing.join(', ')}`);
+});
+
+test('[UX11] the portrait checker rejects a wrong name, size, format, metadata or an oversize file', () => {
+  const dir = path.join(assets, 'portraits');
+  const f = readdirSync(dir).sort()[0];
+  const good = readFileSync(path.join(dir, f));
+  expect(checkPortrait(f, good)).toEqual([]);
+  expect(checkPortrait('hero.webp', good)).not.toEqual([]);
+  expect(checkPortrait(f.replace('.webp', '.png'), good)).not.toEqual([]);
+  expect(checkPortrait(f, Buffer.from('not a webp at all, not a webp at all'))).not.toEqual([]);
+  const wrong = Buffer.from(good);
+  wrong.writeUInt16LE(256, 26);
+  expect(checkPortrait(f, wrong)).not.toEqual([]);
+  const big = Buffer.concat([good, Buffer.alloc(81 * 1024)]);
+  big.writeUInt32LE(big.length - 8, 4);
+  big.writeUInt32LE(big.readUInt32LE(16) + 81 * 1024, 16);
+  expect(checkPortrait(f, big)).not.toEqual([]);
+  const exif = Buffer.concat([good, Buffer.from('EXIF\x02\x00\x00\x00ab', 'latin1')]);
+  exif.writeUInt32LE(exif.length - 8, 4);
+  expect(checkPortrait(f, exif)).not.toEqual([]);
 });

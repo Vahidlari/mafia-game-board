@@ -38,7 +38,7 @@ test("[UX8] a new player's photo is shrunk on a canvas to at most 512 px and sho
   const phone = await device('/');
   await phone.locator('[data-action="new-player"]').click();
   await phone.locator('[data-sheet="new"] input[type=file]').setInputFiles({ name: 'p.png', mimeType: 'image/png', buffer: await bigPng(phone) });
-  await expect(phone.locator('[data-sheet="new"] img')).toBeVisible();
+  await expect(phone.locator('[data-sheet="new"] .b-photo img')).toBeVisible();
   await phone.locator('input#new-player-name').fill('سارا');
   await phone.locator('[data-action="go"]').click();
   await toLobby(phone);

@@ -203,3 +203,51 @@ you can name a redraw. The sheets live under `plans/` and are not product text.
 3. `cardbacks.png`: seal, star and folder. `avatars.png`: friendly, all distinct, none looks like a role.
 4. `app-*.png`: do the card, guide list, picker and laptop lobby look like one game?
 5. The "Never" list.
+
+## Changed after approval
+
+User request (2026-12-20): add funny illustrated human portraits the user made with an image model, in addition to
+the 16 drawn avatars (25 in all). This is a requested spec change, not a weakened test: every other assertion is
+unchanged, and the drawn avatars keep every rule above. An unfinished earlier idea (8 drawn funny avatars) was
+dropped and its files deleted.
+
+- Nine new ids, appended after `sun`: `laugher`, `gasper`, `moustache`, `smirker`, `grandma`, `hushed`, `winker`,
+  `grumpy`, `sideeye`. They are single lowercase words because the join schema (`AVATAR` in `src/protocol/game.ts`,
+  `[a-z0-9-]`) refuses capitals. None echoes a role or card emblem (no hat, white coat, jester or pyjamas).
+- Source: nine 1024 px square JPEGs from the user's Downloads, copied and never changed there. Each was resized to
+  256 x 256 (they were already square, so no crop was needed), saved as lossy WebP (quality 92, no metadata, no
+  recolouring), 8 to 13 KB.
+- The loader (`src/client/shared/art.ts`, S10) bundles only `*.svg`, and it may not change. So each portrait is
+  `assets/avatars/<id>.svg`: a plain wrapper, `viewBox="0 0 256 256"`, holding one `<image>` whose `href` is a
+  `data:image/webp;base64,` address. Nothing is loaded from outside. Fixed colours as with the other avatars.
+- `tests/assets/check.ts`: `AVATAR_IDS` is `DRAWN_AVATAR_IDS` (16) plus `PHOTO_AVATAR_IDS` (9). New
+  `checkPhotoSvg`: exactly that wrapper, a bare lossy WebP (one `VP8 ` chunk: no metadata, no alpha), 256 x 256,
+  at most 40 KB. `checkArt` uses it for the nine ids and `checkSvg('avatar')` for the 16.
+- `tests/assets/art.test.ts`: "16 avatars" becomes 25 (title, manifest keys, id count); the art folders hold 48
+  files, not 39; the drawn-avatar rules (viewBox 160, stroke widths, palette, one tile, no `<image>`) now apply to
+  the 16 drawn ones only; two new tests cover the portraits and the portrait checker (it rejects a remote address,
+  extra markup, metadata, a wrong size and an oversize file). The art tests are twelve, not ten.
+- `scripts/checks/S12.sh`: the titles list, "twelve", 48 files. `tests/assets/sheets.ts`: the avatar sheet expects
+  `AVATAR_IDS.length * 4` images (was 64).
+- Sections above that say 16 avatars or 39 files are superseded by this one.
+
+### Second request (2026-12-20): a tenth portrait avatar and 12 role portraits
+
+Requested spec change, approved by the user; no assertion is weakened.
+
+- Tenth portrait avatar `braid` (the user's `general/Gemini_Generated_Image_26a860f435bb5d9d-9.jpeg`), done exactly as
+  the nine: 256 x 256 lossy WebP in the SVG wrapper. Avatars are 26 in all and the art folders hold 49 files. The
+  tests, `check.ts`, `S12.sh` and the picker/lobby sheets count 26 and 49.
+- Role portraits for a future theme, in `assets/portraits/<roleId>.webp` (12 of 14 so far: bodyguard, dieHard, doctor,
+  drLecter, godfather, joker, mayor, psychiatrist, seller, simpleCitizen, simpleMafia, sleepwalker). The user's file
+  names `jocker` and `psychriatrist` are typos for the role ids `joker` and `psychiatrist`. Each was resized from
+  1024 x 1024 (already square, no crop) to 512 x 512, lossy WebP quality 85 (21 to 36 KB), no metadata, no recolouring.
+  No theme, manifest entry or loader uses them yet (the manifest and `src/` are unchanged). `detective` and
+  `professional` are missing and still to be made. The originals stay untouched in `assets/gemeni-generated/`, hidden
+  locally through `.git/info/exclude`.
+- New tests in `tests/assets/art.test.ts` (the art tests are fourteen now): every file in `assets/portraits/` is named
+  `<roleId>.webp` for one of the 14 role ids, is a 512 x 512 WebP (one bare `VP8 ` or `VP8L` chunk: no metadata, no
+  alpha) of at most 80 KB; a missing role is only reported (`console.warn`), not a failure, while the set is collected;
+  and a test that `checkPortrait` (in `check.ts`) rejects a bad name, size, format, metadata and oversize file.
+  `S12.sh` lists both titles and expects 12 review sheets (new: `portraits.png`, made by `tests/assets/sheets.ts`,
+  which also loads every portrait in both browsers).
