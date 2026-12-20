@@ -49,3 +49,15 @@ export function roster(game: Game): RosterEntry[] {
     return entry;
   });
 }
+
+/**
+ * The public day and night numbers (S19 decision 2): night: the night; morning: the night just ended and the day it
+ * opens; day: the day; lobby and dealt: neither. The introduction night is 0.
+ */
+export function phaseNumbers(game: Game): { dayNumber?: number; nightNumber?: number } {
+  const out: { dayNumber?: number; nightNumber?: number } = {};
+  if (game.phase === 'night' || game.phase === 'morning') out.nightNumber = game.night?.n ?? 0;
+  if (game.phase === 'morning') out.dayNumber = (game.day?.n ?? 0) + 1;
+  if (game.phase === 'day') out.dayNumber = game.day?.n ?? 1;
+  return out;
+}

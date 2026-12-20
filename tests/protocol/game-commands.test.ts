@@ -104,7 +104,7 @@ test('[A6] restart mid-night: every client reconnects to the same view', async (
   const godBefore = { step: t.godView().step, game: t.godView().game };
   const phoneBefore = phone.lastView()?.view;
   const screenBefore = t.screen.lastView()?.view;
-  expect(phoneBefore).toEqual({ kind: 'game', audience: 'player', theme: 'b', phase: 'night' });
+  expect(phoneBefore).toEqual({ kind: 'game', audience: 'player', theme: 'b', phase: 'night', nightNumber: 1 });
   phone.close();
   await s.restart();
   expect(s.lines).toContain(strings.gameResumed.replace('{game}', 'g1'));

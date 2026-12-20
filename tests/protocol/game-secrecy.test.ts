@@ -130,12 +130,12 @@ describe('automatic dealing, every role', () => {
   test('[A3] during a whole night of God steps no phone gets a frame and the public screen gets only the night scene', () => {
     for (const [id, c] of t.phones) {
       expect(night.phonesAfter.get(id), id).toBe(night.phones.get(id));
-      // The night scene itself: only the theme and the phase.
-      expect(viewsOf(c, 0).filter((v) => v.phase === 'night').every((v) => Object.keys(v).length === 4)).toBe(true);
+      // The night scene itself: the theme, the phase and the night number.
+      expect(viewsOf(c, 0).filter((v) => v.phase === 'night').every((v) => Object.keys(v).length === 5)).toBe(true);
     }
     expect(night.screenAfter).toBe(night.screen);
     const nightViews = viewsOf(t.screen, 0).filter((v) => v.phase === 'night');
-    expect(nightViews).toContainEqual({ kind: 'game', audience: 'public', theme: 'b', phase: 'night', n: 1 });
+    expect(nightViews).toContainEqual({ kind: 'game', audience: 'public', theme: 'b', phase: 'night', n: 1, nightNumber: 1 });
   });
 
   test("[R34] P is eliminated: his reconnect snapshot holds no more roles than a living player's", () => {

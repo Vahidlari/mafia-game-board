@@ -1,0 +1,64 @@
+   ✓ [A4] a resent command gets the stored ack and is applied once, also after a restart 175ms
+   ✓ [A4] a tap made on an earlier step is refused stale 70ms
+   ✓ [A4] players and the public cannot send commands; timerElapsed from God is refused 106ms
+   × [A6] restart mid-night: every client reconnects to the same view 55ms
+   ✓ [A5] restart mid-timer: the turn still ends on time 336ms
+   ✓ [A6] an unreadable game file is not loaded and the terminal names it 31ms
+   ✓ [A6] folding 1,000 events prints its time and stays under 250 ms 9ms
+   ✓ [UX5] undo of a published morning item returns the public view to the earlier state 85ms
+   ✓ [UX5] undo removes the newest command with any timer end after it; the same undo id again changes nothing, also after a restart 630ms
+   ✓ [UX5] the game creation cannot be undone 69ms
+   ✓ [SECRECY:player] God closes the game mid-day: every phone goes to the join view and no frame holds a role 519ms
+   ✓ [SECRECY:public] God closes the game mid-night: the public screen goes to the no-game view and no frame holds a role or a winner 380ms
+   ✓ [A6] a closed game is not reloaded after a restart and God can create a new game 117ms
+   ✓ [SECRECY:player] across every fixture state, no player view holds a role but its own or a public one, nor a secret key 49ms
+   ✓ [SECRECY:public] across every fixture state, no public view holds a role, a side or a secret key before the end 10ms
+   ✓ [SECRECY:player] the leak detector flags a projection that spreads the full player record 2ms
+   × [SECRECY:player] at night a player view is only the theme and the phase 6ms
+   ✓ [SECRECY:public] night deaths, the silenced, the bought and the inquiry list stay hidden until God publishes each 4ms
+   ✓ [R34] P is mafia: his roster shows the other mafia exactly like everyone else 1ms
+   ✓ [R34] D is dizzy: the public view equals the same state without dizziness 2ms
+   ✓ [R34] the inquiry listed the Doctor and a Simple citizen: no role is attached to any name on the public roster 1ms
+   ✓ [R1] a reached win leaves every player and public view unchanged until God taps End game 1ms
+   × [S19] default first night: night 0, day 1, night 1, the morning of night 1 and day 2, day 2, on every phone and the public screen 8ms
+   × [S19] a full first night: night 1, the morning of night 1 and day 1, day 1, night 2 1ms
+   × [S19] an introduction day: day 1 has no night number; night 1, then the morning of night 1 and day 2 1ms
+   × [S19] the lobby, dealing and no game carry neither number; after End game by day the day number stays 3ms
+   × [SECRECY:player] in every fixture state every phone and the public screen carry the same two numbers, only in the night, morning and day 22ms
+   × [SECRECY:player] at night every phone's view is the theme, the phase and the night number, and no God step of the night changes it 1ms
+   × [SECRECY:public] at night the public view is the theme, the phase, n and the night number, and no God step of the night changes it 1ms
+ ✓ tests/views/fixtures.test.ts (1 test) 10ms
+     ✓ [SECRECY:player] automatic dealing, every role, dizziness, purchase, inquiry, end: every phone frame passes the role, side and key checks 2ms
+     ✓ [SECRECY:public] automatic dealing, every role, dizziness, purchase, inquiry, end: every public frame passes the checks 0ms
+     ✓ [R31] automatic dealing: each phone's frames hold exactly its own role and the public socket none 7ms
+     × [A3] during a whole night of God steps no phone gets a frame and the public screen gets only the night scene 5ms
+     ✓ [R34] P is eliminated: his reconnect snapshot holds no more roles than a living player's 1ms
+     ✓ [R34] God taps End game: the public screen and every phone get every player's role 3ms
+   ✓ manual dealing with a right Beautiful Mind guess (3)
+     ✓ [SECRECY:player] manual dealing with a right Beautiful Mind guess: every phone frame passes the checks 0ms
+     ✓ [SECRECY:public] manual dealing with a right Beautiful Mind guess: every public frame passes the checks 0ms
+     ✓ [R31] manual registration complete: P's phone shows the role God registered once the introduction night ends 0ms
+   ✓ [R3] with the hint, God taps End game: no card is drawn and the public screen shows the end 742ms
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/views/numbers.test.ts > [S19] default first night: night 0, day 1, night 1, the morning of night 1 and day 2, day 2, on every phone and the public screen
+AssertionError: p1: expected {} to deeply equal { nightNumber: +0 }
+ FAIL  tests/views/numbers.test.ts > [S19] a full first night: night 1, the morning of night 1 and day 1, day 1, night 2
+AssertionError: p9: expected {} to deeply equal { nightNumber: 1 }
+ FAIL  tests/views/numbers.test.ts > [S19] an introduction day: day 1 has no night number; night 1, then the morning of night 1 and day 2
+AssertionError: p9: expected {} to deeply equal { dayNumber: 1 }
+ FAIL  tests/views/numbers.test.ts > [S19] the lobby, dealing and no game carry neither number; after End game by day the day number stays
+AssertionError: p1: expected {} to deeply equal { dayNumber: 1 }
+ FAIL  tests/views/numbers.test.ts > [SECRECY:player] in every fixture state every phone and the public screen carry the same two numbers, only in the night, morning and day
+AssertionError: expected [ …(1089) ] to deeply equal []
+ FAIL  tests/views/numbers.test.ts > [SECRECY:player] at night every phone's view is the theme, the phase and the night number, and no God step of the night changes it
+AssertionError: expected { kind: 'game', …(3) } to deeply equal { kind: 'game', …(4) }
+ FAIL  tests/views/numbers.test.ts > [SECRECY:public] at night the public view is the theme, the phase, n and the night number, and no God step of the night changes it
+AssertionError: expected { kind: 'game', …(4) } to deeply equal { kind: 'game', …(5) }
+ FAIL  tests/views/secrecy.test.ts > [SECRECY:player] at night a player view is only the theme and the phase
+AssertionError: expected { kind: 'game', …(3) } to deeply equal { kind: 'game', …(4) }
+ FAIL  tests/protocol/game-commands.test.ts > [A6] restart mid-night: every client reconnects to the same view
+AssertionError: expected { kind: 'game', …(3) } to deeply equal { kind: 'game', …(4) }
+ FAIL  tests/protocol/game-secrecy.test.ts > automatic dealing, every role > [A3] during a whole night of God steps no phone gets a frame and the public screen gets only the night scene
+AssertionError: expected false to be true // Object.is equality
+ Test Files  4 failed | 1 passed (5)
+      Tests  10 failed | 30 passed (40)

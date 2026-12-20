@@ -50,6 +50,10 @@ export type PlayerView = {
   audience: 'player';
   theme: ThemeId;
   phase: Phase;
+  /** By day the current day; in the morning the day it opens (S19). */
+  dayNumber?: number;
+  /** At night the current night (0 = the introduction night); in the morning the night just ended (S19). */
+  nightNumber?: number;
   me?: { id: PlayerId; name: string; avatar: string | null; seat: number | null; alive: boolean; ownRole?: RoleId };
   roster?: RosterEntry[];
   speaker?: PlayerId;
@@ -65,8 +69,12 @@ export type PublicView = {
   theme: ThemeId;
   /** `none`: no game (the join address and QR). */
   phase: Phase | 'none';
-  /** The night or day number. */
+  /** Kept for theme B's board: equals `nightNumber` at night and in the morning, `dayNumber` by day. */
   n?: number;
+  /** By day the current day; in the morning the day it opens (S19). */
+  dayNumber?: number;
+  /** At night the current night (0 = the introduction night); in the morning the night just ended (S19). */
+  nightNumber?: number;
   address?: string;
   joinQrSvg?: string;
   roster?: RosterEntry[];

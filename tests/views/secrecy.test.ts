@@ -88,7 +88,7 @@ test('[SECRECY:player] the leak detector flags a projection that spreads the ful
 test('[SECRECY:player] at night a player view is only the theme and the phase', () => {
   const n = night(cast(BASE), { mafia: 'p9' }, 'doctor');
   for (const p of n.state.players) {
-    expect(json(playerView(n.state, p.id))).toEqual({ kind: 'game', audience: 'player', theme: 'b', phase: 'night' });
+    expect(json(playerView(n.state, p.id))).toEqual({ kind: 'game', audience: 'player', theme: 'b', phase: 'night', nightNumber: 1 });
   }
   // The introduction night too, even after God registered a role (decision 5).
   const roleList = BASE.filter((r) => r !== 'simpleCitizen');
@@ -98,8 +98,8 @@ test('[SECRECY:player] at night a player view is only the theme and the phase', 
   ]);
   expect(d.state.phase).toBe('night');
   expect(d.state.players[0].role).toBe('godfather');
-  expect(json(playerView(d.state, 'p1'))).toEqual({ kind: 'game', audience: 'player', theme: 'b', phase: 'night' });
-  expect(json(publicView(n.state))).toEqual({ kind: 'game', audience: 'public', theme: 'b', phase: 'night', n: 1 });
+  expect(json(playerView(d.state, 'p1'))).toEqual({ kind: 'game', audience: 'player', theme: 'b', phase: 'night', nightNumber: 0 });
+  expect(json(publicView(n.state))).toEqual({ kind: 'game', audience: 'public', theme: 'b', phase: 'night', n: 1, nightNumber: 1 });
 });
 
 test('[SECRECY:public] night deaths, the silenced, the bought and the inquiry list stay hidden until God publishes each', () => {

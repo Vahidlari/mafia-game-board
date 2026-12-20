@@ -1,0 +1,31 @@
+# S19 build log (implementer). Red run before any src/ change: tests-red.txt
+
+## Green run after the src/views change
+ Test Files  1 failed | 4 passed (5)
+      Tests  34 passed | 6 skipped (40)
+
+## Full suite
+ Test Files  39 passed (39)
+      Tests  343 passed (343)
+
+## typecheck / lint
+typecheck exit 0
+lint exit 0
+
+## scripts/checks/S19.sh
+ok: S19: every planned S19 test and the three changed existing ones passed
+ok: S19: PlayerView and PublicView gain exactly dayNumber and nightNumber; other view types unchanged
+ok: S19: no existing view or protocol test lost an assertion
+ok: S19: the views copy no state record wholesale
+ok: S19: God, join and step views and tests/helpers untouched
+ok: S19 checks
+exit 0
+
+## Mutation sanity: an extra field in PlayerView/PublicView made check 2 fail (3 FAIL lines); file restored.
+
+## Flakes seen (not in S19's code or assertions)
+- 1 of 8 targeted runs: "[A5] restart mid-timer: the turn still ends on time" (tests/protocol/game-commands.test.ts:134,
+  untouched by S19): `expected 1800000061000 to be less than 1800000061000` (TimerElapsed exactly 1000 ms after endsAt).
+- 1 of 8 targeted runs (the green run recorded above): "1 failed file | 34 passed | 6 skipped", no failed test named
+  (output not kept); the 6 skipped match a socket describe block in game-secrecy.test.ts failing its setup.
+  The other 6 runs and both full-suite runs passed 40/40 and 343/343. Not adapted; reported for the coordinator.

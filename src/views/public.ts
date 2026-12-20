@@ -1,7 +1,7 @@
 // The public screen's view (architecture "Audience filtering"): public play state and only what God published.
-// At night only the night number (decision 5). With no game, or in the lobby, the join address and QR.
+// At night only the night number (decision 5; `n` and S19's `nightNumber`). With no game, or in the lobby, the join address and QR.
 import { defenseOrder, livingFromStart, playerById, silencedToday, type Game } from '../engine/index.ts';
-import { publishedMorning, roster, timerView } from './shared.ts';
+import { phaseNumbers, publishedMorning, roster, timerView } from './shared.ts';
 import type { PublicView, ViewCtx } from './types.ts';
 
 /** Who has yet to speak (or defend); today's silenced leave the queue once "silenced" is published (decision 6). */
@@ -36,10 +36,15 @@ export function publicView(game: Game | null, ctx: ViewCtx): PublicView {
   if (!game) {
     return { kind: 'game', audience: 'public', theme: ctx.lastTheme, phase: 'none', address: ctx.address, joinQrSvg: ctx.joinQrSvg };
   }
+  const numbers = phaseNumbers(game);
   if (game.phase === 'night' && !game.ended) {
-    return { kind: 'game', audience: 'public', theme: game.theme, phase: 'night', n: game.night?.n ?? 0 };
+    const night: PublicView = { kind: 'game', audience: 'public', theme: game.theme, phase: 'night', n: game.night?.n ?? 0 };
+    if (numbers.nightNumber !== undefined) night.nightNumber = numbers.nightNumber;
+    return night;
   }
   const view: PublicView = { kind: 'game', audience: 'public', theme: game.theme, phase: game.phase, roster: roster(game) };
+  if (numbers.dayNumber !== undefined) view.dayNumber = numbers.dayNumber;
+  if (numbers.nightNumber !== undefined) view.nightNumber = numbers.nightNumber;
   if (game.phase === 'lobby') {
     view.address = ctx.address;
     view.joinQrSvg = ctx.joinQrSvg;
