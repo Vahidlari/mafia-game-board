@@ -10,17 +10,18 @@ export function Night({ god, last, toast }: { god: GameGod; last: Sent | null; t
   const night = god.game.night;
   const [overview, setOverview] = useState(false);
   if (!night) return null;
+  // In the bottom bar, beside the primary button, within reach of the thumb.
+  const tools = (
+    <button className="btn night-tools__btn" type="button" data-action="overview" onClick={() => setOverview(true)}>
+      {t('god.night.overview')}
+    </button>
+  );
   return (
     <>
-      <div className="night-tools">
-        <button className="btn night-tools__btn" type="button" data-action="overview" onClick={() => setOverview(true)}>
-          {t('god.night.overview')}
-        </button>
-      </div>
       {night.cursor < night.steps.length ? (
-        <Step key={night.cursor} god={god} last={last} toast={toast} />
+        <Step key={night.cursor} god={god} last={last} toast={toast} tools={tools} />
       ) : (
-        <Resolution god={god} toast={toast} />
+        <Resolution god={god} toast={toast} tools={tools} />
       )}
       {overview && <Overview game={god.game} onClose={() => setOverview(false)} />}
     </>

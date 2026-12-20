@@ -21,13 +21,15 @@ export function Ribbon({ game }: { game: Game }) {
   const night = !game.ended && game.phase === 'night' ? game.night : undefined;
   const living = (side: 'mafia' | 'citizen') =>
     game.players.filter((p) => p.alive && sideOf(roleOf(game, p.id) ?? 'simpleCitizen') === side).length;
+  // Past the last step of a later night is the resolution, named instead of a step number.
+  const resolving = !!night && night.n > 0 && night.steps.length > 0 && night.cursor >= night.steps.length;
   const step = night ? Math.min(night.cursor + 1, night.steps.length) : 0;
   return (
     <div className="ribbon">
       <div className="ribbon__row">
         <span className="ribbon__phase">{phaseText(game)}</span>
         {game.phase === 'lobby' && !game.ended && <span>{t('god.ribbon.players', { n: game.players.length })}</span>}
-        {night && night.steps.length > 0 && <span>{t('god.ribbon.step', { i: step, n: night.steps.length })}</span>}
+        {night && night.steps.length > 0 && <span>{resolving ? t('god.resolve.title') : t('god.ribbon.step', { i: step, n: night.steps.length })}</span>}
         {night && registrationIssues(game).length === 0 && (
           <span data-sides>
             <Parts parts={t('god.ribbon.sides', { mafia: living('mafia'), citizens: living('citizen') })} />

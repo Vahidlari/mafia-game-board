@@ -8,7 +8,14 @@ import { Name } from '../../shared/Name.tsx';
 import type { GameGod } from '../useGod.ts';
 import { flipOf } from './overrides.ts';
 
-export function Resolution({ god, toast }: { god: GameGod; toast: ReactNode }) {
+/** Two opposed arrows: this line flips on tap. */
+const FlipIcon = () => (
+  <svg className="line__flip" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M4 8h15l-4-4M20 16H5l4 4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
+export function Resolution({ god, toast, tools }: { god: GameGod; toast: ReactNode; tools: ReactNode }) {
   const { game } = god;
   const { lines, raw } = resolveNight(game);
   return (
@@ -35,7 +42,10 @@ export function Resolution({ god, toast }: { god: GameGod; toast: ReactNode }) {
                     <span className="seat__n">{toFaDigits(p?.seat ?? 0)}</span>
                     <Name>{p?.name}</Name>
                   </span>
-                  <strong className="line__outcome">{t(`outcome.${line.outcome.key}`)}</strong>
+                  <strong className="line__outcome">
+                    {t(`outcome.${line.outcome.key}`)}
+                    {other && <FlipIcon />}
+                  </strong>
                   <span className="line__why">{t(`line.${line.reason.key}`)}</span>
                   {changed && <span className="line__changed">{t('god.resolve.changed')}</span>}
                 </Row>
@@ -46,9 +56,12 @@ export function Resolution({ god, toast }: { god: GameGod; toast: ReactNode }) {
       </div>
       <div className="god-actions">
         {toast}
-        <button className="btn btn--primary" type="button" data-action="confirm-night" onClick={() => god.send('confirmNight')}>
-          {t('god.resolve.confirm')}
-        </button>
+        <div className="night-bar">
+          <button className="btn btn--primary" type="button" data-action="confirm-night" onClick={() => god.send('confirmNight')}>
+            {t('god.resolve.confirm')}
+          </button>
+          {tools}
+        </div>
       </div>
     </>
   );

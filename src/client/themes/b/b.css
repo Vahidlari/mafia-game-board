@@ -847,8 +847,9 @@ body:has(.b-morning) {
 .b-news__people {
   gap: calc(var(--space) * 4);
   font-family: var(--font-display);
-  font-size: 34px;
+  font-size: 64px;
   font-weight: 700;
+  line-height: 1.3;
 }
 
 .b-news__people li {
@@ -865,8 +866,19 @@ body:has(.b-morning) {
 }
 
 .b-news__text {
-  font-size: 26px;
-  line-height: 1.6;
+  font-size: 30px;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+/* The heading starts below the arch's curve; the role is named in the text face under its emblem. */
+.b-news[data-item='inquiry'] {
+  justify-content: flex-start;
+  padding-block-start: calc(var(--space) * 16);
+}
+
+.b-news[data-item='inquiry'] .b-news__text {
+  font-size: 24px;
 }
 
 .b-news__roles {
@@ -874,8 +886,29 @@ body:has(.b-morning) {
 }
 
 .b-news__roles .emblem {
-  font-size: 18px;
   color: var(--accent);
+}
+
+.b-news__roles .emblem__name {
+  font-family: var(--font-body);
+  font-size: 26px;
+  max-inline-size: none;
+}
+
+.b-news__roles .emblem--frame {
+  justify-content: flex-start;
+  inline-size: auto;
+  min-inline-size: 90px;
+  block-size: auto;
+  padding-block-start: 84px;
+}
+
+.b-news__roles .emblem--frame::before,
+.b-news__roles .emblem--frame::after {
+  inset: 14px 0 auto;
+  inline-size: 52px;
+  block-size: 52px;
+  margin-inline: auto;
 }
 
 .b-news__roles .emblem__mask {
@@ -883,18 +916,43 @@ body:has(.b-morning) {
   block-size: 56px;
 }
 
+/* Four or five items: the end of the night becomes one line and the news cards share a row. */
+.b-newsroll[data-many] {
+  gap: calc(var(--space) * 2) calc(var(--space) * 3);
+}
+
+.b-newsroll[data-many] .b-news {
+  flex: 1;
+  min-inline-size: 0;
+  padding-inline: calc(var(--space) * 3);
+}
+
+.b-newsroll[data-many] .b-news[data-item='end'] {
+  flex-basis: 100%;
+  max-inline-size: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+/* A dark backing keeps the table clear of the sun and the minaret. */
 .b-strip {
-  gap: calc(var(--space) * 2);
-  /* The table stands above the dome. */
-  margin-block-end: 72px;
+  align-self: center;
+  gap: var(--space) 6px;
+  padding: calc(var(--space) * 2) calc(var(--space) * 3);
+  border: 1px solid var(--accent-dim);
+  border-radius: var(--radius-card);
+  background: color-mix(in srgb, var(--night-bg) 92%, transparent);
+  margin-block-end: 24px;
 }
 
 .b-strip li {
-  inline-size: 88px;
+  inline-size: 86px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  font-size: 15px;
+  font-size: 20px;
   line-height: 1.4;
   text-align: center;
   overflow-wrap: anywhere;
@@ -905,6 +963,10 @@ body:has(.b-morning) {
   block-size: 52px;
   border-radius: 22px 22px 8px 8px;
   font-size: 22px;
+}
+
+.b-strip .b-tag {
+  font-size: 20px;
 }
 
 .b-strip li[data-alive='no'] {

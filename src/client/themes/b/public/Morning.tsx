@@ -59,7 +59,7 @@ export function Morning({ view, status }: { view: PublicView; status: Status }) 
         <h1 className="title">{t('phase.morning')}</h1>
         <ConnDot status={status} />
       </header>
-      <ul className="b-newsroll">
+      <ul className="b-newsroll" data-many={items.length > 3 ? '' : undefined}>
         {items.map((entry) => (
           <Item key={entry.item} entry={entry} roster={roster} />
         ))}

@@ -805,20 +805,69 @@ html[data-night] .sheet {
 }
 
 /* Night and morning (S11). The night rules live under html[data-night]: the night screens stay dim (UX6). */
-.night-tools {
+.night-bar {
   display: flex;
-  justify-content: flex-end;
+  gap: calc(var(--space) * 2);
+}
+.night-bar .btn--primary {
+  flex: 1;
+  min-inline-size: 0;
 }
 .night-tools__btn {
-  min-block-size: var(--touch);
+  flex-shrink: 0;
+  min-block-size: var(--touch-god);
+  padding-inline: calc(var(--space) * 3);
   font-size: 14px;
+}
+html[data-night] .ribbon__dots i[data-state='done'] {
+  background: color-mix(in srgb, var(--accent-2) 40%, var(--night-bg));
+}
+html[data-night] .ribbon__dots i[data-state='now'] {
+  background: var(--accent-2);
 }
 .narration--aside {
   font-size: 18px;
   color: var(--muted);
 }
-.night-step {
-  gap: calc(var(--space) * 3);
+/* One step fits a 390 px phone: every target of a 12-player table is reachable without scrolling. */
+[data-view='game'] .night-step {
+  gap: 6px;
+  padding-block-end: 8px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 8px), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 8px), transparent);
+}
+.night-step .narration {
+  font-size: 19px;
+  line-height: 1.5;
+}
+.night-step .narration--aside {
+  font-size: 14px;
+}
+.night-step .fake-banner {
+  padding: var(--space) calc(var(--space) * 2);
+  font-size: 13px;
+}
+.night-step .night-chip {
+  padding-block: var(--space);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.night-step .tiles {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+.night-step .tile {
+  min-block-size: var(--touch-god);
+  gap: 0;
+  padding: 2px var(--space);
+  line-height: 1.4;
+}
+.night-step .tile__name {
+  font-size: 15px;
+}
+.night-step .answer {
+  padding: calc(var(--space) * 2);
+  font-size: 28px;
 }
 html[data-night] .god-scroll .narration,
 html[data-night] .sheet .heading {
@@ -844,11 +893,12 @@ html[data-night] .sheet .heading {
   gap: calc(var(--space) * 2);
 }
 .wakes {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-.wakes li:only-child {
-  grid-column: 1 / -1;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: calc(var(--space) * 4);
+  font-size: 12px;
+  line-height: 1.6;
 }
 .wakes li,
 .overview li {
@@ -858,11 +908,12 @@ html[data-night] .sheet .heading {
   gap: calc(var(--space) * 3);
 }
 .wakes li {
-  gap: calc(var(--space) * 2);
+  gap: var(--space);
 }
-.wakes li:not(:only-child) .emblem {
-  flex-basis: 100%;
-  margin-inline-start: 0;
+.wakes .seat__n {
+  inline-size: 22px;
+  block-size: 22px;
+  font-size: 11px;
 }
 .wakes .emblem,
 .overview .emblem {
@@ -870,9 +921,15 @@ html[data-night] .sheet .heading {
   flex-direction: row;
   align-items: center;
   gap: calc(var(--space) * 2);
-  margin-inline-start: auto;
   color: var(--accent);
   font-size: 14px;
+}
+.overview .emblem {
+  margin-inline-start: auto;
+}
+.wakes .emblem {
+  gap: var(--space);
+  font-size: 12px;
 }
 .wakes .emblem__mask,
 .overview .emblem__mask {
@@ -885,6 +942,10 @@ html[data-night] .sheet .heading {
   -webkit-mask-repeat: no-repeat;
   -webkit-mask-position: center;
   -webkit-mask-size: contain;
+}
+.wakes .emblem__mask {
+  inline-size: 20px;
+  block-size: 20px;
 }
 .wakes__tag,
 .overview__chips span {
@@ -1007,7 +1068,14 @@ div.line {
   font-weight: 700;
 }
 .line__outcome {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space) * 2);
   color: var(--accent);
+}
+.line__flip {
+  inline-size: 18px;
+  block-size: 18px;
 }
 .line__why {
   grid-column: 1 / -1;
@@ -1065,6 +1133,28 @@ div.line {
 .win__btn {
   min-block-size: var(--touch-god);
   inline-size: 100%;
+}
+/* The list scrolls; the sheet's close button stays in the footer, on the screen. */
+.sheet[data-sheet='overview'],
+.sheet[data-sheet='log'] {
+  overflow: hidden;
+}
+.sheet > .overview,
+.sheet > .log {
+  flex-shrink: 1;
+  min-block-size: 0;
+  overflow-y: auto;
+}
+.sheet > .log {
+  flex-wrap: nowrap;
+}
+.log > li {
+  flex-shrink: 0;
+}
+.log__label small {
+  margin-inline-start: calc(var(--space) * 3);
+  font-size: 12px;
+  color: var(--muted);
 }
 .log li {
   display: flex;

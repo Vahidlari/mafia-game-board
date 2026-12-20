@@ -26,7 +26,7 @@ const Chips = ({ list }: { list: Chip[] }) => (
   </ul>
 );
 
-export function Step({ god, last, toast }: { god: GameGod; last: Sent | null; toast: ReactNode }) {
+export function Step({ god, last, toast, tools }: { god: GameGod; last: Sent | null; toast: ReactNode; tools: ReactNode }) {
   const { game } = god;
   const night = game.night as NonNullable<typeof game.night>;
   const i = night.cursor;
@@ -148,9 +148,12 @@ export function Step({ god, last, toast }: { god: GameGod; last: Sent | null; to
         )}
         {advice.fake && <PauseBar ms={advice.pauseMs} />}
         {toast}
-        <button className="btn btn--primary" type="button" data-action="next" onClick={() => god.send('advanceStep')}>
-          {t('god.next')}
-        </button>
+        <div className="night-bar">
+          <button className="btn btn--primary" type="button" data-action="next" onClick={() => god.send('advanceStep')}>
+            {t('god.next')}
+          </button>
+          {tools}
+        </div>
       </div>
     </>
   );
