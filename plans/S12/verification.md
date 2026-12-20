@@ -34,8 +34,7 @@ below) were made with the tests updated in the same round.
 internet; no secret reaches a client; the raw folder `assets/gemeni-generated/` is excluded locally and not committed).
 **UI review:** PASS (emblems tint in all three themes; card backs, avatars and secrecy fine).
 
-**Human check:** pending. The user's review of the art sheets (`plans/S12/sheets/`) is the check (H(S12)); S13 does
-not start until the user says it is done or waives it. The device part moves to the M3 device session.
+**Human check:** done on 2026-12-20. The user reviewed the art sheets and said "art is fine"; to the question whether to keep or drop `hushed` they answered "ok", taken as keep. The device part moves to the M3 device session.
 
 ## Changed after approval (all requested by the user, see plan.md "Changed after approval")
 - Avatars: 26 in all, the 16 drawn plus 10 illustrated portraits the user generated with an image model (256x256
