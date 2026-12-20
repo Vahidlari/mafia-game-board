@@ -40,7 +40,7 @@ All 17 S10 browser tests failed in Chromium before the code; the 2 browserless o
 changed nothing).
 **UI review:** PASS (all 25 `player-*` and `public-*` shots viewed; no role shown where it should not be).
 
-**Human check:** pending. S10 ends M2 and its gate is H(S10): the steps after it wait for this check. Checklist:
+**Human check:** pending. Deferred by the user on 2026-12-20 ("Defer it to a later time. I am currently remote and can't check it. Keep asking me when prompted you for later steps"); S11 to S13 were started without it. Ask again at later steps until it is done. S10 ends M2 (gate H(S10)). Checklist:
 `plan.md`, "M2 device check". It also covers the checks batched from S3 to S9.
 
 ## Deviations from plan.md
