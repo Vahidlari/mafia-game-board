@@ -611,16 +611,16 @@ body:has(.b-night) {
   block-size: 14px;
   background: var(--night-ink);
   clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
-  animation: b-twinkle 6s ease-in-out infinite;
+  animation: b-twinkle 2s ease-in-out 2;
 }
 
 .b-spark:nth-of-type(2) { inset-block-start: 22%; inset-inline-start: 18%; }
-.b-spark:nth-of-type(3) { inset-block-start: 12%; inset-inline-start: 72%; animation-delay: -1s; }
-.b-spark:nth-of-type(4) { inset-block-start: 48%; inset-inline-start: 84%; animation-delay: -2s; }
-.b-spark:nth-of-type(5) { inset-block-start: 60%; inset-inline-start: 12%; animation-delay: -3s; }
-.b-spark:nth-of-type(6) { inset-block-start: 36%; inset-inline-start: 30%; animation-delay: -4s; }
-.b-spark:nth-of-type(7) { inset-block-start: 66%; inset-inline-start: 62%; animation-delay: -5s; }
-.b-spark:nth-of-type(8) { inset-block-start: 30%; inset-inline-start: 62%; animation-delay: -2.5s; }
+.b-spark:nth-of-type(3) { animation-duration: 4s; animation-iteration-count: 1; inset-block-start: 12%; inset-inline-start: 72%; }
+.b-spark:nth-of-type(4) { inset-block-start: 48%; inset-inline-start: 84%; }
+.b-spark:nth-of-type(5) { animation-duration: 1s; animation-iteration-count: 4; inset-block-start: 60%; inset-inline-start: 12%; }
+.b-spark:nth-of-type(6) { inset-block-start: 36%; inset-inline-start: 30%; }
+.b-spark:nth-of-type(7) { animation-duration: 1.333s; animation-iteration-count: 3; inset-block-start: 66%; inset-inline-start: 62%; }
+.b-spark:nth-of-type(8) { inset-block-start: 30%; inset-inline-start: 62%; }
 
 @keyframes b-twinkle {
   50% {
@@ -747,7 +747,180 @@ body:has(.b-night) {
   }
 }
 
+/* The morning: a 3 s dawn behind the news, then each item as God publishes it. */
+body:has(.b-morning) {
+  background: var(--night-bg);
+}
+
+.b-morning {
+  isolation: isolate;
+}
+
+.b-dawn {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: radial-gradient(ellipse 90% 70% at 50% 110%, #f3a542 0%, #c25b54 30%, #3b2f6b 60%, var(--bg) 85%);
+  animation: b-fade 3s ease-out;
+}
+
+/* With news on the screen the sky steps back, so the text stays easy to read. */
+.b-morning:not([data-quiet]) .b-dawn {
+  filter: brightness(0.65);
+  transition: filter 400ms ease-out;
+}
+
+.b-dawn__sun {
+  position: absolute;
+  inset-block-end: 40px;
+  inset-inline: 0;
+  margin-inline: auto;
+  inline-size: 180px;
+  block-size: 180px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffe2a8, #f3a542 60%, transparent 72%);
+  animation: b-rise 3s ease-out;
+}
+
+.b-dawn__dome {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline: 0;
+  margin-inline: auto;
+  inline-size: 420px;
+  block-size: 90px;
+  border-radius: 210px 210px 0 0;
+  background: var(--night-bg);
+}
+
+.b-dawn__dome::before {
+  content: '';
+  position: absolute;
+  inset-block-start: -40px;
+  inset-inline: 0;
+  margin-inline: auto;
+  inline-size: 4px;
+  block-size: 42px;
+  background: var(--night-bg);
+}
+
+@keyframes b-rise {
+  from {
+    transform: translateY(160px);
+  }
+}
+
+.b-newsroll,
+.b-strip,
+.b-news__people,
+.b-news__roles {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.b-newsroll {
+  flex: 1;
+  align-content: center;
+  align-items: stretch;
+  gap: calc(var(--space) * 4);
+}
+
+.b-news {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--space) * 2);
+  min-inline-size: 260px;
+  max-inline-size: 560px;
+  padding: calc(var(--space) * 4) calc(var(--space) * 6);
+  border: var(--frame-border);
+  border-radius: 130px 130px var(--radius-card) var(--radius-card);
+  background: var(--frame-bg);
+  text-align: center;
+  animation: b-reveal 400ms ease-out;
+}
+
+.b-news__people {
+  gap: calc(var(--space) * 4);
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 700;
+}
+
+.b-news__people li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.b-tv .b-news__people .avatar {
+  inline-size: 76px;
+  block-size: 92px;
+  border-radius: 38px 38px 10px 10px;
+  font-size: 34px;
+}
+
+.b-news__text {
+  font-size: 26px;
+  line-height: 1.6;
+}
+
+.b-news__roles {
+  gap: calc(var(--space) * 3);
+}
+
+.b-news__roles .emblem {
+  font-size: 18px;
+  color: var(--accent);
+}
+
+.b-news__roles .emblem__mask {
+  inline-size: 56px;
+  block-size: 56px;
+}
+
+.b-strip {
+  gap: calc(var(--space) * 2);
+  /* The table stands above the dome. */
+  margin-block-end: 72px;
+}
+
+.b-strip li {
+  inline-size: 88px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 15px;
+  line-height: 1.4;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.b-tv .b-strip .avatar {
+  inline-size: 44px;
+  block-size: 52px;
+  border-radius: 22px 22px 8px 8px;
+  font-size: 22px;
+}
+
+.b-strip li[data-alive='no'] {
+  opacity: 0.55;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .b-dawn {
+    animation-duration: 600ms;
+  }
+  .b-dawn__sun {
+    animation: none;
+  }
+  .b-news {
+    animation: b-fade 400ms ease-out;
+  }
   .b-card__face {
     animation: b-fade 220ms ease-out;
   }

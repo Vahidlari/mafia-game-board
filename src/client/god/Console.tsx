@@ -1,5 +1,5 @@
 // The God console: top bar with the menu, the status ribbon, pairing requests, the screen of the current phase,
-// the undo toast and the claim hint. Night 1 onward is built by later steps.
+// the undo toast, the claim hint and the win banner. The day and the end are built by later steps.
 import { useEffect, useState } from 'react';
 import type { GodView } from '../../views/index.ts';
 import { ConnDot } from '../shared/ConnDot.tsx';
@@ -11,20 +11,25 @@ import { Dealt } from './Dealt.tsx';
 import { Intro } from './Intro.tsx';
 import { Lobby } from './Lobby.tsx';
 import { Menu } from './Menu.tsx';
+import { Morning } from './Morning.tsx';
+import { Night } from './night/Night.tsx';
 import { PairRequests } from './PairRequests.tsx';
 import { Ribbon } from './Ribbon.tsx';
 import { UndoToast } from './UndoToast.tsx';
-import { useClaimHint, useGod, type God } from './useGod.ts';
+import { useClaimHint, useGod, type God, type Sent } from './useGod.ts';
+import { WinBanner } from './WinBanner.tsx';
 
 const NOTICE_MS = 4000;
 
-function Screen({ god, toast }: { god: God; toast: React.ReactNode }) {
+function Screen({ god, last, toast }: { god: God; last: Sent | null; toast: React.ReactNode }) {
   const game = god.view.game;
   if (!game) return <Create god={god} />;
   const g = { ...god, game };
   if (!game.ended && game.phase === 'lobby') return <Lobby god={g} toast={toast} />;
   if (!game.ended && game.phase === 'dealt') return <Dealt god={g} toast={toast} />;
   if (!game.ended && game.phase === 'night' && game.night?.n === 0) return <Intro god={g} toast={toast} />;
+  if (!game.ended && game.phase === 'night') return <Night god={g} last={last} toast={toast} />;
+  if (!game.ended && game.phase === 'morning') return <Morning god={g} toast={toast} />;
   return (
     <>
       <div className="god-scroll" data-screen="unbuilt">
@@ -81,7 +86,8 @@ export function GodConsole({ view, snapshot, conn }: ScreenProps) {
           {t('god.gameClosed')}
         </p>
       )}
-      <Screen god={god} toast={<UndoToast god={god} last={last} />} />
+      {v.game?.winHint && !v.game.ended && <WinBanner god={god} winner={v.game.winHint} />}
+      <Screen god={god} last={last} toast={<UndoToast god={god} last={last} />} />
       {menu && v.game && <Menu god={{ ...god, game: v.game }} onClose={() => setMenu(false)} />}
     </>
   );

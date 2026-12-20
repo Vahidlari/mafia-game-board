@@ -1,4 +1,4 @@
-// After dealing: the phase and the table in seat order. Morning, day and end get their own scenes later.
+// After dealing: the phase and the table in seat order. The day and the end get their own scenes later.
 import type { PublicView } from '../../../../views/types.ts';
 import { ConnDot } from '../../../shared/ConnDot.tsx';
 import { roleName } from '../../../shared/content.ts';

@@ -2,8 +2,8 @@
 // `node tests/fixtures/games/build.ts` writes lobby, dealt, night, morning, day, vote and end .json as
 // `{ events, clock, seed }`: `clock` is the server time to start at, `seed` the server's random seed after loading.
 import { writeFileSync } from 'node:fs';
-import { morningItems, speakingOrder, type GameEvent, type Settings } from '../../../src/engine/index.ts';
-import { cmd, env, lobby, more, pid, seatedGame, T0 } from '../engine.ts';
+import { morningItems, speakingOrder, thresholds, type GameEvent, type RoleId, type Settings } from '../../../src/engine/index.ts';
+import { cmd, dealtGame, env, lobby, more, pid, seatedGame, T0 } from '../engine.ts';
 import { BASE, confirm, night, who, type G } from '../night.ts';
 
 export const FIXTURE_NAMES = ['lobby', 'dealt', 'night', 'morning', 'day', 'vote', 'end'] as const;
@@ -14,6 +14,9 @@ export type S9FixtureName = (typeof S9_FIXTURES)[number];
 /** Phone moments (S10). */
 export const S10_FIXTURES = ['dealtManual'] as const;
 export type S10FixtureName = (typeof S10_FIXTURES)[number];
+/** Night and morning moments (S11). */
+export const S11_FIXTURES = ['nightTwelve', 'nightCard', 'dayInsomnia', 'dealtManualFull'] as const;
+export type S11FixtureName = (typeof S11_FIXTURES)[number];
 export type FixtureGame = { events: GameEvent[]; clock: number; seed: number };
 
 /** The seed of the deal, and of the server's random source after loading. */
@@ -96,7 +99,47 @@ export function buildS10FixtureGames(): Record<S10FixtureName, FixtureGame> {
   return { dealtManual: { events: renumber(g.events), clock: FIXTURE_CLOCK, seed: FIXTURE_SEED } };
 }
 
-export const fixtureFile = (name: FixtureName | S9FixtureName | S10FixtureName) => new URL(`./${name}.json`, import.meta.url);
+/** Twelve players, one of each S11 night role and two Simple citizens. */
+const TWELVE: RoleId[] = ['godfather', 'drLecter', 'joker', 'simpleMafia', 'doctor', 'detective', 'professional', 'dieHard', 'psychiatrist', 'seller'];
+
+/** The day's votes put one player out, and he draws the card. */
+function voteOut(start: G, drawer: string): G {
+  let g = start;
+  for (const kind of ['accusation', 'elimination'] as const) {
+    g = more(g, [cmd('openVote', { kind })]);
+    g = more(g, [cmd('setVoteCounts', { counts: { [drawer]: Math.max(1, thresholds(g.state)[kind]) } })]);
+    g = more(g, [cmd('applyVote', {})]);
+  }
+  return more(g, [cmd('drawCard', { playerId: drawer })]);
+}
+
+export function buildS11FixtureGames(): Record<S11FixtureName, FixtureGame> {
+  const out = (x: G): FixtureGame => ({ events: renumber(x.events), clock: FIXTURE_CLOCK, seed: FIXTURE_SEED });
+  // Automatic dealing, night 1, step 0.
+  const twelve = more(dealtGame(12, { roleList: TWELVE, firstNight: 'full' }, FIXTURE_SEED), [cmd('startNight', {})]);
+  // A Final Shot night: the drawer's step.
+  let day: G = more(dealtGame(10, { ...SETTINGS, cards: ['finalShot'] }, FIXTURE_SEED), [cmd('startNight', {})]);
+  day = more(walk(day), [cmd('startDay', { startSeat: 1 })]);
+  const card = more(voteOut(day, who(day, 'simpleCitizen', 0)), [cmd('callNight', {})]);
+  // Day 2 with Insomnia published: the next call has no night.
+  // Day 1 ends without a card; night 1 is walked empty, then the card is drawn on day 2.
+  let dayTwo: G = more(dealtGame(10, { ...SETTINGS, cards: ['insomnia'] }, FIXTURE_SEED), [cmd('startNight', {})]);
+  dayTwo = more(walk(dayTwo), [cmd('startDay', { startSeat: 1 }), cmd('callNight', {})]);
+  dayTwo = more(confirm(walk(dayTwo)), [cmd('startDay', { startSeat: 1 })]);
+  dayTwo = voteOut(dayTwo, who(dayTwo, 'simpleCitizen', 0));
+  dayTwo = more(dayTwo, [cmd('publishCard', {})]);
+  // Paper cards, a full first night: the registration steps come first.
+  const paper = more(seatedGame(12, { dealing: 'manual', firstNight: 'full' }), [cmd('deal', {}), cmd('startNight', {})]);
+  return { nightTwelve: out(twelve), nightCard: out(card), dayInsomnia: out(dayTwo), dealtManualFull: out(paper) };
+}
+
+/** Walks the current night's remaining steps without any input. */
+function walk(g: G): G {
+  const n = g.state.night?.steps.length ?? 0;
+  return more(g, Array.from({ length: n }, () => cmd('advanceStep', {})));
+}
+
+export const fixtureFile = (name: FixtureName | S9FixtureName | S10FixtureName | S11FixtureName) => new URL(`./${name}.json`, import.meta.url);
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const games = buildFixtureGames();
@@ -105,4 +148,6 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   for (const name of S9_FIXTURES) writeFileSync(fixtureFile(name), `${JSON.stringify(s9[name], null, 1)}\n`);
   const s10 = buildS10FixtureGames();
   for (const name of S10_FIXTURES) writeFileSync(fixtureFile(name), `${JSON.stringify(s10[name], null, 1)}\n`);
+  const s11 = buildS11FixtureGames();
+  for (const name of S11_FIXTURES) writeFileSync(fixtureFile(name), `${JSON.stringify(s11[name], null, 1)}\n`);
 }

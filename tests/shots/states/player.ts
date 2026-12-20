@@ -89,4 +89,10 @@ export const playerStates: State[] = [
     await ctx.startGame('night');
     return withFont(await screen(await phoneOf(ctx, 'p3'), 'night'));
   }),
+  player('morning', async (ctx) => {
+    await ctx.startGame('morning');
+    const page = await tap(await screen(await phoneOf(ctx, 'p3'), 'home'));
+    await page.locator('.b-roster').evaluate((e) => e.scrollIntoView());
+    return page;
+  }),
 ];

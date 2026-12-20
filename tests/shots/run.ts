@@ -5,7 +5,7 @@ import { existsSync, mkdirSync, readdirSync, rmSync, statSync, writeFileSync } f
 import path from 'node:path';
 import { chromium, type Page } from '@playwright/test';
 import { createCtx } from './ctx.ts';
-import { godStates } from './states/god.ts';
+import { godStates, nightStates } from './states/god.ts';
 import { netcheckStates } from './states/netcheck.ts';
 import { playerStates } from './states/player.ts';
 import { publicStates } from './states/public.ts';
@@ -65,7 +65,7 @@ const texts: TextEntry[] = [];
 const problems: string[] = [];
 const browser = await chromium.launch();
 try {
-  for (const state of [...netcheckStates, ...godStates, ...playerStates, ...publicStates]) {
+  for (const state of [...netcheckStates, ...godStates, ...nightStates, ...playerStates, ...publicStates]) {
     const name = [state.view, state.size, state.state].filter(Boolean).join('-');
     const { ctx, close } = await createCtx(browser, external);
     try {
