@@ -1,0 +1,49 @@
+{
+  "roles": {
+    "simpleCitizen": "emblems/simpleCitizen.svg",
+    "doctor": "emblems/doctor.svg",
+    "detective": "emblems/detective.svg",
+    "professional": "emblems/professional.svg",
+    "dieHard": "emblems/dieHard.svg",
+    "mayor": "emblems/mayor.svg",
+    "psychiatrist": "emblems/psychiatrist.svg",
+    "seller": "emblems/seller.svg",
+    "sleepwalker": "emblems/sleepwalker.svg",
+    "godfather": "emblems/godfather.svg",
+    "drLecter": "emblems/drLecter.svg",
+    "joker": "emblems/joker.svg",
+    "simpleMafia": "emblems/simpleMafia.svg",
+    "bodyguard": "emblems/bodyguard.svg"
+  },
+  "cards": {
+    "greenPath": "emblems/greenPath.svg",
+    "redCarpet": "emblems/redCarpet.svg",
+    "beautifulMind": "emblems/beautifulMind.svg",
+    "insomnia": "emblems/insomnia.svg",
+    "dizziness": "emblems/dizziness.svg",
+    "finalShot": "emblems/finalShot.svg"
+  },
+  "cardbacks": {
+    "a": "cardbacks/a.svg",
+    "b": "cardbacks/b.svg",
+    "c": "cardbacks/c.svg"
+  },
+  "avatars": {
+    "hedgehog": "avatars/hedgehog.svg",
+    "cat": "avatars/cat.svg",
+    "fox": "avatars/fox.svg",
+    "rabbit": "avatars/rabbit.svg",
+    "turtle": "avatars/turtle.svg",
+    "fish": "avatars/fish.svg",
+    "sparrow": "avatars/sparrow.svg",
+    "camel": "avatars/camel.svg",
+    "samovar": "avatars/samovar.svg",
+    "pomegranate": "avatars/pomegranate.svg",
+    "kite": "avatars/kite.svg",
+    "bicycle": "avatars/bicycle.svg",
+    "boat": "avatars/boat.svg",
+    "cactus": "avatars/cactus.svg",
+    "mountain": "avatars/mountain.svg",
+    "sun": "avatars/sun.svg"
+  }
+}
