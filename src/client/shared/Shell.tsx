@@ -18,12 +18,14 @@ type ShellProps = {
   /** Phones stay awake after the first tap; the laptop screen is kept awake by the server. */
   keepAwake: boolean;
   wide?: boolean;
+  /** The screens show refusals themselves. */
+  quiet?: boolean;
   theme?: string;
   /** Runs once when the connection exists (the God page reads `#pair=` here). */
   onReady?: (conn: Connection) => void;
 };
 
-export function Shell({ entry, titleKey, screens, keepAwake, wide, theme, onReady }: ShellProps) {
+export function Shell({ entry, titleKey, screens, keepAwake, wide, quiet, theme, onReady }: ShellProps) {
   const { conn, snapshot } = useConnection(entry);
   const [tapped, setTapped] = useState(false);
   const title = t(titleKey);
@@ -58,7 +60,7 @@ export function Shell({ entry, titleKey, screens, keepAwake, wide, theme, onRead
       ) : (
         <p className="status">{t('app.unknownView')}</p>
       )}
-      <Toast refusal={snapshot.lastRefusal} />
+      {!quiet && <Toast refusal={snapshot.lastRefusal} />}
     </div>
   );
 }

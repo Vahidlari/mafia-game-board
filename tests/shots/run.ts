@@ -7,6 +7,8 @@ import { chromium, type Page } from '@playwright/test';
 import { createCtx } from './ctx.ts';
 import { godStates } from './states/god.ts';
 import { netcheckStates } from './states/netcheck.ts';
+import { playerStates } from './states/player.ts';
+import { publicStates } from './states/public.ts';
 
 const out = path.resolve(process.env.SHOTS_DIR ?? 'reports/shots');
 
@@ -63,7 +65,7 @@ const texts: TextEntry[] = [];
 const problems: string[] = [];
 const browser = await chromium.launch();
 try {
-  for (const state of [...netcheckStates, ...godStates]) {
+  for (const state of [...netcheckStates, ...godStates, ...playerStates, ...publicStates]) {
     const name = [state.view, state.size, state.state].filter(Boolean).join('-');
     const { ctx, close } = await createCtx(browser, external);
     try {

@@ -11,6 +11,9 @@ export type FixtureName = (typeof FIXTURE_NAMES)[number];
 /** God-console moments (S9), kept apart from S8's seven. */
 export const S9_FIXTURES = ['lobbyOpen', 'introManual'] as const;
 export type S9FixtureName = (typeof S9_FIXTURES)[number];
+/** Phone moments (S10). */
+export const S10_FIXTURES = ['dealtManual'] as const;
+export type S10FixtureName = (typeof S10_FIXTURES)[number];
 export type FixtureGame = { events: GameEvent[]; clock: number; seed: number };
 
 /** The seed of the deal, and of the server's random source after loading. */
@@ -87,11 +90,19 @@ export function buildS9FixtureGames(): Record<S9FixtureName, FixtureGame> {
   return { lobbyOpen: out(openG), introManual: out(introG) };
 }
 
-export const fixtureFile = (name: FixtureName | S9FixtureName) => new URL(`./${name}.json`, import.meta.url);
+export function buildS10FixtureGames(): Record<S10FixtureName, FixtureGame> {
+  // Paper cards dealt, no role registered yet.
+  const g = more(seatedGame(12, { dealing: 'manual' }), [cmd('deal', {})]);
+  return { dealtManual: { events: renumber(g.events), clock: FIXTURE_CLOCK, seed: FIXTURE_SEED } };
+}
+
+export const fixtureFile = (name: FixtureName | S9FixtureName | S10FixtureName) => new URL(`./${name}.json`, import.meta.url);
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const games = buildFixtureGames();
   for (const name of FIXTURE_NAMES) writeFileSync(fixtureFile(name), `${JSON.stringify(games[name], null, 1)}\n`);
   const s9 = buildS9FixtureGames();
   for (const name of S9_FIXTURES) writeFileSync(fixtureFile(name), `${JSON.stringify(s9[name], null, 1)}\n`);
+  const s10 = buildS10FixtureGames();
+  for (const name of S10_FIXTURES) writeFileSync(fixtureFile(name), `${JSON.stringify(s10[name], null, 1)}\n`);
 }

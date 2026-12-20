@@ -1,5 +1,5 @@
-**Latest implemented step:** S9
-**Latest completed wave:** W8
+**Latest implemented step:** S10
+**Latest completed wave:** W9
 **Status:** Approved 2026-12-17
 
 # Mafia Nights: implementation plan

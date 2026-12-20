@@ -8,7 +8,7 @@ import type { Browser, BrowserContext, Page } from '@playwright/test';
 import { startServer, type RunningServer } from '../../src/server/app.ts';
 import { connect, type Connection, type NetEvent } from '../../src/client/shared/net/index.ts';
 import { seeded } from '../fixtures/engine.ts';
-import { fixtureFile, type FixtureGame, type FixtureName, type S9FixtureName } from '../fixtures/games/build.ts';
+import { fixtureFile, type FixtureGame, type FixtureName, type S10FixtureName, type S9FixtureName } from '../fixtures/games/build.ts';
 
 export type Size = 'phone' | 'tv';
 export type View = 'player' | 'god' | 'public';
@@ -22,6 +22,8 @@ const ROUTES: Record<View, string> = { player: '/', god: '/god', public: '/scree
 export type OpenOptions = {
   /** Put the God token in localStorage so the page is paired. */
   god?: boolean;
+  /** A player token to put in localStorage, so the page is that player's phone. */
+  player?: string;
   init?: (page: Page) => Promise<void>;
 };
 
@@ -53,7 +55,7 @@ export type Ctx = {
    * Restarts the server as the game room on a fixture game (tests/fixtures/games/), at its clock and seed. An ended
    * fixture is loaded without its last event and ended by a real `endGame` (ended games are never reloaded).
    */
-  startGame(name: FixtureName | S9FixtureName): Promise<void>;
+  startGame(name: FixtureName | S9FixtureName | S10FixtureName): Promise<void>;
   /** Restarts the server as the game room with no game. */
   noGame(): Promise<void>;
   /** Sends a game-room command as the Node God and waits for its ack and the next view. */
@@ -236,6 +238,7 @@ export async function createCtx(browser: Browser, external: string[]): Promise<{
         const token = await godToken();
         await context.addInitScript((t) => localStorage.setItem('mafia.token.god', t), token);
       }
+      if (opts.player) await context.addInitScript((t) => localStorage.setItem('mafia.token.player', t), opts.player);
       const page = await context.newPage();
       page.on('websocket', (ws) => {
         if (!ws.url().startsWith(`ws://127.0.0.1:${server.port}/`)) external.push(ws.url());
