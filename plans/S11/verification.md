@@ -35,7 +35,7 @@ Fix round 1: 4 new tests in `tests/e2e/s11-screens.spec.ts`, seen failing first 
 phones, nothing outside the step's paths).
 **UI review:** round 1 FAIL (10 findings, `ui-review.md`); after fix round 1 PASS (items 1 to 9 fixed, item 10 open).
 
-**Human check:** pending (batched into the M3 check).
+**Human check:** done (batched into the M3 device session; the user said on 2026-12-20 "M2/3 are done", no per-device notes given).
 
 ## Deviations from plan.md
 - The builder's differences are in `build-notes.md` (the frame counter in the test reads `frame`, not `type`).

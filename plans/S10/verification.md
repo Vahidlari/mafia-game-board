@@ -40,8 +40,7 @@ All 17 S10 browser tests failed in Chromium before the code; the 2 browserless o
 changed nothing).
 **UI review:** PASS (all 25 `player-*` and `public-*` shots viewed; no role shown where it should not be).
 
-**Human check:** pending. Deferred by the user on 2026-12-20 ("Defer it to a later time. I am currently remote and can't check it. Keep asking me when prompted you for later steps"); S11 to S13 were started without it. Ask again at later steps until it is done. S10 ends M2 (gate H(S10)). Checklist:
-`plan.md`, "M2 device check". It also covers the checks batched from S3 to S9.
+**Human check:** done. The user deferred it on 2026-12-20 (S11 to S13 were started without it) and later that day said "M2/3 are done". No per-device notes were given; the checklist is `plan.md`, "M2 device check", and it also covered the checks batched from S3 to S9.
 
 ## Deviations from plan.md
 - The phone header shows no day number during the day: `PlayerView` has none, and views are outside S10 (S11).
