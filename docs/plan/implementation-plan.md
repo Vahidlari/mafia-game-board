@@ -241,7 +241,7 @@ user's approval at `/build-step` (at most two, worktrees, see Global rules).
 | S20 | Public view: last-move card only on the day it was published | M4 | W11c | S19 | core | `src/views/`, `tests/views/` | V(S20) |
 | S14 | Player and public day, cards and end (theme B) | M4 | W12 | S13, S19, S20 | standard | `src/client/player/`, `src/client/public/`, `src/client/themes/b/`, `src/client/shared/` except `net/`, `src/client/fa.json`, `tests/e2e/`, `tests/shots/`, `tests/fixtures/games/` | H(S14) |
 | S15 | Theme A layouts | M5 | W13 | S14 | standard | `src/client/themes/a/`, `src/client/fa.json`, `tests/e2e/`, `tests/shots/`, `src/client/player/PlayerApp.tsx`, `src/client/public/PublicApp.tsx`, `src/client/god/themes.ts` | V(S15) |
-| S21 | Remote review: recorded game and review page | M5 | W13b | S15 | standard | `playwright.review.config.ts`, `tests/review/`, `scripts/review/`, `package.json`, `package-lock.json`, `README.md` | V(S21) |
+| S21 | Remote review: recorded game and review page | M5 | W13b | S15 | standard | `playwright.review.config.ts`, `tests/review/`, `scripts/review/`, `content/review.json`, `package.json`, `package-lock.json`, `README.md` | V(S21) |
 | S16 | Theme C layouts | M5 | W14 | S15 | standard | `src/client/themes/c/`, `src/client/fa.json`, `tests/e2e/`, `tests/shots/` | H(S16) |
 | S17 | Recap and session history | M6 | W15 | S14 | core | `src/engine/recap.ts`, `tests/engine/recap/`, `src/views/`, `src/server/store/`, `src/client/god/`, `src/client/player/`, `src/client/public/`, `src/client/themes/`, `src/client/fa.json`, `content/narration.json`, `tests/views/`, `tests/protocol/`, `tests/e2e/`, `tests/shots/`, `tests/fixtures/games/` | V(S17) |
 | S18 | Motion and finish | M6 | W16 | S16, S17 | standard | `src/client/` except `src/client/shared/net/`, `README.md`, `tests/e2e/`, `tests/shots/` | H(S18) |
@@ -995,7 +995,7 @@ mockup `a-noir.html`; the theme B layouts in `src/client/themes/b/`; this plan D
 **Tier:** standard
 **Rules:** —
 **UX:** —
-**Owned paths:** `playwright.review.config.ts`, `tests/review/`, `scripts/review/`, `package.json`, `package-lock.json`, `README.md`
+**Owned paths:** `playwright.review.config.ts`, `tests/review/`, `scripts/review/`, `content/review.json`, `package.json`, `package-lock.json`, `README.md`
 **Arms:** —
 **Goal.** The user is often remote with no access to the Mac. Give him a way to review the app without devices: one
 command that plays a full game on emulated phones, the laptop screen and the God console, records a video per screen,
