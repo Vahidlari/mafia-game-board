@@ -242,6 +242,7 @@ user's approval at `/build-step` (at most two, worktrees, see Global rules).
 | S14 | Player and public day, cards and end (theme B) | M4 | W12 | S13, S19, S20 | standard | `src/client/player/`, `src/client/public/`, `src/client/themes/b/`, `src/client/shared/` except `net/`, `src/client/fa.json`, `tests/e2e/`, `tests/shots/`, `tests/fixtures/games/` | H(S14) |
 | S15 | Theme A layouts | M5 | W13 | S14 | standard | `src/client/themes/a/`, `src/client/fa.json`, `tests/e2e/`, `tests/shots/`, `src/client/player/PlayerApp.tsx`, `src/client/public/PublicApp.tsx`, `src/client/god/themes.ts` | V(S15) |
 | S21 | Remote review: recorded game and review page | M5 | W13b | S15 | standard | `playwright.review.config.ts`, `tests/review/`, `scripts/review/`, `content/review.json`, `package.json`, `package-lock.json`, `README.md` | V(S21) |
+| S22 | Challenges: one per player per round, any time in the speaking stage | M4 | W13c | S14, S15 | core | `src/engine/`, `tests/engine/`, `tests/fixtures/`, `src/views/`, `tests/views/`, `tests/protocol/`, `docs/design/rules.md`, `tests/e2e/`, `tests/shots/`, and, only to fix a defect that the new no-current-speaker e2e test finds, `src/client/god/`, `src/client/player/`, `src/client/public/`, `src/client/themes/` | V(S22) |
 | S16 | Theme C layouts | M5 | W14 | S15 | standard | `src/client/themes/c/`, `src/client/fa.json`, `tests/e2e/`, `tests/shots/` | H(S16) |
 | S17 | Recap and session history | M6 | W15 | S14 | core | `src/engine/recap.ts`, `tests/engine/recap/`, `src/views/`, `src/server/store/`, `src/client/god/`, `src/client/player/`, `src/client/public/`, `src/client/themes/`, `src/client/fa.json`, `content/narration.json`, `tests/views/`, `tests/protocol/`, `tests/e2e/`, `tests/shots/`, `tests/fixtures/games/` | V(S17) |
 | S18 | Motion and finish | M6 | W16 | S16, S17 | standard | `src/client/` except `src/client/shared/net/`, `README.md`, `tests/e2e/`, `tests/shots/` | H(S18) |
@@ -1022,6 +1023,53 @@ vibration or timer behaviour (needs the real-device rehearsal).
   review page adds no data).
 **Verification.** `scripts/verify.sh S21`; `verifier`.
 **Human check.** None (V gate); the user opens the page once and says whether it is useful.
+
+## Step S22 — Challenges: one per player per round, any time in the speaking stage
+**Milestone:** M4 — Day, cards and end
+**Tier:** core
+**Rules:** R26 (changed by this step)
+**UX:** —
+**Owned paths:** `src/engine/`, `tests/engine/`, `tests/fixtures/`, `src/views/`, `tests/views/`, `tests/protocol/`, `docs/design/rules.md`, `tests/e2e/`, `tests/shots/`, and, only to fix a defect that the new no-current-speaker e2e test finds, `src/client/god/`, `src/client/player/`, `src/client/public/`, `src/client/themes/`
+**Arms:** —
+**Goal.** The user changed the challenge rule on 2026-12-21 (a `/tweak` request handed over here because it changes a rule).
+A challenge is the chance for a player to have a short talk out of his normal turn and challenge others. Every living
+player has one challenge per round. God starts it whenever the group agrees, at any time in the speaking stage: before
+the first speaker, between turns, during a turn or after the last turn. The app only tracks who used his challenge and
+runs the timer. Today a challenge needs a current speaker, is booked to him, and each speaker may grant only one.
+**In scope.**
+- `docs/design/rules.md` R26: replace "a speaker may grant at most one challenge during his long turn" by "every living
+  player has one challenge per round, started by God at any time in the speaking stage". Keep one per player per round,
+  none in defense, silenced players excluded (R25), none while it is the player's own long turn. Replace the two examples
+  about the speaker having granted by examples for "before the first speaker" and "between two turns". Mark it under
+  "Change from spec". The user approved this edit by asking for it.
+- Engine: drop the `speakerGranted` limit and the need for a living current speaker in `startChallenge` and the tile check;
+  `ChallengeStarted` no longer books a grant to a speaker (keep the event payload `{ playerId }`). A running or paused long
+  turn still pauses and resumes after the challenge (its remaining time in `resumes`); with no long turn running the
+  challenge runs alone and nothing resumes. Existing games and fixtures must still load.
+- Tests first, named `[R26]`, seen failing: a challenge before the first speaker; between two turns; during a turn (pause
+  and resume from the same remaining time); a second challenge for the same player refused (`challengeTaken`); the speaker
+  himself refused (`isSpeaker`); a silenced player refused; none in defense; a speaker may now start a second challenge
+  after one was started in his turn. View tests: the player and public views show the challenge timer with no current
+  speaker and no role or secret. One e2e test with no current speaker: God taps a challenge before the first speaker; the
+  phone of the challenged player and the public screen show the ring (themes A and B).
+**Out of scope.** The speaking order, defense, votes, last-move cards, new Persian strings (the unused reason text for
+`speakerGranted` may stay in `fa.json`; if it must be removed, that is a tweak), the recap.
+**Mandatory reading.** `CLAUDE.md`; `docs/design/rules.md` R22, R25, R26; `src/engine/day/` (decide, order, timer),
+`src/engine/evolve.ts` (`ChallengeStarted`); `plans/S6/verification.md`; `plans/S14/verification.md`; the God day console
+(`src/client/god/day/`) read only.
+**Tasks.** Rules text, then tests failing, then the engine, then the e2e and client check; regenerate the S21 recording
+after the step (`npm run review`) so the user can see it.
+**Acceptance.**
+- [ ] A challenge can start before the first speaker, between turns and during a turn; each player at most once per round;
+  none for silenced players, none in defense, none for the player who is speaking his own long turn.
+- [ ] A running long turn pauses at its remaining time and resumes from it when the challenge ends; with none running the
+  challenge ends and nothing resumes.
+- [ ] R26 in `rules.md` and its examples match the engine and tests; every `[R26]` example has a test.
+- [ ] Existing engine, view, protocol and e2e tests keep every assertion, except the two tests about the speaker having
+  granted, which are replaced by the new ones (listed in `verification.md`).
+- [ ] No role or private state in any non-God view (secrecy tests pass unchanged).
+**Verification.** `scripts/verify.sh S22`; `verifier` (rules and secrecy review); `ui-reviewer` only if a client file changed.
+**Human check.** None (V gate); the user tries it in the S21 recording or on devices.
 
 ## Step S16 — Theme C layouts
 **Milestone:** M5 — Themes A and C
