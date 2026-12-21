@@ -37,8 +37,7 @@ layout, no `.c-fuse__bar`, «پرونده» greyed in the picker). After the cod
 **UI review:** round 1 FAIL (the join screen's tiles had no CSS; B's look inside C's guide; 10 more findings), round 2 PASS (`plans/S16/ui-review.md`).
 Fix rounds: round 1 (gate: Persian comments in `themes/c/`, one spec title), round 2 (UI findings 1 to 12, the verifier's blocking test).
 
-**Human check:** pending (the M5 device session: one short game in A and one in C on real phones and the laptop). Gate is H(S16): S18 does not
-start until this is done or waived. The M4 device check (S14 and earlier) is still deferred, not done; see `plans/S14/verification.md`.
+**Human check:** deferred 2026-12-21 (not done, not waived; the user said "It's ok. I will check them later. Resume with the next steps"; the M5 device session: one short game in A and one in C on real phones and the laptop). Gate is H(S16): the user chose to carry on with the next steps before this check; it stays open. The M4 device check (S14 and earlier) is still deferred, not done; see `plans/S14/verification.md`.
 
 ## Changed after approval
 - Plan Reported 4 said C leaves out the old R26 hint `player.turn.hint`; it stays on C's phone turn screen because `S16.sh` check 7 requires every
