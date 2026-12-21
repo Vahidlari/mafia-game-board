@@ -127,11 +127,11 @@ export type DayRecord = {
   /** The introduction day (R30): speaking and challenges only. */
   intro: boolean;
   stage: DayStage;
-  /** The current or last speaker (long turn or defense turn); challenges belong to him. */
+  /** The current or last speaker (long turn or defense turn). Since S22 challenges do not belong to him. */
   speaker?: PlayerId;
   /** Long turns given. */
   spoke: PlayerId[];
-  /** Speakers who granted their challenge. */
+  /** Unused since S22 (challenges are one per player per round, not one per speaker): always empty. */
   granted: PlayerId[];
   /** Players who took a challenge this round. */
   taken: PlayerId[];

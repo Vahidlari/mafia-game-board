@@ -25,7 +25,11 @@ function dayView(game: Game): PublicView['day'] {
   if (!day) return undefined;
   const view: NonNullable<PublicView['day']> = { n: day.n, stage: day.stage, queue: queue(game) };
   if (day.speaker) view.speaker = day.speaker;
-  if (game.timer?.kind === 'challenge') view.challenged = game.timer.playerId;
+  if (game.timer?.kind === 'challenge') {
+    view.challenged = game.timer.playerId;
+    // S22: the player whose long turn waits in the challenge; none when the challenge runs alone.
+    if (game.timer.resumes?.kind === 'long') view.waiting = game.timer.resumes.playerId;
+  }
   if (day.vote && !day.vote.applied) {
     view.vote = { kind: day.vote.kind, visibility: day.vote.visibility, accused: day.vote.accused.slice() };
   }

@@ -41,7 +41,7 @@ function startSpeaker(state: Game, day: DayRecord, playerId: unknown): Draft[] |
 }
 
 function startChallenge(state: Game, day: DayRecord, playerId: unknown): Draft[] | Reason {
-  if (day.stage !== 'speaking' || !day.speaker || !playerById(state, day.speaker)?.alive) return { key: 'wrongStage' };
+  if (day.stage !== 'speaking') return { key: 'wrongStage' };
   if (!isId(playerId)) return { key: 'badCommand' };
   if (!playerById(state, playerId)) return { key: 'unknownPlayer' };
   const tile = dayTiles(state).find((t) => t.playerId === playerId);

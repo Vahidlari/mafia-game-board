@@ -54,7 +54,7 @@ test('[R26] the round runs clockwise from the start seat, skips the silenced pla
   await expect(god.locator(`[data-day-tile="${speakers[0]}"] [data-icon="spoke"]`)).toBeVisible();
 });
 
-test('[R26] a challenge pauses the long turn and it resumes with the same remaining time on screen; the icons then give the speaker-granted, challenge-taken, is-speaker and silenced reasons and send nothing @S13', async ({ godConsole, nodeGod }) => {
+test('[R26] a challenge pauses the long turn and it resumes with the same remaining time on screen; the icons then give the challenge-taken, is-speaker and silenced reasons and send nothing, and C\'s icon is enabled @S22', async ({ godConsole, nodeGod }) => {
   test.setTimeout(90_000);
   const god = await godConsole();
   const node = await nodeGod(god);
@@ -70,8 +70,8 @@ test('[R26] a challenge pauses the long turn and it resumes with the same remain
   const waiting = await clockMs(god, '[data-waiting]');
   expect(waiting).toBeGreaterThan(40_000);
   const seq = gameOf(node).seq;
+  await expect(god.locator(`[data-challenge="${C}"]`)).not.toHaveAttribute('aria-disabled');
   const reasons: [string, string][] = [
-    [C, 'speakerGranted'],
     [B, 'challengeTaken'],
     [A, 'isSpeaker'],
     [S, 'silencedToday'],

@@ -49,17 +49,25 @@ export function nextSpeaker(state: Game): PlayerId | null {
   return null;
 }
 
-/** The challenge icon of a player: why it is disabled, if it is (R25, R26). */
+/**
+ * The player whose long turn is in progress (S22 decision 1): the running or paused `long` timer, or the one a
+ * challenge holds in `resumes`. Once that turn has ended (time up or skipped) nobody's is.
+ */
+export function longTurnOf(state: Game): PlayerId | undefined {
+  const t = state.timer;
+  if (!t) return undefined;
+  if (t.kind === 'long') return t.playerId;
+  if (t.kind === 'challenge' && t.resumes?.kind === 'long') return t.resumes.playerId;
+  return undefined;
+}
+
+/** The challenge icon of a player: why it is disabled, if it is (R25, R26). Any time in the speaking stage. */
 function challengeDisabled(state: Game, player: Player): Reason | undefined {
   const day = state.day;
-  // A speaker who left the table grants no challenge.
-  if (state.phase !== 'day' || !day || day.stage !== 'speaking' || !day.speaker || !playerById(state, day.speaker)?.alive) {
-    return { key: 'wrongStage' };
-  }
-  if (player.id === day.speaker) return { key: 'isSpeaker' };
+  if (state.phase !== 'day' || !day || day.stage !== 'speaking') return { key: 'wrongStage' };
+  if (player.id === longTurnOf(state)) return { key: 'isSpeaker' };
   if (silencedToday(state, player)) return { key: 'silencedToday' };
   if (day.taken.includes(player.id)) return { key: 'challengeTaken' };
-  if (day.granted.includes(day.speaker)) return { key: 'speakerGranted' };
   return undefined;
 }
 

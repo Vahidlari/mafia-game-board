@@ -487,24 +487,34 @@ Examples:
 ### R26 — Speaking round, challenges and timers
 - Each day God picks a start seat; living players speak once each in clockwise seat order, skipping eliminated
   and silenced players. Each has one long turn.
-- A speaker may grant at most one challenge during his long turn. The granted player speaks for the challenge
-  time, before, during or after the speaker's turn; a running long-turn timer pauses during the challenge and
-  resumes after.
-- A player may take at most one challenge per round. There are no challenges during defense.
+- Every living player has one challenge per round, a short talk outside his normal turn. God starts it whenever
+  the group agrees, at any time in the speaking stage: before the first speaker, between two turns, during a turn
+  or after the last turn. The app records who used his challenge and runs its timer.
+- No challenge during defense or the votes. A silenced player cannot take one (R25). Nobody can take one during
+  his own long turn. A long turn in progress (running or paused) pauses during the challenge and resumes from its
+  remaining time when the challenge ends. With none in progress, nothing resumes. A challenge started while
+  another runs ends that one, and the waiting turn still resumes.
 - Default times (setup can change them): long turn 60 s, challenge 30 s, defense 60 s. God can pause or extend
   any running timer.
 
-**Change from spec:** "one challenge granted per long turn", "none during defense" and the default times are new.
+**Change from spec:** spec 2 has the speaker name who gets the challenge. Since 2026-12-21 (the user's request),
+God starts it at any time in the speaking stage, one per player per round. Before that, a speaker could grant at
+most one during his long turn. «none during defense» and the default times are new.
 
 Examples:
 - Given seats 1 to 9 with 4 eliminated and start seat 8, when the round runs, then the order is 8, 9, 1, 2, 3,
   5, 6, 7.
-- Given speaker S has granted a challenge to P, when God taps the challenge icon on Q during S's turn, then it is
-  disabled with the reason "this speaker already granted a challenge".
 - Given P took a challenge earlier in the round, when God taps P's challenge icon, then it is disabled with the
   reason "challenge already taken this round".
 - Given S's long turn has 25 s left, when God starts a challenge for P, then S's timer pauses at 25 s and resumes
   from 25 s when P's challenge ends.
+- Given nobody has spoken yet today, when God starts a challenge for P, then P's timer runs alone and when it
+  ends no timer runs.
+- Given S's turn has ended and the next speaker has not started, when God starts a challenge for P, then P's timer
+  runs alone and nothing resumes.
+- Given God started a challenge for P during S's turn, when God starts one for Q in the same turn, then it starts.
+- Given S is speaking his long turn, when God taps S's challenge icon, then it is disabled with the reason "he is
+  speaking".
 
 ### R27 — Mayor
 - Once per game, when two or more players are in defense and the Mayor is not one of them, the Mayor may either

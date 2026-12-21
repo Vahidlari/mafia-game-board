@@ -152,6 +152,15 @@ export const dayPublicStates: State[] = [
     await page.waitForSelector('[data-challenge-panel]');
     return page;
   }),
+  // S22: a challenge before the first speaker runs alone; the panel has no «توی نوبت …» line.
+  tv('day-challenge-alone', async (ctx) => {
+    await ctx.startGame('dayTen');
+    const b = speakingOrder(await gameOf(ctx))[1];
+    await ctx.god('startChallenge', { playerId: b });
+    const page = await tvOf(ctx);
+    await page.waitForSelector('[data-challenge-panel]');
+    return page;
+  }),
   tv('day-tally', async (ctx) => {
     await ctx.startGame('dayTimer');
       const ids = [await plain(ctx, 0), await plain(ctx, 1), await plain(ctx, 2)];

@@ -1,5 +1,5 @@
 // Server timers (R26), pure: evolve applies them with each event's `at`. A running timer has `endsAt`; a paused
-// one has `pausedRemainingMs`. A challenge keeps the speaker's long turn in `resumes`.
+// one has `pausedRemainingMs`. A challenge keeps a long turn in progress in `resumes`.
 import type { PlayerId } from '../ids.ts';
 import type { Timer, TimerKind } from '../types.ts';
 
@@ -35,16 +35,14 @@ export function extendTimer(t: Timer, ms: number): Timer {
   return t;
 }
 
-/** A challenge timer; the speaker's running or paused long turn waits in `resumes` with its remaining time. */
-export function challengeTimer(
-  current: Timer | undefined,
-  speaker: PlayerId,
-  playerId: PlayerId,
-  durationMs: number,
-  at: number,
-): Timer {
+/**
+ * A challenge timer (R26, S22). A running or paused long turn waits in `resumes` with its remaining time; a
+ * challenge that is replaced hands over the turn it held; with no turn in progress the challenge runs alone.
+ */
+export function challengeTimer(current: Timer | undefined, playerId: PlayerId, durationMs: number, at: number): Timer {
   const timer = startTimer('challenge', playerId, durationMs, at);
-  if (current && current.kind === 'long' && current.playerId === speaker) return { ...timer, resumes: pauseTimer(current, at) };
+  if (current?.kind === 'long') return { ...timer, resumes: pauseTimer(current, at) };
+  if (current?.kind === 'challenge' && current.resumes) return { ...timer, resumes: current.resumes };
   return timer;
 }
 

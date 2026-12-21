@@ -56,7 +56,7 @@ export const ENGINE_KEYS = {
   warning: ['mafiaSuggestion', 'bodyguardWithoutGodfather', 'jokerWithoutDetective', 'lecterWithoutProfessional'],
   registration: ['mafiaCount', 'roleTapped', 'roleMissing'],
   // S4: greyed tiles, fake wakes, advisor chips, resolution lines and outcomes.
-  disabled: ['selfSaveUsed', 'citizenMarkUsed', 'mafiaMarkUsed', 'speakerGranted', 'challengeTaken', 'silencedToday', 'isSpeaker'],
+  disabled: ['selfSaveUsed', 'citizenMarkUsed', 'mafiaMarkUsed', 'challengeTaken', 'silencedToday', 'isSpeaker'],
   fake: ['dead', 'noUses', 'abilitySold', 'dizzy', 'sleepwalkerNight'],
   chip: [
     'dieHardShieldWhole',

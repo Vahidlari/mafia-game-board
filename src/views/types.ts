@@ -83,6 +83,8 @@ export type PublicView = {
     stage: DayStage;
     speaker?: PlayerId;
     challenged?: PlayerId;
+    /** The player whose long turn waits during the running challenge (S22). */
+    waiting?: PlayerId;
     queue: PlayerId[];
     vote?: { kind: 'accusation' | 'elimination'; visibility: 'open' | 'closed'; accused: PlayerId[] };
   };

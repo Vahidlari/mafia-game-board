@@ -1,0 +1,537 @@
+# S22 tests first: vitest, before any src/ change (HEAD f6a9acb, src/ clean: 0 changed files)
+$ npx vitest run tests/engine/day/challenge.test.ts tests/views/challenge.test.ts tests/engine/day/speaking.test.ts
+
+ RUN  v5.1.2 /Users/vahid/MyProjects/mafia-game-board
+
+ ❯ tests/engine/day/speaking.test.ts (10 tests | 1 failed) 16ms
+   ✓ [R26] seats 1–9, 4 eliminated, start seat 8: order 8, 9, 1, 2, 3, 5, 6, 7 4ms
+   ✓ [R26] P took a challenge this round: his icon is disabled "challenge already taken this round" 1ms
+   ✓ [R26] S has 25 s left: the challenge pauses him at 25 s and he resumes from 25 s 1ms
+   ✓ [R26] pause, resume and extend change the running timer; a system timerElapsed before the end is refused 1ms
+   ✓ [R26] no challenge during defense; one long turn each 1ms
+   ✓ [R25] P silenced on the night before: his long turn is skipped and the console moves to the next speaker 3ms
+   ✓ [R25] P silenced: his challenge icon is disabled "silenced today" 1ms
+   ✓ [R25] P silenced and in defense: he counts as a voter in the accusation vote and his defense timer runs 1ms
+   ✓ [R33] speakingOrder follows a moved seat 0ms
+   × [R26] after the speaker leaves the table a challenge can still start; a player who left takes none 4ms
+ ❯ tests/engine/day/challenge.test.ts (10 tests | 7 failed) 16ms
+   × [R26] before the first speaker: God starts P's challenge; it runs alone and when it ends no timer runs 6ms
+   × [R26] between two turns: after S's turn ended (with a challenge in it), Q and S himself may each start one; each runs alone and nothing resumes 2ms
+   ✓ [R26] during a turn: S's running or God-paused long turn waits in the challenge and resumes from the same remaining time 1ms
+   × [R26] after the last turn: two players who have not taken a challenge may each take one before the vote opens 1ms
+   × [R26] P took a challenge before the first speaker: a second one in S's turn is refused (challengeTaken) 1ms
+   ✓ [R26] S is speaking his own long turn: his challenge is refused (isSpeaker), also while a challenge holds his turn 0ms
+   × [R26] a silenced player is refused before the first speaker and between turns (silencedToday) 3ms
+   ✓ [R26] no challenge in the accusation vote, in defense or in the elimination vote 1ms
+   × [R26] after one challenge was started in S's turn, God may start a second for another player in the same turn 1ms
+   × [R26] a challenge started while another runs ends it; S's waiting long turn resumes after the new one from its remaining time 0ms
+ ❯ tests/views/challenge.test.ts (3 tests | 3 failed) 14ms
+   × [SECRECY:player] a challenge before the first speaker: the challenged phone gets the challenge timer, no speaker, and no role but its own nor a secret key; other phones get no timer 8ms
+   × [SECRECY:public] a challenge before the first speaker: the public view has the timer and challenged, no speaker, no waiting, no role nor secret key 2ms
+   × [R26] public view: during S's turn the challenge names S as waiting; between turns and before the first speaker it has none 4ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 11 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/views/challenge.test.ts > [SECRECY:player] a challenge before the first speaker: the challenged phone gets the challenge timer, no speaker, and no role but its own nor a secret key; other phones get no timer
+Error: startChallenge refused: {"key":"wrongStage"}
+ ❯ run tests/fixtures/engine.ts:68:22
+     66|   for (const c of commands) {
+     67|     const r = decide(s, c, e);
+     68|     if (!r.ok) throw new Error(`${c.type} refused: ${JSON.stringify(r.…
+       |                      ^
+     69|     for (const ev of r.events) {
+     70|       s = evolve(s, ev);
+ ❯ more tests/fixtures/engine.ts:80:16
+ ❯ at tests/fixtures/day.ts:10:75
+ ❯ challenge tests/views/challenge.test.ts:29:53
+ ❯ beforeFirst tests/views/challenge.test.ts:33:27
+ ❯ tests/views/challenge.test.ts:36:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/11]⎯
+
+ FAIL  tests/views/challenge.test.ts > [SECRECY:public] a challenge before the first speaker: the public view has the timer and challenged, no speaker, no waiting, no role nor secret key
+Error: startChallenge refused: {"key":"wrongStage"}
+ ❯ run tests/fixtures/engine.ts:68:22
+     66|   for (const c of commands) {
+     67|     const r = decide(s, c, e);
+     68|     if (!r.ok) throw new Error(`${c.type} refused: ${JSON.stringify(r.…
+       |                      ^
+     69|     for (const ev of r.events) {
+     70|       s = evolve(s, ev);
+ ❯ more tests/fixtures/engine.ts:80:16
+ ❯ at tests/fixtures/day.ts:10:75
+ ❯ challenge tests/views/challenge.test.ts:29:53
+ ❯ beforeFirst tests/views/challenge.test.ts:33:27
+ ❯ tests/views/challenge.test.ts:50:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/11]⎯
+
+ FAIL  tests/views/challenge.test.ts > [R26] public view: during S's turn the challenge names S as waiting; between turns and before the first speaker it has none
+AssertionError: expected undefined to be 'p1' // Object.is equality
+
+- Expected:
+"p1"
+
++ Received:
+undefined
+
+ ❯ tests/views/challenge.test.ts:65:22
+     63|   const d = dayOf(publicView(during.state));
+     64|   expect(d?.challenged).toBe('p5');
+     65|   expect(d?.waiting).toBe('p1');
+       |                      ^
+     66|   // While p1 speaks (no challenge) nobody waits.
+     67|   const turn = dayOf(publicView(speak(cast(BASE), 'p1', 0).state));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/11]⎯
+
+ FAIL  tests/engine/day/challenge.test.ts > [R26] before the first speaker: God starts P's challenge; it runs alone and when it ends no timer runs
+AssertionError: expected { key: 'wrongStage' } to be undefined
+
+- Expected:
+undefined
+
++ Received:
+{
+  "key": "wrongStage",
+}
+
+ ❯ tests/engine/day/challenge.test.ts:28:44
+     26|   const g = cast(BASE);
+     27|   expect(g.state.day?.speaker).toBeUndefined();
+     28|   expect(tile(g, 'p5').challenge.disabled).toBeUndefined();
+       |                                            ^
+     29|   const c = challenge(g, 0, 'p5');
+     30|   expect(c.state.timer).toEqual(alone('p5', 0));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/11]⎯
+
+ FAIL  tests/engine/day/challenge.test.ts > [R26] between two turns: after S's turn ended (with a challenge in it), Q and S himself may each start one; each runs alone and nothing resumes
+AssertionError: expected { key: 'speakerGranted' } to be undefined
+
+- Expected:
+undefined
+
++ Received:
+{
+  "key": "speakerGranted",
+}
+
+ ❯ tests/engine/day/challenge.test.ts:44:44
+     42|   expect(g.state.timer).toBeUndefined();
+     43|   // S's turn is over and the next speaker has not started.
+     44|   expect(tile(g, 'p6').challenge.disabled).toBeUndefined();
+       |                                            ^
+     45|   expect(tile(g, 'p1').challenge.disabled).toBeUndefined();
+     46|   g = challenge(g, 91_000, 'p6');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/11]⎯
+
+ FAIL  tests/engine/day/challenge.test.ts > [R26] after the last turn: two players who have not taken a challenge may each take one before the vote opens
+AssertionError: expected { key: 'speakerGranted' } to be undefined
+
+- Expected:
+undefined
+
++ Received:
+{
+  "key": "speakerGranted",
+}
+
+ ❯ tests/engine/day/challenge.test.ts:85:44
+     83|   g = timeout(g, 32_000);
+     84|   expect(g.state.timer).toBeUndefined();
+     85|   expect(tile(g, 'p4').challenge.disabled).toBeUndefined();
+       |                                            ^
+     86|   g = challenge(g, 33_000, 'p4');
+     87|   expect(g.state.timer).toEqual(alone('p4', 33_000));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/11]⎯
+
+ FAIL  tests/engine/day/challenge.test.ts > [R26] P took a challenge before the first speaker: a second one in S's turn is refused (challengeTaken)
+Error: startChallenge refused: {"key":"wrongStage"}
+ ❯ run tests/fixtures/engine.ts:68:22
+     66|   for (const c of commands) {
+     67|     const r = decide(s, c, e);
+     68|     if (!r.ok) throw new Error(`${c.type} refused: ${JSON.stringify(r.…
+       |                      ^
+     69|     for (const ev of r.events) {
+     70|       s = evolve(s, ev);
+ ❯ more tests/fixtures/engine.ts:80:16
+ ❯ at tests/fixtures/day.ts:10:75
+ ❯ challenge tests/engine/day/challenge.test.ts:18:53
+ ❯ tests/engine/day/challenge.test.ts:96:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/11]⎯
+
+ FAIL  tests/engine/day/challenge.test.ts > [R26] a silenced player is refused before the first speaker and between turns (silencedToday)
+AssertionError: expected { key: 'wrongStage' } to deeply equal { key: 'silencedToday' }
+
+- Expected
++ Received
+
+  {
+-   "key": "silencedToday",
++   "key": "wrongStage",
+  }
+
+ ❯ tests/engine/day/challenge.test.ts:118:44
+    116|   expect(g.state.day?.n).toBe(2);
+    117|   expect(g.state.day?.speaker).toBeUndefined();
+    118|   expect(tile(g, 'p9').challenge.disabled).toEqual({ key: 'silencedTod…
+       |                                            ^
+    119|   expect(tryCmd(g, cmd('startChallenge', { playerId: 'p9' }))).toEqual…
+    120|   const between = skip(speak(g, 'p1', 0), 1_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/11]⎯
+
+ FAIL  tests/engine/day/challenge.test.ts > [R26] after one challenge was started in S's turn, God may start a second for another player in the same turn
+AssertionError: expected { key: 'speakerGranted' } to be undefined
+
+- Expected:
+undefined
+
++ Received:
+{
+  "key": "speakerGranted",
+}
+
+ ❯ tests/engine/day/challenge.test.ts:149:44
+    147|   g = timeout(g, 40_000);
+    148|   expect(g.state.timer).toEqual({ kind: 'long', playerId: 'p1', durati…
+    149|   expect(tile(g, 'p6').challenge.disabled).toBeUndefined();
+       |                                            ^
+    150|   g = challenge(g, 50_000, 'p6');
+    151|   expect(g.state.timer).toEqual({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/11]⎯
+
+ FAIL  tests/engine/day/challenge.test.ts > [R26] a challenge started while another runs ends it; S's waiting long turn resumes after the new one from its remaining time
+AssertionError: expected { key: 'speakerGranted' } to be undefined
+
+- Expected:
+undefined
+
++ Received:
+{
+  "key": "speakerGranted",
+}
+
+ ❯ tests/engine/day/challenge.test.ts:160:44
+    158| test('[R26] a challenge started while another runs ends it; S\'s waiti…
+    159|   const g = challenge(speak(cast(BASE), 'p1', 0), 20_000, 'p5');
+    160|   expect(tile(g, 'p6').challenge.disabled).toBeUndefined();
+       |                                            ^
+    161|   const h = challenge(g, 25_000, 'p6');
+    162|   expect(h.state.timer).toEqual({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/11]⎯
+
+ FAIL  tests/engine/day/speaking.test.ts > [R26] after the speaker leaves the table a challenge can still start; a player who left takes none
+Error: startChallenge refused: {"key":"wrongStage"}
+ ❯ run tests/fixtures/engine.ts:68:22
+     66|   for (const c of commands) {
+     67|     const r = decide(s, c, e);
+     68|     if (!r.ok) throw new Error(`${c.type} refused: ${JSON.stringify(r.…
+       |                      ^
+     69|     for (const ev of r.events) {
+     70|       s = evolve(s, ev);
+ ❯ more tests/fixtures/engine.ts:80:16
+ ❯ at tests/fixtures/day.ts:10:75
+ ❯ more1 tests/engine/day/speaking.test.ts:16:46
+ ❯ tests/engine/day/speaking.test.ts:144:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/11]⎯
+
+
+ Test Files  3 failed (3)
+      Tests  11 failed | 12 passed (23)
+   Start at  15:02:24
+   Duration  268ms (transform 34%, import 31%, tests 31%, worker 4%)
+
+JUNIT report written to /Users/vahid/MyProjects/mafia-game-board/reports/vitest.xml
+
+# S22 tests first: e2e (npm run build; caffeinate -d -i -u npx playwright test tests/e2e/challenge-any-time.spec.ts tests/e2e/god-day.spec.ts --grep @S22), before any src/ change
+
+Running 6 tests using 1 worker
+
+  ✘  1 [chromium] › tests/e2e/challenge-any-time.spec.ts:74:1 › [R26] theme B: before the first speaker God taps P's challenge; P's phone and the laptop show the ring with P's name and the «چالش» panel without «توی نوبت»; between two turns the same; when it ends nothing resumes @S22 (2.0m)
+  ✘  2 [chromium] › tests/e2e/challenge-any-time.spec.ts:79:1 › [R26] theme A: the same, in theme A @S22 (2.0m)
+  ✘  3 [chromium] › tests/e2e/god-day.spec.ts:57:1 › [R26] a challenge pauses the long turn and it resumes with the same remaining time on screen; the icons then give the challenge-taken, is-speaker and silenced reasons and send nothing, and C's icon is enabled @S22 (10.7s)
+  ✘  4 [webkit] › tests/e2e/challenge-any-time.spec.ts:74:1 › [R26] theme B: before the first speaker God taps P's challenge; P's phone and the laptop show the ring with P's name and the «چالش» panel without «توی نوبت»; between two turns the same; when it ends nothing resumes @S22 (2.0m)
+  ✘  5 [webkit] › tests/e2e/challenge-any-time.spec.ts:79:1 › [R26] theme A: the same, in theme A @S22 (2.0m)
+  ✘  6 [webkit] › tests/e2e/god-day.spec.ts:57:1 › [R26] a challenge pauses the long turn and it resumes with the same remaining time on screen; the icons then give the challenge-taken, is-speaker and silenced reasons and send nothing, and C's icon is enabled @S22 (11.0s)
+
+
+  1) [chromium] › tests/e2e/challenge-any-time.spec.ts:74:1 › [R26] theme B: before the first speaker God taps P's challenge; P's phone and the laptop show the ring with P's name and the «چالش» panel without «توی نوبت»; between two turns the same; when it ends nothing resumes @S22 
+
+    Test timeout of 120000ms exceeded.
+
+    Error Context: reports/playwright/challenge-any-time--R26-th-ac3a0-it-ends-nothing-resumes-S22-chromium/error-context.md
+
+  2) [chromium] › tests/e2e/challenge-any-time.spec.ts:79:1 › [R26] theme A: the same, in theme A @S22 
+
+    Test timeout of 120000ms exceeded.
+
+    Error Context: reports/playwright/challenge-any-time--R26-theme-A-the-same-in-theme-A-S22-chromium/error-context.md
+
+  3) [chromium] › tests/e2e/god-day.spec.ts:57:1 › [R26] a challenge pauses the long turn and it resumes with the same remaining time on screen; the icons then give the challenge-taken, is-speaker and silenced reasons and send nothing, and C's icon is enabled @S22 
+
+    Error: expect(locator).not.toHaveAttribute() failed
+
+    Locator:  locator('[data-challenge="pb1d75efe"]')
+    Expected: not have attribute
+    Received: have attribute
+    Timeout:  10000ms
+
+    Call log:
+      - Expect "not toHaveAttribute" locator('[data-challenge="pb1d75efe"]') with timeout 10000ms
+      - waiting for locator('[data-challenge="pb1d75efe"]')
+        24 × locator resolved to <button type="button" aria-label="چالش" aria-disabled="true" class="day-challenge" data-challenge="pb1d75efe" data-reason="speakerGranted">…</button>
+           - unexpected value "attribute present"
+
+
+      71 |   expect(waiting).toBeGreaterThan(40_000);
+      72 |   const seq = gameOf(node).seq;
+    > 73 |   await expect(god.locator(`[data-challenge="${C}"]`)).not.toHaveAttribute('aria-disabled');
+         |                                                            ^
+      74 |   const reasons: [string, string][] = [
+      75 |     [B, 'challengeTaken'],
+      76 |     [A, 'isSpeaker'],
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/god-day.spec.ts:73:60
+
+    Error Context: reports/playwright/god-day--R26-a-challenge-p-abf03-and-C-s-icon-is-enabled-S22-chromium/error-context.md
+
+  4) [webkit] › tests/e2e/challenge-any-time.spec.ts:74:1 › [R26] theme B: before the first speaker God taps P's challenge; P's phone and the laptop show the ring with P's name and the «چالش» panel without «توی نوبت»; between two turns the same; when it ends nothing resumes @S22 
+
+    Test timeout of 120000ms exceeded.
+
+    Error: locator.click: Target page, context or browser has been closed
+    Call log:
+      - waiting for locator('[data-challenge="p8a936503"]')
+        - locator resolved to <button type="button" aria-label="چالش" aria-disabled="true" class="day-challenge" data-reason="wrongStage" data-challenge="p8a936503">…</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is not enabled
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is not enabled
+        - retrying click action
+          - waiting 100ms
+        224 × waiting for element to be visible, enabled and stable
+            - element is not enabled
+          - retrying click action
+            - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+
+
+      39 |   /** God taps the player's challenge icon; the challenge runs alone and ends with no timer. */
+      40 |   const alone = async (id: string) => {
+    > 41 |     await god.locator(`[data-challenge="${id}"]`).click();
+         |                                                   ^
+      42 |     await expect.poll(() => gameOf(node).timer?.kind).toBe('challenge');
+      43 |     expect(gameOf(node).timer?.resumes).toBeUndefined();
+      44 |     const phone = phones[id];
+        at alone (/Users/vahid/MyProjects/mafia-game-board/tests/e2e/challenge-any-time.spec.ts:41:51)
+        at anyTime (/Users/vahid/MyProjects/mafia-game-board/tests/e2e/challenge-any-time.spec.ts:60:9)
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/challenge-any-time.spec.ts:76:3
+
+    Error Context: reports/playwright/challenge-any-time--R26-th-ac3a0-it-ends-nothing-resumes-S22-webkit/error-context.md
+
+  5) [webkit] › tests/e2e/challenge-any-time.spec.ts:79:1 › [R26] theme A: the same, in theme A @S22 
+
+    Test timeout of 120000ms exceeded.
+
+    Error: locator.click: Target page, context or browser has been closed
+    Call log:
+      - waiting for locator('[data-challenge="p3021826c"]')
+        - locator resolved to <button type="button" aria-label="چالش" aria-disabled="true" class="day-challenge" data-reason="wrongStage" data-challenge="p3021826c">…</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is not enabled
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is not enabled
+        - retrying click action
+          - waiting 100ms
+        226 × waiting for element to be visible, enabled and stable
+            - element is not enabled
+          - retrying click action
+            - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+
+
+      39 |   /** God taps the player's challenge icon; the challenge runs alone and ends with no timer. */
+      40 |   const alone = async (id: string) => {
+    > 41 |     await god.locator(`[data-challenge="${id}"]`).click();
+         |                                                   ^
+      42 |     await expect.poll(() => gameOf(node).timer?.kind).toBe('challenge');
+      43 |     expect(gameOf(node).timer?.resumes).toBeUndefined();
+      44 |     const phone = phones[id];
+        at alone (/Users/vahid/MyProjects/mafia-game-board/tests/e2e/challenge-any-time.spec.ts:41:51)
+        at anyTime (/Users/vahid/MyProjects/mafia-game-board/tests/e2e/challenge-any-time.spec.ts:60:9)
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/challenge-any-time.spec.ts:81:3
+
+    Error Context: reports/playwright/challenge-any-time--R26-theme-A-the-same-in-theme-A-S22-webkit/error-context.md
+
+  6) [webkit] › tests/e2e/god-day.spec.ts:57:1 › [R26] a challenge pauses the long turn and it resumes with the same remaining time on screen; the icons then give the challenge-taken, is-speaker and silenced reasons and send nothing, and C's icon is enabled @S22 
+
+    Error: expect(locator).not.toHaveAttribute() failed
+
+    Locator:  locator('[data-challenge="pcdb3b46e"]')
+    Expected: not have attribute
+    Received: have attribute
+    Timeout:  10000ms
+
+    Call log:
+      - Expect "not toHaveAttribute" locator('[data-challenge="pcdb3b46e"]') with timeout 10000ms
+      - waiting for locator('[data-challenge="pcdb3b46e"]')
+        24 × locator resolved to <button type="button" aria-label="چالش" aria-disabled="true" class="day-challenge" data-challenge="pcdb3b46e" data-reason="speakerGranted">…</button>
+           - unexpected value "attribute present"
+
+
+      71 |   expect(waiting).toBeGreaterThan(40_000);
+      72 |   const seq = gameOf(node).seq;
+    > 73 |   await expect(god.locator(`[data-challenge="${C}"]`)).not.toHaveAttribute('aria-disabled');
+         |                                                            ^
+      74 |   const reasons: [string, string][] = [
+      75 |     [B, 'challengeTaken'],
+      76 |     [A, 'isSpeaker'],
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/god-day.spec.ts:73:60
+
+    Error Context: reports/playwright/god-day--R26-a-challenge-p-abf03-and-C-s-icon-is-enabled-S22-webkit/error-context.md
+
+  6 failed
+    [chromium] › tests/e2e/challenge-any-time.spec.ts:74:1 › [R26] theme B: before the first speaker God taps P's challenge; P's phone and the laptop show the ring with P's name and the «چالش» panel without «توی نوبت»; between two turns the same; when it ends nothing resumes @S22 
+    [chromium] › tests/e2e/challenge-any-time.spec.ts:79:1 › [R26] theme A: the same, in theme A @S22 
+    [chromium] › tests/e2e/god-day.spec.ts:57:1 › [R26] a challenge pauses the long turn and it resumes with the same remaining time on screen; the icons then give the challenge-taken, is-speaker and silenced reasons and send nothing, and C's icon is enabled @S22 
+    [webkit] › tests/e2e/challenge-any-time.spec.ts:74:1 › [R26] theme B: before the first speaker God taps P's challenge; P's phone and the laptop show the ring with P's name and the «چالش» panel without «توی نوبت»; between two turns the same; when it ends nothing resumes @S22 
+    [webkit] › tests/e2e/challenge-any-time.spec.ts:79:1 › [R26] theme A: the same, in theme A @S22 
+    [webkit] › tests/e2e/god-day.spec.ts:57:1 › [R26] a challenge pauses the long turn and it resumes with the same remaining time on screen; the icons then give the challenge-taken, is-speaker and silenced reasons and send nothing, and C's icon is enabled @S22 
+
+# S22: e2e after the engine and view change, before any client change: red on the laptop panel (line 49, expect(panel).toBeVisible())
+$ npm run build; caffeinate -d -i -u npx playwright test tests/e2e/challenge-any-time.spec.ts
+
+Running 4 tests using 1 worker
+
+  ✘  1 [chromium] › tests/e2e/challenge-any-time.spec.ts:74:1 › [R26] theme B: before the first speaker God taps P's challenge; P's phone and the laptop show the ring with P's name and the «چالش» panel without «توی نوبت»; between two turns the same; when it ends nothing resumes @S22 (11.0s)
+  ✘  2 [chromium] › tests/e2e/challenge-any-time.spec.ts:79:1 › [R26] theme A: the same, in theme A @S22 (10.6s)
+  ✘  3 [webkit] › tests/e2e/challenge-any-time.spec.ts:74:1 › [R26] theme B: before the first speaker God taps P's challenge; P's phone and the laptop show the ring with P's name and the «چالش» panel without «توی نوبت»; between two turns the same; when it ends nothing resumes @S22 (11.9s)
+  ✘  4 [webkit] › tests/e2e/challenge-any-time.spec.ts:79:1 › [R26] theme A: the same, in theme A @S22 (11.4s)
+
+
+  1) [chromium] › tests/e2e/challenge-any-time.spec.ts:74:1 › [R26] theme B: before the first speaker God taps P's challenge; P's phone and the laptop show the ring with P's name and the «چالش» panel without «توی نوبت»; between two turns the same; when it ends nothing resumes @S22 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-screen="board"]').locator('[data-challenge-panel]')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-screen="board"]').locator('[data-challenge-panel]') with timeout 10000ms
+      - waiting for locator('[data-screen="board"]').locator('[data-challenge-panel]')
+
+
+      47 |     await expect(board.locator('[data-ring] [data-ring-who]')).toContainText(nameOf(node, id));
+      48 |     const panel = board.locator('[data-challenge-panel]');
+    > 49 |     await expect(panel).toBeVisible();
+         |                         ^
+      50 |     await expect(panel).toContainText(t('public.challenge.title'));
+      51 |     await expect(panel).not.toContainText(DURING);
+      52 |     // When it ends nothing resumes.
+        at alone (/Users/vahid/MyProjects/mafia-game-board/tests/e2e/challenge-any-time.spec.ts:49:25)
+        at anyTime (/Users/vahid/MyProjects/mafia-game-board/tests/e2e/challenge-any-time.spec.ts:60:3)
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/challenge-any-time.spec.ts:76:3
+
+    Error Context: reports/playwright/challenge-any-time--R26-th-ac3a0-it-ends-nothing-resumes-S22-chromium/error-context.md
+
+  2) [chromium] › tests/e2e/challenge-any-time.spec.ts:79:1 › [R26] theme A: the same, in theme A @S22 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-layout="a"][data-screen="board"]').locator('[data-challenge-panel]')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-layout="a"][data-screen="board"]').locator('[data-challenge-panel]') with timeout 10000ms
+      - waiting for locator('[data-layout="a"][data-screen="board"]').locator('[data-challenge-panel]')
+
+
+      47 |     await expect(board.locator('[data-ring] [data-ring-who]')).toContainText(nameOf(node, id));
+      48 |     const panel = board.locator('[data-challenge-panel]');
+    > 49 |     await expect(panel).toBeVisible();
+         |                         ^
+      50 |     await expect(panel).toContainText(t('public.challenge.title'));
+      51 |     await expect(panel).not.toContainText(DURING);
+      52 |     // When it ends nothing resumes.
+        at alone (/Users/vahid/MyProjects/mafia-game-board/tests/e2e/challenge-any-time.spec.ts:49:25)
+        at anyTime (/Users/vahid/MyProjects/mafia-game-board/tests/e2e/challenge-any-time.spec.ts:60:3)
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/challenge-any-time.spec.ts:81:3
+
+    Error Context: reports/playwright/challenge-any-time--R26-theme-A-the-same-in-theme-A-S22-chromium/error-context.md
+
+  3) [webkit] › tests/e2e/challenge-any-time.spec.ts:74:1 › [R26] theme B: before the first speaker God taps P's challenge; P's phone and the laptop show the ring with P's name and the «چالش» panel without «توی نوبت»; between two turns the same; when it ends nothing resumes @S22 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-screen="board"]').locator('[data-challenge-panel]')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-screen="board"]').locator('[data-challenge-panel]') with timeout 10000ms
+      - waiting for locator('[data-screen="board"]').locator('[data-challenge-panel]')
+
+
+      47 |     await expect(board.locator('[data-ring] [data-ring-who]')).toContainText(nameOf(node, id));
+      48 |     const panel = board.locator('[data-challenge-panel]');
+    > 49 |     await expect(panel).toBeVisible();
+         |                         ^
+      50 |     await expect(panel).toContainText(t('public.challenge.title'));
+      51 |     await expect(panel).not.toContainText(DURING);
+      52 |     // When it ends nothing resumes.
+        at alone (/Users/vahid/MyProjects/mafia-game-board/tests/e2e/challenge-any-time.spec.ts:49:25)
+        at anyTime (/Users/vahid/MyProjects/mafia-game-board/tests/e2e/challenge-any-time.spec.ts:60:3)
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/challenge-any-time.spec.ts:76:3
+
+    Error Context: reports/playwright/challenge-any-time--R26-th-ac3a0-it-ends-nothing-resumes-S22-webkit/error-context.md
+
+  4) [webkit] › tests/e2e/challenge-any-time.spec.ts:79:1 › [R26] theme A: the same, in theme A @S22 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-layout="a"][data-screen="board"]').locator('[data-challenge-panel]')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-layout="a"][data-screen="board"]').locator('[data-challenge-panel]') with timeout 10000ms
+      - waiting for locator('[data-layout="a"][data-screen="board"]').locator('[data-challenge-panel]')
+
+
+      47 |     await expect(board.locator('[data-ring] [data-ring-who]')).toContainText(nameOf(node, id));
+      48 |     const panel = board.locator('[data-challenge-panel]');
+    > 49 |     await expect(panel).toBeVisible();
+         |                         ^
+      50 |     await expect(panel).toContainText(t('public.challenge.title'));
+      51 |     await expect(panel).not.toContainText(DURING);
+      52 |     // When it ends nothing resumes.
+        at alone (/Users/vahid/MyProjects/mafia-game-board/tests/e2e/challenge-any-time.spec.ts:49:25)
+        at anyTime (/Users/vahid/MyProjects/mafia-game-board/tests/e2e/challenge-any-time.spec.ts:60:3)
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/challenge-any-time.spec.ts:81:3
+
+    Error Context: reports/playwright/challenge-any-time--R26-theme-A-the-same-in-theme-A-S22-webkit/error-context.md
+
+  4 failed
+    [chromium] › tests/e2e/challenge-any-time.spec.ts:74:1 › [R26] theme B: before the first speaker God taps P's challenge; P's phone and the laptop show the ring with P's name and the «چالش» panel without «توی نوبت»; between two turns the same; when it ends nothing resumes @S22 
+    [chromium] › tests/e2e/challenge-any-time.spec.ts:79:1 › [R26] theme A: the same, in theme A @S22 
+    [webkit] › tests/e2e/challenge-any-time.spec.ts:74:1 › [R26] theme B: before the first speaker God taps P's challenge; P's phone and the laptop show the ring with P's name and the «چالش» panel without «توی نوبت»; between two turns the same; when it ends nothing resumes @S22 
+    [webkit] › tests/e2e/challenge-any-time.spec.ts:79:1 › [R26] theme A: the same, in theme A @S22 

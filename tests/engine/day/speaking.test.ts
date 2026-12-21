@@ -27,14 +27,6 @@ test('[R26] seats 1–9, 4 eliminated, start seat 8: order 8, 9, 1, 2, 3, 5, 6, 
   expect(speakingOrder(empty.state)).toEqual(['p5', 'p6', 'p7', 'p8', 'p9', 'p1', 'p2', 'p3']);
 });
 
-test('[R26] S granted a challenge to P: Q\'s icon is disabled "this speaker already granted a challenge"', () => {
-  const g = more1(speak(cast(BASE), 'p1'), [cmd('startChallenge', { playerId: 'p5' })]);
-  expect(tile(g, 'p6').challenge.disabled).toEqual({ key: 'speakerGranted' });
-  expect(tryCmd(g, cmd('startChallenge', { playerId: 'p6' }))).toEqual(refused('tileDisabled'));
-  // The speaker's own tile.
-  expect(tile(speak(cast(BASE), 'p1'), 'p1').challenge.disabled).toEqual({ key: 'isSpeaker' });
-});
-
 test('[R26] P took a challenge this round: his icon is disabled "challenge already taken this round"', () => {
   let g = more1(speak(cast(BASE), 'p1'), [cmd('startChallenge', { playerId: 'p5' })]);
   g = speak(g, 'p2');
@@ -98,7 +90,6 @@ test('[R26] pause, resume and extend change the running timer; a system timerEla
 test('[R26] no challenge during defense; one long turn each', () => {
   const g = speak(cast(BASE), 'p1');
   expect(tryCmd(g, cmd('startSpeaker', { playerId: 'p1' }))).toEqual(refused('notASpeaker'));
-  expect(tryCmd(cast(BASE), cmd('startChallenge', { playerId: 'p5' }))).toEqual(refused('wrongStage'));
   const d = speak(toDefense(g, ['p9', 'p3']), 'p3');
   expect(d.state.timer).toMatchObject({ kind: 'defense', playerId: 'p3', durationMs: 60_000 });
   expect(tryCmd(d, cmd('startChallenge', { playerId: 'p5' }))).toEqual(refused('wrongStage'));
@@ -148,9 +139,10 @@ test('[R33] speakingOrder follows a moved seat', () => {
   expect(speakingOrder(moved.state)).toEqual(['p2', 'p3', 'p4', 'p5', 'p1', 'p6', 'p7', 'p8', 'p9', 'p10']);
 });
 
-test('[R26] a speaker who left the table grants no challenge; a player who left takes none', () => {
+test('[R26] after the speaker leaves the table a challenge can still start; a player who left takes none', () => {
   const g = leave(speak(cast(BASE), 'p1'), 'p1');
-  expect(tryCmd(g, cmd('startChallenge', { playerId: 'p5' }))).toEqual(refused('wrongStage'));
+  const c = more1(g, [cmd('startChallenge', { playerId: 'p5' })]);
+  expect(c.state.timer).toMatchObject({ kind: 'challenge', playerId: 'p5', resumes: { kind: 'long', playerId: 'p1' } });
   const h = leave(speak(cast(BASE), 'p1'), 'p5');
   expect(tryCmd(h, cmd('startChallenge', { playerId: 'p5' }))).toEqual(refused('notATarget'));
   expect(speakingOrder(h.state)).not.toContain('p5');

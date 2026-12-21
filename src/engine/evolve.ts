@@ -229,12 +229,11 @@ function apply(state: Game | null, event: GameEvent): Game {
       return withTimer(withDay(state, change), timer);
     }
     case 'ChallengeStarted': {
+      // S22: any time in the speaking stage; a long turn in progress waits in the challenge.
       const day = needDay(state, event.type);
-      const speaker = day.speaker;
-      if (!speaker) throw new Error('evolve: ChallengeStarted without a speaker');
       const { playerId } = event.payload;
-      const timer = challengeTimer(state.timer, speaker, playerId, state.settings.timersSec.challenge * 1000, event.at);
-      return withTimer(withDay(state, { granted: [...day.granted, speaker], taken: [...day.taken, playerId] }), timer);
+      const timer = challengeTimer(state.timer, playerId, state.settings.timersSec.challenge * 1000, event.at);
+      return withTimer(withDay(state, { taken: [...day.taken, playerId] }), timer);
     }
     case 'TimerPaused':
       return withTimer(state, state.timer && pauseTimer(state.timer, event.at));
