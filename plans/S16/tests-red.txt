@@ -1,0 +1,922 @@
+
+Running 34 tests using 1 worker
+
+  ✘   1 [chromium] › tests/e2e/theme-c-day.spec.ts:14:1 › [A5] in theme C the remaining time on the speaker's phone, God's console and the laptop agree within 300 ms @S16 (10.8s)
+  ✘   2 [chromium] › tests/e2e/theme-c-day.spec.ts:48:3 › a paused long turn at 11 s in theme C › [UX4] in theme C the fuse burns down with the remaining time and turns stamp red at 10 s, on the phone and the laptop @S16 (372ms)
+  ✘   3 [chromium] › tests/e2e/theme-c-day.spec.ts:87:1 › [R24] in theme C an open accusation tally reaches the laptop only after God posts it; a closed vote never shows counts, only its outcome @S16 (10.3s)
+  ✘   4 [chromium] › tests/e2e/theme-c-day.spec.ts:116:1 › [R23] in theme C the laptop shows one face-down card per tied player, flips each called number, and exactly one is red @S16 (10.4s)
+  ✘   5 [chromium] › tests/e2e/theme-c-day.spec.ts:142:1 › [R16] in theme C only the drawer's phone shows the card before God publishes it; after publishing the laptop shows its name and text; other phones never show it @S16 (10.5s)
+  ✘   6 [chromium] › tests/e2e/theme-c-day.spec.ts:174:1 › [UX1] in theme C after «پایان بازی» the laptop's end scene finishes within 4 s and every page shows every role; each phone shows its own role and the winners @S16 (12.7s)
+  ✘   7 [chromium] › tests/e2e/theme-c-day.spec.ts:211:1 › [SECRECY:player] in theme C, from dealing to before the end no phone's DOM holds a role name other than its own and the public ones, nor a card it did not draw before publishing @S16 (10.5s)
+  ✘   8 [chromium] › tests/e2e/theme-c-day.spec.ts:240:1 › [SECRECY:public] in theme C, from dealing to before the end the laptop's DOM holds no role name except public ones, no closed-vote count and no unpublished card @S16 (10.9s)
+  ✘   9 [chromium] › tests/e2e/theme-c-day.spec.ts:272:1 › [R26] in theme C a challenge before the first speaker and between two turns shows the fuse with P's name and the «چالش» pill without «توی نوبت»; during S's turn it says «توی نوبت S»; the highlight is only on the running timer's owner @S16 (10.3s)
+  ✘  10 [chromium] › tests/e2e/theme-c-day.spec.ts:307:3 › [UX10] in theme C the laptop keeps the polaroid roster inside 1280×720 with 12 players, before the first speaker and in a turn: the stage ends above the roster, no text under 20 px, each «بیرون» stamp inside its photo and clear of the name, the speaker's name at least 56 px @S16 (10.3s)
+  ✘  11 [chromium] › tests/e2e/theme-c-day.spec.ts:307:3 › [UX10] in theme C the laptop keeps the polaroid roster inside 1280×720 with 20 players, before the first speaker and in a turn: the stage ends above the roster, no text under 20 px, each «بیرون» stamp inside its photo and clear of the name, the speaker's name at least 56 px @S16 (10.4s)
+  ✘  12 [chromium] › tests/e2e/theme-c.spec.ts:14:1 › [UX10] God can pick «پرونده» when creating a game: all three themes are enabled with no «به‌زودی»; phones and the laptop show theme C's lobby; after dealing the theme is fixed @S16 (10.2s)
+  ✘  13 [chromium] › tests/e2e/theme-c.spec.ts:51:1 › [UX10] every player and public screen of a theme-C game is drawn by theme C: lobby, role card, night, morning, day, vote, midday, lottery, card, out and end @S16 (397ms)
+  ✘  14 [chromium] › tests/e2e/theme-c.spec.ts:152:1 › [R32] in theme C a game with only Simple citizens and Simple mafia runs from lobby to the citizens' win @S16 (10.3s)
+  ✘  15 [chromium] › tests/e2e/theme-c.spec.ts:202:1 › [UX10] with reduced motion theme C only fades: no running animation changes transform @S16 (10.6s)
+  ✘  16 [chromium] › tests/e2e/theme-c.spec.ts:240:1 › [UX9] in theme C the timer, seats and counts show Persian digits and the timer digits use Markazi Text @S16 (10.4s)
+  ✘  17 [chromium] › tests/e2e/theme-c.spec.ts:272:1 › [UX10] in theme C the «بیرون» stamp thumps from scale 1.15 to 1 in 180 ms and the role card slides open in 200 to 300 ms @S16 (10.5s)
+  ✘  18 [webkit] › tests/e2e/theme-c-day.spec.ts:14:1 › [A5] in theme C the remaining time on the speaker's phone, God's console and the laptop agree within 300 ms @S16 (11.8s)
+  ✘  19 [webkit] › tests/e2e/theme-c-day.spec.ts:48:3 › a paused long turn at 11 s in theme C › [UX4] in theme C the fuse burns down with the remaining time and turns stamp red at 10 s, on the phone and the laptop @S16 (1.0s)
+  ✘  20 [webkit] › tests/e2e/theme-c-day.spec.ts:87:1 › [R24] in theme C an open accusation tally reaches the laptop only after God posts it; a closed vote never shows counts, only its outcome @S16 (10.6s)
+  ✘  21 [webkit] › tests/e2e/theme-c-day.spec.ts:116:1 › [R23] in theme C the laptop shows one face-down card per tied player, flips each called number, and exactly one is red @S16 (10.7s)
+  ✘  22 [webkit] › tests/e2e/theme-c-day.spec.ts:142:1 › [R16] in theme C only the drawer's phone shows the card before God publishes it; after publishing the laptop shows its name and text; other phones never show it @S16 (11.2s)
+  ✘  23 [webkit] › tests/e2e/theme-c-day.spec.ts:174:1 › [UX1] in theme C after «پایان بازی» the laptop's end scene finishes within 4 s and every page shows every role; each phone shows its own role and the winners @S16 (13.2s)
+  ✘  24 [webkit] › tests/e2e/theme-c-day.spec.ts:211:1 › [SECRECY:player] in theme C, from dealing to before the end no phone's DOM holds a role name other than its own and the public ones, nor a card it did not draw before publishing @S16 (11.0s)
+  ✘  25 [webkit] › tests/e2e/theme-c-day.spec.ts:240:1 › [SECRECY:public] in theme C, from dealing to before the end the laptop's DOM holds no role name except public ones, no closed-vote count and no unpublished card @S16 (11.4s)
+  ✘  26 [webkit] › tests/e2e/theme-c-day.spec.ts:272:1 › [R26] in theme C a challenge before the first speaker and between two turns shows the fuse with P's name and the «چالش» pill without «توی نوبت»; during S's turn it says «توی نوبت S»; the highlight is only on the running timer's owner @S16 (10.7s)
+  ✘  27 [webkit] › tests/e2e/theme-c-day.spec.ts:307:3 › [UX10] in theme C the laptop keeps the polaroid roster inside 1280×720 with 12 players, before the first speaker and in a turn: the stage ends above the roster, no text under 20 px, each «بیرون» stamp inside its photo and clear of the name, the speaker's name at least 56 px @S16 (10.7s)
+  ✘  28 [webkit] › tests/e2e/theme-c-day.spec.ts:307:3 › [UX10] in theme C the laptop keeps the polaroid roster inside 1280×720 with 20 players, before the first speaker and in a turn: the stage ends above the roster, no text under 20 px, each «بیرون» stamp inside its photo and clear of the name, the speaker's name at least 56 px @S16 (10.8s)
+  ✘  29 [webkit] › tests/e2e/theme-c.spec.ts:14:1 › [UX10] God can pick «پرونده» when creating a game: all three themes are enabled with no «به‌زودی»; phones and the laptop show theme C's lobby; after dealing the theme is fixed @S16 (10.4s)
+  ✘  30 [webkit] › tests/e2e/theme-c.spec.ts:51:1 › [UX10] every player and public screen of a theme-C game is drawn by theme C: lobby, role card, night, morning, day, vote, midday, lottery, card, out and end @S16 (961ms)
+  ✘  31 [webkit] › tests/e2e/theme-c.spec.ts:152:1 › [R32] in theme C a game with only Simple citizens and Simple mafia runs from lobby to the citizens' win @S16 (10.6s)
+  ✘  32 [webkit] › tests/e2e/theme-c.spec.ts:202:1 › [UX10] with reduced motion theme C only fades: no running animation changes transform @S16 (11.2s)
+  ✘  33 [webkit] › tests/e2e/theme-c.spec.ts:240:1 › [UX9] in theme C the timer, seats and counts show Persian digits and the timer digits use Markazi Text @S16 (10.9s)
+  ✘  34 [webkit] › tests/e2e/theme-c.spec.ts:272:1 › [UX10] in theme C the «بیرون» stamp thumps from scale 1.15 to 1 in 180 ms and the role card slides open in 200 to 300 ms @S16 (11.0s)
+
+
+  1) [chromium] › tests/e2e/theme-c-day.spec.ts:14:1 › [A5] in theme C the remaining time on the speaker's phone, God's console and the laptop agree within 300 ms @S16 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-ring][data-size="phone"] .c-fuse__bar')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-ring][data-size="phone"] .c-fuse__bar') with timeout 10000ms
+      - waiting for locator('[data-ring][data-size="phone"] .c-fuse__bar')
+
+
+      23 |   const pages = [phone, god, screen];
+      24 |   for (const p of pages) await expect(p.locator('[data-remaining-ms]').first()).toBeVisible();
+    > 25 |   await expect(phone.locator('[data-ring][data-size="phone"] .c-fuse__bar')).toBeVisible();
+         |                                                                              ^
+      26 |   await expect(screen.locator('[data-ring][data-size="tv"] .c-fuse__bar')).toBeVisible();
+      27 |   const agree = async () => {
+      28 |     await expect.poll(async () => spread(await Promise.all(pages.map(endEstimate))), { timeout: 6000 }).toBeLessThan(300);
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/theme-c-day.spec.ts:25:78
+
+    Error Context: reports/playwright/theme-c-day--A5-in-theme-C-586a8-top-agree-within-300-ms-S16-chromium/error-context.md
+
+  2) [chromium] › tests/e2e/theme-c-day.spec.ts:48:3 › a paused long turn at 11 s in theme C › [UX4] in theme C the fuse burns down with the remaining time and turns stamp red at 10 s, on the phone and the laptop @S16 
+
+    Error: locator.evaluate: TypeError: Cannot read properties of null (reading 'getBoundingClientRect')
+        at eval (eval at evaluate (:377:30), <anonymous>:4:17)
+        at UtilityScript.evaluate (<anonymous>:379:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:47)
+        at eval (eval at evaluate (:377:30), <anonymous>:4:17)
+        at UtilityScript.evaluate (<anonymous>:379:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:47)
+        at fuseOf (/Users/vahid/MyProjects/mafia-game-board/tests/e2e/s16-helpers.ts:29:31)
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/theme-c-day.spec.ts:59:26
+
+    Error Context: reports/playwright/theme-c-day-a-paused-long--d133c-he-phone-and-the-laptop-S16-chromium/error-context.md
+
+  3) [chromium] › tests/e2e/theme-c-day.spec.ts:87:1 › [R24] in theme C an open accusation tally reaches the laptop only after God posts it; a closed vote never shows counts, only its outcome @S16 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('[data-layout="c"] [data-vote-banner][data-visibility="open"]')
+    Expected substring: "دست‌ها بالا؛ خدا داره می‌شمره."
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" locator('[data-layout="c"] [data-vote-banner][data-visibility="open"]') with timeout 10000ms
+      - waiting for locator('[data-layout="c"] [data-vote-banner][data-visibility="open"]')
+
+
+      94 |   await node.send('openVote', { kind: 'accusation' });
+      95 |   await node.send('setVoteCounts', { counts: { [A]: 5, [B]: 6 } });
+    > 96 |   await expect(screen.locator('[data-layout="c"] [data-vote-banner][data-visibility="open"]')).toContainText(t('public.vote.open'));
+         |                                                                                                ^
+      97 |   await expect(screen.locator('[data-tally]')).toHaveCount(0);
+      98 |   await node.send('postTally');
+      99 |   await expect(screen.locator(`[data-tally-of="${A}"]`)).toContainText(t('public.tally.votes', { n: 5 }));
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/theme-c-day.spec.ts:96:96
+
+    Error Context: reports/playwright/theme-c-day--R24-in-theme--da3e3-counts-only-its-outcome-S16-chromium/error-context.md
+
+  4) [chromium] › tests/e2e/theme-c-day.spec.ts:116:1 › [R23] in theme C the laptop shows one face-down card per tied player, flips each called number, and exactly one is red @S16 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('[data-layout="c"] [data-lottery]')
+    Expected substring: "قرعهٔ مرگ"
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" locator('[data-layout="c"] [data-lottery]') with timeout 10000ms
+      - waiting for locator('[data-layout="c"] [data-lottery]')
+
+
+      123 |   await vote(node, 'elimination', { [A]: 3, [B]: 3 });
+      124 |   await expectStage(node, 'lottery');
+    > 125 |   await expect(screen.locator('[data-layout="c"] [data-lottery]')).toContainText(t('public.lottery.title'));
+          |                                                                    ^
+      126 |   await expect(screen.locator('[data-lottery] [data-card]')).toHaveCount(2);
+      127 |   await expect(screen.locator('[data-lottery] [data-red], [data-lottery] [data-safe]')).toHaveCount(0);
+      128 |   await node.send('shuffleLottery');
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/theme-c-day.spec.ts:125:68
+
+    Error Context: reports/playwright/theme-c-day--R23-in-theme--a7fa9--and-exactly-one-is-red-S16-chromium/error-context.md
+
+  5) [chromium] › tests/e2e/theme-c-day.spec.ts:142:1 › [R16] in theme C only the drawer's phone shows the card before God publishes it; after publishing the laptop shows its name and text; other phones never show it @S16 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('[data-layout="c"] [data-last-move]')
+    Expected substring: "مسیر سبز"
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" locator('[data-layout="c"] [data-last-move]') with timeout 10000ms
+      - waiting for locator('[data-layout="c"] [data-last-move]')
+
+
+      151 |   await voteOutSimple(node, 0);
+      152 |   await node.send('drawCard', { playerId: D });
+    > 153 |   await expect(pd.locator('[data-layout="c"] [data-last-move]')).toContainText(cardName('greenPath'));
+          |                                                                  ^
+      154 |   await expect(pd.locator('[data-last-move]')).toContainText(cardTodo('greenPath'));
+      155 |   await expect(pd.locator('[data-last-move]')).toContainText(t('player.lastMove.secret'));
+      156 |   await expect(pd.locator('[data-last-move]')).not.toHaveAttribute('data-published', '');
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/theme-c-day.spec.ts:153:66
+
+    Error Context: reports/playwright/theme-c-day--R16-in-theme--0c086-er-phones-never-show-it-S16-chromium/error-context.md
+
+  6) [chromium] › tests/e2e/theme-c-day.spec.ts:174:1 › [UX1] in theme C after «پایان بازی» the laptop's end scene finishes within 4 s and every page shows every role; each phone shows its own role and the winners @S16 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-screen="end"][data-layout="c"]')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-screen="end"][data-layout="c"]') with timeout 10000ms
+      - waiting for locator('[data-screen="end"][data-layout="c"]')
+
+
+      187 |   await hold(god, '[data-action="end-game"]', 1900);
+      188 |   const end = screen.locator('[data-screen="end"][data-layout="c"]');
+    > 189 |   await expect(end).toBeVisible();
+          |                     ^
+      190 |   const began = Date.now();
+      191 |   await expect(end).toContainText(t('end.citizens'));
+      192 |   await expect(end).toContainText(t('public.end.citizens'));
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/theme-c-day.spec.ts:189:21
+
+    Error Context: reports/playwright/theme-c-day--UX1-in-theme--3c04a-wn-role-and-the-winners-S16-chromium/error-context.md
+
+  7) [chromium] › tests/e2e/theme-c-day.spec.ts:211:1 › [SECRECY:player] in theme C, from dealing to before the end no phone's DOM holds a role name other than its own and the public ones, nor a card it did not draw before publishing @S16 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: locator('[data-layout="c"] [data-phase-title]')
+    Expected: "روز ۲"
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" locator('[data-layout="c"] [data-phase-title]') with timeout 10000ms
+      - waiting for locator('[data-layout="c"] [data-phase-title]')
+
+
+      222 |     },
+      223 |   );
+    > 224 |   await expect(phones[0].locator('[data-layout="c"] [data-phase-title]')).toHaveText(t('phase.day', { n: 2 }));
+          |                                                                           ^
+      225 |   const drawn = gameOf(node).lastMoves;
+      226 |   expect(drawn.length).toBeGreaterThan(0);
+      227 |   for (let i = 0; i < phones.length; i++) {
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/theme-c-day.spec.ts:224:75
+
+    Error Context: reports/playwright/theme-c-day--SECRECY-playe-1fdab--draw-before-publishing-S16-chromium/error-context.md
+
+  8) [chromium] › tests/e2e/theme-c-day.spec.ts:240:1 › [SECRECY:public] in theme C, from dealing to before the end the laptop's DOM holds no role name except public ones, no closed-vote count and no unpublished card @S16 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-layout="c"]')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-layout="c"]') with timeout 10000ms
+      - waiting for locator('[data-layout="c"]')
+
+
+      256 |   );
+      257 |   await screen.waitForTimeout(500);
+    > 258 |   await expect(screen.locator('[data-layout="c"]')).toBeVisible();
+          |                                                     ^
+      259 |   const text = await seenText(screen);
+      260 |   expect(text).toContain(t('public.stage.lottery'));
+      261 |   expect(roleNamesIn(text)).toEqual([]);
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/theme-c-day.spec.ts:258:53
+
+    Error Context: reports/playwright/theme-c-day--SECRECY-publi-25f6b-and-no-unpublished-card-S16-chromium/error-context.md
+
+  9) [chromium] › tests/e2e/theme-c-day.spec.ts:272:1 › [R26] in theme C a challenge before the first speaker and between two turns shows the fuse with P's name and the «چالش» pill without «توی نوبت»; during S's turn it says «توی نوبت S»; the highlight is only on the running timer's owner @S16 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-layout="c"][data-screen="board"]')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-layout="c"][data-screen="board"]') with timeout 10000ms
+      - waiting for locator('[data-layout="c"][data-screen="board"]')
+
+
+      277 |   const screen = await device('/screen');
+      278 |   const board = screen.locator('[data-layout="c"][data-screen="board"]');
+    > 279 |   await expect(board).toBeVisible();
+          |                       ^
+      280 |   const lit = (id: string) => board.locator(`[data-player="${id}"][data-speaking]`);
+      281 |   await expect(board.locator('[data-speaking]')).toHaveCount(0);
+      282 |   // Before the first speaker: P's challenge runs alone.
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/theme-c-day.spec.ts:279:23
+
+    Error Context: reports/playwright/theme-c-day--R26-in-theme--190e4-e-running-timer-s-owner-S16-chromium/error-context.md
+
+  10) [chromium] › tests/e2e/theme-c-day.spec.ts:307:3 › [UX10] in theme C the laptop keeps the polaroid roster inside 1280×720 with 12 players, before the first speaker and in a turn: the stage ends above the roster, no text under 20 px, each «بیرون» stamp inside its photo and clear of the name, the speaker's name at least 56 px @S16 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-layout="c"][data-screen="board"]')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-layout="c"][data-screen="board"]') with timeout 10000ms
+      - waiting for locator('[data-layout="c"][data-screen="board"]')
+
+
+      318 |     for (const id of out) await node.send('eliminate', { playerId: id, cause: 'other' });
+      319 |     const board = screen.locator('[data-layout="c"][data-screen="board"]');
+    > 320 |     await expect(board).toBeVisible();
+          |                         ^
+      321 |     await expect(board.locator('[data-out-badge]')).toHaveCount(2);
+      322 |     const check = async (what: string, who: boolean) => {
+      323 |       await screen.waitForTimeout(600);
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/theme-c-day.spec.ts:320:25
+
+    Error Context: reports/playwright/theme-c-day--UX10-in-theme-2ff54-r-s-name-at-least-56-px-S16-chromium/error-context.md
+
+  11) [chromium] › tests/e2e/theme-c-day.spec.ts:307:3 › [UX10] in theme C the laptop keeps the polaroid roster inside 1280×720 with 20 players, before the first speaker and in a turn: the stage ends above the roster, no text under 20 px, each «بیرون» stamp inside its photo and clear of the name, the speaker's name at least 56 px @S16 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-layout="c"][data-screen="board"]')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-layout="c"][data-screen="board"]') with timeout 10000ms
+      - waiting for locator('[data-layout="c"][data-screen="board"]')
+
+
+      318 |     for (const id of out) await node.send('eliminate', { playerId: id, cause: 'other' });
+      319 |     const board = screen.locator('[data-layout="c"][data-screen="board"]');
+    > 320 |     await expect(board).toBeVisible();
+          |                         ^
+      321 |     await expect(board.locator('[data-out-badge]')).toHaveCount(2);
+      322 |     const check = async (what: string, who: boolean) => {
+      323 |       await screen.waitForTimeout(600);
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/theme-c-day.spec.ts:320:25
+
+    Error Context: reports/playwright/theme-c-day--UX10-in-theme-4dfc1-r-s-name-at-least-56-px-S16-chromium/error-context.md
+
+  12) [chromium] › tests/e2e/theme-c.spec.ts:14:1 › [UX10] God can pick «پرونده» when creating a game: all three themes are enabled with no «به‌زودی»; phones and the laptop show theme C's lobby; after dealing the theme is fixed @S16 
+
+    Error: expect(locator).toBeEnabled() failed
+
+    Locator:  locator('[data-theme-choice="c"]')
+    Expected: enabled
+    Received: disabled
+    Timeout:  10000ms
+
+    Call log:
+      - Expect "toBeEnabled" locator('[data-theme-choice="c"]') with timeout 10000ms
+      - waiting for locator('[data-theme-choice="c"]')
+        24 × locator resolved to <button disabled type="button" class="theme-card" aria-pressed="false" data-theme-choice="c">…</button>
+           - unexpected value "disabled"
+
+
+      16 |   const god = await godConsole();
+      17 |   for (const id of ['a', 'b', 'c']) {
+    > 18 |     await expect(god.locator(`[data-theme-choice="${id}"]`)).toBeEnabled();
+         |                                                              ^
+      19 |     await expect(god.locator(`[data-theme-choice="${id}"]`)).not.toContainText(t('theme.comingSoon'));
+      20 |   }
+      21 |   await god.locator('[data-theme-choice="c"]').click();
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/theme-c.spec.ts:18:62
+
+    Error Context: reports/playwright/theme-c--UX10-God-can-pick-4ec36-ling-the-theme-is-fixed-S16-chromium/error-context.md
+
+  13) [chromium] › tests/e2e/theme-c.spec.ts:51:1 › [UX10] every player and public screen of a theme-C game is drawn by theme C: lobby, role card, night, morning, day, vote, midday, lottery, card, out and end @S16 
+
+    Error: laptop lobby: screens outside layout c
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "lobby",
+    + ]
+
+       at s16-helpers.ts:49
+
+      47 |   });
+      48 |   expect(found.screens, `${what}: a screen is shown`).toBeGreaterThan(0);
+    > 49 |   expect(found.loose, `${what}: screens outside layout c`).toEqual([]);
+         |                                                            ^
+      50 |   expect(found.other, `${what}: a- or b- classes`).toEqual([]);
+      51 | }
+      52 |
+        at drawnByC (/Users/vahid/MyProjects/mafia-game-board/tests/e2e/s16-helpers.ts:49:60)
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/theme-c.spec.ts:63:5
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/s16-helpers.ts:16:5
+        at toDay (/Users/vahid/MyProjects/mafia-game-board/tests/e2e/s13-helpers.ts:26:19)
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/theme-c.spec.ts:58:3
+
+    Error Context: reports/playwright/theme-c--UX10-every-player-37a1a-ottery-card-out-and-end-S16-chromium/error-context.md
+
+  14) [chromium] › tests/e2e/theme-c.spec.ts:152:1 › [R32] in theme C a game with only Simple citizens and Simple mafia runs from lobby to the citizens' win @S16 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-screen="lobby"][data-layout="c"]')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-screen="lobby"][data-layout="c"]') with timeout 10000ms
+      - waiting for locator('[data-screen="lobby"][data-layout="c"]')
+
+
+      156 |   await node.send('createGame', { theme: 'c' });
+      157 |   const screen = await device('/screen');
+    > 158 |   await expect(screen.locator('[data-screen="lobby"][data-layout="c"]')).toBeVisible();
+          |                                                                          ^
+      159 |   const node3 = [await phone('رضا'), await phone('نگار'), await phone('امید')];
+      160 |   const added = await node.addPlayers(3);
+      161 |   const ids = gameOf(node).players.map((p) => p.id);
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/theme-c.spec.ts:158:74
+
+    Error Context: reports/playwright/theme-c--R32-in-theme-C-a--8f745-bby-to-the-citizens-win-S16-chromium/error-context.md
+
+  15) [chromium] › tests/e2e/theme-c.spec.ts:202:1 › [UX10] with reduced motion theme C only fades: no running animation changes transform @S16 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-layout="c"] [data-role-face]')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-layout="c"] [data-role-face]') with timeout 10000ms
+      - waiting for locator('[data-layout="c"] [data-role-face]')
+
+
+      215 |   await holder.locator('[data-role-card]').hover();
+      216 |   await holder.mouse.down();
+    > 217 |   await expect(holder.locator('[data-layout="c"] [data-role-face]')).toBeVisible();
+          |                                                                      ^
+      218 |   expect((await animatedProperties(holder)).filter((p) => MOVES.includes(p))).toEqual([]);
+      219 |   await holder.mouse.up();
+      220 |   // The last-move card of the Godfather, voted out: it turns over with a fade only.
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/theme-c.spec.ts:217:70
+
+    Error Context: reports/playwright/theme-c--UX10-with-reduced-8cf81-ation-changes-transform-S16-chromium/error-context.md
+
+  16) [chromium] › tests/e2e/theme-c.spec.ts:240:1 › [UX9] in theme C the timer, seats and counts show Persian digits and the timer digits use Markazi Text @S16 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-ring] .c-fuse__digits')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-ring] .c-fuse__digits') with timeout 10000ms
+      - waiting for locator('[data-ring] .c-fuse__digits')
+
+
+      254 |   const phone = await phoneOf(device, srv, A.id);
+      255 |   await node.send('startSpeaker', { playerId: A.id });
+    > 256 |   await expect(phone.locator('[data-ring] .c-fuse__digits')).toBeVisible();
+          |                                                              ^
+      257 |   await expect(screen.locator('[data-ring] .c-fuse__digits')).toBeVisible();
+      258 |   for (const p of [phone, screen]) {
+      259 |     expect(await p.locator('[data-ring] .c-fuse__digits').innerText()).toMatch(/^[۰-۹:\s]+$/);
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/theme-c.spec.ts:256:62
+
+    Error Context: reports/playwright/theme-c--UX9-in-theme-C-th-80632-digits-use-Markazi-Text-S16-chromium/error-context.md
+
+  17) [chromium] › tests/e2e/theme-c.spec.ts:272:1 › [UX10] in theme C the «بیرون» stamp thumps from scale 1.15 to 1 in 180 ms and the role card slides open in 200 to 300 ms @S16 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-layout="c"] [data-role-face]')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-layout="c"] [data-role-face]') with timeout 10000ms
+      - waiting for locator('[data-layout="c"] [data-role-face]')
+
+
+      289 |   await holder.locator('[data-role-card]').hover();
+      290 |   await holder.mouse.down();
+    > 291 |   await expect(holder.locator('[data-layout="c"] [data-role-face]')).toBeVisible();
+          |                                                                      ^
+      292 |   const slide = await motion(holder, '[data-role-face]', 'translateY');
+      293 |   expect(slide.name).toMatch(/^c-/);
+      294 |   expect(slide.ms).toBeGreaterThanOrEqual(200);
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/theme-c.spec.ts:291:70
+
+    Error Context: reports/playwright/theme-c--UX10-in-theme-C-t-1a75e-s-open-in-200-to-300-ms-S16-chromium/error-context.md
+
+  18) [webkit] › tests/e2e/theme-c-day.spec.ts:14:1 › [A5] in theme C the remaining time on the speaker's phone, God's console and the laptop agree within 300 ms @S16 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-ring][data-size="phone"] .c-fuse__bar')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-ring][data-size="phone"] .c-fuse__bar') with timeout 10000ms
+      - waiting for locator('[data-ring][data-size="phone"] .c-fuse__bar')
+
+
+      23 |   const pages = [phone, god, screen];
+      24 |   for (const p of pages) await expect(p.locator('[data-remaining-ms]').first()).toBeVisible();
+    > 25 |   await expect(phone.locator('[data-ring][data-size="phone"] .c-fuse__bar')).toBeVisible();
+         |                                                                              ^
+      26 |   await expect(screen.locator('[data-ring][data-size="tv"] .c-fuse__bar')).toBeVisible();
+      27 |   const agree = async () => {
+      28 |     await expect.poll(async () => spread(await Promise.all(pages.map(endEstimate))), { timeout: 6000 }).toBeLessThan(300);
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/theme-c-day.spec.ts:25:78
+
+    Error Context: reports/playwright/theme-c-day--A5-in-theme-C-586a8-top-agree-within-300-ms-S16-webkit/error-context.md
+
+  19) [webkit] › tests/e2e/theme-c-day.spec.ts:48:3 › a paused long turn at 11 s in theme C › [UX4] in theme C the fuse burns down with the remaining time and turns stamp red at 10 s, on the phone and the laptop @S16 
+
+    Error: locator.evaluate: TypeError: null is not an object (evaluating 'bar.getBoundingClientRect')
+
+       at s16-helpers.ts:29
+
+      27 | /** The fuse of a page: the bar's width over the track's, and the bar's colour. */
+      28 | export const fuseOf = (page: Page): Promise<{ ratio: number; colour: string; track: number; bar: number }> =>
+    > 29 |   page.locator('[data-ring]').evaluate((ring) => {
+         |                               ^
+      30 |     const bar = ring.querySelector('.c-fuse__bar') as HTMLElement;
+      31 |     const track = ring.querySelector('.c-fuse__track') as HTMLElement;
+      32 |     const b = bar.getBoundingClientRect().width;
+        at fuseOf (/Users/vahid/MyProjects/mafia-game-board/tests/e2e/s16-helpers.ts:29:31)
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/theme-c-day.spec.ts:59:26
+
+    Error Context: reports/playwright/theme-c-day-a-paused-long--d133c-he-phone-and-the-laptop-S16-webkit/error-context.md
+
+  20) [webkit] › tests/e2e/theme-c-day.spec.ts:87:1 › [R24] in theme C an open accusation tally reaches the laptop only after God posts it; a closed vote never shows counts, only its outcome @S16 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('[data-layout="c"] [data-vote-banner][data-visibility="open"]')
+    Expected substring: "دست‌ها بالا؛ خدا داره می‌شمره."
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" locator('[data-layout="c"] [data-vote-banner][data-visibility="open"]') with timeout 10000ms
+      - waiting for locator('[data-layout="c"] [data-vote-banner][data-visibility="open"]')
+
+
+      94 |   await node.send('openVote', { kind: 'accusation' });
+      95 |   await node.send('setVoteCounts', { counts: { [A]: 5, [B]: 6 } });
+    > 96 |   await expect(screen.locator('[data-layout="c"] [data-vote-banner][data-visibility="open"]')).toContainText(t('public.vote.open'));
+         |                                                                                                ^
+      97 |   await expect(screen.locator('[data-tally]')).toHaveCount(0);
+      98 |   await node.send('postTally');
+      99 |   await expect(screen.locator(`[data-tally-of="${A}"]`)).toContainText(t('public.tally.votes', { n: 5 }));
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/theme-c-day.spec.ts:96:96
+
+    Error Context: reports/playwright/theme-c-day--R24-in-theme--da3e3-counts-only-its-outcome-S16-webkit/error-context.md
+
+  21) [webkit] › tests/e2e/theme-c-day.spec.ts:116:1 › [R23] in theme C the laptop shows one face-down card per tied player, flips each called number, and exactly one is red @S16 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('[data-layout="c"] [data-lottery]')
+    Expected substring: "قرعهٔ مرگ"
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" locator('[data-layout="c"] [data-lottery]') with timeout 10000ms
+      - waiting for locator('[data-layout="c"] [data-lottery]')
+
+
+      123 |   await vote(node, 'elimination', { [A]: 3, [B]: 3 });
+      124 |   await expectStage(node, 'lottery');
+    > 125 |   await expect(screen.locator('[data-layout="c"] [data-lottery]')).toContainText(t('public.lottery.title'));
+          |                                                                    ^
+      126 |   await expect(screen.locator('[data-lottery] [data-card]')).toHaveCount(2);
+      127 |   await expect(screen.locator('[data-lottery] [data-red], [data-lottery] [data-safe]')).toHaveCount(0);
+      128 |   await node.send('shuffleLottery');
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/theme-c-day.spec.ts:125:68
+
+    Error Context: reports/playwright/theme-c-day--R23-in-theme--a7fa9--and-exactly-one-is-red-S16-webkit/error-context.md
+
+  22) [webkit] › tests/e2e/theme-c-day.spec.ts:142:1 › [R16] in theme C only the drawer's phone shows the card before God publishes it; after publishing the laptop shows its name and text; other phones never show it @S16 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('[data-layout="c"] [data-last-move]')
+    Expected substring: "مسیر سبز"
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" locator('[data-layout="c"] [data-last-move]') with timeout 10000ms
+      - waiting for locator('[data-layout="c"] [data-last-move]')
+
+
+      151 |   await voteOutSimple(node, 0);
+      152 |   await node.send('drawCard', { playerId: D });
+    > 153 |   await expect(pd.locator('[data-layout="c"] [data-last-move]')).toContainText(cardName('greenPath'));
+          |                                                                  ^
+      154 |   await expect(pd.locator('[data-last-move]')).toContainText(cardTodo('greenPath'));
+      155 |   await expect(pd.locator('[data-last-move]')).toContainText(t('player.lastMove.secret'));
+      156 |   await expect(pd.locator('[data-last-move]')).not.toHaveAttribute('data-published', '');
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/theme-c-day.spec.ts:153:66
+
+    Error Context: reports/playwright/theme-c-day--R16-in-theme--0c086-er-phones-never-show-it-S16-webkit/error-context.md
+
+  23) [webkit] › tests/e2e/theme-c-day.spec.ts:174:1 › [UX1] in theme C after «پایان بازی» the laptop's end scene finishes within 4 s and every page shows every role; each phone shows its own role and the winners @S16 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-screen="end"][data-layout="c"]')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-screen="end"][data-layout="c"]') with timeout 10000ms
+      - waiting for locator('[data-screen="end"][data-layout="c"]')
+
+
+      187 |   await hold(god, '[data-action="end-game"]', 1900);
+      188 |   const end = screen.locator('[data-screen="end"][data-layout="c"]');
+    > 189 |   await expect(end).toBeVisible();
+          |                     ^
+      190 |   const began = Date.now();
+      191 |   await expect(end).toContainText(t('end.citizens'));
+      192 |   await expect(end).toContainText(t('public.end.citizens'));
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/theme-c-day.spec.ts:189:21
+
+    Error Context: reports/playwright/theme-c-day--UX1-in-theme--3c04a-wn-role-and-the-winners-S16-webkit/error-context.md
+
+  24) [webkit] › tests/e2e/theme-c-day.spec.ts:211:1 › [SECRECY:player] in theme C, from dealing to before the end no phone's DOM holds a role name other than its own and the public ones, nor a card it did not draw before publishing @S16 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: locator('[data-layout="c"] [data-phase-title]')
+    Expected: "روز ۲"
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" locator('[data-layout="c"] [data-phase-title]') with timeout 10000ms
+      - waiting for locator('[data-layout="c"] [data-phase-title]')
+
+
+      222 |     },
+      223 |   );
+    > 224 |   await expect(phones[0].locator('[data-layout="c"] [data-phase-title]')).toHaveText(t('phase.day', { n: 2 }));
+          |                                                                           ^
+      225 |   const drawn = gameOf(node).lastMoves;
+      226 |   expect(drawn.length).toBeGreaterThan(0);
+      227 |   for (let i = 0; i < phones.length; i++) {
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/theme-c-day.spec.ts:224:75
+
+    Error Context: reports/playwright/theme-c-day--SECRECY-playe-1fdab--draw-before-publishing-S16-webkit/error-context.md
+
+  25) [webkit] › tests/e2e/theme-c-day.spec.ts:240:1 › [SECRECY:public] in theme C, from dealing to before the end the laptop's DOM holds no role name except public ones, no closed-vote count and no unpublished card @S16 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-layout="c"]')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-layout="c"]') with timeout 10000ms
+      - waiting for locator('[data-layout="c"]')
+
+
+      256 |   );
+      257 |   await screen.waitForTimeout(500);
+    > 258 |   await expect(screen.locator('[data-layout="c"]')).toBeVisible();
+          |                                                     ^
+      259 |   const text = await seenText(screen);
+      260 |   expect(text).toContain(t('public.stage.lottery'));
+      261 |   expect(roleNamesIn(text)).toEqual([]);
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/theme-c-day.spec.ts:258:53
+
+    Error Context: reports/playwright/theme-c-day--SECRECY-publi-25f6b-and-no-unpublished-card-S16-webkit/error-context.md
+
+  26) [webkit] › tests/e2e/theme-c-day.spec.ts:272:1 › [R26] in theme C a challenge before the first speaker and between two turns shows the fuse with P's name and the «چالش» pill without «توی نوبت»; during S's turn it says «توی نوبت S»; the highlight is only on the running timer's owner @S16 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-layout="c"][data-screen="board"]')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-layout="c"][data-screen="board"]') with timeout 10000ms
+      - waiting for locator('[data-layout="c"][data-screen="board"]')
+
+
+      277 |   const screen = await device('/screen');
+      278 |   const board = screen.locator('[data-layout="c"][data-screen="board"]');
+    > 279 |   await expect(board).toBeVisible();
+          |                       ^
+      280 |   const lit = (id: string) => board.locator(`[data-player="${id}"][data-speaking]`);
+      281 |   await expect(board.locator('[data-speaking]')).toHaveCount(0);
+      282 |   // Before the first speaker: P's challenge runs alone.
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/theme-c-day.spec.ts:279:23
+
+    Error Context: reports/playwright/theme-c-day--R26-in-theme--190e4-e-running-timer-s-owner-S16-webkit/error-context.md
+
+  27) [webkit] › tests/e2e/theme-c-day.spec.ts:307:3 › [UX10] in theme C the laptop keeps the polaroid roster inside 1280×720 with 12 players, before the first speaker and in a turn: the stage ends above the roster, no text under 20 px, each «بیرون» stamp inside its photo and clear of the name, the speaker's name at least 56 px @S16 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-layout="c"][data-screen="board"]')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-layout="c"][data-screen="board"]') with timeout 10000ms
+      - waiting for locator('[data-layout="c"][data-screen="board"]')
+
+
+      318 |     for (const id of out) await node.send('eliminate', { playerId: id, cause: 'other' });
+      319 |     const board = screen.locator('[data-layout="c"][data-screen="board"]');
+    > 320 |     await expect(board).toBeVisible();
+          |                         ^
+      321 |     await expect(board.locator('[data-out-badge]')).toHaveCount(2);
+      322 |     const check = async (what: string, who: boolean) => {
+      323 |       await screen.waitForTimeout(600);
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/theme-c-day.spec.ts:320:25
+
+    Error Context: reports/playwright/theme-c-day--UX10-in-theme-2ff54-r-s-name-at-least-56-px-S16-webkit/error-context.md
+
+  28) [webkit] › tests/e2e/theme-c-day.spec.ts:307:3 › [UX10] in theme C the laptop keeps the polaroid roster inside 1280×720 with 20 players, before the first speaker and in a turn: the stage ends above the roster, no text under 20 px, each «بیرون» stamp inside its photo and clear of the name, the speaker's name at least 56 px @S16 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-layout="c"][data-screen="board"]')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-layout="c"][data-screen="board"]') with timeout 10000ms
+      - waiting for locator('[data-layout="c"][data-screen="board"]')
+
+
+      318 |     for (const id of out) await node.send('eliminate', { playerId: id, cause: 'other' });
+      319 |     const board = screen.locator('[data-layout="c"][data-screen="board"]');
+    > 320 |     await expect(board).toBeVisible();
+          |                         ^
+      321 |     await expect(board.locator('[data-out-badge]')).toHaveCount(2);
+      322 |     const check = async (what: string, who: boolean) => {
+      323 |       await screen.waitForTimeout(600);
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/theme-c-day.spec.ts:320:25
+
+    Error Context: reports/playwright/theme-c-day--UX10-in-theme-4dfc1-r-s-name-at-least-56-px-S16-webkit/error-context.md
+
+  29) [webkit] › tests/e2e/theme-c.spec.ts:14:1 › [UX10] God can pick «پرونده» when creating a game: all three themes are enabled with no «به‌زودی»; phones and the laptop show theme C's lobby; after dealing the theme is fixed @S16 
+
+    Error: expect(locator).toBeEnabled() failed
+
+    Locator:  locator('[data-theme-choice="c"]')
+    Expected: enabled
+    Received: disabled
+    Timeout:  10000ms
+
+    Call log:
+      - Expect "toBeEnabled" locator('[data-theme-choice="c"]') with timeout 10000ms
+      - waiting for locator('[data-theme-choice="c"]')
+        24 × locator resolved to <button disabled type="button" class="theme-card" aria-pressed="false" data-theme-choice="c">…</button>
+           - unexpected value "disabled"
+
+
+      16 |   const god = await godConsole();
+      17 |   for (const id of ['a', 'b', 'c']) {
+    > 18 |     await expect(god.locator(`[data-theme-choice="${id}"]`)).toBeEnabled();
+         |                                                              ^
+      19 |     await expect(god.locator(`[data-theme-choice="${id}"]`)).not.toContainText(t('theme.comingSoon'));
+      20 |   }
+      21 |   await god.locator('[data-theme-choice="c"]').click();
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/theme-c.spec.ts:18:62
+
+    Error Context: reports/playwright/theme-c--UX10-God-can-pick-4ec36-ling-the-theme-is-fixed-S16-webkit/error-context.md
+
+  30) [webkit] › tests/e2e/theme-c.spec.ts:51:1 › [UX10] every player and public screen of a theme-C game is drawn by theme C: lobby, role card, night, morning, day, vote, midday, lottery, card, out and end @S16 
+
+    Error: laptop lobby: screens outside layout c
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "lobby",
+    + ]
+
+       at s16-helpers.ts:49
+
+      47 |   });
+      48 |   expect(found.screens, `${what}: a screen is shown`).toBeGreaterThan(0);
+    > 49 |   expect(found.loose, `${what}: screens outside layout c`).toEqual([]);
+         |                                                            ^
+      50 |   expect(found.other, `${what}: a- or b- classes`).toEqual([]);
+      51 | }
+      52 |
+        at drawnByC (/Users/vahid/MyProjects/mafia-game-board/tests/e2e/s16-helpers.ts:49:60)
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/theme-c.spec.ts:63:5
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/s16-helpers.ts:16:5
+        at toDay (/Users/vahid/MyProjects/mafia-game-board/tests/e2e/s13-helpers.ts:26:19)
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/theme-c.spec.ts:58:3
+
+    Error Context: reports/playwright/theme-c--UX10-every-player-37a1a-ottery-card-out-and-end-S16-webkit/error-context.md
+
+  31) [webkit] › tests/e2e/theme-c.spec.ts:152:1 › [R32] in theme C a game with only Simple citizens and Simple mafia runs from lobby to the citizens' win @S16 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-screen="lobby"][data-layout="c"]')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-screen="lobby"][data-layout="c"]') with timeout 10000ms
+      - waiting for locator('[data-screen="lobby"][data-layout="c"]')
+
+
+      156 |   await node.send('createGame', { theme: 'c' });
+      157 |   const screen = await device('/screen');
+    > 158 |   await expect(screen.locator('[data-screen="lobby"][data-layout="c"]')).toBeVisible();
+          |                                                                          ^
+      159 |   const node3 = [await phone('رضا'), await phone('نگار'), await phone('امید')];
+      160 |   const added = await node.addPlayers(3);
+      161 |   const ids = gameOf(node).players.map((p) => p.id);
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/theme-c.spec.ts:158:74
+
+    Error Context: reports/playwright/theme-c--R32-in-theme-C-a--8f745-bby-to-the-citizens-win-S16-webkit/error-context.md
+
+  32) [webkit] › tests/e2e/theme-c.spec.ts:202:1 › [UX10] with reduced motion theme C only fades: no running animation changes transform @S16 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-layout="c"] [data-role-face]')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-layout="c"] [data-role-face]') with timeout 10000ms
+      - waiting for locator('[data-layout="c"] [data-role-face]')
+
+
+      215 |   await holder.locator('[data-role-card]').hover();
+      216 |   await holder.mouse.down();
+    > 217 |   await expect(holder.locator('[data-layout="c"] [data-role-face]')).toBeVisible();
+          |                                                                      ^
+      218 |   expect((await animatedProperties(holder)).filter((p) => MOVES.includes(p))).toEqual([]);
+      219 |   await holder.mouse.up();
+      220 |   // The last-move card of the Godfather, voted out: it turns over with a fade only.
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/theme-c.spec.ts:217:70
+
+    Error Context: reports/playwright/theme-c--UX10-with-reduced-8cf81-ation-changes-transform-S16-webkit/error-context.md
+
+  33) [webkit] › tests/e2e/theme-c.spec.ts:240:1 › [UX9] in theme C the timer, seats and counts show Persian digits and the timer digits use Markazi Text @S16 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-ring] .c-fuse__digits')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-ring] .c-fuse__digits') with timeout 10000ms
+      - waiting for locator('[data-ring] .c-fuse__digits')
+
+
+      254 |   const phone = await phoneOf(device, srv, A.id);
+      255 |   await node.send('startSpeaker', { playerId: A.id });
+    > 256 |   await expect(phone.locator('[data-ring] .c-fuse__digits')).toBeVisible();
+          |                                                              ^
+      257 |   await expect(screen.locator('[data-ring] .c-fuse__digits')).toBeVisible();
+      258 |   for (const p of [phone, screen]) {
+      259 |     expect(await p.locator('[data-ring] .c-fuse__digits').innerText()).toMatch(/^[۰-۹:\s]+$/);
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/theme-c.spec.ts:256:62
+
+    Error Context: reports/playwright/theme-c--UX9-in-theme-C-th-80632-digits-use-Markazi-Text-S16-webkit/error-context.md
+
+  34) [webkit] › tests/e2e/theme-c.spec.ts:272:1 › [UX10] in theme C the «بیرون» stamp thumps from scale 1.15 to 1 in 180 ms and the role card slides open in 200 to 300 ms @S16 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-layout="c"] [data-role-face]')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-layout="c"] [data-role-face]') with timeout 10000ms
+      - waiting for locator('[data-layout="c"] [data-role-face]')
+
+
+      289 |   await holder.locator('[data-role-card]').hover();
+      290 |   await holder.mouse.down();
+    > 291 |   await expect(holder.locator('[data-layout="c"] [data-role-face]')).toBeVisible();
+          |                                                                      ^
+      292 |   const slide = await motion(holder, '[data-role-face]', 'translateY');
+      293 |   expect(slide.name).toMatch(/^c-/);
+      294 |   expect(slide.ms).toBeGreaterThanOrEqual(200);
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/theme-c.spec.ts:291:70
+
+    Error Context: reports/playwright/theme-c--UX10-in-theme-C-t-1a75e-s-open-in-200-to-300-ms-S16-webkit/error-context.md
+
+  34 failed
+    [chromium] › tests/e2e/theme-c-day.spec.ts:14:1 › [A5] in theme C the remaining time on the speaker's phone, God's console and the laptop agree within 300 ms @S16 
+    [chromium] › tests/e2e/theme-c-day.spec.ts:48:3 › a paused long turn at 11 s in theme C › [UX4] in theme C the fuse burns down with the remaining time and turns stamp red at 10 s, on the phone and the laptop @S16 
+    [chromium] › tests/e2e/theme-c-day.spec.ts:87:1 › [R24] in theme C an open accusation tally reaches the laptop only after God posts it; a closed vote never shows counts, only its outcome @S16 
+    [chromium] › tests/e2e/theme-c-day.spec.ts:116:1 › [R23] in theme C the laptop shows one face-down card per tied player, flips each called number, and exactly one is red @S16 
+    [chromium] › tests/e2e/theme-c-day.spec.ts:142:1 › [R16] in theme C only the drawer's phone shows the card before God publishes it; after publishing the laptop shows its name and text; other phones never show it @S16 
+    [chromium] › tests/e2e/theme-c-day.spec.ts:174:1 › [UX1] in theme C after «پایان بازی» the laptop's end scene finishes within 4 s and every page shows every role; each phone shows its own role and the winners @S16 
+    [chromium] › tests/e2e/theme-c-day.spec.ts:211:1 › [SECRECY:player] in theme C, from dealing to before the end no phone's DOM holds a role name other than its own and the public ones, nor a card it did not draw before publishing @S16 
+    [chromium] › tests/e2e/theme-c-day.spec.ts:240:1 › [SECRECY:public] in theme C, from dealing to before the end the laptop's DOM holds no role name except public ones, no closed-vote count and no unpublished card @S16 
+    [chromium] › tests/e2e/theme-c-day.spec.ts:272:1 › [R26] in theme C a challenge before the first speaker and between two turns shows the fuse with P's name and the «چالش» pill without «توی نوبت»; during S's turn it says «توی نوبت S»; the highlight is only on the running timer's owner @S16 
+    [chromium] › tests/e2e/theme-c-day.spec.ts:307:3 › [UX10] in theme C the laptop keeps the polaroid roster inside 1280×720 with 12 players, before the first speaker and in a turn: the stage ends above the roster, no text under 20 px, each «بیرون» stamp inside its photo and clear of the name, the speaker's name at least 56 px @S16 
+    [chromium] › tests/e2e/theme-c-day.spec.ts:307:3 › [UX10] in theme C the laptop keeps the polaroid roster inside 1280×720 with 20 players, before the first speaker and in a turn: the stage ends above the roster, no text under 20 px, each «بیرون» stamp inside its photo and clear of the name, the speaker's name at least 56 px @S16 
+    [chromium] › tests/e2e/theme-c.spec.ts:14:1 › [UX10] God can pick «پرونده» when creating a game: all three themes are enabled with no «به‌زودی»; phones and the laptop show theme C's lobby; after dealing the theme is fixed @S16 
+    [chromium] › tests/e2e/theme-c.spec.ts:51:1 › [UX10] every player and public screen of a theme-C game is drawn by theme C: lobby, role card, night, morning, day, vote, midday, lottery, card, out and end @S16 
+    [chromium] › tests/e2e/theme-c.spec.ts:152:1 › [R32] in theme C a game with only Simple citizens and Simple mafia runs from lobby to the citizens' win @S16 
+    [chromium] › tests/e2e/theme-c.spec.ts:202:1 › [UX10] with reduced motion theme C only fades: no running animation changes transform @S16 
+    [chromium] › tests/e2e/theme-c.spec.ts:240:1 › [UX9] in theme C the timer, seats and counts show Persian digits and the timer digits use Markazi Text @S16 
+    [chromium] › tests/e2e/theme-c.spec.ts:272:1 › [UX10] in theme C the «بیرون» stamp thumps from scale 1.15 to 1 in 180 ms and the role card slides open in 200 to 300 ms @S16 
+    [webkit] › tests/e2e/theme-c-day.spec.ts:14:1 › [A5] in theme C the remaining time on the speaker's phone, God's console and the laptop agree within 300 ms @S16 
+    [webkit] › tests/e2e/theme-c-day.spec.ts:48:3 › a paused long turn at 11 s in theme C › [UX4] in theme C the fuse burns down with the remaining time and turns stamp red at 10 s, on the phone and the laptop @S16 
+    [webkit] › tests/e2e/theme-c-day.spec.ts:87:1 › [R24] in theme C an open accusation tally reaches the laptop only after God posts it; a closed vote never shows counts, only its outcome @S16 
+    [webkit] › tests/e2e/theme-c-day.spec.ts:116:1 › [R23] in theme C the laptop shows one face-down card per tied player, flips each called number, and exactly one is red @S16 
+    [webkit] › tests/e2e/theme-c-day.spec.ts:142:1 › [R16] in theme C only the drawer's phone shows the card before God publishes it; after publishing the laptop shows its name and text; other phones never show it @S16 
+    [webkit] › tests/e2e/theme-c-day.spec.ts:174:1 › [UX1] in theme C after «پایان بازی» the laptop's end scene finishes within 4 s and every page shows every role; each phone shows its own role and the winners @S16 
+    [webkit] › tests/e2e/theme-c-day.spec.ts:211:1 › [SECRECY:player] in theme C, from dealing to before the end no phone's DOM holds a role name other than its own and the public ones, nor a card it did not draw before publishing @S16 
+    [webkit] › tests/e2e/theme-c-day.spec.ts:240:1 › [SECRECY:public] in theme C, from dealing to before the end the laptop's DOM holds no role name except public ones, no closed-vote count and no unpublished card @S16 
+    [webkit] › tests/e2e/theme-c-day.spec.ts:272:1 › [R26] in theme C a challenge before the first speaker and between two turns shows the fuse with P's name and the «چالش» pill without «توی نوبت»; during S's turn it says «توی نوبت S»; the highlight is only on the running timer's owner @S16 
+    [webkit] › tests/e2e/theme-c-day.spec.ts:307:3 › [UX10] in theme C the laptop keeps the polaroid roster inside 1280×720 with 12 players, before the first speaker and in a turn: the stage ends above the roster, no text under 20 px, each «بیرون» stamp inside its photo and clear of the name, the speaker's name at least 56 px @S16 
+    [webkit] › tests/e2e/theme-c-day.spec.ts:307:3 › [UX10] in theme C the laptop keeps the polaroid roster inside 1280×720 with 20 players, before the first speaker and in a turn: the stage ends above the roster, no text under 20 px, each «بیرون» stamp inside its photo and clear of the name, the speaker's name at least 56 px @S16 
+    [webkit] › tests/e2e/theme-c.spec.ts:14:1 › [UX10] God can pick «پرونده» when creating a game: all three themes are enabled with no «به‌زودی»; phones and the laptop show theme C's lobby; after dealing the theme is fixed @S16 
+    [webkit] › tests/e2e/theme-c.spec.ts:51:1 › [UX10] every player and public screen of a theme-C game is drawn by theme C: lobby, role card, night, morning, day, vote, midday, lottery, card, out and end @S16 
+    [webkit] › tests/e2e/theme-c.spec.ts:152:1 › [R32] in theme C a game with only Simple citizens and Simple mafia runs from lobby to the citizens' win @S16 
+    [webkit] › tests/e2e/theme-c.spec.ts:202:1 › [UX10] with reduced motion theme C only fades: no running animation changes transform @S16 
+    [webkit] › tests/e2e/theme-c.spec.ts:240:1 › [UX9] in theme C the timer, seats and counts show Persian digits and the timer digits use Markazi Text @S16 
+    [webkit] › tests/e2e/theme-c.spec.ts:272:1 › [UX10] in theme C the «بیرون» stamp thumps from scale 1.15 to 1 in 180 ms and the role card slides open in 200 to 300 ms @S16 

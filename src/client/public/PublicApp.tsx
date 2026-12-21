@@ -1,8 +1,9 @@
-// Which scene the laptop shows. The layout set follows the game's theme: A has its own, B and C use B's until theme C
-// is built (D2). Every set takes exactly B's props, so no theme sees more than another.
+// Which scene the laptop shows. The layout set follows the game's theme: each of A, B and C has its own (D2). Every
+// set takes exactly B's props, so no theme sees more than another.
 import type { PublicView } from '../../views/types.ts';
 import type { ScreenProps } from '../shared/Shell.tsx';
 import { publicA } from '../themes/a/public/index.ts';
+import { publicC } from '../themes/c/public/index.ts';
 import { Board } from '../themes/b/public/Board.tsx';
 import { Day } from '../themes/b/public/Day.tsx';
 import { End } from '../themes/b/public/End.tsx';
@@ -29,7 +30,7 @@ const publicB: PublicLayouts = { Waiting, Lobby, Board, Night, Morning, Day, Mid
 
 export function PublicApp({ view: raw, snapshot }: ScreenProps) {
   const view = raw as PublicView;
-  const L = view.theme === 'a' ? publicA : publicB;
+  const L = { a: publicA, b: publicB, c: publicC }[view.theme];
   if (view.ended) return <L.End view={view} status={snapshot.status} />;
   if (view.phase === 'night') return <L.Night />;
   if (view.phase === 'none') return <L.Waiting view={view} status={snapshot.status} />;

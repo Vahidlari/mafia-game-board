@@ -23,7 +23,7 @@ const fill = (s, vars) => s.replace(/\{(\w+)\}/g, (_, k) => String(vars[k] ?? ''
 const digits = (n) => Number(n).toLocaleString('fa-IR');
 const dateOf = (ms) => new Date(ms).toLocaleDateString('fa-IR');
 
-const themes = ['b', 'a'].filter((t) => existsSync(path.join(OUT, t, 'run.json')));
+const themes = ['b', 'a', 'c'].filter((t) => existsSync(path.join(OUT, t, 'run.json')));
 if (!themes.length) {
   console.error(`review page: no recorded theme in ${OUT}`);
   process.exit(1);

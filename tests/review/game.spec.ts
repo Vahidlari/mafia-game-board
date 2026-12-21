@@ -9,7 +9,7 @@ import { expectStage, vote } from '../e2e/s13-helpers.ts';
 import { publishAll } from '../e2e/s14-helpers.ts';
 import { screens, test } from './recorder.ts';
 
-const THEMES = (process.env.REVIEW_THEMES ?? 'b,a').split(',').filter((x): x is 'a' | 'b' => x === 'a' || x === 'b');
+const THEMES = (process.env.REVIEW_THEMES ?? 'b,a,c').split(',').filter((x): x is 'a' | 'b' | 'c' => x === 'a' || x === 'b' || x === 'c');
 
 const TITLE = (theme: string) =>
   `records a full game in theme ${theme} from lobby to end: dealing, night, morning, turns, challenge, defense, tally, midday, lottery, last-move card @record`;
@@ -20,7 +20,7 @@ const MAFIA = ['godfather', 'simpleMafia'];
 for (const theme of THEMES) {
   test(TITLE(theme), async ({ browser, srv, nodeGod }) => {
     test.setTimeout(540_000);
-    const rec = await screens(browser, srv, theme);
+    const rec = await screens(browser, srv, theme as 'a' | 'b');
     const node = await nodeGod(rec.god);
     await node.send('createGame', { theme });
     await rec.openOthers();

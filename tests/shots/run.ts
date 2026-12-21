@@ -1,5 +1,5 @@
 // `npm run shots`: photographs every state in Chromium and writes, into $SHOTS_DIR (default reports/shots/):
-//   <view>-<size>[-<state>].png, visible-text.json, layout-a.json, layout-b.json, external-requests.json
+//   <view>-<size>[-<state>].png, visible-text.json, layout-a.json, layout-b.json, layout-c.json, external-requests.json
 import { execSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
@@ -9,7 +9,9 @@ import { dayStates, godStates, nightStates } from './states/god.ts';
 import { netcheckStates } from './states/netcheck.ts';
 import { playerStates } from './states/player.ts';
 import { publicStates } from './states/public.ts';
+import { measureC, type CBoxes } from './measureC.ts';
 import { themeAStates } from './states/themeA.ts';
+import { themeCStates } from './states/themeC.ts';
 
 const out = path.resolve(process.env.SHOTS_DIR ?? 'reports/shots');
 
@@ -84,11 +86,15 @@ const texts: TextEntry[] = [];
 const layout: LayoutEntry[] = [];
 /** S22: theme B's public laptop shots (no `-a` suffix), measured like theme A's. */
 const layoutB: LayoutEntry[] = [];
+/** S16: theme C's laptop shots with their boxes, and the phone shots with their horizontal overflow. */
+const layoutC: ((Omit<LayoutEntry, 'roster' | 'stageBottom'> & Partial<CBoxes> & { roster?: LayoutEntry['roster']; stageBottom?: LayoutEntry['stageBottom'] }) | { name: string; viewport: { width: number; height: number }; overflowX: boolean })[] = [];
 const problems: string[] = [];
 const browser = await chromium.launch();
 try {
-  for (const state of [...netcheckStates, ...godStates, ...nightStates, ...dayStates, ...playerStates, ...publicStates, ...themeAStates]) {
+  for (const state of [...netcheckStates, ...godStates, ...nightStates, ...dayStates, ...playerStates, ...publicStates, ...themeAStates, ...themeCStates]) {
     const name = [state.view, state.size, state.state].filter(Boolean).join('-');
+    // A working filter for iterating on one theme: SHOTS_ONLY=-c keeps only the names that match it.
+    if (process.env.SHOTS_ONLY && !new RegExp(process.env.SHOTS_ONLY).test(name)) continue;
     const { ctx, close } = await createCtx(browser, external);
     try {
       const page = await state.setup(ctx);
@@ -106,7 +112,11 @@ try {
       await page.waitForTimeout(350);
       await page.screenshot({ path: path.join(out, `${name}.png`) });
       texts.push({ view: state.view, size: state.size, state: state.state ?? null, texts: await collectText(page) });
-      if (state.view === 'public' && state.state?.endsWith('-a')) {
+      if (state.view === 'public' && state.state?.endsWith('-c')) {
+        layoutC.push({ name, viewport: page.viewportSize() ?? { width: 0, height: 0 }, ...(await measureC(page)) });
+      } else if (state.view === 'player' && state.state?.endsWith('-c')) {
+        layoutC.push({ name, viewport: page.viewportSize() ?? { width: 0, height: 0 }, overflowX: await page.evaluate(() => document.documentElement.scrollWidth > innerWidth) });
+      } else if (state.view === 'public' && state.state?.endsWith('-a')) {
         layout.push({ name, viewport: page.viewportSize() ?? { width: 0, height: 0 }, ...(await measureLayout(page)) });
       } else if (state.view === 'public' && state.size === 'tv') {
         layoutB.push({ name, viewport: page.viewportSize() ?? { width: 0, height: 0 }, ...(await measureLayout(page, 'b')) });
@@ -124,6 +134,7 @@ try {
 
 writeFileSync(path.join(out, 'visible-text.json'), JSON.stringify(texts, null, 2));
 writeFileSync(path.join(out, 'layout-a.json'), JSON.stringify(layout, null, 2));
+writeFileSync(path.join(out, 'layout-c.json'), JSON.stringify(layoutC, null, 2));
 writeFileSync(path.join(out, 'layout-b.json'), JSON.stringify(layoutB, null, 2));
 writeFileSync(path.join(out, 'external-requests.json'), JSON.stringify([...new Set(external)], null, 2));
 if (problems.length) {

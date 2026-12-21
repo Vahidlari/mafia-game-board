@@ -14,15 +14,15 @@ test('[UX10] God can pick «شب نوآر» when creating a game; phones and the
   test.setTimeout(120_000);
   const god = await godConsole();
   await expect(god.locator('[data-theme-choice="a"]')).toBeEnabled();
-  await expect(god.locator('[data-theme-choice="c"]')).toBeDisabled();
-  await expect(god.locator('[data-theme-choice="c"]')).toContainText(t('theme.comingSoon'));
+  await expect(god.locator('[data-theme-choice="c"]')).toBeEnabled();
+  await expect(god.locator('[data-theme-choice="c"]')).not.toContainText(t('theme.comingSoon'));
   await god.locator('[data-theme-choice="a"]').click();
   await expect(god.locator('[data-theme-choice="a"]')).toHaveAttribute('aria-pressed', 'true');
   const screen = await device('/screen');
   await god.locator('[data-action="create"]').click();
   await expect(god.locator('[data-screen="lobby"]')).toBeVisible();
   await expect(god.locator('.segment', { hasText: t('theme.a') })).toBeEnabled();
-  await expect(god.locator('.segment', { hasText: t('theme.c') })).toBeDisabled();
+  await expect(god.locator('.segment', { hasText: t('theme.c') })).toBeEnabled();
   const node = await nodeGod(god);
   const ids = await node.addPlayers(8);
   const phone = await phoneOf(device, srv, ids[0]);

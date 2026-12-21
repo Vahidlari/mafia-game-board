@@ -1,0 +1,2993 @@
+/* Theme C, the dossier: player and public layouts. Cream paper, ink, manila folders, polaroids and a red rubber
+   stamp, Markazi Text lettering. Colours come from tokens.css. Every class and keyframe name starts with `c-`; the few overrides of
+   shared classes sit under [data-layout='c']. Logical properties only. Nothing loops. */
+
+/* Rooms: paper under everything (the texture is the page background from tokens.css). */
+.c-screen {
+  position: relative;
+  isolation: isolate;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space) * 4);
+}
+
+.c-heading {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.7em;
+  line-height: 1.4;
+  color: var(--accent);
+  text-align: center;
+}
+
+.c-hint,
+.c-count {
+  text-align: center;
+  color: var(--muted);
+}
+
+.c-label {
+  font-size: 13px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.c-line {
+  text-align: center;
+  font-size: 26px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.c-waiting {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--space) * 6);
+  padding-block: calc(var(--space) * 16);
+  text-align: center;
+  font-size: 1.25em;
+}
+
+/* Portraits: round, ringed in amber, lit from above. */
+[data-layout='c'] .avatar {
+  inline-size: 56px;
+  block-size: 56px;
+  border-radius: 50%;
+  border: 2px solid var(--accent-dim);
+  background: var(--surface-2);
+  box-shadow: 0 0 14px rgba(31, 28, 23, 0.16);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 26px;
+  color: var(--accent);
+}
+
+[data-layout='c'] img.avatar {
+  object-fit: cover;
+}
+
+/* Emblems drawn as a frame (no art): a plain rounded frame, not the diamond of theme B. */
+[data-layout='c'] .emblem--frame::before {
+  display: none;
+}
+
+[data-layout='c'] .emblem--frame::after {
+  inset: 22px;
+  transform: none;
+  border-radius: var(--radius-tile);
+  border-color: var(--accent-dim);
+}
+
+[data-layout='c'] .emblem__name {
+  font-family: var(--font-display);
+  font-weight: 400;
+}
+
+[data-layout='c'] .emblem__mask {
+  background: var(--accent);
+}
+
+/* Join */
+
+.c-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space);
+  padding: calc(var(--space) * 3) var(--space);
+  border: 1px solid var(--accent-dim);
+  border-radius: var(--radius-tile);
+  background: var(--card-bg);
+  cursor: pointer;
+  overflow-wrap: anywhere;
+  font-family: var(--font-display);
+}
+
+.c-tile small {
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.c-tile[data-last] {
+  border-color: var(--accent);
+  box-shadow: 0 0 22px rgba(31, 28, 23, 0.22);
+}
+
+.c-tile:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.c-tile--new {
+  border-style: dashed;
+  color: var(--accent);
+}
+
+.c-refusal {
+  text-align: center;
+  color: var(--caution);
+  background: var(--caution-bg);
+  border: 1px solid var(--caution);
+  border-radius: var(--radius-tile);
+  padding: calc(var(--space) * 2) calc(var(--space) * 3);
+}
+
+.c-note {
+  position: fixed;
+  inset-inline: calc(var(--space) * 4);
+  inset-block-end: max(calc(var(--space) * 4), env(safe-area-inset-bottom));
+  max-inline-size: 440px;
+  margin-inline: auto;
+  padding: calc(var(--space) * 3) calc(var(--space) * 4);
+  border-radius: var(--radius-tile);
+  border: 1px solid var(--accent);
+  background: var(--surface);
+  text-align: center;
+  z-index: 9;
+}
+
+/* Lobby */
+.c-me {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--space) * 2);
+  padding-block: calc(var(--space) * 4);
+}
+
+.c-me .avatar {
+  inline-size: 112px;
+  block-size: 112px;
+  font-size: 52px;
+  box-shadow: 0 0 36px rgba(31, 28, 23, 0.3);
+}
+
+/* The phone's header and tables */
+.c-head {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space) * 3);
+  padding-block-end: calc(var(--space) * 3);
+  border-block-end: 1px solid rgba(31, 28, 23, 0.16);
+}
+
+.c-head .avatar {
+  inline-size: 44px;
+  block-size: 44px;
+  font-size: 20px;
+}
+
+.c-head__who {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+  font-family: var(--font-display);
+  font-size: 18px;
+}
+
+.c-head__who small {
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.c-head__end {
+  margin-inline-start: auto;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space) * 3);
+}
+
+.c-phase {
+  font-family: var(--font-display);
+  font-size: 20px;
+  color: var(--accent);
+}
+
+.c-out {
+  text-align: center;
+  padding: calc(var(--space) * 3);
+  border-radius: var(--radius-tile);
+  background: var(--caution-bg);
+  border: 1px solid var(--accent-dim);
+  color: var(--caution);
+}
+
+.c-speaking,
+.c-silenced {
+  text-align: center;
+  padding: calc(var(--space) * 2) calc(var(--space) * 3);
+  border-radius: var(--radius-tile);
+  background: var(--card-bg);
+  border: 1px solid rgba(31, 28, 23, 0.2);
+}
+
+.c-silenced {
+  color: var(--caution);
+  border-color: var(--caution);
+}
+
+.c-roster ol,
+.c-end__roster,
+.c-strip,
+.c-queue ol,
+.c-tally ul,
+.c-chips,
+.c-news__people,
+.c-news__roles {
+  list-style: none;
+}
+
+.c-roster ol {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space) * 2);
+}
+
+.c-row {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space) * 3);
+  padding: calc(var(--space) * 2) calc(var(--space) * 3);
+  border-radius: var(--radius-tile);
+  background: var(--card-bg);
+  border: 1px solid rgba(31, 28, 23, 0.12);
+}
+
+.c-row[data-me] {
+  border-color: var(--accent);
+}
+
+.c-row .avatar {
+  inline-size: 40px;
+  block-size: 40px;
+  font-size: 18px;
+}
+
+[data-layout='c'] .c-row .emblem {
+  flex-direction: row;
+}
+
+[data-layout='c'] .c-row .emblem__mask {
+  inline-size: 28px;
+  block-size: 28px;
+}
+
+[data-layout='c'] .c-row .emblem__name {
+  font-size: 15px;
+}
+
+[data-layout='c'] .c-row .emblem--frame {
+  inline-size: auto;
+  block-size: auto;
+}
+
+[data-layout='c'] .c-row .emblem--frame::after {
+  display: none;
+}
+
+.c-tag {
+  padding: 0 calc(var(--space) * 3);
+  border-radius: 999px;
+  font-size: 13px;
+  background: rgba(31, 28, 23, 0.14);
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.c-tag--out {
+  background: var(--danger);
+  color: var(--ink);
+}
+
+.c-tag--win {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.c-ref-open {
+  align-self: center;
+}
+
+/* The role card: dark, the amber seal, a slow fade for the face. */
+.c-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 340px;
+  border-radius: var(--radius-card);
+  background: linear-gradient(180deg, #dcc58f, #cdb376);
+  border: 1px solid var(--accent-dim);
+  box-shadow: 0 0 40px rgba(31, 28, 23, 0.12), inset 0 0 0 5px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: none;
+  overflow: hidden;
+}
+
+.c-card--paper {
+  cursor: default;
+}
+
+.c-card__back {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--space) * 4);
+  padding: calc(var(--space) * 6);
+  text-align: center;
+  color: var(--muted);
+}
+
+.c-card__art {
+  inline-size: 150px;
+  block-size: 150px;
+  object-fit: contain;
+}
+
+.c-card__face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--space) * 3);
+  padding: calc(var(--space) * 5);
+  text-align: center;
+  background: linear-gradient(180deg, #f7f1e3, #eee3c8);
+  animation: c-fade 250ms ease-out both;
+}
+
+.c-card__text {
+  line-height: 1.8;
+}
+
+.c-side {
+  padding: 0 calc(var(--space) * 3);
+  border-radius: 999px;
+  font-size: 13px;
+  background: rgba(31, 28, 23, 0.16);
+  color: var(--accent);
+}
+
+[data-side='mafia'] > .c-side {
+  background: rgba(179, 38, 30, 0.2);
+  color: var(--danger);
+}
+
+/* The night on the phone: only dark. */
+body:has(.c-night) {
+  background: var(--night-bg);
+}
+
+
+.c-night {
+  flex: 1;
+  color: var(--night-ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.c-night__n {
+  font-family: var(--font-display);
+  font-size: 22px;
+  color: var(--night-ink);
+  opacity: 0.6;
+}
+
+.c-night--tv {
+  position: fixed;
+  inset: 0;
+  background: var(--night-bg);
+  overflow: hidden;
+}
+
+/* The ring: a plain ring in the spotlight. */
+
+.c-turn__title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 34px;
+  text-align: center;
+  color: var(--accent);
+}
+
+.c-turn__line {
+  text-align: center;
+  color: var(--muted);
+}
+
+/* The last-move card: it turns over once and stays face up. */
+.c-lastmove {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space) * 3);
+}
+
+.c-lastmove__card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--space) * 2);
+  padding: calc(var(--space) * 5);
+  text-align: center;
+  border-radius: var(--radius-card);
+  background: linear-gradient(180deg, #f7f1e3, #eee3c8);
+  border: 1px solid var(--accent);
+  box-shadow: 0 0 30px rgba(31, 28, 23, 0.2);
+  animation: c-turn 600ms ease-out both;
+}
+
+.c-lastmove[data-published] .c-lastmove__card {
+  border-color: var(--accent-dim);
+}
+
+.c-lastmove__name,
+.c-published strong {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 26px;
+  color: var(--accent);
+}
+
+[data-layout='c'] .card-art {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space);
+}
+
+[data-layout='c'] .card-art__mask {
+  display: block;
+  inline-size: 96px;
+  block-size: 96px;
+  background: var(--accent);
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+}
+
+[data-layout='c'] .card-art__name {
+  display: none;
+}
+
+[data-layout='c'] .card-art--frame {
+  inline-size: 96px;
+  block-size: 96px;
+  justify-content: center;
+  border: 2px solid var(--accent-dim);
+  border-radius: var(--radius-tile);
+}
+
+[data-layout='c'] .card-art--frame .card-art__name {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 18px;
+  color: var(--accent);
+}
+
+/* The end on the phone */
+.c-end__title {
+  font-size: 2.2em;
+}
+
+.c-end__result {
+  text-align: center;
+  font-size: 20px;
+}
+
+.c-end__mine {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--space) * 2);
+}
+
+.c-end[data-won='yes'] .c-end__result {
+  color: var(--accent);
+}
+
+.c-end[data-won='no'] .c-end__result {
+  color: var(--danger);
+}
+
+.c-row[data-winner] {
+  border-color: var(--accent);
+}
+
+/* Public screen */
+.c-tv {
+  gap: calc(var(--space) * 3);
+}
+
+.c-tv__split {
+  flex: 1;
+  display: grid;
+  gap: calc(var(--space) * 8);
+  align-items: center;
+}
+
+.c-tv__arrivals {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space) * 4);
+  text-align: center;
+}
+
+.c-tv .avatar {
+  inline-size: 84px;
+  block-size: 84px;
+  font-size: 38px;
+}
+
+.c-tv .c-board .avatar {
+  inline-size: 84px;
+  block-size: 84px;
+}
+
+.c-board {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: calc(var(--space) * 5);
+}
+
+.c-seat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--space) * 1);
+  inline-size: 168px;
+  padding: calc(var(--space) * 3);
+  border-radius: var(--radius-card);
+  background: var(--card-bg);
+  border: 1px solid rgba(31, 28, 23, 0.16);
+  text-align: center;
+  font-family: var(--font-display);
+  overflow-wrap: anywhere;
+}
+
+
+.c-board[data-many] .c-seat {
+  inline-size: 132px;
+  padding: calc(var(--space) * 2);
+}
+
+.c-board[data-many] .avatar {
+  inline-size: 52px;
+  block-size: 52px;
+  font-size: 24px;
+}@media (min-width: 900px) {
+
+.c-tv__split {
+    grid-template-columns: 1fr 1fr;
+  }
+.c-tv__split--lobby {
+    grid-template-columns: 2fr 3fr;
+  }
+}
+
+.c-join {
+  align-self: center;
+}
+
+/* Day on the laptop */
+.c-day__stage {
+  text-align: center;
+  color: var(--muted);
+  font-size: 22px;
+}
+
+.c-day__dot {
+  display: inline-block;
+  inline-size: 8px;
+  block-size: 8px;
+  margin-inline: calc(var(--space) * 3);
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.c-day__body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--space) * 5);
+  align-items: start;
+}
+
+.c-day__body[data-sides] {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
+}
+
+.c-day__main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--space) * 4);
+}
+
+.c-panel {
+  inline-size: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--space) * 2);
+  padding: calc(var(--space) * 4);
+  text-align: center;
+  border-radius: var(--radius-card);
+  background: var(--card-bg);
+  border: 1px solid rgba(31, 28, 23, 0.25);
+  box-shadow: 0 0 30px rgba(31, 28, 23, 0.1);
+}
+
+.c-panel__title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 26px;
+  color: var(--accent);
+}
+
+.c-vote {
+  padding: calc(var(--space) * 1) calc(var(--space) * 5);
+  border-radius: 999px;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: 24px;
+}
+
+.c-vote[data-visibility='closed'] {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.c-tally ul,
+.c-queue ol {
+  inline-size: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space) * 2);
+}
+
+.c-tally li,
+.c-queue li {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space) * 3);
+  font-family: var(--font-display);
+}
+
+.c-tally strong {
+  margin-inline-start: auto;
+  color: var(--accent);
+  font-weight: 400;
+}
+
+.c-chips,
+.c-news__people {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: calc(var(--space) * 4);
+}
+
+.c-chips li,
+.c-news__people li {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space) * 2);
+  font-family: var(--font-display);
+}
+
+.c-outcome__text {
+  font-size: 24px;
+}
+
+.c-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: calc(var(--space) * 3);
+}
+
+.c-strip li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  padding: calc(var(--space) * 1);
+  inline-size: 100px;
+  border-radius: var(--radius-tile);
+  border: 1px solid transparent;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 14px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.c-tv .c-strip .avatar {
+  inline-size: 44px;
+  block-size: 44px;
+  font-size: 20px;
+}
+
+
+.c-strip li[data-speaking] {
+  border-color: var(--accent);
+  background: rgba(31, 28, 23, 0.12);
+  box-shadow: 0 0 24px rgba(31, 28, 23, 0.35);
+}
+
+/* The lottery: face-down cards that turn once. */
+.c-lottery__cards {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: calc(var(--space) * 4);
+}
+
+.c-lottery__card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--space) * 2);
+  font-family: var(--font-display);
+}
+
+.c-lottery__face {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  inline-size: 110px;
+  block-size: 150px;
+  border-radius: var(--radius-tile);
+  border: 2px solid var(--accent-dim);
+  background: linear-gradient(180deg, #f7f1e3, #eee3c8);
+}
+
+.c-lottery__face b {
+  font-weight: 400;
+  font-size: 48px;
+  color: var(--accent);
+}
+
+.c-lottery__face small {
+  font-family: var(--font-body);
+  font-size: 15px;
+}
+
+.c-lottery__card[data-safe] .c-lottery__face {
+  border-color: var(--accent);
+  animation: c-turn 500ms ease-out both;
+}
+
+.c-lottery__card[data-red] .c-lottery__face {
+  border-color: var(--danger);
+  background: linear-gradient(180deg, #f3d8d3, #e8bdb6);
+  animation: c-turn 500ms ease-out both;
+}
+
+.c-lottery__card[data-red] .c-lottery__face b,
+.c-lottery__card[data-red] .c-lottery__face small {
+  color: var(--danger);
+}
+
+.c-lottery__paper {
+  list-style: none;
+}
+
+.c-lottery__out {
+  font-size: 22px;
+  color: var(--danger);
+}
+
+.c-challenge,
+.c-queue {
+  align-items: stretch;
+}
+
+.c-queue {
+  padding: calc(var(--space) * 3);
+}
+
+.c-queue ol {
+  gap: calc(var(--space) * 1);
+}
+
+.c-tv .c-queue .avatar {
+  inline-size: 38px;
+  block-size: 38px;
+  font-size: 17px;
+}
+
+/* Midday: a dim lamp and heads down. */
+
+.c-midday__title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 64px;
+  color: var(--accent);
+  opacity: 0.8;
+}
+
+.c-midday__line {
+  font-size: 28px;
+}
+
+/* The morning: smoke at dawn, once. */
+
+
+.c-morning .title {
+  font-size: 52px;
+  color: var(--ink);
+}
+
+.c-newsroll {
+  list-style: none;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--space) * 5);
+}
+
+.c-news {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--space) * 3);
+  text-align: center;
+  animation: c-lift 500ms ease-out both;
+}
+
+.c-news__text {
+  font-size: 30px;
+  line-height: 1.6;
+}
+
+.c-news__roles {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: calc(var(--space) * 5);
+}
+
+[data-layout='c'] .c-news__roles .emblem__mask {
+  inline-size: 88px;
+  block-size: 88px;
+}
+
+[data-layout='c'] .c-news__roles .emblem--frame {
+  inline-size: 110px;
+  block-size: 110px;
+}
+
+[data-layout='c'] .c-news__roles .emblem__name {
+  font-size: 18px;
+}
+
+.c-newsroll[data-many] {
+  gap: calc(var(--space) * 3);
+}
+
+.c-newsroll[data-many] .c-news__text {
+  font-size: 24px;
+}
+
+/* The end on the laptop: the spotlight swells, then the roster appears. */
+
+.c-end--tv .c-end__title {
+  font-size: 72px;
+  animation: c-fade 800ms ease-out both;
+}
+
+.c-end--tv .c-end__line {
+  animation: c-fade 800ms ease-out 600ms both;
+}
+
+.c-end--tv .c-end__roles-title {
+  animation: c-fade 600ms ease-out 1400ms both;
+}
+
+.c-end__roster {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: calc(var(--space) * 3);
+}
+
+.c-end__roster li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  inline-size: 132px;
+  padding: calc(var(--space) * 2);
+  border-radius: var(--radius-card);
+  background: var(--card-bg);
+  border: 1px solid rgba(31, 28, 23, 0.14);
+  text-align: center;
+  font-size: 15px;
+  line-height: 1.4;
+  font-family: var(--font-display);
+  overflow-wrap: break-word;
+  animation: c-fade 600ms ease-out 2s both;
+}
+
+.c-end__roster li[data-winner] {
+  border-color: var(--accent);
+  box-shadow: 0 0 24px rgba(31, 28, 23, 0.25);
+}
+
+.c-end__roster .avatar {
+  inline-size: 44px;
+  block-size: 44px;
+  font-size: 20px;
+}
+
+[data-layout='c'] .c-end__roster .emblem__mask {
+  inline-size: 44px;
+  block-size: 44px;
+}
+
+[data-layout='c'] .c-end__roster .emblem__name {
+  font-size: 18px;
+  line-height: 1.2;
+}
+
+[data-layout='c'] .c-end__roster .emblem--frame {
+  inline-size: auto;
+  block-size: auto;
+}
+
+[data-layout='c'] .c-end__roster .emblem--frame::after {
+  display: none;
+}
+
+.c-end__roster[data-many] li {
+  inline-size: 112px;
+}
+
+/* Motion: slow fades and light swelling, each once, 600 ms or under except the scenes (4 s at most). */
+@keyframes c-fade {
+from {
+    opacity: 0;
+  }
+}
+
+@keyframes c-lift {
+from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@keyframes c-turn {
+from {
+    opacity: 0;
+    transform: perspective(600px) rotateY(80deg);
+  }
+}
+
+/* Reduced motion: every move becomes a fade. */
+@media (prefers-reduced-motion: reduce) {
+.c-news,
+.c-lastmove__card,
+.c-lottery__card[data-safe] .c-lottery__face,
+.c-lottery__card[data-red] .c-lottery__face {
+    animation-name: c-fade;
+  }
+}
+
+.c-strip {
+  gap: calc(var(--space) * 1.5);
+}
+
+.c-strip li {
+  inline-size: 90px;
+  padding: calc(var(--space) * 1);
+  font-size: 20px;
+  line-height: 1.25;
+}
+
+.c-tv .c-strip .avatar,
+.c-tv .c-end__roster .avatar,
+.c-tv .c-board .avatar {
+  inline-size: 64px;
+  block-size: 64px;
+  font-size: 28px;
+}
+
+.c-seat {
+  font-size: 22px;
+}
+
+.c-board[data-many] .avatar {
+  inline-size: 64px;
+  block-size: 64px;
+}
+
+.c-row[data-alive='no'] .avatar {
+  opacity: 0.4;
+}
+
+/* The tally: big rows in a centred panel, the count next to the name. */
+.c-day__main > .c-tally {
+  max-inline-size: 640px;
+}
+
+.c-tally li {
+  justify-content: center;
+  font-size: 34px;
+}
+
+.c-tally strong {
+  margin-inline-start: calc(var(--space) * 3);
+  font-size: 34px;
+}
+
+.c-tv .c-tally .avatar {
+  inline-size: 56px;
+  block-size: 56px;
+}
+
+/* The outcome stands in the ring's slot. */
+.c-day__main > .c-outcome {
+  border: 0;
+  background: none;
+  box-shadow: none;
+  gap: calc(var(--space) * 4);
+}
+
+.c-day__main > .c-outcome .c-outcome__text {
+  font-family: var(--font-display);
+  font-size: 48px;
+  line-height: 1.3;
+  color: var(--accent);
+}
+
+.c-day__main > .c-outcome .c-chips li {
+  font-size: 40px;
+}
+
+.c-day__main > .c-outcome .c-chips .avatar {
+  inline-size: 72px;
+  block-size: 72px;
+}
+
+/* The morning: the dead as a headline, the inquiry readable, the dawn title centred. */
+.c-news__people li {
+  font-size: 52px;
+  line-height: 1.2;
+}
+
+.c-tv .c-news__people .avatar {
+  inline-size: 72px;
+  block-size: 72px;
+  font-size: 32px;
+}
+
+[data-layout='c'] .c-news__roles .emblem__name {
+  font-size: 24px;
+}
+
+.c-morning[data-quiet] .topbar {
+  flex: 1;
+  position: relative;
+}
+
+.c-morning[data-quiet] .title {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 40%;
+  text-align: center;
+  font-size: 120px;
+}
+
+/* The end: the title centred in the spotlight, readable tiles. */
+.c-end--tv .topbar {
+  position: relative;
+  justify-content: center;
+}
+
+.c-end--tv .topbar .conn {
+  position: absolute;
+  inset-inline-start: 0;
+}
+
+.c-end__roster li {
+  flex-direction: row;
+  align-items: center;
+  gap: calc(var(--space) * 3);
+  inline-size: 270px;
+  padding: calc(var(--space) * 2) calc(var(--space) * 3);
+  text-align: start;
+  font-size: 22px;
+}
+
+.c-end__who {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+}
+
+.c-end__name {
+  display: flex;
+  gap: calc(var(--space) * 2);
+  font-size: 22px;
+}
+
+[data-layout='c'] .c-end__roster .emblem {
+  flex-direction: row;
+  inline-size: auto;
+  block-size: auto;
+}
+
+[data-layout='c'] .c-end__roster .emblem__mask {
+  inline-size: 36px;
+  block-size: 36px;
+}
+
+[data-layout='c'] .c-end__roster .emblem__name {
+  font-size: 24px;
+}
+
+.c-end__roster .c-tag--win {
+  font-size: 18px;
+}
+
+.c-end__roster[data-many] li {
+  inline-size: 230px;
+}
+
+.c-end__roster li[data-alive='no'] .c-end__name {
+  opacity: 1;
+}
+
+/* The lottery: big cards with the name inside, nothing cut off. */
+.c-lottery__face {
+  inline-size: 170px;
+  block-size: 220px;
+  gap: calc(var(--space) * 1);
+}
+
+.c-lottery__face b {
+  font-size: 56px;
+  line-height: 1.1;
+}
+
+.c-lottery__face small {
+  font-size: 24px;
+}
+
+.c-lottery__who {
+  font-size: 24px;
+  line-height: 1.2;
+  max-inline-size: 150px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.c-lottery .c-hint {
+  font-size: 22px;
+}
+
+.c-lottery__out {
+  font-size: 26px;
+}
+
+.c-lottery__paper li {
+  font-size: 22px;
+}
+
+.c-day .c-lottery {
+  padding: calc(var(--space) * 3);
+  gap: calc(var(--space) * 2);
+}
+
+/* The role card is a tall card. */
+.c-card {
+  aspect-ratio: 2 / 3;
+  inline-size: min(100%, 300px);
+  min-block-size: 0;
+  align-self: center;
+}
+
+/* The reused new-player sheet, on the body but marked as theme C's. */
+[data-layout='c'] .sheet {
+  background: var(--surface);
+  border-block-start: 2px solid var(--accent);
+}
+
+[data-layout='c'] .b-input:focus {
+  outline-color: var(--accent);
+}
+
+[data-layout='c'] .b-pick[aria-pressed='true'] .avatar {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--dot-glow);
+}
+
+[data-layout='c'] .join-refusal {
+  border-radius: var(--radius-tile);
+}
+
+/* Theme B's global out rule dims names: in C only the photo is dimmed, names stay at full ink. */
+[data-layout='c'] [data-alive='no'] > bdi {
+  opacity: 1;
+  filter: none;
+}
+
+/* The day stage flexes, so the roster always stays inside the laptop's frame. */
+@media (min-width: 900px) {
+
+  .page:has(.c-day) {
+    block-size: 100vh;
+    block-size: 100dvh;
+  }
+
+  .c-tv.c-day {
+    min-block-size: 0;
+  }
+
+  .c-day__body {
+    flex: 1 1 0;
+    min-block-size: 0;
+  }
+
+  .c-day__roster {
+    flex: none;
+  }
+}
+
+/* With a panel below it (the lottery or the last-move card), the outcome is one compact row: names, then the line. */
+.c-day__main:has(> .c-lottery, > .c-published) > .c-outcome {
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding-block: 0;
+  gap: calc(var(--space) * 4);
+}
+
+.c-day__main:has(> .c-lottery, > .c-published) > .c-outcome .c-outcome__text {
+  font-size: 34px;
+}
+
+.c-day__main:has(> .c-lottery, > .c-published) > .c-outcome .c-chips li {
+  font-size: 32px;
+}
+
+.c-day__main:has(> .c-lottery, > .c-published) > .c-outcome .c-chips .avatar {
+  inline-size: 52px;
+  block-size: 52px;
+}
+
+/* The last-move card on the laptop: a smaller emblem and tighter padding. */
+.c-day .c-published {
+  padding: calc(var(--space) * 3);
+  gap: calc(var(--space) * 1);
+}
+
+[data-layout='c'] .c-day .c-published .card-art__mask,
+[data-layout='c'] .c-day .c-published .card-art--frame {
+  inline-size: 64px;
+  block-size: 64px;
+}
+
+.c-day .c-published p {
+  font-size: 22px;
+}
+
+/* The lottery cards follow the frame's height. */
+.c-day .c-lottery__face {
+  inline-size: clamp(120px, 22vh, 170px);
+  block-size: clamp(160px, 26vh, 220px);
+}
+
+.c-lottery .c-hint {
+  font-size: 24px;
+  color: var(--ink);
+}
+
+/* Timer digits: no word spacing (the phase-title spacing must never reach them). */
+
+/* The connection chip sits in one fixed corner in every laptop scene. */
+.c-tv .topbar {
+  position: relative;
+}
+
+.c-tv .topbar .conn {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: auto;
+  inset-inline-end: 0;
+  min-block-size: 56px;
+  font-size: 20px;
+}
+
+/* Readable labels: the inquiry emblem's name and the winners' pill. */
+[data-layout='c'] .c-news__roles .emblem__name {
+  font-size: 28px;
+}
+
+.c-end__roster .c-tag--win {
+  font-size: 22px;
+}
+/* ========================================================================================================
+   The dossier look (S16). Everything above is layout; what follows sets the paper, the photos, the stamp and the
+   fuse. Later rules win over earlier ones of the same weight.
+   ======================================================================================================== */
+
+[data-layout='c'] .title,
+.c-heading,
+.c-phase,
+.c-turn__title,
+.c-panel__title,
+.c-midday__title,
+.c-lastmove__name,
+.c-published strong,
+.c-day__stage,
+.c-fuse__label {
+  color: var(--ink);
+}
+
+.c-hint,
+.c-count,
+.c-label,
+.c-turn__line,
+.c-head__who small {
+  color: var(--accent-dim);
+}
+
+[data-layout='c'] .title,
+.c-heading,
+.c-phase,
+.c-turn__title,
+.c-panel__title,
+.c-midday__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+.c-heading {
+  font-size: 1.9em;
+}
+
+/* Photos: square, in a white polaroid frame with a soft shadow. */
+[data-layout='c'] .avatar {
+  inline-size: 56px;
+  block-size: 56px;
+  border-radius: 2px;
+  border: 4px solid #f7f1e3;
+  background: #cfc4ad;
+  box-shadow: 0 2px 5px rgba(31, 28, 23, 0.28);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 28px;
+  color: #6b604d;
+}
+
+[data-layout='c'] img.avatar {
+  object-fit: cover;
+}
+
+[data-layout='c'] .emblem__mask {
+  background: var(--ink);
+}
+
+[data-layout='c'] .emblem--frame::after {
+  border-color: var(--ink);
+}
+
+[data-layout='c'] .emblem__name {
+  color: var(--ink);
+}
+
+[data-layout='c'] .card-art__mask {
+  background: var(--ink);
+}
+
+[data-layout='c'] .card-art--frame {
+  border-color: var(--ink);
+}
+
+[data-layout='c'] .card-art--frame .card-art__name {
+  color: var(--ink);
+}
+
+/* The rubber stamp: red, ruled, tilted, never over a name. */
+.c-stamp {
+  display: inline-block;
+  padding: 0 calc(var(--space) * 2);
+  border: 3px solid var(--danger);
+  border-radius: 4px;
+  color: var(--danger);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.3;
+  white-space: nowrap;
+  opacity: 0.9;
+  transform: rotate(-8deg);
+  background: rgba(247, 241, 227, 0.78);
+}
+
+.c-stamp--thump {
+  animation: c-thump 180ms ease-out both;
+}
+
+.c-stamp--big {
+  font-size: 44px;
+  padding: 0 calc(var(--space) * 5);
+  border-width: 4px;
+  transform: rotate(-6deg);
+}
+
+.c-stamp--win {
+  font-size: 22px;
+  transform: rotate(-4deg);
+}
+
+.c-stamp--report {
+  font-size: 44px;
+  padding: 0 calc(var(--space) * 5);
+  transform: rotate(-5deg);
+}
+
+/* Polaroid: photo, seat number in the corner, the out stamp inside the photo, the name under it. */
+.c-pol {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  inline-size: 100%;
+  padding: 4px 4px 6px;
+  background: #f7f1e3;
+  box-shadow: 0 2px 6px rgba(31, 28, 23, 0.25);
+  text-align: center;
+}
+
+.c-pol__photo {
+  position: relative;
+  display: block;
+  inline-size: 100%;
+  block-size: 72px;
+  overflow: hidden;
+  background: #cfc4ad;
+}
+
+[data-layout='c'] .c-pol__photo .avatar {
+  inline-size: 100%;
+  block-size: 100%;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.c-pol__photo[data-portrait-out] .avatar {
+  filter: grayscale(1) brightness(0.8);
+}
+
+.c-pol__seat {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  min-inline-size: 26px;
+  padding-inline: 4px;
+  background: rgba(247, 241, 227, 0.92);
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.c-pol__photo > .c-stamp {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  inline-size: fit-content;
+  block-size: fit-content;
+  max-inline-size: 90%;
+  font-size: 20px;
+  padding-inline: 4px;
+}
+
+.c-pol__photo[data-portrait-out]::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 50%;
+  border-block-start: 3px solid var(--danger);
+  transform: rotate(-20deg);
+  opacity: 0.75;
+}
+
+.c-pol__name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 1.15;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.c-tag {
+  background: rgba(46, 74, 107, 0.14);
+  color: var(--accent);
+  font-size: 14px;
+}
+
+.c-tv .c-tag {
+  font-size: 20px;
+}
+
+.c-tag--win {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+[data-layout='c'] [data-alive='no'] > bdi,
+[data-layout='c'] [data-alive='no'] bdi {
+  opacity: 1;
+  filter: none;
+}
+
+/* Roster strips and boards: one row to 12 players, two rows to 20; the strip's polaroids lean a little. */
+.c-strip {
+  gap: 4px;
+  row-gap: 8px;
+  padding-block: 4px;
+}
+
+.c-strip li {
+  inline-size: 92px;
+  padding: 0;
+  border: 0;
+  font-size: 20px;
+}
+
+.c-strip li:nth-child(odd) .c-pol {
+  transform: rotate(-1.5deg);
+}
+
+.c-strip li:nth-child(even) .c-pol {
+  transform: rotate(1.2deg);
+}
+
+.c-strip li[data-speaking] {
+  background: none;
+  box-shadow: none;
+  border: 0;
+}
+
+.c-strip li[data-speaking] .c-pol {
+  outline: 4px solid var(--accent);
+  outline-offset: 1px;
+  transform: none;
+}
+
+.c-tv .c-strip .c-pol__photo {
+  block-size: 72px;
+}
+
+.c-board {
+  gap: calc(var(--space) * 5) calc(var(--space) * 4);
+  padding-block: calc(var(--space) * 3);
+}
+
+.c-seat {
+  inline-size: 150px;
+  padding: 0;
+  background: none;
+  border: 0;
+  font-size: 22px;
+}
+
+.c-seat .c-pol {
+  padding: 6px 6px 8px;
+}
+
+.c-seat .c-pol__photo {
+  block-size: 130px;
+}
+
+.c-seat .c-pol__name {
+  font-size: 26px;
+}
+
+.c-board[data-many] .c-seat {
+  inline-size: 118px;
+  padding: 0;
+}
+
+.c-board[data-many] .c-pol__photo {
+  block-size: 90px;
+}
+
+.c-board[data-many] .c-pol__name {
+  font-size: 22px;
+}
+
+.c-seat:nth-child(odd) .c-pol {
+  transform: rotate(-2deg);
+}
+
+.c-seat:nth-child(even) .c-pol {
+  transform: rotate(1.5deg);
+}
+
+/* The phone's table: three polaroids across. */
+.c-roster ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(var(--space) * 3);
+}
+
+.c-row {
+  display: block;
+  padding: 0;
+  background: none;
+  border: 0;
+}
+
+.c-row .c-pol__name {
+  font-size: 17px;
+}
+
+.c-row .c-pol__seat {
+  font-size: 17px;
+  min-inline-size: 20px;
+}
+
+.c-row .c-pol__photo {
+  block-size: 64px;
+}
+
+.c-row .c-pol__photo > .c-stamp {
+  font-size: 16px;
+}
+
+.c-row[data-me] .c-pol {
+  outline: 3px solid var(--accent);
+  outline-offset: 1px;
+}
+
+[data-layout='c'] .c-row .emblem__name {
+  font-size: 15px;
+}
+
+[data-layout='c'] .c-row .emblem__mask {
+  inline-size: 36px;
+  block-size: 36px;
+}
+
+.c-row .c-stamp--win {
+  font-size: 14px;
+  border-width: 2px;
+}
+
+.c-row .c-tag {
+  font-size: 13px;
+}
+
+/* Lobby and join: polaroid tiles. */
+.c-tile {
+  background: #f7f1e3;
+  border: 0;
+  border-radius: 0;
+  box-shadow: 0 2px 6px rgba(31, 28, 23, 0.25);
+  color: var(--ink);
+}
+
+.c-tile .avatar {
+  inline-size: 100%;
+  block-size: 72px;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.c-tile[data-last] {
+  outline: 3px solid var(--accent);
+  box-shadow: 0 2px 6px rgba(31, 28, 23, 0.25);
+}
+
+.c-tile--new {
+  border: 2px dashed var(--accent-dim);
+  background: transparent;
+  box-shadow: none;
+  color: var(--accent);
+}
+
+.c-tile small {
+  color: var(--accent-dim);
+}
+
+.c-refusal {
+  color: var(--caution);
+}
+
+.c-note {
+  background: var(--surface-2);
+  border-color: var(--accent-dim);
+}
+
+.c-me .avatar {
+  inline-size: 132px;
+  block-size: 132px;
+  font-size: 60px;
+  box-shadow: 0 4px 12px rgba(31, 28, 23, 0.3);
+  transform: rotate(-2deg);
+}
+
+.c-folder {
+  inline-size: 150px;
+  block-size: 112px;
+  color: var(--accent-dim);
+}
+
+.c-waiting .c-folder {
+  inline-size: 220px;
+  block-size: 165px;
+}
+
+.c-people {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: calc(var(--space) * 4);
+  padding: calc(var(--space) * 2);
+}
+
+.c-person {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  inline-size: 104px;
+  padding: 4px 4px 6px;
+  background: #f7f1e3;
+  box-shadow: 0 2px 6px rgba(31, 28, 23, 0.25);
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.c-person:nth-child(odd) {
+  transform: rotate(-2deg);
+}
+
+.c-person:nth-child(even) {
+  transform: rotate(1.6deg);
+}
+
+.c-person .avatar,
+.c-tv .c-people .avatar {
+  inline-size: 100%;
+  block-size: 84px;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.c-tv .c-people {
+  background: none;
+  border: 0;
+}
+
+.c-tv .c-tv__arrivals[data-many] .c-person,
+.c-tv__arrivals[data-many] .c-person {
+  inline-size: 92px;
+}
+
+.c-tv__arrivals[data-many] .c-person .avatar,
+.c-tv .c-tv__arrivals[data-many] .c-people .avatar {
+  block-size: 64px;
+}
+
+/* The phone's header and the headline pieces. */
+.c-head {
+  border-block-end: 2px solid var(--ink);
+}
+
+.c-head .avatar {
+  inline-size: 44px;
+  block-size: 44px;
+  font-size: 20px;
+  border-width: 3px;
+}
+
+.c-head__who {
+  font-weight: 700;
+  font-size: 20px;
+}
+
+.c-phase {
+  font-size: 24px;
+}
+
+.c-out {
+  background: transparent;
+  border: 3px solid var(--danger);
+  color: var(--danger);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 20px;
+  border-radius: 4px;
+  transform: rotate(-1.5deg);
+}
+
+.c-speaking,
+.c-silenced {
+  background: var(--surface);
+  border: 0;
+  border-radius: 2px;
+  box-shadow: 0 2px 6px rgba(31, 28, 23, 0.2);
+}
+
+.c-silenced {
+  color: var(--danger);
+}
+
+/* The role card: a sealed manila folder, the stamp over it; the paper face slides up out of it while held. */
+.c-card {
+  background: var(--surface);
+  border: 0;
+  border-radius: 4px 4px 6px 6px;
+  box-shadow: 0 8px 20px rgba(31, 28, 23, 0.3);
+  margin-block-start: calc(var(--space) * 4);
+}
+
+.c-card::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 24px;
+  inline-size: 110px;
+  block-size: 20px;
+  background: rgba(31, 28, 23, 0.1);
+  border-radius: 0 0 6px 6px;
+}
+
+.c-card__back {
+  position: relative;
+  inline-size: 100%;
+  block-size: 100%;
+  justify-content: center;
+  color: var(--accent-dim);
+}
+
+.c-card__art {
+  inline-size: 78%;
+  block-size: auto;
+  opacity: 0.85;
+}
+
+.c-card__back .c-stamp {
+  position: absolute;
+  inset-block-start: 38%;
+}
+
+.c-card__back p {
+  position: absolute;
+  inset-block-end: calc(var(--space) * 6);
+  inset-inline: calc(var(--space) * 4);
+  font-size: 16px;
+  color: var(--ink);
+}
+
+.c-card__face {
+  background: #f7f1e3;
+  box-shadow: 0 -6px 14px rgba(31, 28, 23, 0.25);
+  border-radius: 4px;
+  animation: c-slide 250ms ease-out both;
+}
+
+.c-card__text {
+  color: var(--accent-dim);
+}
+
+.c-side {
+  background: transparent;
+  border: 1.5px solid var(--accent);
+  border-radius: 3px;
+  color: var(--accent);
+  padding: 0 calc(var(--space) * 3);
+}
+
+[data-side='mafia'] > .c-side {
+  background: transparent;
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+body:has(.c-night) {
+  background: var(--night-bg);
+}
+
+.c-night__n {
+  font-size: 26px;
+  opacity: 0.7;
+}
+
+.c-night--tv {
+  background: var(--night-bg);
+}
+
+.c-night--tv .c-folder {
+  inline-size: 260px;
+  block-size: 195px;
+  color: var(--night-ink);
+  opacity: 0.45;
+}
+
+/* The fuse: the bar burns down from the inline-start side and turns stamp red at 10 s. Nothing animates on it. */
+.c-desk {
+  display: flex;
+  justify-content: center;
+}
+
+.c-fuse {
+  inline-size: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: calc(var(--space) * 2);
+}
+
+.c-fuse__row {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space) * 4);
+}
+
+.c-fuse__timer {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: calc(var(--space) * 2);
+  text-align: center;
+}
+
+.c-fuse__label {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 26px;
+}
+
+.c-fuse__digits {
+  font-family: var(--font-timer);
+  font-weight: var(--timer-weight);
+  font-size: 150px;
+  line-height: 1;
+  color: var(--ink);
+  direction: ltr;
+  word-spacing: 0;
+}
+
+.c-fuse[data-last10] .c-fuse__digits {
+  color: var(--danger-timer);
+}
+
+.c-fuse__sub,
+.c-fuse__text {
+  color: var(--accent-dim);
+  font-size: 20px;
+}
+
+.c-fuse__text {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 30px;
+}
+
+.c-fuse__track {
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+  inline-size: 100%;
+  block-size: 14px;
+  border-radius: 7px;
+  background: var(--track);
+}
+
+[dir='rtl'] .c-fuse__track {
+  justify-content: flex-start;
+}
+
+.c-fuse__bar {
+  position: relative;
+  block-size: 100%;
+  border-radius: 7px;
+  background-color: var(--ink);
+}
+
+.c-fuse[data-last10] .c-fuse__bar {
+  background-color: var(--danger-timer);
+}
+
+.c-fuse__bar::before {
+  content: '';
+  position: absolute;
+  inset-block: -4px;
+  inset-inline-start: -6px;
+  inline-size: 12px;
+  border-radius: 50%;
+  background: var(--caution);
+  border: 2px solid var(--ink);
+}
+
+.c-fuse[data-last10] .c-fuse__bar::before {
+  border-color: var(--danger-timer);
+}
+
+.c-fuse__who {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space) * 5);
+}
+
+.c-fuse__photo {
+  flex: none;
+  display: block;
+  inline-size: 104px;
+  padding: 6px 6px 14px;
+  background: #f7f1e3;
+  box-shadow: 0 3px 8px rgba(31, 28, 23, 0.3);
+  transform: rotate(2deg);
+}
+
+[data-layout='c'] .c-fuse__photo .avatar {
+  inline-size: 100%;
+  block-size: 84px;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  font-size: 48px;
+}
+
+.c-fuse__names {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(var(--space) * 1);
+  min-inline-size: 0;
+}
+
+[data-ring-who] {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 44px;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+
+.c-fuse__who[data-long] [data-ring-who] {
+  font-size: 38px;
+}
+
+[data-ring-seat] {
+  font-size: 24px;
+  color: var(--accent-dim);
+}
+
+/* The phone: the big digits and the fuse under the title. */
+.c-fuse[data-size='phone'] .c-fuse__bar,
+.c-fuse[data-size='phone'] .c-fuse__track {
+  block-size: 14px;
+}
+
+.c-turn .c-desk {
+  flex: 1;
+  align-items: center;
+}
+
+.c-turn__title {
+  font-size: 48px;
+  text-align: start;
+}
+
+/* The speaker's case file on the laptop: a manila folder with its tab. */
+.c-file {
+  position: relative;
+  inline-size: 100%;
+  padding: calc(var(--space) * 6) calc(var(--space) * 7) calc(var(--space) * 5);
+  background: var(--surface);
+  border-radius: 4px 4px 6px 6px;
+  box-shadow: 0 6px 16px rgba(31, 28, 23, 0.25);
+}
+
+.c-file::before {
+  content: '';
+  position: absolute;
+  inset-block-start: -16px;
+  inset-inline-start: 24px;
+  inline-size: 220px;
+  block-size: 20px;
+  background: var(--surface);
+  border-radius: 6px 6px 0 0;
+}
+
+.c-file__tab {
+  position: absolute;
+  inset-block-start: -16px;
+  inset-inline-start: 40px;
+  z-index: 1;
+  font-size: 20px;
+  line-height: 20px;
+  color: var(--ink);
+}
+
+.c-fuse[data-size='tv'] .c-fuse__digits {
+  font-size: 80px;
+}
+
+.c-fuse[data-size='tv'] .c-fuse__label {
+  font-size: 26px;
+  text-align: center;
+}
+
+.c-fuse[data-size='tv'] .c-fuse__text {
+  font-size: 34px;
+}
+
+.c-chal {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  font-size: 22px;
+}
+
+.c-chal__pill {
+  padding: 0 calc(var(--space) * 4);
+  border: 2px solid var(--accent);
+  border-radius: 999px;
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 26px;
+  line-height: 1.4;
+}
+
+.c-chal__during {
+  color: var(--ink);
+  font-size: 22px;
+}
+
+.c-tv > .c-day__body .c-chal,
+.c-day__main > .c-chal {
+  align-items: center;
+}
+
+/* The day's body: the case file and the other panels on one side, the queue on the other. It flexes, so the roster
+   below it never moves. */
+.c-day__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+  gap: calc(var(--space) * 6);
+}
+
+
+.c-day__main {
+  min-block-size: 0;
+  justify-content: center;
+  align-items: stretch;
+  padding-block-start: 18px;
+}
+
+.c-day__main > .c-vote {
+  align-self: center;
+}
+
+.c-day__side {
+  min-block-size: 0;
+}
+
+.c-queue {
+  inline-size: 100%;
+  padding: 0 calc(var(--space) * 2);
+  background: none;
+  border: 0;
+  box-shadow: none;
+  align-items: stretch;
+  text-align: start;
+}
+
+.c-queue .c-panel__title {
+  font-size: 28px;
+  line-height: 1.3;
+  border-block-end: 2px solid var(--ink);
+}
+
+.c-queue li {
+  border-block-end: 1px dotted var(--accent-dim);
+  padding-block: 1px;
+  font-size: 22px;
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+.c-queue ol {
+  gap: 0;
+}
+
+.c-queue li small {
+  margin-inline-start: auto;
+  font-weight: 400;
+  font-size: 20px;
+  color: var(--accent-dim);
+}
+
+.c-tv .c-queue .avatar {
+  inline-size: 34px;
+  block-size: 34px;
+  border-width: 2px;
+  font-size: 20px;
+}
+
+/* The header: the title, then the stage line, ruled in ink. */
+.c-tv .topbar {
+  justify-content: flex-start;
+  gap: calc(var(--space) * 6);
+  padding-inline-end: 160px;
+  border-block-end: 2px solid var(--ink);
+  padding-block-end: calc(var(--space) * 1);
+}
+
+.c-tv .topbar .title {
+  font-size: 46px;
+}
+
+.c-day__stage {
+  font-size: 22px;
+  color: var(--accent-dim);
+}
+
+.c-day__dot {
+  background: var(--ink);
+}
+
+.c-tv .topbar .conn {
+  min-block-size: 40px;
+  color: var(--ink);
+}
+
+/* The panels: manila cards. */
+.c-panel {
+  background: var(--surface);
+  border: 0;
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(31, 28, 23, 0.22);
+}
+
+.c-panel__title {
+  color: var(--ink);
+}
+
+.c-vote {
+  border: 3px solid var(--accent);
+  color: var(--accent);
+  background: transparent;
+  font-weight: 700;
+}
+
+.c-vote[data-visibility='closed'] {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.c-tally strong {
+  color: var(--accent);
+}
+
+.c-tally li,
+.c-chips li,
+.c-news__people li {
+  font-weight: 700;
+}
+
+.c-day__main > .c-outcome {
+  background: none;
+  box-shadow: none;
+}
+
+.c-day__main > .c-outcome .c-outcome__text,
+.c-outcome__text {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+.c-tv .c-chips .avatar,
+.c-tv .c-tally .avatar,
+.c-tv .c-news__people .avatar {
+  inline-size: 56px;
+  block-size: 56px;
+}
+
+/* The lottery: face-down folders that turn once; the red one is stamped. */
+.c-lottery__face {
+  background: linear-gradient(180deg, #dcc58f, #cdb376);
+  border: 2px solid var(--accent-dim);
+  border-radius: 4px;
+  color: var(--ink);
+}
+
+.c-lottery__face b {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+.c-lottery__card[data-safe] .c-lottery__face {
+  background: linear-gradient(180deg, #f7f1e3, #eee3c8);
+  border-color: var(--accent);
+}
+
+.c-lottery__card[data-red] .c-lottery__face {
+  background: linear-gradient(180deg, #f7f1e3, #eee3c8);
+  border-color: var(--danger);
+  animation: c-turn 500ms ease-out both;
+}
+
+.c-lottery__card[data-red] .c-lottery__face b,
+.c-lottery__card[data-red] .c-lottery__face small {
+  color: var(--danger);
+}
+
+.c-lottery__out {
+  color: var(--danger);
+  font-weight: 700;
+}
+
+.c-lottery__who {
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+.c-lottery .c-hint {
+  color: var(--ink);
+}
+
+.c-lastmove__card {
+  background: #f7f1e3;
+  border: 0;
+  box-shadow: 0 6px 16px rgba(31, 28, 23, 0.28);
+  animation: c-slide 400ms ease-out both;
+  border-radius: 4px;
+}
+
+.c-lastmove[data-published] .c-lastmove__card {
+  box-shadow: 0 3px 8px rgba(31, 28, 23, 0.22);
+}
+
+/* The midday and the night: carbon copy. */
+.c-midday .c-midday__text,
+.c-midday__text {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--space) * 4);
+  text-align: center;
+  color: var(--night-ink);
+}
+
+.c-midday__title {
+  color: var(--night-ink);
+  opacity: 1;
+}
+
+.c-midday .c-folder {
+  position: absolute;
+  inset-block-end: 6%;
+  inset-inline-start: 6%;
+}
+
+.c-midday .c-vote {
+  border-color: var(--night-ink);
+  color: var(--night-ink);
+}
+
+/* The morning: a stamped report on the desk. */
+.c-morning .title {
+  color: var(--ink);
+  font-size: 56px;
+}
+
+.c-newsroll {
+  inline-size: min(100%, 940px);
+  margin-inline: auto;
+  padding: calc(var(--space) * 6) calc(var(--space) * 10);
+  background: #f7f1e3;
+  box-shadow: 0 6px 18px rgba(31, 28, 23, 0.28);
+  border-radius: 3px;
+  justify-content: center;
+  min-block-size: 0;
+}
+
+.c-morning[data-quiet] .c-newsroll {
+  background: none;
+  box-shadow: none;
+}
+
+.c-news {
+  animation: c-slide 400ms ease-out both;
+}
+
+.c-news__text {
+  color: var(--ink);
+}
+
+.c-morning[data-quiet] .title {
+  font-size: 120px;
+}
+
+.c-news .c-stamp--report {
+  margin-block-start: calc(var(--space) * 2);
+}
+
+[data-layout='c'] .c-news__roles .emblem__mask {
+  inline-size: 88px;
+  block-size: 88px;
+}
+
+/* The end: the winners' folder, the winner stamps, every role. */
+.c-end--tv .c-end__title {
+  font-size: 80px;
+  color: var(--ink);
+  animation: c-slide 400ms ease-out both;
+}
+
+.c-end--tv .c-end__line {
+  color: var(--ink);
+  animation: c-fade 400ms ease-out 400ms both;
+}
+
+.c-end--tv .c-end__roles-title {
+  animation: c-fade 400ms ease-out 900ms both;
+}
+
+.c-end__roster {
+  gap: calc(var(--space) * 2) calc(var(--space) * 3);
+}
+
+.c-end__roster li {
+  display: block;
+  inline-size: 118px;
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  animation: c-fade 400ms ease-out 1400ms both;
+}
+
+.c-end__roster[data-many] li {
+  inline-size: 118px;
+}
+
+.c-end__roster li[data-winner] {
+  box-shadow: none;
+}
+
+.c-end__roster li[data-winner] .c-pol {
+  box-shadow: 0 0 0 3px var(--accent), 0 2px 6px rgba(31, 28, 23, 0.25);
+}
+
+.c-end__roster .c-pol__photo {
+  block-size: 64px;
+}
+
+.c-end__roster .c-pol__name {
+  font-size: 22px;
+}
+
+.c-end__roster .c-stamp--win {
+  font-size: 20px;
+  animation: c-thump 180ms ease-out 2s both;
+}
+
+.c-end__roster li {
+  text-align: center;
+}
+
+[data-layout='c'] .c-end__roster .emblem {
+  flex-direction: column;
+}
+
+[data-layout='c'] .c-end__roster .emblem__mask {
+  inline-size: 36px;
+  block-size: 36px;
+}
+
+[data-layout='c'] .c-end__roster .emblem__name {
+  font-size: 22px;
+}
+
+[data-layout='c'] .c-end__roster .emblem--frame {
+  inline-size: auto;
+  block-size: auto;
+}
+
+[data-layout='c'] .c-end__roster .emblem--frame::after {
+  display: none;
+}
+
+.c-end__roster .c-pol {
+  gap: 0;
+}
+
+.c-end__roster .c-pol > .c-stamp {
+  margin-block: 2px;
+}
+
+.c-end__roster li[data-alive='no'] .c-pol__name {
+  opacity: 1;
+}
+
+.c-end .c-end__result {
+  color: var(--ink);
+}
+
+/* The reused new-player sheet and guide, on the paper. */
+[data-layout='c'] .sheet {
+  background: var(--bg);
+  border-block-start: 3px solid var(--ink);
+  border-radius: 0;
+}
+
+[data-layout='c'] .b-input:focus {
+  outline-color: var(--accent);
+}
+
+[data-layout='c'] .b-pick[aria-pressed='true'] .avatar {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--dot-glow);
+}
+
+[data-layout='c'] .b-heading {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+[data-layout='c'] .card {
+  background: #f7f1e3;
+  border: 0;
+  border-radius: 3px;
+  box-shadow: 0 2px 6px rgba(31, 28, 23, 0.22);
+}
+
+/* Motion: paper slides (250 to 400 ms, ease-out) and the stamp's thump. Each plays once. */
+@keyframes c-slide {
+from {
+    opacity: 0;
+    transform: translateY(40%);
+  }
+}
+
+@keyframes c-thump {
+from {
+    opacity: 0.5;
+    transform: rotate(-8deg) scale(1.15);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+.c-stamp--thump,
+.c-end__roster .c-stamp--win,
+.c-card__face,
+.c-lastmove__card,
+.c-news {
+    animation-name: c-fade;
+  }
+
+.c-end--tv .c-end__title {
+    animation-name: c-fade;
+  }
+}
+
+/* Laptop text is never under 20 px. */
+.c-tv .c-lottery__face small,
+.c-tv .c-tag,
+.c-tv .c-tally li,
+.c-tv .c-seat {
+  font-size: max(20px, 1em);
+}
+
+.c-tv .public-join__title {
+  font-size: 24px;
+}
+
+.c-tv .c-hint,
+.c-tv .c-count {
+  font-size: 22px;
+}
+
+/* The laptop's day: the case file beside the queue, the big name and digits. */
+@media (min-width: 900px) {
+  .c-day__body[data-sides] {
+    grid-template-columns: minmax(0, 1fr) 320px;
+  }
+
+  .c-fuse[data-size='tv'] .c-fuse__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    align-items: center;
+    gap: calc(var(--space) * 6);
+  }
+
+  .c-fuse[data-size='tv'] .c-fuse__row:not(:has(.c-fuse__who)) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .c-fuse[data-size='tv'] .c-fuse__digits {
+    font-size: 104px;
+  }
+
+  [data-ring-who] {
+    font-size: 64px;
+  }
+
+  .c-fuse__who[data-long] [data-ring-who] {
+    font-size: 56px;
+  }
+
+  .c-fuse__photo {
+    inline-size: 140px;
+    padding: 6px 6px 18px;
+  }
+
+  [data-layout='c'] .c-fuse__photo .avatar {
+    block-size: 120px;
+    font-size: 64px;
+  }
+}
+
+/* The morning report stays inside the laptop's frame: the sheet flexes. */
+.c-newsroll {
+  position: relative;
+}
+
+.c-news .c-stamp--report {
+  margin: 0;
+  font-size: 36px;
+}
+
+.c-news__people li {
+  font-size: 44px;
+}
+
+@media (min-width: 900px) {
+  .page:has(.c-morning),
+  .page:has(.c-end--tv) {
+    block-size: 100vh;
+    block-size: 100dvh;
+  }
+
+  .c-morning {
+    min-block-size: 0;
+  }
+
+  .c-newsroll {
+    flex: 1 1 0;
+    min-block-size: 0;
+    overflow: hidden;
+    padding-block: calc(var(--space) * 4);
+    gap: calc(var(--space) * 3);
+  }
+
+  [data-layout='c'] .c-news__roles .emblem__mask {
+    inline-size: 72px;
+    block-size: 72px;
+  }
+}
+
+/* ========================================================================================================
+   Fix round 2 (UI review): join grid, the reused guide on paper, bigger inquiry emblems, the finale, the tally, the
+   out stamp under the seat tab, a full-width fuse, the outcome as a file, tighter display titles, the phone turn.
+   ======================================================================================================== */
+
+/* Join: three polaroids across, touch targets of at least 44 px. */
+.c-tiles {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(var(--space) * 3);
+}
+
+.c-tile {
+  min-block-size: 44px;
+  min-inline-size: 0;
+  padding: 4px 4px 8px;
+  font-size: 17px;
+}
+
+.c-tile small {
+  font-size: 15px;
+}
+
+.c-tile--new {
+  justify-content: center;
+  min-block-size: 120px;
+}
+
+/* The reused guide and sheet: paper frames, no arches, pills in ink or pencil blue. */
+[data-layout='c'] .b-own {
+  border: 0;
+  border-radius: 3px;
+  background: #f7f1e3;
+  box-shadow: 0 3px 10px rgba(31, 28, 23, 0.25);
+  padding: calc(var(--space) * 5) calc(var(--space) * 4);
+}
+
+[data-layout='c'] .b-roles li {
+  border: 0;
+  border-radius: 3px;
+  background: var(--surface);
+  box-shadow: 0 2px 6px rgba(31, 28, 23, 0.22);
+}
+
+[data-layout='c'] .b-roles .emblem--frame::before,
+[data-layout='c'] .b-roles .emblem--frame::after,
+[data-layout='c'] .b-own .emblem--frame::before,
+[data-layout='c'] .b-own .emblem--frame::after {
+  display: none;
+}
+
+[data-layout='c'] .b-roles .emblem--frame,
+[data-layout='c'] .b-own .emblem--frame {
+  inline-size: auto;
+  block-size: auto;
+  padding: 8px;
+}
+
+[data-layout='c'] .b-side {
+  background: transparent;
+  border: 1.5px solid var(--accent);
+  border-radius: 3px;
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+[data-layout='c'] [data-side='mafia'] > .b-side {
+  background: transparent;
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+[data-layout='c'] .b-words dt {
+  color: var(--ink);
+}
+
+[data-layout='c'] .b-roles .emblem__name,
+[data-layout='c'] .b-own .emblem__name {
+  color: var(--ink);
+}
+
+/* The inquiry emblems: 96 px. */
+[data-layout='c'] .c-news .c-news__roles .emblem__mask,
+[data-layout='c'] .c-news .c-news__roles .emblem--art .emblem__mask {
+  inline-size: 96px;
+  block-size: 96px;
+}
+
+[data-layout='c'] .c-news .c-news__roles .emblem--frame {
+  inline-size: 120px;
+  block-size: 96px;
+}
+
+/* The case file's tab, whole and not cut at its top edge. */
+.c-file::before {
+  inset-block-start: -26px;
+  block-size: 28px;
+}
+
+.c-file__tab {
+  inset-block-start: -26px;
+  block-size: 28px;
+  line-height: 28px;
+}
+
+/* Full-width fuse under the file's two columns. */
+.c-fuse > .c-fuse__track {
+  margin-block-start: calc(var(--space) * 2);
+}
+
+@media (min-width: 900px) {
+  .c-file {
+    padding-block: calc(var(--space) * 8);
+  }
+
+  .c-fuse[data-size='tv'] > .c-fuse__track {
+    block-size: 18px;
+    border-radius: 9px;
+  }
+
+  .c-fuse[data-size='tv'] .c-fuse__bar {
+    border-radius: 9px;
+  }
+}
+
+/* The out stamp sits low in the photo, on paper, with the strike under it and clear of the seat tab. */
+.c-pol__photo > .c-stamp {
+  inset: auto 0 6px 0;
+  z-index: 2;
+  opacity: 1;
+  background: #f7f1e3;
+}
+
+.c-pol__photo[data-portrait-out]::after {
+  z-index: 1;
+  inset-block-start: 55%;
+}
+
+.c-end__roster .c-pol__photo {
+  block-size: 76px;
+}
+
+.c-row .c-pol__photo > .c-stamp {
+  inset-block-end: 3px;
+}
+
+/* The finale: a centred stamped headline, five folders over two rows. */
+.c-end--tv .topbar {
+  justify-content: center;
+  padding-inline-end: 0;
+  border-block-end: 0;
+}
+
+.c-end--tv .topbar .conn {
+  inset-inline-end: 0;
+}
+
+.c-end--tv .c-end__title {
+  padding: 0 calc(var(--space) * 8);
+  border: 5px solid var(--danger);
+  border-radius: 6px;
+  color: var(--danger);
+  transform: rotate(-2deg);
+  animation: c-thump 180ms ease-out 300ms both;
+}
+
+.c-end--tv .c-end__line,
+.c-end--tv .c-end__roles-title {
+  text-align: center;
+}
+
+.c-end__roster {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 5), minmax(0, 1fr));
+  max-inline-size: calc(var(--cols, 5) * 130px);
+  margin-inline: auto;
+  inline-size: 100%;
+  justify-items: center;
+  gap: calc(var(--space) * 3) calc(var(--space) * 2);
+}
+
+.c-end__roster li {
+  inline-size: 100%;
+  max-inline-size: 122px;
+}
+
+/* The tally: a centred panel, names as large as the counts. */
+.c-day__main > .c-tally {
+  align-self: center;
+  inline-size: min(100%, 640px);
+}
+
+.c-tv .c-tally li,
+.c-tv .c-tally li bdi,
+.c-tv .c-tally strong {
+  font-size: 34px;
+}
+
+.c-tally li {
+  justify-content: space-between;
+  gap: calc(var(--space) * 4);
+}
+
+/* The outcome stands in the case file's slot. */
+.c-day__main > .c-outcome.c-file {
+  inline-size: 100%;
+  align-items: center;
+  background: var(--surface);
+  box-shadow: 0 6px 16px rgba(31, 28, 23, 0.25);
+  padding-block: calc(var(--space) * 8);
+}
+
+.c-day__main:has(> .c-lottery, > .c-published) > .c-outcome.c-file {
+  background: none;
+  box-shadow: none;
+  padding-block: 0;
+}
+
+.c-day__main:has(> .c-lottery, > .c-published) > .c-outcome.c-file::before {
+  display: none;
+}
+
+/* Tighter word gaps in the display titles. */
+[data-layout='c'] .title,
+.c-heading,
+.c-phase,
+.c-turn__title,
+.c-panel__title,
+.c-midday__title,
+.c-fuse__label,
+.c-end__title,
+.c-outcome__text,
+.c-news__text {
+  word-spacing: -0.06em;
+}
+
+/* The phone's turn: the title, the timer and the fuse sit together at the top. */
+.c-turn .c-desk {
+  flex: none;
+  align-items: flex-start;
+  margin-block-start: calc(var(--space) * 4);
+}
+
+/* The role card's face: the role name large. */
+[data-layout='c'] .c-card__face .emblem__name {
+  font-size: 54px;
+  line-height: 1.1;
+}
+
+[data-layout='c'] .c-card__face .emblem__mask {
+  inline-size: 110px;
+  block-size: 110px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+.c-end--tv .c-end__title {
+    animation-name: c-fade;
+  }
+}

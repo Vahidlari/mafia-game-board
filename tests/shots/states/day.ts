@@ -125,7 +125,7 @@ export const dayPlayerStates: State[] = [
     await vote(ctx, 'elimination', [out]);
     await ctx.god('applyVote');
     const page = await tap(await phoneOf(ctx, out));
-    await page.waitForSelector('.b-out, .a-out');
+    await page.waitForSelector('.b-out, .a-out, .c-out');
     return page;
   }),
   player('end', async (ctx) => {

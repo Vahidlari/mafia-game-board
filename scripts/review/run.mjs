@@ -5,8 +5,8 @@ import path from 'node:path';
 
 const root = path.resolve(import.meta.dirname, '../..');
 process.chdir(root);
-const args = process.argv.slice(2).filter((a) => a === 'a' || a === 'b');
-const themes = args.length ? ['b', 'a'].filter((t) => args.includes(t)) : ['b', 'a'];
+const args = process.argv.slice(2).filter((a) => a === 'a' || a === 'b' || a === 'c');
+const themes = args.length ? ['b', 'a', 'c'].filter((t) => args.includes(t)) : ['b', 'a', 'c'];
 const started = Date.now();
 
 const run = (cmd, argv, env = {}) => {

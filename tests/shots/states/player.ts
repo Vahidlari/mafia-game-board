@@ -96,7 +96,7 @@ export const playerStates: State[] = [
   player('roster', async (ctx) => {
     await ctx.startGame('day');
     const page = await tap(await screen(await phoneOf(ctx, 'p3'), 'home'));
-    await page.locator('.b-roster, .a-roster').evaluate((e) => e.scrollIntoView());
+    await page.locator('.b-roster, .a-roster, .c-roster').evaluate((e) => e.scrollIntoView());
     return page;
   }),
   player('night', async (ctx) => {
@@ -106,7 +106,7 @@ export const playerStates: State[] = [
   player('morning', async (ctx) => {
     await ctx.startGame('morning');
     const page = await tap(await screen(await phoneOf(ctx, 'p3'), 'home'));
-    await page.locator('.b-roster, .a-roster').evaluate((e) => e.scrollIntoView());
+    await page.locator('.b-roster, .a-roster, .c-roster').evaluate((e) => e.scrollIntoView());
     return page;
   }),
   ...dayPlayerStates,

@@ -1,9 +1,10 @@
-// Which screen the phone shows. The layout set follows the game's theme: A has its own, B and C use B's until theme C
-// is built (D2). Every set takes exactly B's props, so no theme sees more than another.
+// Which screen the phone shows. The layout set follows the game's theme: each of A, B and C has its own (D2). Every
+// set takes exactly B's props, so no theme sees more than another.
 import type { JoinView, PlayerView } from '../../views/types.ts';
 import type { ScreenProps } from '../shared/Shell.tsx';
 import { t } from '../shared/i18n.ts';
 import { playerA } from '../themes/a/player/index.ts';
+import { playerC } from '../themes/c/player/index.ts';
 import { End } from '../themes/b/player/End.tsx';
 import { Home } from '../themes/b/player/Home.tsx';
 import { LastMove } from '../themes/b/player/LastMove.tsx';
@@ -41,7 +42,7 @@ export function PlayerApp({ view: raw, snapshot, conn, tapped }: ScreenProps) {
   const reference = useReference(inGame);
   useBuzz(view.kind === 'game' ? view.timer : undefined, snapshot.offsetMs);
 
-  const L = view.theme === 'a' ? playerA : playerB;
+  const L = { a: playerA, b: playerB, c: playerC }[view.theme];
   const screen = () => {
     if (view.kind === 'join') return <L.Join view={view} join={join} status={snapshot.status} closed={closed} />;
     if (view.ended && view.me) return <L.End view={view} me={view.me} status={snapshot.status} />;
