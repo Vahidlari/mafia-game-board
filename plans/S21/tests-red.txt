@@ -1,0 +1,16 @@
+Error: Cannot find module '/Users/vahid/MyProjects/mafia-game-board/tests/review/recorder.ts' imported from /Users/vahid/MyProjects/mafia-game-board/tests/review/game.spec.ts
+    at eval (<anonymous>:1:1)
+Error: ENOENT: no such file or directory, open 'content/review.json'
+
+   at page.spec.ts:8
+
+   6 |
+   7 | const OUT = path.resolve(process.env.REVIEW_OUT ?? 'build/review');
+>  8 | const label = JSON.parse(readFileSync('content/review.json', 'utf8')) as Record<string, unknown> & {
+     |                          ^
+   9 |   stages: Record<string, { label_fa: string; hint_fa: string }>;
+  10 |   exportOk_fa: string;
+  11 |   exportNote_fa: string;
+    at /Users/vahid/MyProjects/mafia-game-board/tests/review/page.spec.ts:8:26
+Error: No tests found
+

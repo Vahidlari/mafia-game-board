@@ -61,6 +61,18 @@ Starts the server in network check mode: no game, only a demo timer that God can
 extend, and a count of connected devices. Use it to test a new Wi-Fi before a game night: every phone and the
 shared screen should show the same timer. Until the game itself is built, `npm run start` runs this mode too.
 
+## Remote review
+
+```sh
+npm run review          # both themes, about 12 minutes; `npm run review -- b` films theme B only
+```
+
+Plays a whole game by itself in Chromium on this Mac and films four screens side by side (God's phone, two player
+phones, the laptop), once in theme B and once in theme A. The result is the folder `build/review/` and the zip
+`build/mafia-review.zip`. Unzip it and open `index.html` in a browser on a computer: no internet and no server are
+needed. Each stage has stills, a "play from here" button, a tick and a note box; the export button gives the notes as
+text to send back. It does not replace the practice night with real phones (real Wi-Fi, buzz, phone clocks).
+
 ## Development
 
 ```sh

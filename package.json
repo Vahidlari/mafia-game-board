@@ -14,7 +14,8 @@
     "netcheck": "node src/server/main.ts --room=netcheck",
     "build": "vite build",
     "e2e": "playwright test",
-    "shots": "node tests/shots/run.ts"
+    "shots": "node tests/shots/run.ts",
+    "review": "node scripts/review/run.mjs"
   },
   "dependencies": {
     "qrcode": "1.5.4",
