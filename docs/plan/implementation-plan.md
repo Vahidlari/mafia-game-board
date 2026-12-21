@@ -243,7 +243,7 @@ user's approval at `/build-step` (at most two, worktrees, see Global rules).
 | S15 | Theme A layouts | M5 | W13 | S14 | standard | `src/client/themes/a/`, `src/client/fa.json`, `tests/e2e/`, `tests/shots/`, `src/client/player/PlayerApp.tsx`, `src/client/public/PublicApp.tsx`, `src/client/god/themes.ts` | V(S15) |
 | S21 | Remote review: recorded game and review page | M5 | W13b | S15 | standard | `playwright.review.config.ts`, `tests/review/`, `scripts/review/`, `content/review.json`, `package.json`, `package-lock.json`, `README.md` | V(S21) |
 | S22 | Challenges: one per player per round, any time in the speaking stage | M4 | W13c | S14, S15 | core | `src/engine/`, `tests/engine/`, `tests/fixtures/`, `src/views/`, `tests/views/`, `tests/protocol/`, `docs/design/rules.md`, `tests/e2e/`, `tests/shots/`, and, only to fix a defect that the new no-current-speaker e2e test finds, `src/client/god/`, `src/client/player/`, `src/client/public/`, `src/client/themes/` | V(S22) |
-| S16 | Theme C layouts | M5 | W14 | S15 | standard | `src/client/themes/c/`, `src/client/fa.json`, `tests/e2e/`, `tests/shots/` | H(S16) |
+| S16 | Theme C layouts | M5 | W14 | S15 | standard | `src/client/themes/c/`, `src/client/fa.json`, `tests/e2e/`, `tests/shots/`, `src/client/player/PlayerApp.tsx`, `src/client/public/PublicApp.tsx`, `src/client/god/themes.ts`, `tests/review/game.spec.ts` | H(S16) |
 | S17 | Recap and session history | M6 | W15 | S14 | core | `src/engine/recap.ts`, `tests/engine/recap/`, `src/views/`, `src/server/store/`, `src/client/god/`, `src/client/player/`, `src/client/public/`, `src/client/themes/`, `src/client/fa.json`, `content/narration.json`, `tests/views/`, `tests/protocol/`, `tests/e2e/`, `tests/shots/`, `tests/fixtures/games/` | V(S17) |
 | S18 | Motion and finish | M6 | W16 | S16, S17 | standard | `src/client/` except `src/client/shared/net/`, `README.md`, `tests/e2e/`, `tests/shots/` | H(S18) |
 
@@ -1076,7 +1076,8 @@ after the step (`npm run review`) so the user can see it.
 **Tier:** standard
 **Rules:** —
 **UX:** UX10
-**Owned paths:** `src/client/themes/c/`, `src/client/fa.json`, `tests/e2e/`, `tests/shots/`
+**Owned paths:** `src/client/themes/c/`, `src/client/fa.json`, `tests/e2e/`, `tests/shots/`, `src/client/player/PlayerApp.tsx`, `src/client/public/PublicApp.tsx`, `src/client/god/themes.ts`, `tests/review/game.spec.ts` (the last four added 2026-12-21 at the user's approval of plans/S16/plan.md decisions 1 and 11: the shells choose the layout set by `view.theme`, `isBuilt()` greys C in the picker, and the review recording takes theme `c`)
+**Gate changes:** `scripts/review/run.mjs`, `scripts/review/page.mjs` (decision 11: accept theme `c`)
 **Arms:** —
 **Goal.** Theme C «پرونده» has its own layouts: case file, polaroid roster, burning fuse timer.
 **In scope.** Layouts per `c-dossier.html`; Markazi Text display; fuse bar timer with the last-10-s colour; paper
