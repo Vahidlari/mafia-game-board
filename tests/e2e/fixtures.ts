@@ -1,13 +1,15 @@
 // Shared e2e fixture: a real server in this process on a free port (fresh DATA_DIR, no keep-awake),
 // and helpers that open pages in separate browser contexts, one per device.
-import { mkdtemp, realpath, rm } from 'node:fs/promises';
+import { readFileSync } from 'node:fs';
+import { mkdir, mkdtemp, realpath, rm, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { test as base, expect, type Browser, type BrowserContext, type Page } from '@playwright/test';
 import { startServer, type RoomName, type RunningServer } from '../../src/server/app.ts';
 import { connect, type Connection } from '../../src/client/shared/net/index.ts';
 import type { GodView, PlayerView } from '../../src/views/index.ts';
-import { NAMES } from '../fixtures/engine.ts';
+import { NAMES, seeded } from '../fixtures/engine.ts';
+import { fixtureFile, type FixtureGame, type S14FixtureName } from '../fixtures/games/build.ts';
 
 export type Srv = {
   port: number;
@@ -32,6 +34,8 @@ export type Phone = { conn: Connection; playerId: string };
 
 type Fixtures = {
   room: RoomName;
+  /** A fixture game (tests/fixtures/games/) the server loads at start; its timers that run need the real clock. */
+  game: S14FixtureName | null;
   /** A phone that joins with a new name, or claims a saved profile with `{ profileId }`. */
   phone: (who: string | { profileId: string }) => Promise<Phone>;
   /** Pairs a God page on the game room. */
@@ -68,6 +72,7 @@ const nodeClient = (port: number, entry: 'god' | 'player', token?: string): Conn
 
 export const test = base.extend<Fixtures>({
   room: ['netcheck', { option: true }],
+  game: [null, { option: true }],
   phone: async ({ srv }, use) => {
     const conns: Connection[] = [];
     await use(async (who) => {
@@ -122,11 +127,18 @@ export const test = base.extend<Fixtures>({
     });
     for (const c of conns) c.close();
   },
-  srv: async ({ baseURL, room }, use) => {
+  srv: async ({ baseURL, room, game }, use) => {
     void baseURL;
     const tmp = await realpath(os.tmpdir());
     const dataDir = await mkdtemp(path.join(tmp, 'mafia-e2e-'));
     const lines: string[] = [];
+    let random: (() => number) | undefined;
+    if (game) {
+      const f = JSON.parse(readFileSync(fixtureFile(game), 'utf8')) as FixtureGame;
+      await mkdir(path.join(dataDir, 'games'), { recursive: true });
+      await writeFile(path.join(dataDir, 'games', `${(f.events[0].payload as { gameId: string }).gameId}.json`), `${JSON.stringify({ format: 1, events: f.events, undone: [] })}\n`);
+      random = seeded(f.seed);
+    }
     const server = await startServer({
       port: 0,
       host: '127.0.0.1',
@@ -135,6 +147,7 @@ export const test = base.extend<Fixtures>({
       now: Date.now,
       keepAwake: false,
       room,
+      ...(random ? { random } : {}),
       lanAddress: '127.0.0.1',
       out: (line) => lines.push(...line.split('\n')),
     });

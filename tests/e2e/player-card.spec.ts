@@ -174,6 +174,7 @@ test('[UX4] at night the phone shows only the dark screen @S10', async ({ godCon
   await expect(phone.locator('[data-screen="home"]')).toBeVisible();
   await node.send('startNight');
   await expect(phone.locator('[data-screen="night"]')).toBeVisible();
-  expect((await phone.evaluate(() => document.body.innerText)).trim()).toBe('');
+  // S14 decision 2 (S19 decision 3): the dim number of the night is the only text on the dark screen.
+  expect((await phone.evaluate(() => document.body.innerText)).trim()).toBe(t('phase.introNight'));
   await expect(phone.locator('button, input, img')).toHaveCount(0);
 });

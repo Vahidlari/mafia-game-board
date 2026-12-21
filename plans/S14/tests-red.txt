@@ -1,0 +1,636 @@
+
+Running 18 tests using 1 worker
+
+  ✘   1 [chromium] › tests/e2e/day-end.spec.ts:13:1 › [UX1] after «پایان بازی» the laptop plays the end scene of the winners and every page shows every role; each phone shows its own role and the winners @S14 (13.1s)
+  ✓   2 [chromium] › tests/e2e/day-end.spec.ts:45:1 › [SECRECY:player] from dealing to before the end no phone's DOM holds a role name other than its own and the public ones, nor a card it did not draw before publishing @S14 (1.6s)
+  ✓   3 [chromium] › tests/e2e/day-end.spec.ts:73:1 › [SECRECY:public] from dealing to before the end the laptop's DOM holds no role name except public ones, no closed-vote count and no unpublished card @S14 (859ms)
+  ✘   4 [chromium] › tests/e2e/player-day.spec.ts:13:1 › [UX9] the phone header reads «روز ۲» by day, «صبح روز ۲» in the morning, «شب ۲» at night and «شب معارفه» on night 0; the laptop dawn reads «صبح روز ۲» @S14 (10.4s)
+  ✘   5 [chromium] › tests/e2e/player-day.spec.ts:38:1 › [A5] the remaining time on the speaker's phone, God's console and the laptop agree within 300 ms @S14 (10.4s)
+  ✘   6 [chromium] › tests/e2e/player-day.spec.ts:70:3 › a paused long turn at 11 s › [UX4] the ring turns saffron at 10 s: turquoise at 11 s, saffron at 9 s @S14 (10.3s)
+  ✘   7 [chromium] › tests/e2e/player-day.spec.ts:86:1 › [UX4] the phone vibrates once when its own timer reaches zero @S14 (10.4s)
+  ✘   8 [chromium] › tests/e2e/player-day.spec.ts:108:1 › [R26] during a challenge the challenger's phone shows «وقت چالش توئه», the speaker's phone shows his turn waiting, others show «نوبتِ» the speaker; the laptop shows the challenge panel @S14 (10.5s)
+  ✘   9 [chromium] › tests/e2e/player-day.spec.ts:131:1 › [R25] a silenced player's phone says so; in defense his ring runs with «امروز ساکتی؛ این وقت بی‌حرف می‌گذره.» @S14 (10.3s)
+  ✓  10 [chromium] › tests/e2e/player-day.spec.ts:149:1 › [R34] an eliminated player's phone shows «این بازی برای تو تموم شد…» and the roster, and no more roles than before @S14 (408ms)
+  ✘  11 [chromium] › tests/e2e/public-day.spec.ts:18:1 › [R24] an open accusation tally reaches the laptop only after God posts it; a closed vote never shows counts, only its outcome @S14 (10.3s)
+  ✘  12 [chromium] › tests/e2e/public-day.spec.ts:48:1 › [R27] with two in defense the laptop shows the midday scene after the last defense and during the closed vote; it ends with the outcome @S14 (10.3s)
+  ✘  13 [chromium] › tests/e2e/public-day.spec.ts:76:1 › [R23] the laptop shows one face-down card per tied player, flips each called number, and exactly one is red @S14 (10.3s)
+  ✘  14 [chromium] › tests/e2e/public-day.spec.ts:102:1 › [R16] only the drawer's phone shows the card before God publishes it; after publishing the laptop shows its name and text; other phones never show it @S14 (10.5s)
+  ✘  15 [chromium] › tests/e2e/public-day.spec.ts:130:1 › [R16] the laptop shows a published card only on its day: not before God publishes it, gone at night, in the next morning and the next day; a new draw stays hidden until God publishes it @S14 (10.7s)
+  ✘  16 [chromium] › tests/e2e/public-day.spec.ts:166:1 › [R20] after a right Beautiful Mind guess the named player's role is a tag on every phone and the laptop @S14 (10.4s)
+  ✘  17 [chromium] › tests/e2e/public-day.spec.ts:185:1 › [UX8] a phoneless player's timer is on the laptop with his name and seat @S14 (10.3s)
+  ✘  18 [chromium] › tests/e2e/simple-game.spec.ts:14:1 › [R32] a game with only Simple citizens and Simple mafia runs from lobby to the citizens' win @S14 (10.6s)
+
+
+  1) [chromium] › tests/e2e/day-end.spec.ts:13:1 › [UX1] after «پایان بازی» the laptop plays the end scene of the winners and every page shows every role; each phone shows its own role and the winners @S14 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('[data-screen="end"]')
+    Expected substring: "شهروندان بردن!"
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" locator('[data-screen="end"]') with timeout 10000ms
+      - waiting for locator('[data-screen="end"]')
+
+
+      26 |   await hold(god, '[data-action="end-game"]', 1900);
+      27 |   const end = screen.locator('[data-screen="end"]');
+    > 28 |   await expect(end).toContainText(t('end.citizens'));
+         |                     ^
+      29 |   await expect(end).toContainText(t('public.end.citizens'));
+      30 |   const players = gameOf(node).players;
+      31 |   for (const p of players) await expect(end.locator(`[data-end-player="${p.id}"]`)).toContainText(roleName(p.role as never));
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/day-end.spec.ts:28:21
+
+    Error Context: reports/playwright/day-end--UX1-after-«پایان--9c0c4-wn-role-and-the-winners-S14-chromium/error-context.md
+
+  2) [chromium] › tests/e2e/player-day.spec.ts:13:1 › [UX9] the phone header reads «روز ۲» by day, «صبح روز ۲» in the morning, «شب ۲» at night and «شب معارفه» on night 0; the laptop dawn reads «صبح روز ۲» @S14 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('[data-screen="night"]')
+    Expected substring: "شب معارفه"
+    Received string:    ""
+    Timeout: 10000ms
+
+    Call log:
+      - Expect "toContainText" locator('[data-screen="night"]') with timeout 10000ms
+      - waiting for locator('[data-screen="night"]')
+        24 × locator resolved to <div class="b-night" data-screen="night"></div>
+           - unexpected value ""
+
+
+      20 |   await node.send('deal');
+      21 |   await node.send('startNight');
+    > 22 |   await expect(phone.locator('[data-screen="night"]')).toContainText(t('phase.introNight'));
+         |                                                        ^
+      23 |   await walk(node);
+      24 |   await node.send('startDay', { startSeat: 1 });
+      25 |   await expect(phone.locator('.b-phase')).toHaveText(t('phase.day', { n: 1 }));
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/player-day.spec.ts:22:56
+
+    Error Context: reports/playwright/player-day--UX9-the-phone--66cf2--dawn-reads-«صبح-روز-۲»-S14-chromium/error-context.md
+
+  3) [chromium] › tests/e2e/player-day.spec.ts:38:1 › [A5] the remaining time on the speaker's phone, God's console and the laptop agree within 300 ms @S14 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-remaining-ms]').first()
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-remaining-ms]').first() with timeout 10000ms
+      - waiting for locator('[data-remaining-ms]').first()
+
+
+      46 |   await node.send('startSpeaker', { playerId: A });
+      47 |   const pages = [phone, god, screen];
+    > 48 |   for (const p of pages) await expect(p.locator('[data-remaining-ms]').first()).toBeVisible();
+         |                                                                                 ^
+      49 |   const agree = async () => {
+      50 |     await expect.poll(async () => spread(await Promise.all(pages.map(endEstimate))), { timeout: 6000 }).toBeLessThan(300);
+      51 |   };
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/player-day.spec.ts:48:81
+
+    Error Context: reports/playwright/player-day--A5-the-remaini-14522-top-agree-within-300-ms-S14-chromium/error-context.md
+
+  4) [chromium] › tests/e2e/player-day.spec.ts:70:3 › a paused long turn at 11 s › [UX4] the ring turns saffron at 10 s: turquoise at 11 s, saffron at 9 s @S14 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator: locator('[data-ring]')
+    Expected: ""
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveAttribute" locator('[data-ring]') with timeout 10000ms
+      - waiting for locator('[data-ring]')
+
+
+      73 |     const phone = await phoneOf(device, srv, 'p3');
+      74 |     const ring = phone.locator('[data-ring]');
+    > 75 |     await expect(ring).toHaveAttribute('data-paused', '');
+         |                        ^
+      76 |     await expect(ring).toHaveAttribute('data-remaining-ms', '11000');
+      77 |     expect(await barColour(phone)).toBe(TURQUOISE);
+      78 |     await expect(ring).not.toHaveAttribute('data-last10', '');
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/player-day.spec.ts:75:24
+
+    Error Context: reports/playwright/player-day-a-paused-long-t-e7b94--at-11-s-saffron-at-9-s-S14-chromium/error-context.md
+
+  5) [chromium] › tests/e2e/player-day.spec.ts:86:1 › [UX4] the phone vibrates once when its own timer reaches zero @S14 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-ring]')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-ring]') with timeout 10000ms
+      - waiting for locator('[data-ring]')
+
+
+       98 |   await expect(phone.locator('[data-screen="home"]')).toBeVisible();
+       99 |   await node.send('startSpeaker', { playerId: A });
+    > 100 |   await expect(phone.locator('[data-ring]')).toBeVisible();
+          |                                              ^
+      101 |   const count = () => phone.evaluate(() => (window as unknown as { vib: unknown[] }).vib.length);
+      102 |   expect(await count()).toBe(0);
+      103 |   await expect.poll(count, { timeout: 8000 }).toBe(1);
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/player-day.spec.ts:100:46
+
+    Error Context: reports/playwright/player-day--UX4-the-phone--1c4c9--own-timer-reaches-zero-S14-chromium/error-context.md
+
+  6) [chromium] › tests/e2e/player-day.spec.ts:108:1 › [R26] during a challenge the challenger's phone shows «وقت چالش توئه», the speaker's phone shows his turn waiting, others show «نوبتِ» the speaker; the laptop shows the challenge panel @S14 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: locator('[data-turn-title]')
+    Expected: "نوبت توست"
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" locator('[data-turn-title]') with timeout 10000ms
+      - waiting for locator('[data-turn-title]')
+
+
+      114 |   const screen = await device('/screen');
+      115 |   await node.send('startSpeaker', { playerId: A });
+    > 116 |   await expect(pa.locator('[data-turn-title]')).toHaveText(t('player.turn.long'));
+          |                                                 ^
+      117 |   await expect(pa.locator('[data-turn-hint]')).toHaveText(t('player.turn.hint'));
+      118 |   await expect(pc.locator('[data-speaking-line]')).toContainText(nameOf(node, A));
+      119 |   await expect(screen.locator('[data-challenge-panel]')).toHaveCount(0);
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/player-day.spec.ts:116:49
+
+    Error Context: reports/playwright/player-day--R26-during-a-c-50741-ows-the-challenge-panel-S14-chromium/error-context.md
+
+  7) [chromium] › tests/e2e/player-day.spec.ts:131:1 › [R25] a silenced player's phone says so; in defense his ring runs with «امروز ساکتی؛ این وقت بی‌حرف می‌گذره.» @S14 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: locator('[data-silenced-line]')
+    Expected: "امروز ساکتی؛ نوبت حرف نداری، ولی رأی می‌دی."
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" locator('[data-silenced-line]') with timeout 10000ms
+      - waiting for locator('[data-silenced-line]')
+
+
+      139 |   await node.send('startDay', { startSeat: gameOf(node).players.find((p) => p.id === S)?.seat });
+      140 |   const phone = await phoneOf(device, srv, S);
+    > 141 |   await expect(phone.locator('[data-silenced-line]')).toHaveText(t('player.silenced'));
+          |                                                       ^
+      142 |   await vote(node, 'accusation', { [S]: 'need' });
+      143 |   await node.send('startSpeaker', { playerId: S });
+      144 |   await expect(phone.locator('[data-turn-title]')).toHaveText(t('player.turn.defense'));
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/player-day.spec.ts:141:55
+
+    Error Context: reports/playwright/player-day--R25-a-silenced-888fb-ین-وقت-بی‌حرف-می‌گذره-»-S14-chromium/error-context.md
+
+  8) [chromium] › tests/e2e/public-day.spec.ts:18:1 › [R24] an open accusation tally reaches the laptop only after God posts it; a closed vote never shows counts, only its outcome @S14 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('[data-vote-banner][data-visibility="open"]')
+    Expected substring: "دست‌ها بالا؛ خدا داره می‌شمره."
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" locator('[data-vote-banner][data-visibility="open"]') with timeout 10000ms
+      - waiting for locator('[data-vote-banner][data-visibility="open"]')
+
+
+      25 |   await node.send('openVote', { kind: 'accusation' });
+      26 |   await node.send('setVoteCounts', { counts: { [A]: 5, [B]: 2 } });
+    > 27 |   await expect(screen.locator('[data-vote-banner][data-visibility="open"]')).toContainText(t('public.vote.open'));
+         |                                                                              ^
+      28 |   await expect(screen.locator('[data-tally]')).toHaveCount(0);
+      29 |   await node.send('postTally');
+      30 |   await expect(screen.locator(`[data-tally-of="${A}"]`)).toContainText(t('public.tally.votes', { n: 5 }));
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/public-day.spec.ts:27:78
+
+    Error Context: reports/playwright/public-day--R24-an-open-ac-fc3bd-counts-only-its-outcome-S14-chromium/error-context.md
+
+  9) [chromium] › tests/e2e/public-day.spec.ts:48:1 › [R27] with two in defense the laptop shows the midday scene after the last defense and during the closed vote; it ends with the outcome @S14 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-ring][data-remaining-ms]')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-ring][data-remaining-ms]') with timeout 10000ms
+      - waiting for locator('[data-ring][data-remaining-ms]')
+
+
+      56 |   await expect(screen.locator('[data-screen="midday"]')).toHaveCount(0);
+      57 |   await node.send('startSpeaker', { playerId: A });
+    > 58 |   await expect(screen.locator('[data-ring][data-remaining-ms]')).toBeVisible();
+         |                                                                  ^
+      59 |   await expect(screen.locator('[data-screen="midday"]')).toHaveCount(0);
+      60 |   await expect(screen.locator('[data-queue]')).toContainText(nameOf(node, B));
+      61 |   await expect(screen.locator('[data-ring]')).toHaveCount(0, { timeout: 6000 });
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/public-day.spec.ts:58:66
+
+    Error Context: reports/playwright/public-day--R27-with-two-i-fb917-t-ends-with-the-outcome-S14-chromium/error-context.md
+
+  10) [chromium] › tests/e2e/public-day.spec.ts:76:1 › [R23] the laptop shows one face-down card per tied player, flips each called number, and exactly one is red @S14 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('[data-lottery]')
+    Expected substring: "قرعهٔ مرگ"
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" locator('[data-lottery]') with timeout 10000ms
+      - waiting for locator('[data-lottery]')
+
+
+      83 |   await vote(node, 'elimination', { [A]: 3, [B]: 3 });
+      84 |   await expectStage(node, 'lottery');
+    > 85 |   await expect(screen.locator('[data-lottery]')).toContainText(t('public.lottery.title'));
+         |                                                  ^
+      86 |   await expect(screen.locator('[data-lottery] [data-card]')).toHaveCount(2);
+      87 |   await expect(screen.locator('[data-lottery] [data-red], [data-lottery] [data-safe]')).toHaveCount(0);
+      88 |   await node.send('shuffleLottery');
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/public-day.spec.ts:85:50
+
+    Error Context: reports/playwright/public-day--R23-the-laptop-1fd4e--and-exactly-one-is-red-S14-chromium/error-context.md
+
+  11) [chromium] › tests/e2e/public-day.spec.ts:102:1 › [R16] only the drawer's phone shows the card before God publishes it; after publishing the laptop shows its name and text; other phones never show it @S14 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('[data-last-move]')
+    Expected substring: "مسیر سبز"
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" locator('[data-last-move]') with timeout 10000ms
+      - waiting for locator('[data-last-move]')
+
+
+      110 |   await voteOutSimple(node, 0);
+      111 |   await node.send('drawCard', { playerId: D });
+    > 112 |   await expect(pd.locator('[data-last-move]')).toContainText(cardName('greenPath'));
+          |                                                ^
+      113 |   await expect(pd.locator('[data-last-move]')).toContainText(cardTodo('greenPath'));
+      114 |   await expect(pd.locator('[data-last-move]')).toContainText(t('player.lastMove.secret'));
+      115 |   await expect(pd.locator('[data-last-move]')).not.toHaveAttribute('data-published', '');
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/public-day.spec.ts:112:48
+
+    Error Context: reports/playwright/public-day--R16-only-the-d-a3d54-er-phones-never-show-it-S14-chromium/error-context.md
+
+  12) [chromium] › tests/e2e/public-day.spec.ts:130:1 › [R16] the laptop shows a published card only on its day: not before God publishes it, gone at night, in the next morning and the next day; a new draw stays hidden until God publishes it @S14 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('[data-published-card]')
+    Expected substring: "مسیر سبز"
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" locator('[data-published-card]') with timeout 10000ms
+      - waiting for locator('[data-published-card]')
+
+
+      142 |   await expect(shown(screen)).toHaveCount(0);
+      143 |   await node.send('publishCard');
+    > 144 |   await expect(shown(screen)).toContainText(cardName(first));
+          |                               ^
+      145 |   await node.send('callNight');
+      146 |   await expect(screen.locator('[data-screen="night"]')).toBeVisible();
+      147 |   await expect(shown(screen)).toHaveCount(0);
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/public-day.spec.ts:144:31
+
+    Error Context: reports/playwright/public-day--R16-the-laptop-ec615--until-God-publishes-it-S14-chromium/error-context.md
+
+  13) [chromium] › tests/e2e/public-day.spec.ts:166:1 › [R20] after a right Beautiful Mind guess the named player's role is a tag on every phone and the laptop @S14 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('[data-player="p8bac769d"] .b-tag')
+    Expected substring: "دکتر"
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" locator('[data-player="p8bac769d"] .b-tag') with timeout 10000ms
+      - waiting for locator('[data-player="p8bac769d"] .b-tag')
+
+
+      180 |   await node.send('publishCard');
+      181 |   await expect(phone.locator(`[data-roster-row="${doc}"] .b-tag`)).toContainText(roleName('doctor'));
+    > 182 |   await expect(screen.locator(`[data-player="${doc}"] .b-tag`)).toContainText(roleName('doctor'));
+          |                                                                 ^
+      183 | });
+      184 |
+      185 | test('[UX8] a phoneless player\'s timer is on the laptop with his name and seat @S14', async ({ godConsole, nodeGod, device }) => {
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/public-day.spec.ts:182:65
+
+    Error Context: reports/playwright/public-day--R20-after-a-ri-510b3-ry-phone-and-the-laptop-S14-chromium/error-context.md
+
+  14) [chromium] › tests/e2e/public-day.spec.ts:185:1 › [UX8] a phoneless player's timer is on the laptop with his name and seat @S14 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-ring][data-remaining-ms]')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-ring][data-remaining-ms]') with timeout 10000ms
+      - waiting for locator('[data-ring][data-remaining-ms]')
+
+
+      191 |   await node.send('startSpeaker', { playerId: A });
+      192 |   const ring = screen.locator('[data-ring][data-remaining-ms]');
+    > 193 |   await expect(ring).toBeVisible();
+          |                      ^
+      194 |   await expect(ring.locator('[data-ring-who]')).toHaveText(nameOf(node, A));
+      195 |   const seat = gameOf(node).players.find((p) => p.id === A)?.seat as number;
+      196 |   await expect(ring.locator('[data-ring-seat]')).toContainText(t('player.seat', { n: seat }));
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/public-day.spec.ts:193:22
+
+    Error Context: reports/playwright/public-day--UX8-a-phoneles-cff34--with-his-name-and-seat-S14-chromium/error-context.md
+
+  15) [chromium] › tests/e2e/simple-game.spec.ts:14:1 › [R32] a game with only Simple citizens and Simple mafia runs from lobby to the citizens' win @S14 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-screen="board"][data-stage]')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-screen="board"][data-stage]') with timeout 10000ms
+      - waiting for locator('[data-screen="board"][data-stage]')
+
+
+      32 |   await walk(node);
+      33 |   await node.send('startDay', { startSeat: 1 });
+    > 34 |   await expect(screen.locator('[data-screen="board"][data-stage]')).toBeVisible();
+         |                                                                     ^
+      35 |   for (const p of browserPhones) await expect(p.locator('.b-phase')).toHaveText(t('phase.day', { n: 1 }));
+      36 |   // The mafia, as the Node phones' own roles and God's record tell.
+      37 |   for (const p of node3) {
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/simple-game.spec.ts:34:69
+
+    Error Context: reports/playwright/simple-game--R32-a-game-wi-27c2e-bby-to-the-citizens-win-S14-chromium/error-context.md
+
+  15 failed
+    [chromium] › tests/e2e/day-end.spec.ts:13:1 › [UX1] after «پایان بازی» the laptop plays the end scene of the winners and every page shows every role; each phone shows its own role and the winners @S14 
+    [chromium] › tests/e2e/player-day.spec.ts:13:1 › [UX9] the phone header reads «روز ۲» by day, «صبح روز ۲» in the morning, «شب ۲» at night and «شب معارفه» on night 0; the laptop dawn reads «صبح روز ۲» @S14 
+    [chromium] › tests/e2e/player-day.spec.ts:38:1 › [A5] the remaining time on the speaker's phone, God's console and the laptop agree within 300 ms @S14 
+    [chromium] › tests/e2e/player-day.spec.ts:70:3 › a paused long turn at 11 s › [UX4] the ring turns saffron at 10 s: turquoise at 11 s, saffron at 9 s @S14 
+    [chromium] › tests/e2e/player-day.spec.ts:86:1 › [UX4] the phone vibrates once when its own timer reaches zero @S14 
+    [chromium] › tests/e2e/player-day.spec.ts:108:1 › [R26] during a challenge the challenger's phone shows «وقت چالش توئه», the speaker's phone shows his turn waiting, others show «نوبتِ» the speaker; the laptop shows the challenge panel @S14 
+    [chromium] › tests/e2e/player-day.spec.ts:131:1 › [R25] a silenced player's phone says so; in defense his ring runs with «امروز ساکتی؛ این وقت بی‌حرف می‌گذره.» @S14 
+    [chromium] › tests/e2e/public-day.spec.ts:18:1 › [R24] an open accusation tally reaches the laptop only after God posts it; a closed vote never shows counts, only its outcome @S14 
+    [chromium] › tests/e2e/public-day.spec.ts:48:1 › [R27] with two in defense the laptop shows the midday scene after the last defense and during the closed vote; it ends with the outcome @S14 
+    [chromium] › tests/e2e/public-day.spec.ts:76:1 › [R23] the laptop shows one face-down card per tied player, flips each called number, and exactly one is red @S14 
+    [chromium] › tests/e2e/public-day.spec.ts:102:1 › [R16] only the drawer's phone shows the card before God publishes it; after publishing the laptop shows its name and text; other phones never show it @S14 
+    [chromium] › tests/e2e/public-day.spec.ts:130:1 › [R16] the laptop shows a published card only on its day: not before God publishes it, gone at night, in the next morning and the next day; a new draw stays hidden until God publishes it @S14 
+    [chromium] › tests/e2e/public-day.spec.ts:166:1 › [R20] after a right Beautiful Mind guess the named player's role is a tag on every phone and the laptop @S14 
+    [chromium] › tests/e2e/public-day.spec.ts:185:1 › [UX8] a phoneless player's timer is on the laptop with his name and seat @S14 
+    [chromium] › tests/e2e/simple-game.spec.ts:14:1 › [R32] a game with only Simple citizens and Simple mafia runs from lobby to the citizens' win @S14 
+  3 passed (2.9m)
+
+
+=== re-run of the three tests that passed vacuously, after adding a positive assertion each ===
+
+Running 14 tests using 1 worker
+
+  ✘   1 [chromium] › tests/e2e/day-end.spec.ts:45:1 › [SECRECY:player] from dealing to before the end no phone's DOM holds a role name other than its own and the public ones, nor a card it did not draw before publishing @S14 (10.9s)
+  ✘   2 [chromium] › tests/e2e/day-end.spec.ts:74:1 › [SECRECY:public] from dealing to before the end the laptop's DOM holds no role name except public ones, no closed-vote count and no unpublished card @S14 (920ms)
+  ✓   3 [chromium] › tests/e2e/god-day-end.spec.ts:127:1 › [SECRECY:public] through a whole day the public page holds no role name except public roles, and nothing of the Mayor call, the dizzy voter or the card's choice before publishing @S13 (914ms)
+  ✓   4 [chromium] › tests/e2e/god-day-end.spec.ts:146:1 › [SECRECY:player] through a whole day no phone holds a role name other than its own and the public ones @S13 (1.4s)
+  ✓   5 [chromium] › tests/e2e/god-play.spec.ts:250:1 › [SECRECY:player] after close, a phone page shows no role name and holds no token for the game @S9 (289ms)
+  ✓   6 [chromium] › tests/e2e/god-play.spec.ts:269:1 › [SECRECY:public] through lobby, deal, intro night and close, the public page text holds no role name @S9 (303ms)
+  ✓   7 [chromium] › tests/e2e/netcheck.spec.ts:158:3 › [SECRECY:public] public page never shows the God code or token @S2 (318ms)
+  ✓   8 [chromium] › tests/e2e/netcheck.spec.ts:158:3 › [SECRECY:player] player page never shows the God code or token @S2 (236ms)
+  ✓   9 [chromium] › tests/e2e/player-card.spec.ts:57:1 › [SECRECY:player] after automatic dealing no phone page ever holds another player's role name @S10 (806ms)
+  ✓  10 [chromium] › tests/e2e/player-card.spec.ts:77:1 › [SECRECY:player] with paper cards the phone shows no role until the introduction night ends @S10 (425ms)
+  ✘  11 [chromium] › tests/e2e/player-day.spec.ts:149:1 › [R34] an eliminated player's phone shows «این بازی برای تو تموم شد…» and the roster, and no more roles than before @S14 (10.3s)
+  ✓  12 [chromium] › tests/e2e/public-morning.spec.ts:8:1 › [SECRECY:public] nobody shows as dead on the public page until God publishes «dead»; the inquiry list shows roles and no names @S11 (377ms)
+  ✓  13 [chromium] › tests/e2e/public-morning.spec.ts:37:1 › [SECRECY:player] no player page receives a view frame during the night steps; at morning the phone shows the roster and no role name @S11 (826ms)
+  ✓  14 [chromium] › tests/e2e/public-screen.spec.ts:49:1 › [SECRECY:public] through no game, lobby, deal, night and close, the public page holds no role name and no PIN @S10 (285ms)
+
+
+  1) [chromium] › tests/e2e/day-end.spec.ts:45:1 › [SECRECY:player] from dealing to before the end no phone's DOM holds a role name other than its own and the public ones, nor a card it did not draw before publishing @S14 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: locator('.b-phase')
+    Expected: "روز ۲"
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" locator('.b-phase') with timeout 10000ms
+      - waiting for locator('.b-phase')
+
+
+      56 |     },
+      57 |   );
+    > 58 |   await expect(phones[0].locator('.b-phase')).toHaveText(t('phase.day', { n: 2 }));
+         |                                               ^
+      59 |   const drawn = gameOf(node).lastMoves;
+      60 |   expect(drawn.length).toBeGreaterThan(0);
+      61 |   for (let i = 0; i < phones.length; i++) {
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/day-end.spec.ts:58:47
+
+    Error Context: reports/playwright/day-end--SECRECY-player-fr-c9320--draw-before-publishing-S14-chromium/error-context.md
+
+  2) [chromium] › tests/e2e/day-end.spec.ts:74:1 › [SECRECY:public] from dealing to before the end the laptop's DOM holds no role name except public ones, no closed-vote count and no unpublished card @S14 
+
+    Error: expect(received).toContain(expected) // indexOf
+
+    Expected substring: "قرعهٔ مرگ"
+    Received string:    "············
+        تست شبکهداره وصل می‌شه…······
+        تست شبکهداره وصل می‌شه…······
+        تست شبکهوصله······
+        شب‌های مافیاوصلههنوز بازی‌ای ساخته نشده؛ خدا داره آماده می‌شه.با دوربین گوشی‌تون این کد رو اسکن کنید
+    یا این آدرس رو توی مرورگر گوشی بزنید:http://127.0.0.1:51751/······
+        شب‌های مافیاوصلهبا دوربین گوشی‌تون این کد رو اسکن کنید
+    یا این آدرس رو توی مرورگر گوشی بزنید:http://127.0.0.1:51751/هنوز کسی نیومده… کی اولیه؟······
+        شب‌های مافیاوصلهبا دوربین گوشی‌تون این کد رو اسکن کنید
+    یا این آدرس رو توی مرورگر گوشی بزنید:http://127.0.0.1:51751/۱ نفر اومدنسساراچند نفر هنوز توی راهن و بازی بی‌اونا مزه نداره.······
+        شب‌های مافیاوصلهبا دوربین گوشی‌تون این کد رو اسکن کنید
+    یا این آدرس رو توی مرورگر گوشی بزنید:http://127.0.0.1:51751/۲ نفر اومدنسساراععلیگوشی‌ها رو دربیارید و کد رو اسکن کنید، شهر منتظره.······
+        شب‌های مافیاوصلهبا دوربین گوشی‌تون این کد رو اسکن کنید
+    یا این آدرس رو توی مرورگر گوشی بزنید:http://127.0.0.1:51751/۳ نفر اومدنسساراععلیممریمتا بقیه برسن یه چای بریزید، شب طولانیه.······
+        شب‌های مافیاوصلهبا دوربین گوشی‌تون این کد رو اسکن کنید
+    یا این آدرس رو توی مرورگر گوشی بزنید:http://127.0.0.1:51751/۴ نفر اومدنسساراععلیممریمررضاچند نفر هنوز توی راهن و بازی بی‌اونا مزه نداره.······
+        شب‌های مافیاوصلهبا دوربین گوشی‌تون این کد رو اسکن کنید
+    یا این آدرس رو توی مرورگر گوشی بزنید:http://127.0.0.1:51751/۵ نفر اومدنسساراععلیممریمررضاننگارگوشی‌ها رو دربیارید و کد رو اسکن کنید، شهر منتظره.······
+        شب‌های مافیاوصلهبا دوربین گوشی‌تون این کد رو اسکن کنید
+    یا این آدرس رو توی مرورگر گوشی بزنید:http://127.0.0.1:51751/۶ نفر اومدنسساراععلیممریمررضاننگاراامیدتا بقیه برسن یه چای بریزید، شب طولانیه.······
+        شب‌های مافیاوصلهبا دوربین گوشی‌تون این کد رو اسکن کنید
+    یا این آدرس رو توی مرورگر گوشی بزنید:http://127.0.0.1:51751/۷ نفر اومدنسساراععلیممریمررضاننگاراامیدللیلاچند نفر هنوز توی راهن و بازی بی‌اونا مزه نداره.······
+        شب‌های مافیاوصلهبا دوربین گوشی‌تون این کد رو اسکن کنید
+    یا این آدرس رو توی مرورگر گوشی بزنید:http://127.0.0.1:51751/۸ نفر اومدنسساراععلیممریمررضاننگاراامیدللیلاححسینگوشی‌ها رو دربیارید و کد رو اسکن کنید، شهر منتظره.······
+        شب‌های مافیاوصلهبا دوربین گوشی‌تون این کد رو اسکن کنید
+    یا این آدرس رو توی مرورگر گوشی بزنید:http://127.0.0.1:51751/۹ نفر اومدنسساراععلیممریمررضاننگاراامیدللیلاححسینپپریساتا بقیه برسن یه چای بریزید، شب طولانیه.······
+        شب‌های مافیاوصلهبا دوربین گوشی‌تون این کد رو اسکن کنید
+    یا این آدرس رو توی مرورگر گوشی بزنید:http://127.0.0.1:51751/۱۰ نفر اومدنسساراععلیممریمررضاننگاراامیدللیلاححسینپپریساببهرامچند نفر هنوز توی راهن و بازی بی‌اونا مزه نداره.······
+        نقش‌ها پخش شدوصلهنقش‌ها پخش شد؛ یواشکی نگاهش کنید!سسارا۱ععلی۲ممریم۳ررضا۴ننگار۵اامید۶للیلا۷ححسین۸پپریسا۹ببهرام۱۰·················
+        روز ۱وصلهسسارا۱ععلی۲ممریم۳ررضا۴ننگار۵اامید۶للیلا۷ححسین۸پپریسا۹ببهرام۱۰······
+        روز ۱وصلهسسارا۱بیرونععلی۲ممریم۳ررضا۴ننگار۵اامید۶للیلا۷ححسین۸پپریسا۹ببهرام۱۰·················
+        صبحوصلهسسارا۱بیرونععلی۲ممریم۳ررضا۴ننگار۵اامید۶للیلا۷ححسین۸پپریسا۹ببهرام۱۰······
+        روز ۲وصلهسسارا۱بیرونععلی۲ممریم۳ررضا۴ننگار۵اامید۶للیلا۷ححسین۸پپریسا۹ببهرام۱۰······
+        روز ۲وصلهسسارا۱بیرونععلی۲ممریم۳ررضا۴ننگار۵اامید۶بیرونللیلا۷ححسین۸پپریسا۹ببهرام۱۰····
+    "
+
+      85 |   await screen.waitForTimeout(500);
+      86 |   const text = await seenText(screen);
+    > 87 |   expect(text).toContain(t('public.stage.lottery'));
+         |                ^
+      88 |   expect(roleNamesIn(text)).toEqual([]);
+      89 |   expect(before).not.toContain(unpublished);
+      90 |   // The Dizziness card is never published in this game: it is never on the laptop.
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/day-end.spec.ts:87:16
+
+    Error Context: reports/playwright/day-end--SECRECY-public-fr-cd913-and-no-unpublished-card-S14-chromium/error-context.md
+
+  3) [chromium] › tests/e2e/player-day.spec.ts:149:1 › [R34] an eliminated player's phone shows «این بازی برای تو تموم شد…» and the roster, and no more roles than before @S14 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: locator('.b-phase')
+    Expected: "روز ۱"
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" locator('.b-phase') with timeout 10000ms
+      - waiting for locator('.b-phase')
+
+
+      155 |   await expect(phone.locator('[data-screen="home"]')).toBeVisible();
+      156 |   await voteOutSimple(node, 0);
+    > 157 |   await expect(phone.locator('.b-phase')).toHaveText(t('phase.day', { n: 1 }));
+          |                                           ^
+      158 |   await expect(phone.locator('.b-out')).toContainText('این بازی برای تو تموم شد');
+      159 |   await expect(phone.locator('.b-roster')).toBeVisible();
+      160 |   await expect(phone.locator(`[data-roster-row="${D}"][data-alive="no"]`)).toBeVisible();
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/player-day.spec.ts:157:43
+
+    Error Context: reports/playwright/player-day--R34-an-elimina-f95e6--more-roles-than-before-S14-chromium/error-context.md
+
+  3 failed
+    [chromium] › tests/e2e/day-end.spec.ts:45:1 › [SECRECY:player] from dealing to before the end no phone's DOM holds a role name other than its own and the public ones, nor a card it did not draw before publishing @S14 
+    [chromium] › tests/e2e/day-end.spec.ts:74:1 › [SECRECY:public] from dealing to before the end the laptop's DOM holds no role name except public ones, no closed-vote count and no unpublished card @S14 
+    [chromium] › tests/e2e/player-day.spec.ts:149:1 › [R34] an eliminated player's phone shows «این بازی برای تو تموم شد…» and the roster, and no more roles than before @S14 
+  11 passed (31.3s)
+
+
+## Fix round 3: red run against the old code (Chromium)
+Old code put back in the working tree for this run only, then the exact files restored (shasum checked):
+- useBuzz.ts: the round-1 rule (buzz when the timer changes within 0.5 s of its end), i.e. without the `&& !timer` guard of round 2 (reconstructed; no copy of round 1 exists).
+- PublicApp.tsx, PlayerApp.tsx: night routed before ended (the round-1 order).
+- themes/b/public/Day.tsx: highlight `day.speaker` whenever any timer exists (the round-2 code).
+Command: npx playwright test --project=chromium --grep "pausing or extending the own timer|a game ended right after the night call|\[R26\] during a challenge"
+
+
+Running 3 tests using 1 worker
+
+  ✘  1 [chromium] › tests/e2e/day-end.spec.ts:96:1 › [R34] a game ended right after the night call still shows the end scene with every role on the laptop and the phones @S14 (10.8s)
+  ✘  2 [chromium] › tests/e2e/player-day.spec.ts:108:1 › [R26] during a challenge the challenger's phone shows «وقت چالش توئه», the speaker's phone shows his turn waiting, others show «نوبتِ» the speaker; the laptop shows the challenge panel @S14 (10.5s)
+  ✘  3 [chromium] › tests/e2e/player-day.spec.ts:173:1 › [UX4] pausing or extending the own timer near its end does not buzz @S14 (6.4s)
+
+
+  1) [chromium] › tests/e2e/day-end.spec.ts:96:1 › [R34] a game ended right after the night call still shows the end scene with every role on the laptop and the phones @S14 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('[data-screen="end"]')
+    Expected substring: "شهروندان بردن!"
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" locator('[data-screen="end"]') with timeout 10000ms
+      - waiting for locator('[data-screen="end"]')
+
+
+      108 |   await node.send('endGame');
+      109 |   const players = gameOf(node).players;
+    > 110 |   await expect(screen.locator('[data-screen="end"]')).toContainText(t('end.citizens'));
+          |                                                       ^
+      111 |   await expect(phone.locator('[data-screen="end"]')).toContainText(t('end.citizens'));
+      112 |   for (const p of players) {
+      113 |     await expect(screen.locator(`[data-end-player="${p.id}"]`)).toContainText(roleName(p.role as never));
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/day-end.spec.ts:110:55
+
+    Error Context: reports/playwright/day-end--R34-a-game-ended--72eda-e-laptop-and-the-phones-S14-chromium/error-context.md
+
+  2) [chromium] › tests/e2e/player-day.spec.ts:108:1 › [R26] during a challenge the challenger's phone shows «وقت چالش توئه», the speaker's phone shows his turn waiting, others show «نوبتِ» the speaker; the laptop shows the challenge panel @S14 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  locator('[data-screen="board"] [data-speaking]')
+    Expected: "p5d82e463"
+    Received: "pd61cfd17"
+    Timeout:  10000ms
+
+    Call log:
+      - Expect "toHaveAttribute" locator('[data-screen="board"] [data-speaking]') with timeout 10000ms
+      - waiting for locator('[data-screen="board"] [data-speaking]')
+        24 × locator resolved to <li data-seat="1" data-alive="yes" data-speaking="" data-player="pd61cfd17">…</li>
+           - unexpected value "pd61cfd17"
+
+
+      131 |   const lit = screen.locator('[data-screen="board"] [data-speaking]');
+      132 |   await expect(lit).toHaveCount(1);
+    > 133 |   await expect(lit).toHaveAttribute('data-player', B);
+          |                     ^
+      134 |   await node.send('pauseTimer');
+      135 |   await expect(lit).toHaveCount(0);
+      136 | });
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/player-day.spec.ts:133:21
+
+    Error Context: reports/playwright/player-day--R26-during-a-c-50741-ows-the-challenge-panel-S14-chromium/error-context.md
+
+  3) [chromium] › tests/e2e/player-day.spec.ts:173:1 › [UX4] pausing or extending the own timer near its end does not buzz @S14 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 1
+
+      192 |   await node.send('pauseTimer');
+      193 |   await phone.waitForTimeout(1500);
+    > 194 |   expect(await phone.evaluate(() => (window as unknown as { vib: unknown[] }).vib.length)).toBe(0);
+          |                                                                                            ^
+      195 | });
+      196 |
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/player-day.spec.ts:194:92
+
+    Error Context: reports/playwright/player-day--UX4-pausing-or-47ba0-r-its-end-does-not-buzz-S14-chromium/error-context.md
+
+  3 failed
+    [chromium] › tests/e2e/day-end.spec.ts:96:1 › [R34] a game ended right after the night call still shows the end scene with every role on the laptop and the phones @S14 
+    [chromium] › tests/e2e/player-day.spec.ts:108:1 › [R26] during a challenge the challenger's phone shows «وقت چالش توئه», the speaker's phone shows his turn waiting, others show «نوبتِ» the speaker; the laptop shows the challenge panel @S14 
+    [chromium] › tests/e2e/player-day.spec.ts:173:1 › [UX4] pausing or extending the own timer near its end does not buzz @S14 

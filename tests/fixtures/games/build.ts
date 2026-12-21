@@ -3,6 +3,7 @@
 // `{ events, clock, seed }`: `clock` is the server time to start at, `seed` the server's random seed after loading.
 import { writeFileSync } from 'node:fs';
 import { morningItems, speakingOrder, thresholds, type GameEvent, type RoleId, type Settings } from '../../../src/engine/index.ts';
+import { at } from '../day.ts';
 import { cmd, dealtGame, env, lobby, more, pid, seatedGame, T0 } from '../engine.ts';
 import { BASE, confirm, night, who, type G } from '../night.ts';
 
@@ -20,6 +21,9 @@ export type S11FixtureName = (typeof S11_FIXTURES)[number];
 /** Day and lobby moments (S13). */
 export const S13_FIXTURES = ['lobbyAvatars', 'dayTen'] as const;
 export type S13FixtureName = (typeof S13_FIXTURES)[number];
+/** Day moments (S14). */
+export const S14_FIXTURES = ['dayTimer'] as const;
+export type S14FixtureName = (typeof S14_FIXTURES)[number];
 export type FixtureGame = { events: GameEvent[]; clock: number; seed: number };
 
 /** The seed of the deal, and of the server's random source after loading. */
@@ -140,13 +144,9 @@ export function buildS11FixtureGames(): Record<S11FixtureName, FixtureGame> {
 /** Avatars by seat order so that a portrait matches the name: the names alternate woman, man (see `NAMES`). */
 const MATCHED = ['laugher', 'gasper', 'winker', 'smirker', 'braid', 'hushed', 'grandma', 'grumpy', 'cat', 'moustache', null, 'sideeye'].map((a) => (a ? `set:${a}` : null));
 
-export function buildS13FixtureGames(): Record<S13FixtureName, FixtureGame> {
-  const out = (x: G): FixtureGame => ({ events: renumber(x.events), clock: FIXTURE_CLOCK, seed: FIXTURE_SEED });
-  // A lobby of twelve: ten portraits, one drawn avatar, one player with none; four hold a phone.
-  const base = lobby(12);
-  const lobbyG = more(base, MATCHED.map((avatar, i) => cmd('changeAvatar', { playerId: pid(i), avatar })));
-  // Day 2 of ten: the Mayor and the Psychiatrist, Dizziness drawn on day 1 (Beautiful Mind left in the deck), one
-  // Simple citizen dizzy and another silenced.
+/** Day 2 of ten: the Mayor and the Psychiatrist, Dizziness drawn on day 1 (Beautiful Mind left in the deck), one
+ * Simple citizen dizzy and another silenced. */
+function dayTenGame(publish = false): G {
   const roleList: RoleId[] = ['godfather', 'drLecter', 'simpleMafia', 'doctor', 'detective', 'mayor', 'psychiatrist'];
   const settings = { roleList, cards: ['dizziness', 'beautifulMind'] as Settings['cards'] };
   let seed = 1;
@@ -154,8 +154,29 @@ export function buildS13FixtureGames(): Record<S13FixtureName, FixtureGame> {
   let g: G = more(dealtGame(10, settings, seed), [...MATCHED.slice(0, 10).map((avatar, i) => cmd('changeAvatar', { playerId: pid(i), avatar })), cmd('startNight', {})]);
   g = more(walk(g), [cmd('startDay', { startSeat: 1 })]);
   g = voteOut(g, who(g, 'simpleCitizen', 0));
-  g = more(confirm(night(g, { card: who(g, 'simpleCitizen', 1), psychiatrist: who(g, 'simpleCitizen', 2) })), [cmd('startDay', { startSeat: 1 })]);
-  return { lobbyAvatars: out(lobbyG), dayTen: out(g) };
+  const confirmed = confirm(night(g, { card: who(g, 'simpleCitizen', 1), psychiatrist: who(g, 'simpleCitizen', 2) }));
+  // S14: God has published every morning item before the day (the silenced player's phone knows).
+  const items = publish ? morningItems(confirmed.state).map((m) => cmd('publishMorningItem', { item: m.item })) : [];
+  g = more(confirmed, [...items, cmd('startDay', { startSeat: 1 })]);
+  return g;
+}
+
+export function buildS13FixtureGames(): Record<S13FixtureName, FixtureGame> {
+  const out = (x: G): FixtureGame => ({ events: renumber(x.events), clock: FIXTURE_CLOCK, seed: FIXTURE_SEED });
+  // A lobby of twelve: ten portraits, one drawn avatar, one player with none; four hold a phone.
+  const base = lobby(12);
+  const lobbyG = more(base, MATCHED.map((avatar, i) => cmd('changeAvatar', { playerId: pid(i), avatar })));
+  return { lobbyAvatars: out(lobbyG), dayTen: out(dayTenGame()) };
+}
+
+/** Day moments (S14): dayTen's day with p3's long turn paused when 11 000 ms are left (a paused timer needs no clock). */
+export function buildS14FixtureGames(): Record<S14FixtureName, FixtureGame> {
+  const out = (x: G): FixtureGame => ({ events: renumber(x.events), clock: FIXTURE_CLOCK, seed: FIXTURE_SEED });
+  const g = dayTenGame(true);
+  if (!speakingOrder(g.state).includes('p3')) throw new Error('dayTimer: p3 is not a speaker on dayTen');
+  const long = g.state.settings.timersSec.long * 1000;
+  const started = at(g, 0, [cmd('startSpeaker', { playerId: 'p3' })]);
+  return { dayTimer: out(at(started, long - 11_000, [cmd('pauseTimer', {})])) };
 }
 
 /** Walks the current night's remaining steps without any input. */
@@ -164,7 +185,7 @@ function walk(g: G): G {
   return more(g, Array.from({ length: n }, () => cmd('advanceStep', {})));
 }
 
-export const fixtureFile = (name: FixtureName | S9FixtureName | S10FixtureName | S11FixtureName | S13FixtureName) => new URL(`./${name}.json`, import.meta.url);
+export const fixtureFile = (name: FixtureName | S9FixtureName | S10FixtureName | S11FixtureName | S13FixtureName | S14FixtureName) => new URL(`./${name}.json`, import.meta.url);
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const games = buildFixtureGames();
@@ -177,4 +198,6 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   for (const name of S11_FIXTURES) writeFileSync(fixtureFile(name), `${JSON.stringify(s11[name], null, 1)}\n`);
   const s13 = buildS13FixtureGames();
   for (const name of S13_FIXTURES) writeFileSync(fixtureFile(name), `${JSON.stringify(s13[name], null, 1)}\n`);
+  const s14 = buildS14FixtureGames();
+  for (const name of S14_FIXTURES) writeFileSync(fixtureFile(name), `${JSON.stringify(s14[name], null, 1)}\n`);
 }

@@ -1,6 +1,7 @@
 // The phone (S10): from the empty join screen to the dark night.
 import type { Page } from '@playwright/test';
 import type { Ctx, State } from '../ctx.ts';
+import { dayPlayerStates } from './day.ts';
 import { withFont } from './font.ts';
 
 async function screen(page: Page, name: string): Promise<Page> {
@@ -107,4 +108,5 @@ export const playerStates: State[] = [
     await page.locator('.b-roster').evaluate((e) => e.scrollIntoView());
     return page;
   }),
+  ...dayPlayerStates,
 ];

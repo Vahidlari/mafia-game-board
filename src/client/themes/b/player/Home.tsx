@@ -1,23 +1,17 @@
 // The phone from dealing on: who you are, your card, and the table in seat order with public roles only.
+import type { ReactNode } from 'react';
 import type { PlayerView, RosterEntry } from '../../../../views/types.ts';
-import { ConnDot } from '../../../shared/ConnDot.tsx';
 import { roleName } from '../../../shared/content.ts';
 import { toFaDigits } from '../../../shared/format.ts';
 import { t } from '../../../shared/i18n.ts';
 import { Name } from '../../../shared/Name.tsx';
 import type { Status } from '../../../shared/net/index.ts';
 import { Avatar } from '../../../shared/ui/Avatar.tsx';
+import { Head } from './Head.tsx';
 import { RoleCard } from './RoleCard.tsx';
+import { Speaking } from './Speaking.tsx';
 
-type Props = { view: PlayerView; me: NonNullable<PlayerView['me']>; status: Status; tapped: boolean; onReference(): void };
-
-/** The player view carries no day number, so a day has no title of its own here. */
-function phaseTitle(view: PlayerView): string | null {
-  if (view.ended) return t('phase.ended');
-  if (view.phase === 'dealt') return t('phase.dealt');
-  if (view.phase === 'morning') return t('phase.morning');
-  return null;
-}
+type Props = { view: PlayerView; me: NonNullable<PlayerView['me']>; status: Status; tapped: boolean; onReference(): void; top?: ReactNode };
 
 function Row({ p, me }: { p: RosterEntry; me: boolean }) {
   return (
@@ -33,22 +27,13 @@ function Row({ p, me }: { p: RosterEntry; me: boolean }) {
   );
 }
 
-export function Home({ view, me, status, tapped, onReference }: Props) {
-  const title = phaseTitle(view);
+export function Home({ view, me, status, tapped, onReference, top }: Props) {
   return (
     <div className="b-screen" data-screen="home">
-      <header className="b-head">
-        <Avatar name={me.name} avatar={me.avatar} />
-        <span className="b-head__who">
-          <Name>{me.name}</Name>
-          {me.seat !== null && <small>{t('player.seat', { n: me.seat })}</small>}
-        </span>
-        <span className="b-head__end">
-          {title && <span className="b-phase">{title}</span>}
-          <ConnDot status={status} />
-        </span>
-      </header>
+      <Head view={view} me={me} status={status} />
       {!me.alive && <p className="b-out">{t('player.out')}</p>}
+      <Speaking view={view} />
+      {top}
       <RoleCard role={me.ownRole} />
       <button type="button" className="btn b-ref-open" data-action="reference" onClick={onReference}>
         {t('player.ref.open')}

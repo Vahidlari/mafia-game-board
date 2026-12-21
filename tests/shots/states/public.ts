@@ -1,6 +1,7 @@
 // The laptop screen (S10).
 import type { Page } from '@playwright/test';
 import type { Ctx, State } from '../ctx.ts';
+import { dayPublicStates } from './day.ts';
 import { withFont } from './font.ts';
 
 async function scene(ctx: Ctx, name: string): Promise<Page> {
@@ -63,4 +64,5 @@ export const publicStates: State[] = [
   tv('morning-dead', (ctx) => morning(ctx, true, ['end', 'dead'])),
   tv('morning-none', (ctx) => morning(ctx, false, ['end', 'dead'])),
   tv('morning-inquiry', (ctx) => morning(ctx, true, ['end', 'dead', 'inquiry'])),
+  ...dayPublicStates,
 ];

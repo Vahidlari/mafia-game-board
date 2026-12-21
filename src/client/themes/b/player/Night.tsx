@@ -1,4 +1,12 @@
-// At night the phone is only dark: no words, no light.
-export function Night() {
-  return <div className="b-night" data-screen="night" />;
+// At night the phone is dark: only the night's number, dim, and nothing else (S14 decision 2).
+import type { PlayerView } from '../../../../views/types.ts';
+import { phaseTitle } from '../../../shared/phaseTitle.ts';
+
+export function Night({ view }: { view?: PlayerView }) {
+  const title = view ? phaseTitle(view) : null;
+  return (
+    <div className="b-night" data-screen="night">
+      {title && <p className="b-night__n">{title}</p>}
+    </div>
+  );
 }

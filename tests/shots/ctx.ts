@@ -8,7 +8,7 @@ import type { Browser, BrowserContext, Page } from '@playwright/test';
 import { startServer, type RunningServer } from '../../src/server/app.ts';
 import { connect, type Connection, type NetEvent } from '../../src/client/shared/net/index.ts';
 import { seeded } from '../fixtures/engine.ts';
-import { fixtureFile, type FixtureGame, type FixtureName, type S10FixtureName, type S11FixtureName, type S13FixtureName, type S9FixtureName } from '../fixtures/games/build.ts';
+import { fixtureFile, type FixtureGame, type FixtureName, type S10FixtureName, type S11FixtureName, type S13FixtureName, type S14FixtureName, type S9FixtureName } from '../fixtures/games/build.ts';
 
 export type Size = 'phone' | 'tv';
 export type View = 'player' | 'god' | 'public';
@@ -55,7 +55,7 @@ export type Ctx = {
    * Restarts the server as the game room on a fixture game (tests/fixtures/games/), at its clock and seed. An ended
    * fixture is loaded without its last event and ended by a real `endGame` (ended games are never reloaded).
    */
-  startGame(name: FixtureName | S9FixtureName | S10FixtureName | S11FixtureName | S13FixtureName): Promise<void>;
+  startGame(name: FixtureName | S9FixtureName | S10FixtureName | S11FixtureName | S13FixtureName | S14FixtureName): Promise<void>;
   /** Restarts the server as the game room with no game. */
   noGame(): Promise<void>;
   /** Sends a game-room command as the Node God and waits for its ack and the next view. */

@@ -748,12 +748,46 @@ body:has(.b-night) {
 }
 
 /* The morning: a 3 s dawn behind the news, then each item as God publishes it. */
+body:has(.b-end--tv),
 body:has(.b-morning) {
   background: var(--night-bg);
 }
 
-.b-morning {
+.b-morning,
+.b-end--tv {
   isolation: isolate;
+}
+
+.b-dawn--won {
+  filter: brightness(0.7);
+}
+
+.b-dawn--won .b-dawn__dome {
+  display: none;
+}
+
+.b-dawn--mafia {
+  background: radial-gradient(ellipse 90% 70% at 50% 110%, #7a2434 0%, #3a1230 45%, var(--night-bg) 85%);
+}
+
+.b-dawn--mafia .b-moon {
+  inset-block-start: 40%;
+  opacity: 0.35;
+}
+
+.b-morning .title {
+  font-size: 48px;
+  color: #fff6e2;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+}
+
+.b-morning .b-strip {
+  background: color-mix(in srgb, var(--night-bg) 55%, transparent);
+}
+
+/* The sun rises above the roster, so the table never hides it. */
+.b-morning .b-dawn__sun {
+  inset-block-end: 200px;
 }
 
 .b-dawn {
@@ -898,22 +932,22 @@ body:has(.b-morning) {
 .b-news__roles .emblem--frame {
   justify-content: flex-start;
   inline-size: auto;
-  min-inline-size: 90px;
+  min-inline-size: 110px;
   block-size: auto;
-  padding-block-start: 84px;
+  padding-block-start: 116px;
 }
 
 .b-news__roles .emblem--frame::before,
 .b-news__roles .emblem--frame::after {
   inset: 14px 0 auto;
-  inline-size: 52px;
-  block-size: 52px;
+  inline-size: 84px;
+  block-size: 84px;
   margin-inline: auto;
 }
 
 .b-news__roles .emblem__mask {
-  inline-size: 56px;
-  block-size: 56px;
+  inline-size: 88px;
+  block-size: 88px;
 }
 
 /* Four or five items: the end of the night becomes one line and the news cards share a row. */
@@ -971,6 +1005,785 @@ body:has(.b-morning) {
 
 .b-strip li[data-alive='no'] {
   opacity: 0.55;
+}
+
+/* ---- The day, the cards and the end (S14) ---- */
+
+/* The ring: no transition on the stroke, so the colour is exact the moment the time crosses ten seconds. */
+.b-ring__bar {
+  stroke: var(--accent-2);
+  stroke-linecap: round;
+}
+
+.b-ring[data-last10] .b-ring__bar {
+  stroke: var(--danger-timer);
+}
+
+.b-ring[data-paused] .timer__digits {
+  opacity: 0.75;
+}
+
+.b-ring__who {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.3;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 56px;
+  color: var(--ink);
+  max-inline-size: 100%;
+}
+
+.b-ring__who[data-long] {
+  font-size: 40px;
+}
+
+.b-ring__who small {
+  font-family: var(--font-body);
+  font-weight: 400;
+  color: var(--accent);
+  font-size: 22px;
+  margin-block: calc(var(--space) * 2);
+}
+
+.b-ring[data-size='tv'] .timer__arch {
+  inline-size: 300px;
+  aspect-ratio: 1 / 1.02;
+}
+
+.b-ring[data-size='tv'] .timer__digits {
+  font-size: 56px;
+}
+
+.b-ring[data-size='tv'] .timer__label {
+  font-size: 22px;
+}
+
+.b-ring[data-size='tv'] .timer__text {
+  font-size: 22px;
+  line-height: 1.6;
+}
+
+.b-ring[data-size='phone'] .timer__arch {
+  inline-size: min(320px, 82vw);
+}
+
+/* The phone on its own turn */
+.b-turn {
+  align-items: center;
+  text-align: center;
+}
+
+.b-turn .b-head {
+  align-self: stretch;
+  text-align: start;
+}
+
+.b-turn__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 2.1em;
+  line-height: 1.3;
+  color: var(--accent);
+}
+
+.b-turn[data-kind='challenge'] .b-turn__title {
+  color: var(--accent-2);
+}
+
+.b-turn__line {
+  padding: calc(var(--space) * 3) calc(var(--space) * 4);
+  border-radius: var(--radius-tile);
+  background: var(--card-bg);
+  border: 1px solid var(--accent-dim);
+  line-height: 1.7;
+}
+
+.b-speaking,
+.b-silenced {
+  text-align: center;
+  padding: calc(var(--space) * 3);
+  border-radius: var(--radius-tile);
+  background: var(--card-bg);
+  border: 1px solid var(--accent-dim);
+  line-height: 1.7;
+}
+
+.b-speaking {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.5em;
+  color: var(--accent);
+}
+
+.b-silenced {
+  border-color: var(--caution);
+  color: var(--caution);
+  background: var(--caution-bg);
+}
+
+/* Night: the number of the night, dim */
+.b-phase,
+.title,
+.b-night__n {
+  word-spacing: 0.3em;
+}
+
+.b-night__n {
+  padding-block-start: calc(var(--space) * 10);
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 1.4em;
+  color: var(--night-ink);
+  opacity: 0.7;
+}
+
+/* The last-move card flips once, then stays face up. */
+.b-lastmove {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--space) * 2);
+  perspective: 900px;
+}
+
+.b-lastmove__card {
+  inline-size: min(290px, 100%);
+  padding: calc(var(--space) * 5) calc(var(--space) * 4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--space) * 3);
+  text-align: center;
+  color: var(--accent);
+  border: 2px dashed var(--accent-2);
+  border-radius: 20px;
+  background: linear-gradient(160deg, var(--surface-2), var(--bg));
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  animation: b-flip 600ms ease-out both;
+}
+
+.b-lastmove__card .card-art__mask {
+  inline-size: 96px;
+  block-size: 96px;
+  display: block;
+  background: var(--accent);
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+}
+
+.b-lastmove__card .card-art__name {
+  display: none;
+}
+
+.b-lastmove__name {
+  font-family: var(--font-display);
+  font-size: 1.6em;
+}
+
+.b-lastmove__todo {
+  color: var(--ink);
+  line-height: 1.7;
+}
+
+@keyframes b-flip {
+  from {
+    transform: rotateY(90deg);
+    opacity: 0;
+  }
+  to {
+    transform: rotateY(0);
+    opacity: 1;
+  }
+}
+
+.b-tag--win {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* The phone's end screen */
+.b-end__title {
+  text-align: center;
+}
+
+.b-end__result {
+  text-align: center;
+  font-size: 1.3em;
+}
+
+.b-end__mine {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--space) * 2);
+  color: var(--accent);
+}
+
+.b-end .b-row .emblem {
+  flex-direction: row;
+  gap: calc(var(--space) * 2);
+}
+
+.b-end .b-row .emblem--art .emblem__mask {
+  inline-size: 28px;
+  block-size: 28px;
+}
+
+.b-end .b-row .emblem--art .emblem__name,
+.b-end .b-row .emblem--frame .emblem__name {
+  font-size: 15px;
+  max-inline-size: none;
+}
+
+.b-end .b-row .emblem--frame {
+  inline-size: auto;
+  block-size: auto;
+}
+
+.b-end .b-row .emblem--frame::before,
+.b-end .b-row .emblem--frame::after {
+  display: none;
+}
+
+.b-end .b-row[data-winner] {
+  border-color: var(--accent);
+}
+
+/* The day on the laptop */
+.b-day {
+  gap: calc(var(--space) * 2);
+}
+
+.b-day .topbar,
+.b-morning .topbar,
+.b-end--tv .topbar {
+  position: relative;
+  justify-content: center;
+}
+
+.b-day .topbar .conn,
+.b-morning .topbar .conn,
+.b-end--tv .topbar .conn {
+  position: absolute;
+  inset-inline-start: 0;
+  font-size: 20px;
+}
+
+.b-day .title {
+  font-size: 48px;
+}
+
+.b-day__stage {
+  text-align: center;
+  font-size: 24px;
+  color: var(--accent-2);
+  margin-block-start: calc(var(--space) * -2);
+}
+
+.b-day__dot {
+  display: inline-block;
+  inline-size: 7px;
+  block-size: 7px;
+  margin-inline: calc(var(--space) * 3);
+  border-radius: 50%;
+  background: var(--accent);
+  vertical-align: middle;
+}
+
+.b-day__body {
+  flex: 1;
+  min-block-size: 0;
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr) 270px;
+  gap: calc(var(--space) * 4);
+  align-items: start;
+}
+
+.b-day__body:not([data-sides]) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.b-day__body:not([data-sides]) .b-day__side {
+  display: none;
+}
+
+.b-day__main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--space) * 3);
+  min-inline-size: 0;
+}
+
+.b-day__side {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space) * 3);
+}
+
+.b-panel {
+  inline-size: 100%;
+  max-inline-size: 760px;
+  padding: calc(var(--space) * 3) calc(var(--space) * 4);
+  border: 1px solid var(--accent-dim);
+  border-radius: var(--radius-card);
+  background: var(--card-bg);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--space) * 2);
+  font-size: 22px;
+  line-height: 1.6;
+}
+
+.b-day__side .b-panel {
+  max-inline-size: none;
+}
+
+.b-panel__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 26px;
+  color: var(--accent);
+}
+
+.b-challenge {
+  border-color: var(--accent-2);
+}
+
+.b-queue ol,
+.b-tally ul,
+.b-chips,
+.b-lottery__cards,
+.b-lottery__paper,
+.b-end__roster {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: calc(var(--space) * 2) calc(var(--space) * 3);
+}
+
+.b-queue ol {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(var(--space) * 1) calc(var(--space) * 2);
+  font-size: 22px;
+}
+
+.b-day__side .b-queue ol {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.b-queue li,
+.b-tally li,
+.b-chips li {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space) * 2);
+}
+
+.b-tv .b-queue .avatar,
+.b-tv .b-tally .avatar,
+.b-tv .b-chips .avatar {
+  inline-size: 36px;
+  block-size: 42px;
+  font-size: 18px;
+  border-radius: 18px 18px 6px 6px;
+}
+
+.b-tv .b-tally .avatar {
+  inline-size: 44px;
+  block-size: 52px;
+}
+
+.b-tally li {
+  font-size: 32px;
+  line-height: 1.4;
+}
+
+.b-day .b-panel {
+  padding-block: calc(var(--space) * 2);
+  font-size: 22px;
+  line-height: 1.5;
+}
+
+.b-day .b-panel__title {
+  font-size: 22px;
+}
+
+.b-day .b-outcome__text {
+  font-size: 36px;
+  line-height: 1.3;
+}
+
+/* Hints on the laptop are read from across the room: 22 px in the normal ink. */
+.b-day .b-hint {
+  font-size: 22px;
+  color: var(--ink);
+}
+
+.b-day .b-chips {
+  font-size: 28px;
+}
+
+.b-tv.b-day .b-chips .avatar {
+  inline-size: 44px;
+  block-size: 52px;
+  font-size: 22px;
+  border-radius: 22px 22px 8px 8px;
+}
+
+.b-tv.b-day .b-day__main > .b-outcome:only-child .b-chips {
+  font-size: 32px;
+}
+
+.b-tv.b-day .b-day__main > .b-outcome:only-child .b-chips .avatar {
+  inline-size: 60px;
+  block-size: 70px;
+  font-size: 26px;
+  border-radius: 30px 30px 8px 8px;
+}
+
+/* With nothing else on the stage the outcome takes the arch's place: centred and large. */
+.b-day__main > .b-outcome:only-child {
+  flex-direction: column;
+  margin-block-start: calc(var(--space) * 10);
+  padding: calc(var(--space) * 6) calc(var(--space) * 10);
+  border-radius: 160px 160px var(--radius-card) var(--radius-card);
+}
+
+.b-day__main > .b-outcome:only-child .b-outcome__text {
+  font-family: var(--font-display);
+  font-size: 48px;
+  color: var(--accent);
+}
+
+.b-day .b-outcome {
+  max-inline-size: 1100px;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: calc(var(--space) * 2) calc(var(--space) * 5);
+}
+
+.b-vote {
+  padding: calc(var(--space) * 2) calc(var(--space) * 6);
+  border-radius: 999px;
+  border: 1px solid var(--accent-2);
+  color: var(--accent-2);
+  font-size: 24px;
+}
+
+.b-vote[data-visibility='closed'] {
+  border-color: var(--night-ink);
+  color: var(--night-ink);
+}
+
+.b-outcome {
+  border-color: var(--accent);
+}
+
+.b-outcome__text {
+  font-size: 26px;
+}
+
+/* The lottery cards */
+.b-lottery__card {
+  inline-size: 160px;
+  font-size: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space);
+  perspective: 600px;
+}
+
+.b-lottery__face {
+  inline-size: 100%;
+  block-size: 150px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 80px 80px 12px 12px;
+  border: 2px solid var(--accent);
+  background: var(--frame-bg);
+  color: var(--accent);
+}
+
+.b-lottery__face small {
+  font-size: 22px;
+}
+
+.b-lottery__face b {
+  font-family: var(--font-display);
+  font-size: 56px;
+  line-height: 1.2;
+}
+
+.b-lottery__card[data-red] .b-lottery__face,
+.b-lottery__card[data-safe] .b-lottery__face {
+  animation: b-flip 500ms ease-out both;
+}
+
+.b-lottery__card[data-red] .b-lottery__face {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: var(--bg);
+}
+
+.b-lottery__card[data-safe] .b-lottery__face {
+  background: var(--accent-2);
+  border-color: var(--accent-2);
+  color: var(--bg);
+}
+
+.b-lottery__out {
+  font-size: 22px;
+  color: var(--danger);
+}
+
+.b-published {
+  color: var(--ink);
+  border-color: var(--accent);
+}
+
+.b-published .card-art__mask {
+  inline-size: 96px;
+  block-size: 96px;
+  display: block;
+  background: var(--accent);
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+}
+
+.b-published .card-art__name {
+  display: none;
+}
+
+.b-published p {
+  font-size: 24px;
+}
+
+.b-published strong {
+  font-family: var(--font-display);
+  font-size: 34px;
+  color: var(--accent);
+}
+
+.b-day__roster {
+  margin-block-end: 0;
+  flex-shrink: 0;
+}
+
+.b-day__roster li {
+  position: relative;
+}
+
+/* The day roster: a larger portrait, so «out» fits inside it and never covers the name. */
+.b-tv .b-day__roster .avatar {
+  inline-size: 60px;
+  block-size: 66px;
+  border-radius: 30px 30px 8px 8px;
+  font-size: 26px;
+}
+
+/* «out» sits inside the portrait box (66 px tall): from 20 px to 48 px, so the name below stays clear. */
+.b-tag--over {
+  position: absolute;
+  inset-block-start: 20px;
+  inset-inline: 0;
+  margin-inline: auto;
+  inline-size: 60px;
+  box-sizing: border-box;
+  block-size: 28px;
+  line-height: 26px;
+  text-align: center;
+  background: color-mix(in srgb, var(--night-bg) 88%, transparent);
+  font-size: 20px;
+  padding: 0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* An out player: the portrait is dimmed, the name and seat stay readable. */
+.b-day__roster li[data-alive='no'] {
+  opacity: 1;
+}
+
+.b-day__roster li[data-alive='no'] > .avatar {
+  opacity: 0.35;
+}
+
+.b-day__roster li[data-alive='no'] > bdi {
+  opacity: 0.8;
+  filter: none;
+}
+
+.b-day__roster li[data-speaking] .avatar {
+  border-color: var(--accent-2);
+  box-shadow: 0 0 0 3px var(--dot-glow);
+}
+
+/* The midday sleep: dark, with the moon, and nothing that moves fast. */
+.b-midday__text {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 48%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--space) * 3);
+  text-align: center;
+  color: var(--night-ink);
+}
+
+.b-midday__title {
+  font-family: var(--font-display);
+  font-size: 56px;
+  color: var(--accent);
+  opacity: 0.85;
+}
+
+.b-midday__line {
+  font-size: 26px;
+  line-height: 1.7;
+}
+
+/* The end scene on the laptop: the title eases in, then the table with every role. */
+.b-end--tv {
+  align-items: center;
+  text-align: center;
+}
+
+.b-end--tv .topbar {
+  align-self: stretch;
+}
+
+.b-end--tv .b-end__title {
+  animation: b-win 1800ms ease-out both;
+  color: var(--accent);
+  flex: 1;
+  text-align: center;
+}
+
+.b-end__line {
+  animation: b-fade 1200ms ease-out 1200ms both;
+}
+
+.b-end__roster {
+  animation: b-fade 1000ms ease-out 2400ms both;
+  max-inline-size: 1100px;
+}
+
+.b-end__roster li {
+  inline-size: 150px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--space) * 1);
+  font-size: 20px;
+  line-height: 1.4;
+}
+
+.b-end__roster[data-many] li {
+  inline-size: 120px;
+  font-size: 20px;
+}
+
+.b-end__roster li[data-winner] .avatar {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(220, 187, 103, 0.3);
+}
+
+.b-end__roster li[data-alive='no']:not([data-winner]) .avatar {
+  opacity: 0.7;
+}
+
+/* Out players' names at full ink; only the portrait is dimmed. */
+.b-end__roster li[data-alive='no'] > bdi {
+  opacity: 1;
+  filter: none;
+}
+
+/* The citizens' sun glows behind the title, not behind the table, so no text loses contrast. */
+.b-end--tv .b-dawn--won {
+  filter: none;
+  background: radial-gradient(ellipse 70% 40% at 50% 0%, rgba(243, 165, 66, 0.32) 0%, rgba(194, 91, 84, 0.18) 45%, transparent 80%), var(--night-bg);
+}
+
+.b-end--tv .b-dawn--won .b-dawn__sun {
+  inset-block-end: auto;
+  inset-block-start: -110px;
+  inline-size: 260px;
+  block-size: 260px;
+  opacity: 0.35;
+  animation: b-fade 1800ms ease-out both;
+}
+
+.b-tv .b-end__roster .avatar {
+  inline-size: 54px;
+  block-size: 64px;
+  font-size: 24px;
+  border-radius: 27px 27px 8px 8px;
+}
+
+.b-end__roster .emblem--art .emblem__mask {
+  inline-size: 40px;
+  block-size: 40px;
+}
+
+.b-end__roster .emblem--art .emblem__name,
+.b-end__roster .emblem--frame .emblem__name {
+  font-size: 24px;
+  max-inline-size: none;
+}
+
+.b-end__roster .emblem--frame {
+  inline-size: auto;
+  block-size: auto;
+}
+
+.b-end__roster .emblem--frame::before,
+.b-end__roster .emblem--frame::after {
+  display: none;
+}
+
+@keyframes b-win {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .b-lastmove__card,
+  .b-lottery__card[data-red] .b-lottery__face,
+  .b-lottery__card[data-safe] .b-lottery__face {
+    animation: b-fade 220ms ease-out;
+  }
+  .b-end--tv .b-end__title,
+  .b-end__line,
+  .b-end__roster {
+    animation: b-fade 400ms ease-out;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

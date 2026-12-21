@@ -6,6 +6,7 @@ import { roleName } from '../../../shared/content.ts';
 import { toFaDigits } from '../../../shared/format.ts';
 import { t } from '../../../shared/i18n.ts';
 import { Name } from '../../../shared/Name.tsx';
+import { phaseTitle } from '../../../shared/phaseTitle.ts';
 import type { Status } from '../../../shared/net/index.ts';
 import { Avatar } from '../../../shared/ui/Avatar.tsx';
 import { Emblem } from '../../../shared/ui/Emblem.tsx';
@@ -56,7 +57,7 @@ export function Morning({ view, status }: { view: PublicView; status: Status }) 
         <span className="b-dawn__dome" />
       </div>
       <header className="topbar">
-        <h1 className="title">{t('phase.morning')}</h1>
+        <h1 className="title">{phaseTitle(view)}</h1>
         <ConnDot status={status} />
       </header>
       <ul className="b-newsroll" data-many={items.length > 3 ? '' : undefined}>

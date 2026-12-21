@@ -1,25 +1,20 @@
-// After dealing: the phase and the table in seat order. The day and the end get their own scenes later.
+// After dealing: the phase and the table in seat order. The day and the end have their own scenes.
 import type { PublicView } from '../../../../views/types.ts';
 import { ConnDot } from '../../../shared/ConnDot.tsx';
 import { roleName } from '../../../shared/content.ts';
 import { toFaDigits } from '../../../shared/format.ts';
 import { t } from '../../../shared/i18n.ts';
 import { Name } from '../../../shared/Name.tsx';
+import { phaseTitle } from '../../../shared/phaseTitle.ts';
 import type { Status } from '../../../shared/net/index.ts';
 import { Avatar } from '../../../shared/ui/Avatar.tsx';
-
-function title(view: PublicView): string {
-  if (view.ended) return t('phase.ended');
-  if (view.phase === 'day') return t('phase.day', { n: view.n ?? 1 });
-  return t(view.phase === 'morning' ? 'phase.morning' : 'phase.dealt');
-}
 
 export function Board({ view, status }: { view: PublicView; status: Status }) {
   const roster = view.roster ?? [];
   return (
     <div className="b-screen b-tv" data-screen="board">
       <header className="topbar">
-        <h1 className="title">{title(view)}</h1>
+        <h1 className="title">{phaseTitle(view)}</h1>
         <ConnDot status={status} />
       </header>
       {view.phase === 'dealt' && !view.ended && <p className="b-line">{t('public.dealt')}</p>}
