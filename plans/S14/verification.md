@@ -44,6 +44,10 @@ it, the clients draw the end scene only when the server sends `ended`).
 evening, with the checklist in `plans/S14/plan.md`, "M4 device session") and the reading of the 59 new Persian keys are for
 the user. S15 does not start until this says done or waived.
 
+**Deferred 2026-12-21:** the user is remote, has no access to the Mac, and told the coordinator to continue with S15 so the
+implementation can proceed (S15 started with this check still pending). This is a deferral, not a waiver and not done: the
+check is to be asked for again at later steps and before the M4 milestone is called finished.
+
 ## Changed after approval (see plan.md and build-notes.md)
 - S10's test «at night the phone shows only the dark screen» now expects exactly «شب معارفه» (plan decision 2), still with no
   button, input or image.
