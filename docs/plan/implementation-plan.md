@@ -246,6 +246,7 @@ user's approval at `/build-step` (at most two, worktrees, see Global rules).
 | S16 | Theme C layouts | M5 | W14 | S15 | standard | `src/client/themes/c/`, `src/client/fa.json`, `tests/e2e/`, `tests/shots/`, `src/client/player/PlayerApp.tsx`, `src/client/public/PublicApp.tsx`, `src/client/god/themes.ts`, `tests/review/game.spec.ts` | H(S16) |
 | S17 | Recap and session history | M6 | W15 | S14 | core | `src/engine/recap.ts`, `tests/engine/recap/`, `src/views/`, `src/server/store/`, `src/client/god/`, `src/client/player/`, `src/client/public/`, `src/client/themes/`, `src/client/fa.json`, `content/narration.json`, `tests/views/`, `tests/protocol/`, `tests/e2e/`, `tests/shots/`, `tests/fixtures/games/`, `src/server/game/room.ts` | V(S17) |
 | S18 | Motion and finish | M6 | W16 | S16, S17 | standard | `src/client/` except `src/client/shared/net/`, `README.md`, `tests/e2e/`, `tests/shots/` | H(S18) |
+| S23 | God reveals the full recap after the end | M6 | W17 | S17 | core | `src/engine/`, `tests/engine/`, `tests/fixtures/`, `src/views/`, `tests/views/`, `src/protocol/`, `tests/protocol/`, `src/server/game/room.ts`, `src/server/store/`, `docs/design/rules.md`, `src/client/god/`, `src/client/fa.json`, `tests/e2e/`, `tests/shots/` | V(S23) |
 
 "Except" entries are not prefixes the gate understands: `plans/ACTIVE` lists the allowed prefixes (for example
 `src/client/god/`, `src/client/shared/ui/`), and the verifier fails a step that changed an excepted path.
@@ -1070,6 +1071,49 @@ after the step (`npm run review`) so the user can see it.
 - [ ] No role or private state in any non-God view (secrecy tests pass unchanged).
 **Verification.** `scripts/verify.sh S22`; `verifier` (rules and secrecy review); `ui-reviewer` only if a client file changed.
 **Human check.** None (V gate); the user tries it in the S21 recording or on devices.
+
+## Step S23 — God reveals the full recap after the end
+**Milestone:** M6 — Recap, history and polish
+**Tier:** core
+**Rules:** R16, R19, R34 (changed by this step)
+**UX:** UX8
+**Owned paths:** `src/engine/`, `tests/engine/`, `tests/fixtures/`, `src/views/`, `tests/views/`, `src/protocol/`, `tests/protocol/`, `src/server/game/room.ts`, `src/server/store/`, `docs/design/rules.md`, `src/client/god/`, `src/client/fa.json`, `tests/e2e/`, `tests/shots/`
+**Arms:** —
+**Goal.** The user decided on 2026-12-22 (after S17): once the game has ended, everything may be shown to everyone, but God approves it.
+Today the recap that phones and the laptop get after «پایان بازی» leaves out the Dizziness pick, the dizzy player's acts
+that night and Mayor calls that had no effect (R16, R19 as written), which is pointless because readers can infer them.
+After this step God has one action on his end screen, «reveal everything». Until he takes it, phones and the laptop keep
+what S17 gave them; after it, they get the same full recap as God, including the Dizziness pick, the dizzy marks, the
+no-effect Mayor calls and every drawn card.
+**In scope.**
+- `docs/design/rules.md` R16, R19, R34: add the end clause (after the game has ended, God may reveal everything to every
+  screen; before that, and in play, nothing changes), mark it under "Change from spec". The user approved this by asking for it.
+- Engine and protocol: a God-only command that is accepted only after `GameEnded`, once, written to the event log as its
+  own event so that undo, reconnect and replay agree; an `ended` state that tells whether the reveal happened. Existing
+  games and fixtures must still load.
+- Views: the recap filter of S17 (`roomRecap`, the allow-list) applies the full recap to phones and the laptop only after
+  the reveal. Before the reveal nothing changes. The history file keeps the full recap for God as today.
+- God's end screen: one control (new Persian string in `fa.json`, wording proposed by the planner for the user's review);
+  it is hidden or inert after the reveal. Undoing «پایان بازی» removes the reveal.
+- Tests first, named `[R16]`, `[R19]`, `[R34]` and `[SECRECY:player]`/`[SECRECY:public]`, seen failing: no reveal before the
+  end; no reveal twice; before the reveal phones and the laptop get exactly the S17 recap (no Dizziness pick); after it they
+  get the full recap; no role or night act reaches a phone or the laptop before the end in any prefix of a game; undo and
+  reconnect keep the reveal state.
+**Out of scope.** The recap screens' layout and themes (they render whatever recap arrives), history list, replay, any change
+before `GameEnded`, new Persian strings other than the one control.
+**Mandatory reading.** `CLAUDE.md`; `docs/design/rules.md` R16, R19, R34; `plans/S17/plan.md`, `plans/S17/verification.md`
+(open point on Dizziness); `src/views/recap.ts`, `src/server/game/room.ts` (`currentRecap`); the God end screen.
+**Tasks.** Rules text, then tests failing, then engine and protocol, views, room, God screen, then the e2e and shots.
+**Acceptance.**
+- [ ] The reveal is refused before `GameEnded` and after a first reveal; only God can send it.
+- [ ] Before the reveal phones and the laptop get the S17 recap unchanged; after it they get the full recap (Dizziness pick,
+  dizzy marks, no-effect Mayor calls, every card) and God's view is unchanged.
+- [ ] Before `GameEnded` no screen other than God's has any recap, role or night act (secrecy tests pass for every prefix).
+- [ ] Undo of `GameEnded` and reconnect keep the reveal state consistent; old logs and fixtures load.
+- [ ] R16, R19, R34 in `rules.md` match the engine and tests; every changed rule example has a test.
+- [ ] The new string is in `fa.json` only, and the user reviewed its wording.
+**Verification.** `scripts/verify.sh S23`; `verifier` (rules and secrecy review); `ui-reviewer` for the changed God screen.
+**Human check.** None (V gate); the user tries it in the review recording or on devices.
 
 ## Step S16 — Theme C layouts
 **Milestone:** M5 — Themes A and C
