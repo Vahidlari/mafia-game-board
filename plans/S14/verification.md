@@ -48,6 +48,12 @@ the user. S15 does not start until this says done or waived.
 implementation can proceed (S15 started with this check still pending). This is a deferral, not a waiver and not done: the
 check is to be asked for again at later steps and before the M4 milestone is called finished.
 
+**Reviewed by recording 2026-12-21:** the user watched the S21 review clips (`build/mafia-review.zip`, copied to their Dropbox) and
+said they agree with the coordinator's observations: some pages looked cut off (the verifier's product issues a to d in
+`plans/S21/verifier.md`: the laptop's published last-move card cut off at 1280×720 in theme B, the eliminated phone's old day
+number, the stale «نوبتِ سارا» banner, God's midday sheet missing from God's clip). This is not the real-device check: the M4
+device check stays deferred. The user's exact list of cut-off pages is not recorded yet.
+
 ## Changed after approval (see plan.md and build-notes.md)
 - S10's test «at night the phone shows only the dark screen» now expects exactly «شب معارفه» (plan decision 2), still with no
   button, input or image.
