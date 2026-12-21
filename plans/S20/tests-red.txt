@@ -1,0 +1,109 @@
+
+ RUN  v5.1.2 /Users/vahid/MyProjects/mafia-game-board
+
+ ❯ tests/views/card.test.ts (6 tests | 4 failed) 29ms
+   ✓ [S20] God publishes today's card: the public view shows it by day, also after the night is called 5ms
+   × [S20] the next day the public view no longer shows yesterday's card, before any draw today 4ms
+   × [S20] today's draw is not yet published: the public view shows no card, neither today's nor yesterday's; after publishing it shows today's 1ms
+   × [S20] the night and the morning after a published card carry no card 1ms
+   ✓ [S20] after End game on the day of a published card the public view still shows it 1ms
+   × [SECRECY:public] in every state the public view holds a card only by day while today's draw is published, and never the id of an unpublished draw 16ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/views/card.test.ts > [S20] the next day the public view no longer shows yesterday's card, before any draw today
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/views/card.test.ts:86:42
+     84|   expect(d2.state.day?.n).toBe(2);
+     85|   expect(todaysDraw(d2.state)).toBeUndefined();
+     86|   expect('card' in publicView(d2.state)).toBe(false);
+       |                                          ^
+     87| });
+     88|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/views/card.test.ts > [S20] today's draw is not yet published: the public view shows no card, neither today's nor yesterday's; after publishing it shows today's
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/views/card.test.ts:96:24
+     94|   expect(todaysDraw(d2.state)?.published).toBe(false);
+     95|   const pv = publicView(d2.state);
+     96|   expect('card' in pv).toBe(false);
+       |                        ^
+     97|   const text = JSON.stringify(pv);
+     98|   expect(text).not.toContain(String(today));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/views/card.test.ts > [S20] the night and the morning after a published card carry no card
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/views/card.test.ts:115:42
+    113|   const m1 = confirm(n1);
+    114|   expect(m1.state.phase).toBe('morning');
+    115|   expect('card' in publicView(m1.state)).toBe(false);
+       |                                          ^
+    116|   const d2 = toNextNight(m1);
+    117|   expect(d2.state.phase).toBe('day');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/views/card.test.ts > [SECRECY:public] in every state the public view holds a card only by day while today's draw is published, and never the id of an unpublished draw
+AssertionError: expected [ …(12) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "twoDays@53 morning day 1: card greenPath shown, today's draw greenPath published=true",
++   "twoDays@54 morning day 1: card greenPath shown, today's draw greenPath published=true",
++   "twoDays@55 morning day 1: card greenPath shown, today's draw greenPath published=true",
++   "twoDays@56 day day 2: card greenPath shown, today's draw none",
++   "twoDays@57 day day 2: card greenPath shown, today's draw none",
++   "twoDays@58 day day 2: card greenPath shown, today's draw none",
++   "twoDays@59 day day 2: card greenPath shown, today's draw none",
++   "twoDays@60 day day 2: card greenPath shown, today's draw none",
++   "twoDays@61 day day 2: card greenPath shown, today's draw none",
++   "twoDays@62 day day 2: card greenPath shown, today's draw none",
++   "twoDays@63 day day 2: card greenPath shown, today's draw none",
++   "twoDays@64 day day 2: card greenPath shown, today's draw redCarpet published=false",
++ ]
+
+ ❯ tests/views/card.test.ts:173:20
+    171|     }
+    172|   }
+    173|   expect(problems).toEqual([]);
+       |                    ^
+    174|   expect(withCard).toBeGreaterThan(0);
+    175|   expect(withUnpublished).toBeGreaterThan(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 2 passed (6)
+   Start at  07:36:03
+   Duration  205ms (transform 52%, tests 29%, import 17%, worker 3%)
+
+JUNIT report written to /Users/vahid/MyProjects/mafia-game-board/reports/vitest.xml

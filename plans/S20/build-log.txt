@@ -1,0 +1,24 @@
+S20 build log (2026-12-21)
+
+Tests first: tests/views/card.test.ts (6 tests). Before any src/ change: 4 failed, 2 passed
+(tests 1 and 5 pass as planned guards). Output: plans/S20/tests-red.txt.
+
+Test-authoring note: callNight writes NightCalled and NightStarted in one command, so the state "after the night
+is called while phase is still day" (test 1) exists only between those two events. Test 1 folds the events up to
+NightCalled to reach it, and also checks the night state after the tap carries no card. "Two phones' views are the
+same before and after" is read as: the player views' `card` field of p10 (drawer) and p9 is the same after the
+publish and after NightCalled (player view unchanged by S20).
+
+src changes:
+- src/views/public.ts: card shown only when phase === 'day', todaysDraw(game)?.published and game.published.card
+  are set; imports todaysDraw from ../engine/index.ts; one S20 comment line.
+- src/views/types.ts: doc comment on PublicView.card only.
+
+Check: scripts/checks/S20.sh (six checks as planned).
+
+After the change:
+- vitest (full): Test Files 40 passed (40), Tests 349 passed (349)
+- npm run typecheck: exit 0
+- npm run lint: exit 0
+- bash scripts/checks/S20.sh: ok: S20 checks (all 6 ok)
+scripts/verify.sh not run (coordinator runs it).

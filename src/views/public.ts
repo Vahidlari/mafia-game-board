@@ -1,6 +1,6 @@
 // The public screen's view (architecture "Audience filtering"): public play state and only what God published.
 // At night only the night number (decision 5; `n` and S19's `nightNumber`). With no game, or in the lobby, the join address and QR.
-import { defenseOrder, livingFromStart, playerById, silencedToday, type Game } from '../engine/index.ts';
+import { defenseOrder, livingFromStart, playerById, silencedToday, todaysDraw, type Game } from '../engine/index.ts';
 import { phaseNumbers, publishedMorning, roster, timerView } from './shared.ts';
 import type { PublicView, ViewCtx } from './types.ts';
 
@@ -59,7 +59,10 @@ export function publicView(game: Game | null, ctx: ViewCtx): PublicView {
     if (outcome) view.outcome = structuredOutcome(outcome);
     if (lottery) view.lottery = { tied: [...lottery.tied], picks: lottery.picks.map((p) => ({ playerId: p.playerId, card: p.card, red: p.red })) };
   }
-  if (game.published.card && (game.phase === 'day' || game.phase === 'morning')) view.card = game.published.card;
+  // S20: the engine keeps `published.card` for the whole game; the room sees it only on the day it was published.
+  if (game.phase === 'day' && todaysDraw(game)?.published && game.published.card) {
+    view.card = game.published.card;
+  }
   const morning = publishedMorning(game);
   if (morning.length) view.morning = morning;
   if (game.ended) view.ended = { winner: game.ended.winner };

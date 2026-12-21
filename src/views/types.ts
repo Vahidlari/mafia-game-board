@@ -91,6 +91,7 @@ export type PublicView = {
   tally?: Record<PlayerId, number>;
   outcome?: DayOutcome;
   lottery?: { tied: PlayerId[]; picks: LotteryPick[] };
+  /** The card God published today; by day only (S20). */
   card?: CardId;
   ended?: { winner: Side };
 };
