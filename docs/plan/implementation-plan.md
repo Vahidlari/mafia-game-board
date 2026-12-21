@@ -241,6 +241,7 @@ user's approval at `/build-step` (at most two, worktrees, see Global rules).
 | S20 | Public view: last-move card only on the day it was published | M4 | W11c | S19 | core | `src/views/`, `tests/views/` | V(S20) |
 | S14 | Player and public day, cards and end (theme B) | M4 | W12 | S13, S19, S20 | standard | `src/client/player/`, `src/client/public/`, `src/client/themes/b/`, `src/client/shared/` except `net/`, `src/client/fa.json`, `tests/e2e/`, `tests/shots/`, `tests/fixtures/games/` | H(S14) |
 | S15 | Theme A layouts | M5 | W13 | S14 | standard | `src/client/themes/a/`, `src/client/fa.json`, `tests/e2e/`, `tests/shots/` | V(S15) |
+| S21 | Remote review: recorded game and review page | M5 | W13b | S15 | standard | `playwright.review.config.ts`, `tests/review/`, `scripts/review/`, `package.json`, `package-lock.json`, `README.md` | V(S21) |
 | S16 | Theme C layouts | M5 | W14 | S15 | standard | `src/client/themes/c/`, `src/client/fa.json`, `tests/e2e/`, `tests/shots/` | H(S16) |
 | S17 | Recap and session history | M6 | W15 | S14 | core | `src/engine/recap.ts`, `tests/engine/recap/`, `src/views/`, `src/server/store/`, `src/client/god/`, `src/client/player/`, `src/client/public/`, `src/client/themes/`, `src/client/fa.json`, `content/narration.json`, `tests/views/`, `tests/protocol/`, `tests/e2e/`, `tests/shots/`, `tests/fixtures/games/` | V(S17) |
 | S18 | Motion and finish | M6 | W16 | S16, S17 | standard | `src/client/` except `src/client/shared/net/`, `README.md`, `tests/e2e/`, `tests/shots/` | H(S18) |
@@ -988,6 +989,39 @@ mockup `a-noir.html`; the theme B layouts in `src/client/themes/b/`; this plan D
 - [ ] Theme A is selectable at game creation and stays fixed after dealing.
 **Verification.** `scripts/verify.sh S15`; `ui-reviewer` against `a-noir.html`.
 **Human check.** Batched into the M5 check at S16.
+
+## Step S21 — Remote review: recorded game and review page
+**Milestone:** M5 — Themes (tooling, not part of the product)
+**Tier:** standard
+**Rules:** —
+**UX:** —
+**Owned paths:** `playwright.review.config.ts`, `tests/review/`, `scripts/review/`, `package.json`, `package-lock.json`, `README.md`
+**Arms:** —
+**Goal.** The user is often remote with no access to the Mac. Give him a way to review the app without devices: one
+command that plays a full game on emulated phones, the laptop screen and the God console, records a video per screen,
+saves a still at each stage, and writes a static review page he can open from anywhere. Added after S15 at the user's
+request (2026-12-21); the id S21 is out of order for the same reason as S19.
+**In scope.**
+- A separate Playwright config (`playwright.review.config.ts`) with video on and its own output folder (git-ignored); the
+  default `npm run e2e` and the gate stay untouched and no slower.
+- A review spec (`tests/review/`) that reuses the existing full-game flow and helpers (`tests/e2e/`, read only) with short
+  pauses between stages so the clips are watchable; one video per context (each phone, the laptop screen, God).
+- A script (`scripts/review/`) that builds a static, offline `index.html` listing videos and stills by stage, each with a
+  checkbox and a note field (kept in `localStorage`, exportable as text). Persian labels in a content file, not in code.
+- An npm script `review` (and a line in `README.md`).
+**Out of scope.** Any change to the product code, the engine, the gate scripts or `playwright.config.ts`; real network,
+vibration or timer behaviour (needs the real-device rehearsal).
+**Mandatory reading.** `CLAUDE.md`; `playwright.config.ts`; `tests/e2e/fixtures.ts`, `tests/e2e/simple-game.spec.ts`;
+`tests/shots/` (the stills runner).
+**Tasks.** A run of the review command on this Mac, one job at a time (8 GB); the page opens offline and plays the clips.
+**Acceptance.**
+- [ ] `npm run review` produces videos for every screen of one full game, the stills, and `index.html` that works offline.
+- [ ] `npm run e2e`, `scripts/verify.sh` and their timings are unchanged (no change to `playwright.config.ts`).
+- [ ] No Persian text outside a content file or `fa.json`; nothing loaded from the internet.
+- [ ] No role is shown on a player or public clip before the end scene (the existing secrecy checks cover the app; the
+  review page adds no data).
+**Verification.** `scripts/verify.sh S21`; `verifier`.
+**Human check.** None (V gate); the user opens the page once and says whether it is useful.
 
 ## Step S16 — Theme C layouts
 **Milestone:** M5 — Themes A and C
