@@ -240,7 +240,7 @@ user's approval at `/build-step` (at most two, worktrees, see Global rules).
 | S19 | Day and night number in the views | M4 | W11b | S13 | core | `src/views/`, `src/protocol/`, `tests/views/`, `tests/protocol/` | V(S19) |
 | S20 | Public view: last-move card only on the day it was published | M4 | W11c | S19 | core | `src/views/`, `tests/views/` | V(S20) |
 | S14 | Player and public day, cards and end (theme B) | M4 | W12 | S13, S19, S20 | standard | `src/client/player/`, `src/client/public/`, `src/client/themes/b/`, `src/client/shared/` except `net/`, `src/client/fa.json`, `tests/e2e/`, `tests/shots/`, `tests/fixtures/games/` | H(S14) |
-| S15 | Theme A layouts | M5 | W13 | S14 | standard | `src/client/themes/a/`, `src/client/fa.json`, `tests/e2e/`, `tests/shots/` | V(S15) |
+| S15 | Theme A layouts | M5 | W13 | S14 | standard | `src/client/themes/a/`, `src/client/fa.json`, `tests/e2e/`, `tests/shots/`, `src/client/player/PlayerApp.tsx`, `src/client/public/PublicApp.tsx`, `src/client/god/themes.ts` | V(S15) |
 | S21 | Remote review: recorded game and review page | M5 | W13b | S15 | standard | `playwright.review.config.ts`, `tests/review/`, `scripts/review/`, `package.json`, `package-lock.json`, `README.md` | V(S21) |
 | S16 | Theme C layouts | M5 | W14 | S15 | standard | `src/client/themes/c/`, `src/client/fa.json`, `tests/e2e/`, `tests/shots/` | H(S16) |
 | S17 | Recap and session history | M6 | W15 | S14 | core | `src/engine/recap.ts`, `tests/engine/recap/`, `src/views/`, `src/server/store/`, `src/client/god/`, `src/client/player/`, `src/client/public/`, `src/client/themes/`, `src/client/fa.json`, `content/narration.json`, `tests/views/`, `tests/protocol/`, `tests/e2e/`, `tests/shots/`, `tests/fixtures/games/` | V(S17) |
@@ -974,7 +974,7 @@ small points go to `/tweak`.
 **Tier:** standard
 **Rules:** —
 **UX:** UX10
-**Owned paths:** `src/client/themes/a/`, `src/client/fa.json`, `tests/e2e/`, `tests/shots/`
+**Owned paths:** `src/client/themes/a/`, `src/client/fa.json`, `tests/e2e/`, `tests/shots/`, `src/client/player/PlayerApp.tsx`, `src/client/public/PublicApp.tsx`, `src/client/god/themes.ts` (the last three added 2026-12-21 at the user's approval: the shells choose the layout set by `view.theme` and `isBuilt()` greys A in the picker; S16 needs the same for C)
 **Arms:** —
 **Goal.** Theme A «شب نوآر» has its own player and public layouts for every screen built in S10, S11 and S14,
 and God can pick it.
