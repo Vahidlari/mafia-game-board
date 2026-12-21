@@ -1,6 +1,8 @@
-// Which scene the laptop shows. The layouts are theme B for every theme until themes A and C are built (D2).
+// Which scene the laptop shows. The layout set follows the game's theme: A has its own, B and C use B's until theme C
+// is built (D2). Every set takes exactly B's props, so no theme sees more than another.
 import type { PublicView } from '../../views/types.ts';
 import type { ScreenProps } from '../shared/Shell.tsx';
+import { publicA } from '../themes/a/public/index.ts';
 import { Board } from '../themes/b/public/Board.tsx';
 import { Day } from '../themes/b/public/Day.tsx';
 import { End } from '../themes/b/public/End.tsx';
@@ -12,13 +14,27 @@ import { Night } from '../themes/b/public/Night.tsx';
 import { Waiting } from '../themes/b/public/Waiting.tsx';
 import '../themes/b/b.css';
 
+export type PublicLayouts = {
+  Waiting: typeof Waiting;
+  Lobby: typeof Lobby;
+  Board: typeof Board;
+  Night: typeof Night;
+  Morning: typeof Morning;
+  Day: typeof Day;
+  Midday: typeof Midday;
+  End: typeof End;
+};
+
+const publicB: PublicLayouts = { Waiting, Lobby, Board, Night, Morning, Day, Midday, End };
+
 export function PublicApp({ view: raw, snapshot }: ScreenProps) {
   const view = raw as PublicView;
-  if (view.ended) return <End view={view} status={snapshot.status} />;
-  if (view.phase === 'night') return <Night />;
-  if (view.phase === 'none') return <Waiting view={view} status={snapshot.status} />;
-  if (view.phase === 'lobby') return <Lobby view={view} status={snapshot.status} />;
-  if (view.phase === 'day' && view.day) return isMidday(view) ? <Midday view={view} /> : <Day view={view} status={snapshot.status} offsetMs={snapshot.offsetMs} />;
-  if (view.phase === 'morning') return <Morning view={view} status={snapshot.status} />;
-  return <Board view={view} status={snapshot.status} />;
+  const L = view.theme === 'a' ? publicA : publicB;
+  if (view.ended) return <L.End view={view} status={snapshot.status} />;
+  if (view.phase === 'night') return <L.Night />;
+  if (view.phase === 'none') return <L.Waiting view={view} status={snapshot.status} />;
+  if (view.phase === 'lobby') return <L.Lobby view={view} status={snapshot.status} />;
+  if (view.phase === 'day' && view.day) return isMidday(view) ? <L.Midday view={view} /> : <L.Day view={view} status={snapshot.status} offsetMs={snapshot.offsetMs} />;
+  if (view.phase === 'morning') return <L.Morning view={view} status={snapshot.status} />;
+  return <L.Board view={view} status={snapshot.status} />;
 }

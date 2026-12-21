@@ -27,8 +27,12 @@ export type OpenOptions = {
   init?: (page: Page) => Promise<void>;
 };
 
+export type ThemeOf = 'a' | 'b' | 'c';
+
 export type Ctx = {
   readonly url: string;
+  /** The theme of the games the states build: a fixture's `GameCreated`, the stored `lastTheme` and `createGame`. */
+  theme: ThemeOf;
   /** The server's clock (settable). */
   readonly clock: { now(): number; advance(ms: number): void };
   /** The newest 6-digit God code printed in the terminal. */
@@ -165,6 +169,7 @@ export async function createCtx(browser: Browser, external: string[]): Promise<{
   };
 
   const ctx: Ctx = {
+    theme: 'b',
     get url() {
       return url;
     },
@@ -262,6 +267,7 @@ export async function createCtx(browser: Browser, external: string[]): Promise<{
       god = null;
       await server.close();
       room = 'game';
+      await writeFile(path.join(dataDir, 'prefs.json'), `${JSON.stringify({ lastTheme: ctx.theme })}\n`);
       await boot();
     },
     async god(type, payload = {}) {
@@ -269,7 +275,8 @@ export async function createCtx(browser: Browser, external: string[]): Promise<{
       await until(conn, (v) => (v as { audience?: string }).audience === 'god');
       const view = () => conn.view as { step: string };
       const before = JSON.stringify(view());
-      const id = conn.command(type, payload, view().step);
+      const sent = type === 'createGame' ? { ...(payload as object), theme: ctx.theme } : payload;
+      const id = conn.command(type, sent, view().step);
       await new Promise<void>((resolve, reject) => {
         const timer = setTimeout(() => reject(new Error(`no ack for ${type}`)), 5000);
         const off = conn.subscribe((e) => {
@@ -295,6 +302,7 @@ export async function createCtx(browser: Browser, external: string[]): Promise<{
     },
     async startGame(name) {
       const f = JSON.parse(readFileSync(fixtureFile(name), 'utf8')) as FixtureGame;
+      (f.events[0].payload as { theme: string }).theme = ctx.theme;
       const ended = f.events.at(-1)?.type === 'GameEnded';
       const events = ended ? f.events.slice(0, -1) : f.events;
       const gameId = (f.events[0].payload as { gameId: string }).gameId;

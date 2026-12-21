@@ -75,7 +75,8 @@ export const playerStates: State[] = [
     await page.locator('.b-roles').evaluate((el) => el.previousElementSibling?.scrollIntoView({ block: 'start' }));
     return page;
   }),
-  player('card', home),
+  // S10's role card; S14's last-move card is `card`, so the two no longer overwrite each other (S15 decision 5).
+  player('role-card', home),
   player('card-shown', async (ctx) => {
     const page = await home(ctx);
     await page.locator('[data-role-card]').hover();
@@ -95,7 +96,7 @@ export const playerStates: State[] = [
   player('roster', async (ctx) => {
     await ctx.startGame('day');
     const page = await tap(await screen(await phoneOf(ctx, 'p3'), 'home'));
-    await page.locator('.b-roster').evaluate((e) => e.scrollIntoView());
+    await page.locator('.b-roster, .a-roster').evaluate((e) => e.scrollIntoView());
     return page;
   }),
   player('night', async (ctx) => {
@@ -105,7 +106,7 @@ export const playerStates: State[] = [
   player('morning', async (ctx) => {
     await ctx.startGame('morning');
     const page = await tap(await screen(await phoneOf(ctx, 'p3'), 'home'));
-    await page.locator('.b-roster').evaluate((e) => e.scrollIntoView());
+    await page.locator('.b-roster, .a-roster').evaluate((e) => e.scrollIntoView());
     return page;
   }),
   ...dayPlayerStates,

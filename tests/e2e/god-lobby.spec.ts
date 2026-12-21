@@ -8,10 +8,10 @@ test('[UX13] God pairs, the create screen pre-selects B with A and C greyed, and
   const god = await godConsole();
   await expect(god.locator('[data-screen="create"]')).toBeVisible();
   await expect(god.locator('[data-theme-choice="b"]')).toHaveAttribute('aria-pressed', 'true');
-  for (const theme of ['a', 'c']) {
-    await expect(god.locator(`[data-theme-choice="${theme}"]`)).toBeDisabled();
-    await expect(god.locator(`[data-theme-choice="${theme}"]`)).toContainText(t('theme.comingSoon'));
-  }
+  // S15 built theme A: only C stays greyed.
+  await expect(god.locator('[data-theme-choice="a"]')).toBeEnabled();
+  await expect(god.locator('[data-theme-choice="c"]')).toBeDisabled();
+  await expect(god.locator('[data-theme-choice="c"]')).toContainText(t('theme.comingSoon'));
   const screen = await device('/screen');
   await god.locator('[data-action="create"]').click();
   await expect(god.locator('[data-screen="lobby"]')).toBeVisible();

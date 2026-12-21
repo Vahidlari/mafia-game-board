@@ -1,7 +1,9 @@
-// Which screen the phone shows. The layouts are theme B for every theme until themes A and C are built (D2).
+// Which screen the phone shows. The layout set follows the game's theme: A has its own, B and C use B's until theme C
+// is built (D2). Every set takes exactly B's props, so no theme sees more than another.
 import type { JoinView, PlayerView } from '../../views/types.ts';
 import type { ScreenProps } from '../shared/Shell.tsx';
 import { t } from '../shared/i18n.ts';
+import { playerA } from '../themes/a/player/index.ts';
 import { End } from '../themes/b/player/End.tsx';
 import { Home } from '../themes/b/player/Home.tsx';
 import { LastMove } from '../themes/b/player/LastMove.tsx';
@@ -16,6 +18,21 @@ import { useClosed } from './useClosed.ts';
 import { useJoin } from './useJoin.ts';
 import { useReference } from './useReference.ts';
 
+export type PlayerLayouts = {
+  Join: typeof Join;
+  Lobby: typeof Lobby;
+  Home: typeof Home;
+  Turn: typeof Turn;
+  LastMove: typeof LastMove;
+  Night: typeof Night;
+  Reference: typeof Reference;
+  End: typeof End;
+  /** The class of the upload note. */
+  noteClass: string;
+};
+
+const playerB: PlayerLayouts = { Join, Lobby, Home, Turn, LastMove, Night, Reference, End, noteClass: 'b-note' };
+
 export function PlayerApp({ view: raw, snapshot, conn, tapped }: ScreenProps) {
   const view = raw as JoinView | PlayerView;
   const closed = useClosed(view);
@@ -24,15 +41,16 @@ export function PlayerApp({ view: raw, snapshot, conn, tapped }: ScreenProps) {
   const reference = useReference(inGame);
   useBuzz(view.kind === 'game' ? view.timer : undefined, snapshot.offsetMs);
 
+  const L = view.theme === 'a' ? playerA : playerB;
   const screen = () => {
-    if (view.kind === 'join') return <Join view={view} join={join} status={snapshot.status} closed={closed} />;
-    if (view.ended && view.me) return <End view={view} me={view.me} status={snapshot.status} />;
-    if (view.phase === 'night' || !view.me) return <Night view={view} />;
-    if (reference.shown) return <Reference role={view.me.ownRole} onBack={reference.close} />;
-    if (view.phase === 'lobby') return <Lobby me={view.me} roster={view.roster ?? []} status={snapshot.status} tapped={tapped} />;
-    if (view.timer && view.phase === 'day') return <Turn view={view} me={view.me} timer={view.timer} offsetMs={snapshot.offsetMs} status={snapshot.status} />;
-    const top = view.card ? <LastMove card={view.card} /> : undefined;
-    return <Home view={view} me={view.me} status={snapshot.status} tapped={tapped} onReference={reference.open} top={top} />;
+    if (view.kind === 'join') return <L.Join view={view} join={join} status={snapshot.status} closed={closed} />;
+    if (view.ended && view.me) return <L.End view={view} me={view.me} status={snapshot.status} />;
+    if (view.phase === 'night' || !view.me) return <L.Night view={view} />;
+    if (reference.shown) return <L.Reference role={view.me.ownRole} onBack={reference.close} />;
+    if (view.phase === 'lobby') return <L.Lobby me={view.me} roster={view.roster ?? []} status={snapshot.status} tapped={tapped} />;
+    if (view.timer && view.phase === 'day') return <L.Turn view={view} me={view.me} timer={view.timer} offsetMs={snapshot.offsetMs} status={snapshot.status} />;
+    const top = view.card ? <L.LastMove card={view.card} /> : undefined;
+    return <L.Home view={view} me={view.me} status={snapshot.status} tapped={tapped} onReference={reference.open} top={top} />;
   };
 
   const dark = view.kind === 'game' && view.phase === 'night';
@@ -40,7 +58,7 @@ export function PlayerApp({ view: raw, snapshot, conn, tapped }: ScreenProps) {
     <>
       {screen()}
       {!dark && join.upload !== 'idle' && (
-        <div className="b-note" role="status" data-upload={join.upload}>
+        <div className={L.noteClass} role="status" data-upload={join.upload}>
           {t(join.upload === 'busy' ? 'player.new.busy' : 'player.new.photoFailed')}
         </div>
       )}

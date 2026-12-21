@@ -1,5 +1,5 @@
 // `npm run shots`: photographs every state in Chromium and writes, into $SHOTS_DIR (default reports/shots/):
-//   <view>-<size>[-<state>].png, visible-text.json, external-requests.json
+//   <view>-<size>[-<state>].png, visible-text.json, layout-a.json, external-requests.json
 import { execSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
@@ -9,6 +9,7 @@ import { dayStates, godStates, nightStates } from './states/god.ts';
 import { netcheckStates } from './states/netcheck.ts';
 import { playerStates } from './states/player.ts';
 import { publicStates } from './states/public.ts';
+import { themeAStates } from './states/themeA.ts';
 
 const out = path.resolve(process.env.SHOTS_DIR ?? 'reports/shots');
 
@@ -25,6 +26,21 @@ if (Math.max(newest('src/client'), newest('assets'), newest('vite.config.ts')) >
 }
 
 type TextEntry = { view: string; size: string; state: string | null; texts: string[] };
+/** Where the public roster and the day stage sit in a laptop shot (S15: the roster stays inside 1280x720). */
+type LayoutEntry = { name: string; viewport: { width: number; height: number }; roster: { top: number; bottom: number } | null; stageBottom: number | null };
+
+/** The roster's box (board, strip or end table) and the lowest edge of anything on the day stage, in CSS pixels. */
+function measureLayout(page: Page): Promise<Omit<LayoutEntry, 'name' | 'viewport'>> {
+  return page.evaluate(() => {
+    const el = document.querySelector('.a-board, .a-strip, .a-end__roster');
+    const r = el?.getBoundingClientRect();
+    const stage = [...document.querySelectorAll('.a-day__main > *, .a-day__side > *')].map((x) => x.getBoundingClientRect().bottom);
+    return {
+      roster: r && r.height > 0 ? { top: Math.round(r.top * 10) / 10, bottom: Math.round(r.bottom * 10) / 10 } : null,
+      stageBottom: stage.length ? Math.round(Math.max(...stage) * 10) / 10 : null,
+    };
+  });
+}
 
 /** Visible text, title, labels, placeholders and alt text; elements with data-latin are left out. */
 function collectText(page: Page): Promise<string[]> {
@@ -62,10 +78,11 @@ mkdirSync(out, { recursive: true });
 
 const external: string[] = [];
 const texts: TextEntry[] = [];
+const layout: LayoutEntry[] = [];
 const problems: string[] = [];
 const browser = await chromium.launch();
 try {
-  for (const state of [...netcheckStates, ...godStates, ...nightStates, ...dayStates, ...playerStates, ...publicStates]) {
+  for (const state of [...netcheckStates, ...godStates, ...nightStates, ...dayStates, ...playerStates, ...publicStates, ...themeAStates]) {
     const name = [state.view, state.size, state.state].filter(Boolean).join('-');
     const { ctx, close } = await createCtx(browser, external);
     try {
@@ -84,6 +101,9 @@ try {
       await page.waitForTimeout(350);
       await page.screenshot({ path: path.join(out, `${name}.png`) });
       texts.push({ view: state.view, size: state.size, state: state.state ?? null, texts: await collectText(page) });
+      if (state.view === 'public' && state.state?.endsWith('-a')) {
+        layout.push({ name, viewport: page.viewportSize() ?? { width: 0, height: 0 }, ...(await measureLayout(page)) });
+      }
       console.log(`shot ${name}`);
     } catch (e) {
       problems.push(`${name}: ${(e as Error).message}`);
@@ -96,6 +116,7 @@ try {
 }
 
 writeFileSync(path.join(out, 'visible-text.json'), JSON.stringify(texts, null, 2));
+writeFileSync(path.join(out, 'layout-a.json'), JSON.stringify(layout, null, 2));
 writeFileSync(path.join(out, 'external-requests.json'), JSON.stringify([...new Set(external)], null, 2));
 if (problems.length) {
   for (const p of problems) console.error(`shots: ${p}`);

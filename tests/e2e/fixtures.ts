@@ -36,6 +36,8 @@ type Fixtures = {
   room: RoomName;
   /** A fixture game (tests/fixtures/games/) the server loads at start; its timers that run need the real clock. */
   game: S14FixtureName | null;
+  /** The theme put into a fixture game's `GameCreated` (null keeps the stored one). */
+  theme: 'a' | 'b' | 'c' | null;
   /** A phone that joins with a new name, or claims a saved profile with `{ profileId }`. */
   phone: (who: string | { profileId: string }) => Promise<Phone>;
   /** Pairs a God page on the game room. */
@@ -73,6 +75,7 @@ const nodeClient = (port: number, entry: 'god' | 'player', token?: string): Conn
 export const test = base.extend<Fixtures>({
   room: ['netcheck', { option: true }],
   game: [null, { option: true }],
+  theme: [null, { option: true }],
   phone: async ({ srv }, use) => {
     const conns: Connection[] = [];
     await use(async (who) => {
@@ -127,7 +130,7 @@ export const test = base.extend<Fixtures>({
     });
     for (const c of conns) c.close();
   },
-  srv: async ({ baseURL, room, game }, use) => {
+  srv: async ({ baseURL, room, game, theme }, use) => {
     void baseURL;
     const tmp = await realpath(os.tmpdir());
     const dataDir = await mkdtemp(path.join(tmp, 'mafia-e2e-'));
@@ -135,6 +138,7 @@ export const test = base.extend<Fixtures>({
     let random: (() => number) | undefined;
     if (game) {
       const f = JSON.parse(readFileSync(fixtureFile(game), 'utf8')) as FixtureGame;
+      if (theme) (f.events[0].payload as { theme: string }).theme = theme;
       await mkdir(path.join(dataDir, 'games'), { recursive: true });
       await writeFile(path.join(dataDir, 'games', `${(f.events[0].payload as { gameId: string }).gameId}.json`), `${JSON.stringify({ format: 1, events: f.events, undone: [] })}\n`);
       random = seeded(f.seed);

@@ -1,0 +1,1752 @@
+/* Theme A, noir: player and public layouts. Near-black rooms lit by one warm amber lamp, a still film grain,
+   Lalezar lettering. Colours come from tokens.css. Every class and keyframe name starts with `a-`; the few overrides of
+   shared classes sit under [data-layout='a']. Logical properties only. Nothing loops. */
+
+/* Rooms: the lamp above and the grain over everything, both fixed and still. */
+.a-screen {
+  position: relative;
+  isolation: isolate;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space) * 4);
+}
+
+.a-screen::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse 85% 48% at 50% -10%, rgba(240, 166, 70, 0.24), transparent 72%);
+}
+
+.a-screen::after,
+.a-night::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  opacity: 0.1;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.2 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>");
+}
+
+.a-heading {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.7em;
+  line-height: 1.4;
+  color: var(--accent);
+  text-align: center;
+}
+
+.a-hint,
+.a-count {
+  text-align: center;
+  color: var(--muted);
+}
+
+.a-label {
+  font-size: 13px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.a-line {
+  text-align: center;
+  font-size: 26px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.a-lamp,
+.a-seal {
+  inline-size: 120px;
+  block-size: 120px;
+  color: var(--accent);
+}
+
+.a-waiting {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--space) * 6);
+  padding-block: calc(var(--space) * 16);
+  text-align: center;
+  font-size: 1.25em;
+}
+
+/* Portraits: round, ringed in amber, lit from above. */
+[data-layout='a'] .avatar {
+  inline-size: 56px;
+  block-size: 56px;
+  border-radius: 50%;
+  border: 2px solid var(--accent-dim);
+  background: var(--surface-2);
+  box-shadow: 0 0 14px rgba(240, 166, 70, 0.16);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 26px;
+  color: var(--accent);
+}
+
+[data-layout='a'] img.avatar {
+  object-fit: cover;
+}
+
+/* Emblems drawn as a frame (no art): a plain rounded frame, not the diamond of theme B. */
+[data-layout='a'] .emblem--frame::before {
+  display: none;
+}
+
+[data-layout='a'] .emblem--frame::after {
+  inset: 22px;
+  transform: none;
+  border-radius: var(--radius-tile);
+  border-color: var(--accent-dim);
+}
+
+[data-layout='a'] .emblem__name {
+  font-family: var(--font-display);
+  font-weight: 400;
+}
+
+[data-layout='a'] .emblem__mask {
+  background: var(--accent);
+}
+
+/* Join */
+.a-tiles,
+.a-people {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(var(--space) * 3);
+  list-style: none;
+}
+
+.a-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space);
+  padding: calc(var(--space) * 3) var(--space);
+  border: 1px solid var(--accent-dim);
+  border-radius: var(--radius-tile);
+  background: var(--card-bg);
+  cursor: pointer;
+  overflow-wrap: anywhere;
+  font-family: var(--font-display);
+}
+
+.a-tile small {
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.a-tile[data-last] {
+  border-color: var(--accent);
+  box-shadow: 0 0 22px rgba(240, 166, 70, 0.22);
+}
+
+.a-tile:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.a-tile--new {
+  border-style: dashed;
+  color: var(--accent);
+}
+
+.a-refusal {
+  text-align: center;
+  color: var(--caution);
+  background: var(--caution-bg);
+  border: 1px solid var(--caution);
+  border-radius: var(--radius-tile);
+  padding: calc(var(--space) * 2) calc(var(--space) * 3);
+}
+
+.a-note {
+  position: fixed;
+  inset-inline: calc(var(--space) * 4);
+  inset-block-end: max(calc(var(--space) * 4), env(safe-area-inset-bottom));
+  max-inline-size: 440px;
+  margin-inline: auto;
+  padding: calc(var(--space) * 3) calc(var(--space) * 4);
+  border-radius: var(--radius-tile);
+  border: 1px solid var(--accent);
+  background: var(--surface);
+  text-align: center;
+  z-index: 9;
+}
+
+/* Lobby */
+.a-me {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--space) * 2);
+  padding-block: calc(var(--space) * 4);
+}
+
+.a-me .avatar {
+  inline-size: 112px;
+  block-size: 112px;
+  font-size: 52px;
+  box-shadow: 0 0 36px rgba(240, 166, 70, 0.3);
+}
+
+.a-people {
+  list-style: none;
+}
+
+.a-person {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space);
+  text-align: center;
+  overflow-wrap: anywhere;
+  font-family: var(--font-display);
+}
+
+/* The phone's header and tables */
+.a-head {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space) * 3);
+  padding-block-end: calc(var(--space) * 3);
+  border-block-end: 1px solid rgba(240, 166, 70, 0.16);
+}
+
+.a-head .avatar {
+  inline-size: 44px;
+  block-size: 44px;
+  font-size: 20px;
+}
+
+.a-head__who {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+  font-family: var(--font-display);
+  font-size: 18px;
+}
+
+.a-head__who small {
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.a-head__end {
+  margin-inline-start: auto;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space) * 3);
+}
+
+.a-phase {
+  font-family: var(--font-display);
+  font-size: 20px;
+  color: var(--accent);
+}
+
+.a-out {
+  text-align: center;
+  padding: calc(var(--space) * 3);
+  border-radius: var(--radius-tile);
+  background: var(--caution-bg);
+  border: 1px solid var(--accent-dim);
+  color: var(--caution);
+}
+
+.a-speaking,
+.a-silenced {
+  text-align: center;
+  padding: calc(var(--space) * 2) calc(var(--space) * 3);
+  border-radius: var(--radius-tile);
+  background: var(--card-bg);
+  border: 1px solid rgba(240, 166, 70, 0.2);
+}
+
+.a-silenced {
+  color: var(--caution);
+  border-color: var(--caution);
+}
+
+.a-roster ol,
+.a-end__roster,
+.a-strip,
+.a-queue ol,
+.a-tally ul,
+.a-chips,
+.a-news__people,
+.a-news__roles {
+  list-style: none;
+}
+
+.a-roster ol {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space) * 2);
+}
+
+.a-row {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space) * 3);
+  padding: calc(var(--space) * 2) calc(var(--space) * 3);
+  border-radius: var(--radius-tile);
+  background: var(--card-bg);
+  border: 1px solid rgba(240, 166, 70, 0.12);
+}
+
+.a-row[data-me] {
+  border-color: var(--accent);
+}
+
+
+.a-row[data-alive='no'] .a-row__name {
+  text-decoration: line-through;
+  text-decoration-color: var(--danger);
+}
+
+.a-row .avatar {
+  inline-size: 40px;
+  block-size: 40px;
+  font-size: 18px;
+}
+
+.a-row__seat {
+  inline-size: 1.6em;
+  text-align: center;
+  font-family: var(--font-display);
+  color: var(--accent);
+}
+
+.a-row__name {
+  flex: 1;
+  font-family: var(--font-display);
+  font-size: 17px;
+  overflow-wrap: anywhere;
+}
+
+[data-layout='a'] .a-row .emblem {
+  flex-direction: row;
+}
+
+[data-layout='a'] .a-row .emblem__mask {
+  inline-size: 28px;
+  block-size: 28px;
+}
+
+[data-layout='a'] .a-row .emblem__name {
+  font-size: 15px;
+}
+
+[data-layout='a'] .a-row .emblem--frame {
+  inline-size: auto;
+  block-size: auto;
+}
+
+[data-layout='a'] .a-row .emblem--frame::after {
+  display: none;
+}
+
+.a-tag {
+  padding: 0 calc(var(--space) * 3);
+  border-radius: 999px;
+  font-size: 13px;
+  background: rgba(240, 166, 70, 0.14);
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.a-tag--out {
+  background: var(--danger);
+  color: var(--ink);
+}
+
+.a-tag--win {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.a-ref-open {
+  align-self: center;
+}
+
+/* The role card: dark, the amber seal, a slow fade for the face. */
+.a-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 340px;
+  border-radius: var(--radius-card);
+  background: linear-gradient(180deg, #17161b, #0c0c0f);
+  border: 1px solid var(--accent-dim);
+  box-shadow: 0 0 40px rgba(240, 166, 70, 0.12), inset 0 0 0 5px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: none;
+  overflow: hidden;
+}
+
+.a-card--paper {
+  cursor: default;
+}
+
+.a-card__back {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--space) * 4);
+  padding: calc(var(--space) * 6);
+  text-align: center;
+  color: var(--muted);
+}
+
+.a-card__art {
+  inline-size: 150px;
+  block-size: 150px;
+  object-fit: contain;
+}
+
+.a-card__face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--space) * 3);
+  padding: calc(var(--space) * 5);
+  text-align: center;
+  background: linear-gradient(180deg, #1c1b20, #0e0e11);
+  animation: a-fade 250ms ease-out both;
+}
+
+.a-card__text {
+  line-height: 1.8;
+}
+
+.a-side {
+  padding: 0 calc(var(--space) * 3);
+  border-radius: 999px;
+  font-size: 13px;
+  background: rgba(240, 166, 70, 0.16);
+  color: var(--accent);
+}
+
+[data-side='mafia'] > .a-side {
+  background: rgba(200, 50, 60, 0.2);
+  color: var(--danger);
+}
+
+/* The night on the phone: only dark. */
+body:has(.a-night) {
+  background: var(--night-bg);
+}
+
+
+.a-night {
+  flex: 1;
+  color: var(--night-ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.a-night__n {
+  font-family: var(--font-display);
+  font-size: 22px;
+  color: var(--night-ink);
+  opacity: 0.6;
+}
+
+.a-night--tv {
+  position: fixed;
+  inset: 0;
+  background: var(--night-bg);
+  overflow: hidden;
+}
+
+.a-lamplight {
+  position: absolute;
+  inset-inline: 30%;
+  inset-block-start: -20%;
+  block-size: 70%;
+  background: radial-gradient(ellipse at 50% 0%, rgba(240, 166, 70, 0.14), transparent 70%);
+  animation: a-fade 600ms ease-out both;
+}
+
+/* The ring: a plain ring in the spotlight. */
+.a-spotlight {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  justify-content: center;
+  padding-block: calc(var(--space) * 4);
+}
+
+.a-spotlight::before {
+  content: '';
+  position: absolute;
+  inset: -10% 0;
+  z-index: -1;
+  background: radial-gradient(closest-side, rgba(240, 166, 70, 0.26), rgba(240, 166, 70, 0.07) 62%, transparent 78%);
+  animation: a-fade 500ms ease-out both;
+}
+
+.a-ring {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--space) * 2);
+}
+
+.a-ring__label {
+  font-family: var(--font-display);
+  font-size: 20px;
+  color: var(--muted);
+}
+
+.a-ring__dial {
+  position: relative;
+  inline-size: min(76vw, 300px);
+  aspect-ratio: 1;
+}
+
+.a-ring[data-size='tv'] .a-ring__dial {
+  inline-size: min(36vh, 300px);
+}
+
+.a-ring__svg {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.a-ring__track {
+  stroke: var(--track);
+}
+
+.a-ring__bar {
+  stroke: var(--ring);
+}
+
+.a-ring[data-last10] .a-ring__bar {
+  stroke: var(--danger-timer);
+}
+
+.a-ring__centre {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--space) * 1);
+  text-align: center;
+  padding: 14%;
+}
+
+.a-ring__who {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: var(--font-display);
+  font-size: 24px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.a-ring__who[data-long] {
+  font-size: 18px;
+}
+
+.a-ring__who small {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.a-ring__digits {
+  font-family: var(--font-timer);
+  font-weight: var(--timer-weight);
+  font-size: 58px;
+  line-height: 1.1;
+  color: var(--ink);
+  direction: ltr;
+}
+
+.a-ring[data-size='tv'] .a-ring__digits {
+  font-size: 76px;
+}
+
+.a-ring[data-last10] .a-ring__digits {
+  color: var(--danger-timer);
+}
+
+.a-ring__sub,
+.a-ring__text {
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.a-ring__text {
+  font-family: var(--font-display);
+  font-size: 22px;
+}
+
+.a-turn__title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 34px;
+  text-align: center;
+  color: var(--accent);
+}
+
+.a-turn__line {
+  text-align: center;
+  color: var(--muted);
+}
+
+/* The last-move card: it turns over once and stays face up. */
+.a-lastmove {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space) * 3);
+}
+
+.a-lastmove__card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--space) * 2);
+  padding: calc(var(--space) * 5);
+  text-align: center;
+  border-radius: var(--radius-card);
+  background: linear-gradient(180deg, #1c1b20, #0e0e11);
+  border: 1px solid var(--accent);
+  box-shadow: 0 0 30px rgba(240, 166, 70, 0.2);
+  animation: a-turn 600ms ease-out both;
+}
+
+.a-lastmove[data-published] .a-lastmove__card {
+  border-color: var(--accent-dim);
+}
+
+.a-lastmove__name,
+.a-published strong {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 26px;
+  color: var(--accent);
+}
+
+[data-layout='a'] .card-art {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space);
+}
+
+[data-layout='a'] .card-art__mask {
+  display: block;
+  inline-size: 96px;
+  block-size: 96px;
+  background: var(--accent);
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+}
+
+[data-layout='a'] .card-art__name {
+  display: none;
+}
+
+[data-layout='a'] .card-art--frame {
+  inline-size: 96px;
+  block-size: 96px;
+  justify-content: center;
+  border: 2px solid var(--accent-dim);
+  border-radius: var(--radius-tile);
+}
+
+[data-layout='a'] .card-art--frame .card-art__name {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 18px;
+  color: var(--accent);
+}
+
+/* The end on the phone */
+.a-end__title {
+  font-size: 2.2em;
+}
+
+.a-end__result {
+  text-align: center;
+  font-size: 20px;
+}
+
+.a-end__mine {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--space) * 2);
+}
+
+.a-end[data-won='yes'] .a-end__result {
+  color: var(--accent);
+}
+
+.a-end[data-won='no'] .a-end__result {
+  color: var(--danger);
+}
+
+.a-row[data-winner] {
+  border-color: var(--accent);
+}
+
+/* Public screen */
+.a-tv {
+  gap: calc(var(--space) * 3);
+}
+
+.a-tv__split {
+  flex: 1;
+  display: grid;
+  gap: calc(var(--space) * 8);
+  align-items: center;
+}
+
+.a-tv__arrivals {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space) * 4);
+  text-align: center;
+}
+
+.a-tv .a-people {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: calc(var(--space) * 4);
+  padding: calc(var(--space) * 4);
+  border: 1px solid rgba(240, 166, 70, 0.2);
+  border-radius: var(--radius-card);
+  background: var(--card-bg);
+}
+
+.a-tv .avatar {
+  inline-size: 84px;
+  block-size: 84px;
+  font-size: 38px;
+}
+
+.a-tv .a-people .avatar,
+.a-tv .a-chips .avatar,
+.a-tv .a-tally .avatar,
+.a-tv .a-news__people .avatar {
+  inline-size: 44px;
+  block-size: 44px;
+  font-size: 20px;
+}
+
+.a-tv .a-board .avatar {
+  inline-size: 84px;
+  block-size: 84px;
+}
+
+.a-board {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: calc(var(--space) * 5);
+}
+
+.a-seat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--space) * 1);
+  inline-size: 168px;
+  padding: calc(var(--space) * 3);
+  border-radius: var(--radius-card);
+  background: var(--card-bg);
+  border: 1px solid rgba(240, 166, 70, 0.16);
+  text-align: center;
+  font-family: var(--font-display);
+  overflow-wrap: anywhere;
+}
+
+
+.a-board[data-many] .a-seat {
+  inline-size: 132px;
+  padding: calc(var(--space) * 2);
+}
+
+.a-board[data-many] .avatar {
+  inline-size: 52px;
+  block-size: 52px;
+  font-size: 24px;
+}
+
+.a-seat__n {
+  font-family: var(--font-display);
+  color: var(--accent);
+}
+
+@media (min-width: 900px) {
+.a-tv__split {
+    grid-template-columns: 1fr 1fr;
+  }
+.a-tv__split--lobby {
+    grid-template-columns: 2fr 3fr;
+  }
+}
+
+.a-join {
+  align-self: center;
+}
+
+/* Day on the laptop */
+.a-day__stage {
+  text-align: center;
+  color: var(--muted);
+  font-size: 22px;
+}
+
+.a-day__dot {
+  display: inline-block;
+  inline-size: 8px;
+  block-size: 8px;
+  margin-inline: calc(var(--space) * 3);
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.a-day__body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--space) * 5);
+  align-items: start;
+}
+
+.a-day__body[data-sides] {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
+}
+
+.a-day__main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--space) * 4);
+}
+
+.a-panel {
+  inline-size: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--space) * 2);
+  padding: calc(var(--space) * 4);
+  text-align: center;
+  border-radius: var(--radius-card);
+  background: var(--card-bg);
+  border: 1px solid rgba(240, 166, 70, 0.25);
+  box-shadow: 0 0 30px rgba(240, 166, 70, 0.1);
+}
+
+.a-panel__title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 26px;
+  color: var(--accent);
+}
+
+.a-vote {
+  padding: calc(var(--space) * 1) calc(var(--space) * 5);
+  border-radius: 999px;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: 24px;
+}
+
+.a-vote[data-visibility='closed'] {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.a-tally ul,
+.a-queue ol {
+  inline-size: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space) * 2);
+}
+
+.a-tally li,
+.a-queue li {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space) * 3);
+  font-family: var(--font-display);
+}
+
+.a-tally strong {
+  margin-inline-start: auto;
+  color: var(--accent);
+  font-weight: 400;
+}
+
+.a-chips,
+.a-news__people {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: calc(var(--space) * 4);
+}
+
+.a-chips li,
+.a-news__people li {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space) * 2);
+  font-family: var(--font-display);
+}
+
+.a-outcome__text {
+  font-size: 24px;
+}
+
+.a-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: calc(var(--space) * 3);
+}
+
+.a-strip li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  padding: calc(var(--space) * 1);
+  inline-size: 100px;
+  border-radius: var(--radius-tile);
+  border: 1px solid transparent;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 14px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.a-tv .a-strip .avatar {
+  inline-size: 44px;
+  block-size: 44px;
+  font-size: 20px;
+}
+
+
+.a-strip li[data-speaking] {
+  border-color: var(--accent);
+  background: rgba(240, 166, 70, 0.12);
+  box-shadow: 0 0 24px rgba(240, 166, 70, 0.35);
+}
+
+/* The lottery: face-down cards that turn once. */
+.a-lottery__cards {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: calc(var(--space) * 4);
+}
+
+.a-lottery__card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--space) * 2);
+  font-family: var(--font-display);
+}
+
+.a-lottery__face {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  inline-size: 110px;
+  block-size: 150px;
+  border-radius: var(--radius-tile);
+  border: 2px solid var(--accent-dim);
+  background: radial-gradient(circle at 50% 50%, rgba(240, 166, 70, 0.18), transparent 60%), linear-gradient(180deg, #1c1b20, #0e0e11);
+}
+
+.a-lottery__face b {
+  font-weight: 400;
+  font-size: 48px;
+  color: var(--accent);
+}
+
+.a-lottery__face small {
+  font-family: var(--font-body);
+  font-size: 15px;
+}
+
+.a-lottery__card[data-safe] .a-lottery__face {
+  border-color: var(--accent);
+  animation: a-turn 500ms ease-out both;
+}
+
+.a-lottery__card[data-red] .a-lottery__face {
+  border-color: var(--danger);
+  background: linear-gradient(180deg, #4a1218, #1a0609);
+  animation: a-turn 500ms ease-out both;
+}
+
+.a-lottery__card[data-red] .a-lottery__face b,
+.a-lottery__card[data-red] .a-lottery__face small {
+  color: #ff9aa2;
+}
+
+.a-lottery__paper {
+  list-style: none;
+}
+
+.a-lottery__out {
+  font-size: 22px;
+  color: var(--danger);
+}
+
+.a-challenge,
+.a-queue {
+  align-items: stretch;
+}
+
+.a-queue {
+  padding: calc(var(--space) * 3);
+}
+
+.a-queue ol {
+  gap: calc(var(--space) * 1);
+}
+
+.a-tv .a-queue .avatar {
+  inline-size: 38px;
+  block-size: 38px;
+  font-size: 17px;
+}
+
+/* Midday: a dim lamp and heads down. */
+.a-midday__text {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--space) * 4);
+  text-align: center;
+  color: var(--night-ink);
+}
+
+.a-midday__title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 64px;
+  color: var(--accent);
+  opacity: 0.8;
+}
+
+.a-midday__line {
+  font-size: 28px;
+}
+
+/* The morning: smoke at dawn, once. */
+body:has(.a-morning),
+body:has(.a-end--tv) {
+  background: var(--night-bg);
+}
+
+.a-morning,
+.a-end--tv {
+  isolation: isolate;
+}
+
+.a-smoke {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.a-smoke span {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(46px);
+  background: radial-gradient(circle, rgba(239, 230, 216, 0.2), transparent 70%);
+  animation: a-drift 3s ease-out both;
+}
+
+.a-smoke__a {
+  inline-size: 60%;
+  block-size: 50%;
+  inset-inline-start: -10%;
+  inset-block-end: -10%;
+}
+
+.a-smoke .a-smoke__b {
+  inline-size: 55%;
+  block-size: 45%;
+  inset-inline-end: -8%;
+  inset-block-end: 6%;
+  background: radial-gradient(circle, rgba(240, 166, 70, 0.22), transparent 70%);
+}
+
+.a-smoke__c {
+  inline-size: 70%;
+  block-size: 40%;
+  inset-inline-start: 18%;
+  inset-block-start: 4%;
+}
+
+.a-morning .title {
+  font-size: 52px;
+  color: #f6e3c2;
+}
+
+.a-newsroll {
+  list-style: none;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--space) * 5);
+}
+
+.a-news {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--space) * 3);
+  text-align: center;
+  animation: a-lift 500ms ease-out both;
+}
+
+.a-news__text {
+  font-size: 30px;
+  line-height: 1.6;
+}
+
+.a-news__roles {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: calc(var(--space) * 5);
+}
+
+[data-layout='a'] .a-news__roles .emblem__mask {
+  inline-size: 88px;
+  block-size: 88px;
+}
+
+[data-layout='a'] .a-news__roles .emblem--frame {
+  inline-size: 110px;
+  block-size: 110px;
+}
+
+[data-layout='a'] .a-news__roles .emblem__name {
+  font-size: 18px;
+}
+
+.a-newsroll[data-many] {
+  gap: calc(var(--space) * 3);
+}
+
+.a-newsroll[data-many] .a-news__text {
+  font-size: 24px;
+}
+
+/* The end on the laptop: the spotlight swells, then the roster appears. */
+.a-beam {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse 55% 60% at 50% 0%, rgba(240, 166, 70, 0.42), rgba(240, 166, 70, 0.1) 55%, transparent 80%);
+  transform-origin: 50% 0;
+  animation: a-swell 2s ease-out both;
+}
+
+.a-beam--mafia {
+  background: radial-gradient(ellipse 55% 60% at 50% 0%, rgba(200, 50, 60, 0.4), rgba(200, 50, 60, 0.1) 55%, transparent 80%);
+}
+
+.a-end--tv .a-end__title {
+  font-size: 72px;
+  animation: a-fade 800ms ease-out both;
+}
+
+.a-end--tv .a-end__line {
+  animation: a-fade 800ms ease-out 600ms both;
+}
+
+.a-end--tv .a-end__roles-title {
+  animation: a-fade 600ms ease-out 1400ms both;
+}
+
+.a-end__roster {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: calc(var(--space) * 3);
+}
+
+.a-end__roster li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  inline-size: 132px;
+  padding: calc(var(--space) * 2);
+  border-radius: var(--radius-card);
+  background: var(--card-bg);
+  border: 1px solid rgba(240, 166, 70, 0.14);
+  text-align: center;
+  font-size: 15px;
+  line-height: 1.4;
+  font-family: var(--font-display);
+  overflow-wrap: break-word;
+  animation: a-fade 600ms ease-out 2s both;
+}
+
+.a-end__roster li[data-winner] {
+  border-color: var(--accent);
+  box-shadow: 0 0 24px rgba(240, 166, 70, 0.25);
+}
+
+.a-end__roster .avatar {
+  inline-size: 44px;
+  block-size: 44px;
+  font-size: 20px;
+}
+
+[data-layout='a'] .a-end__roster .emblem__mask {
+  inline-size: 44px;
+  block-size: 44px;
+}
+
+[data-layout='a'] .a-end__roster .emblem__name {
+  font-size: 18px;
+  line-height: 1.2;
+}
+
+[data-layout='a'] .a-end__roster .emblem--frame {
+  inline-size: auto;
+  block-size: auto;
+}
+
+[data-layout='a'] .a-end__roster .emblem--frame::after {
+  display: none;
+}
+
+.a-end__roster[data-many] li {
+  inline-size: 112px;
+}
+
+/* Motion: slow fades and light swelling, each once, 600 ms or under except the scenes (4 s at most). */
+@keyframes a-fade {
+from {
+    opacity: 0;
+  }
+}
+
+@keyframes a-lift {
+from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@keyframes a-turn {
+from {
+    opacity: 0;
+    transform: perspective(600px) rotateY(80deg);
+  }
+}
+
+@keyframes a-swell {
+from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+
+@keyframes a-drift {
+from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.9);
+  }
+}
+
+/* Reduced motion: every move becomes a fade. */
+@media (prefers-reduced-motion: reduce) {
+.a-news,
+.a-lastmove__card,
+.a-lottery__card[data-safe] .a-lottery__face,
+.a-lottery__card[data-red] .a-lottery__face,
+.a-beam,
+.a-smoke span {
+    animation-name: a-fade;
+  }
+}
+
+/* Review round 2 (S15 ui-review): readable from across the room, nothing cut off at 1280x720. */
+[data-layout='a'] .title,
+.a-heading,
+.a-phase,
+.a-turn__title,
+.a-panel__title,
+.a-vote,
+.a-midday__title {
+  word-spacing: -0.04em;
+}
+
+.a-night__n,
+.a-phase,
+[data-layout='a'] [data-phase-title] {
+  word-spacing: 0.18em;
+}
+
+/* The speaker stands beside the ring: the name in poster lettering, the ring keeps the time and its label. */
+.a-ring__row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--space) * 8);
+}
+
+.a-ring__who {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-inline-size: 440px;
+  font-family: var(--font-display);
+  font-size: 60px;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.a-ring__who[data-long] {
+  font-size: 48px;
+}
+
+.a-ring__who small {
+  font-family: var(--font-body);
+  font-size: 24px;
+  color: var(--ink);
+}
+
+.a-ring__label {
+  font-size: 26px;
+  color: var(--ink);
+}
+
+.a-ring[data-size='phone'] .a-ring__dial {
+  inline-size: min(84vw, 340px);
+}
+
+.a-turn .a-spotlight {
+  flex: 1;
+  align-items: center;
+}
+
+/* Portraits with the out badge inside the box. */
+.a-portrait {
+  position: relative;
+  display: inline-flex;
+  justify-content: center;
+}
+
+.a-portrait[data-portrait-out] .avatar {
+  opacity: 0.35;
+}
+
+.a-tag--over {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  translate: 50% -50%;
+  font-size: 18px;
+  line-height: 1.5;
+  padding: 0 calc(var(--space) * 2);
+  border-radius: 8px;
+}
+
+/* The public roster strips, boards and rows: portraits 64 px, names and seats 20 px, out names at full ink. */
+.a-strip {
+  gap: calc(var(--space) * 1.5);
+}
+
+.a-strip li {
+  inline-size: 90px;
+  padding: calc(var(--space) * 1);
+  font-size: 20px;
+  line-height: 1.25;
+}
+
+.a-tv .a-strip .avatar,
+.a-tv .a-end__roster .avatar,
+.a-tv .a-board .avatar {
+  inline-size: 64px;
+  block-size: 64px;
+  font-size: 28px;
+}
+
+.a-seat__n {
+  font-size: 20px;
+}
+
+.a-seat {
+  font-size: 22px;
+}
+
+.a-board[data-many] .avatar {
+  inline-size: 64px;
+  block-size: 64px;
+}
+
+.a-row[data-alive='no'] .avatar {
+  opacity: 0.4;
+}
+
+.a-row[data-alive='no'] .a-row__name {
+  text-decoration-thickness: 2px;
+}
+
+/* The tally: big rows in a centred panel, the count next to the name. */
+.a-day__main > .a-tally {
+  max-inline-size: 640px;
+}
+
+.a-tally li {
+  justify-content: center;
+  font-size: 34px;
+}
+
+.a-tally strong {
+  margin-inline-start: calc(var(--space) * 3);
+  font-size: 34px;
+}
+
+.a-tv .a-tally .avatar {
+  inline-size: 56px;
+  block-size: 56px;
+}
+
+/* The outcome stands in the ring's slot. */
+.a-day__main > .a-outcome {
+  border: 0;
+  background: none;
+  box-shadow: none;
+  gap: calc(var(--space) * 4);
+}
+
+.a-day__main > .a-outcome .a-outcome__text {
+  font-family: var(--font-display);
+  font-size: 48px;
+  line-height: 1.3;
+  color: var(--accent);
+}
+
+.a-day__main > .a-outcome .a-chips li {
+  font-size: 40px;
+}
+
+.a-day__main > .a-outcome .a-chips .avatar {
+  inline-size: 72px;
+  block-size: 72px;
+}
+
+/* The morning: the dead as a headline, the inquiry readable, the dawn title centred. */
+.a-news__people li {
+  font-size: 52px;
+  line-height: 1.2;
+}
+
+.a-tv .a-news__people .avatar {
+  inline-size: 72px;
+  block-size: 72px;
+  font-size: 32px;
+}
+
+[data-layout='a'] .a-news__roles .emblem__name {
+  font-size: 24px;
+}
+
+.a-morning[data-quiet] .topbar {
+  flex: 1;
+  position: relative;
+}
+
+.a-morning[data-quiet] .title {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 40%;
+  text-align: center;
+  font-size: 120px;
+}
+
+/* The end: the title centred in the spotlight, readable tiles. */
+.a-end--tv .topbar {
+  position: relative;
+  justify-content: center;
+}
+
+.a-end--tv .topbar .conn {
+  position: absolute;
+  inset-inline-start: 0;
+}
+
+.a-end__roster li {
+  flex-direction: row;
+  align-items: center;
+  gap: calc(var(--space) * 3);
+  inline-size: 270px;
+  padding: calc(var(--space) * 2) calc(var(--space) * 3);
+  text-align: start;
+  font-size: 22px;
+}
+
+.a-end__who {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+}
+
+.a-end__name {
+  display: flex;
+  gap: calc(var(--space) * 2);
+  font-size: 22px;
+}
+
+[data-layout='a'] .a-end__roster .emblem {
+  flex-direction: row;
+  inline-size: auto;
+  block-size: auto;
+}
+
+[data-layout='a'] .a-end__roster .emblem__mask {
+  inline-size: 36px;
+  block-size: 36px;
+}
+
+[data-layout='a'] .a-end__roster .emblem__name {
+  font-size: 24px;
+}
+
+.a-end__roster .a-tag--win {
+  font-size: 18px;
+}
+
+.a-end__roster[data-many] li {
+  inline-size: 230px;
+}
+
+.a-end__roster li[data-alive='no'] .a-end__name {
+  opacity: 1;
+}
+
+/* The lottery: big cards with the name inside, nothing cut off. */
+.a-lottery__face {
+  inline-size: 170px;
+  block-size: 220px;
+  gap: calc(var(--space) * 1);
+}
+
+.a-lottery__face b {
+  font-size: 56px;
+  line-height: 1.1;
+}
+
+.a-lottery__face small {
+  font-size: 24px;
+}
+
+.a-lottery__who {
+  font-size: 24px;
+  line-height: 1.2;
+  max-inline-size: 150px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.a-lottery .a-hint {
+  font-size: 22px;
+}
+
+.a-lottery__out {
+  font-size: 26px;
+}
+
+.a-lottery__paper li {
+  font-size: 22px;
+}
+
+.a-day .a-lottery {
+  padding: calc(var(--space) * 3);
+  gap: calc(var(--space) * 2);
+}
+
+/* The role card is a tall card. */
+.a-card {
+  aspect-ratio: 2 / 3;
+  inline-size: min(100%, 300px);
+  min-block-size: 0;
+  align-self: center;
+}
+
+/* The reused new-player sheet, on the body but marked as theme A's. */
+[data-layout='a'] .sheet {
+  background: var(--surface);
+  border-block-start: 2px solid var(--accent);
+}
+
+[data-layout='a'] .b-input:focus {
+  outline-color: var(--accent);
+}
+
+[data-layout='a'] .b-pick[aria-pressed='true'] .avatar {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--dot-glow);
+}
+
+[data-layout='a'] .join-refusal {
+  border-radius: var(--radius-tile);
+}
+
+/* Theme B's global out rule dims names: in A only the portrait is dimmed, names stay at full ink. */
+[data-layout='a'] [data-alive='no'] > bdi {
+  opacity: 1;
+  filter: none;
+}
+
+/* Review round 3 (S15 ui-review): the day stage flexes, so the roster always stays inside the laptop's frame. */
+@media (min-width: 900px) {
+  .page:has(.a-day) {
+    block-size: 100vh;
+    block-size: 100dvh;
+  }
+
+  .a-tv.a-day {
+    min-block-size: 0;
+  }
+
+  .a-day__body {
+    flex: 1 1 0;
+    min-block-size: 0;
+  }
+
+  .a-day__roster {
+    flex: none;
+  }
+}
+
+/* With a panel below it (the lottery or the last-move card), the outcome is one compact row: names, then the line. */
+.a-day__main:has(> .a-lottery, > .a-published) > .a-outcome {
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding-block: 0;
+  gap: calc(var(--space) * 4);
+}
+
+.a-day__main:has(> .a-lottery, > .a-published) > .a-outcome .a-outcome__text {
+  font-size: 34px;
+}
+
+.a-day__main:has(> .a-lottery, > .a-published) > .a-outcome .a-chips li {
+  font-size: 32px;
+}
+
+.a-day__main:has(> .a-lottery, > .a-published) > .a-outcome .a-chips .avatar {
+  inline-size: 52px;
+  block-size: 52px;
+}
+
+/* The last-move card on the laptop: a smaller emblem and tighter padding. */
+.a-day .a-published {
+  padding: calc(var(--space) * 3);
+  gap: calc(var(--space) * 1);
+}
+
+[data-layout='a'] .a-day .a-published .card-art__mask,
+[data-layout='a'] .a-day .a-published .card-art--frame {
+  inline-size: 64px;
+  block-size: 64px;
+}
+
+.a-day .a-published p {
+  font-size: 22px;
+}
+
+/* The lottery cards follow the frame's height. */
+.a-day .a-lottery__face {
+  inline-size: clamp(120px, 22vh, 170px);
+  block-size: clamp(160px, 26vh, 220px);
+}
+
+.a-lottery .a-hint {
+  font-size: 24px;
+  color: var(--ink);
+}
+
+/* Timer digits: no word spacing (the phase-title spacing must never reach them). */
+.a-ring__digits,
+[data-layout='a'] .timer__digits {
+  word-spacing: 0;
+}
+
+/* The connection chip sits in one fixed corner in every laptop scene. */
+.a-tv .topbar {
+  position: relative;
+}
+
+.a-tv .topbar .conn {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: auto;
+  inset-inline-end: 0;
+  min-block-size: 56px;
+  font-size: 20px;
+}
+
+/* Readable labels: the inquiry emblem's name and the winners' pill. */
+[data-layout='a'] .a-news__roles .emblem__name {
+  font-size: 28px;
+}
+
+.a-end__roster .a-tag--win {
+  font-size: 22px;
+}

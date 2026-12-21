@@ -37,3 +37,17 @@
   --frame-border: 1px solid rgba(240, 166, 70, 0.18);
   --frame-shadow: 0 0 40px rgba(240, 166, 70, 0.12);
 }
+
+/* Shared timer (God's console) in theme A: Lalezar's zero is narrow, so the digits next to the colon lean towards it
+   and «۰:۴۲» never reads «۰ :۴۲». The boxes keep their fixed width, so nothing jumps while counting. */
+[data-theme='a'] .timer__digits {
+  word-spacing: 0;
+}
+
+[data-theme='a'] .timer__digit:has(+ .timer__colon) {
+  text-align: end;
+}
+
+[data-theme='a'] .timer__colon + .timer__digit {
+  text-align: start;
+}

@@ -1,0 +1,787 @@
+
+> mafia-nights@0.1.0 e2e
+> playwright test --grep @S15
+
+
+Running 26 tests using 1 worker
+
+  ✘   1 [chromium] › tests/e2e/theme-a-day.spec.ts:14:1 › [A5] in theme A the remaining time on the speaker's phone, God's console and the laptop agree within 300 ms @S15 (10.8s)
+  ✘   2 [chromium] › tests/e2e/theme-a-day.spec.ts:48:3 › a paused long turn at 11 s in theme A › [UX4] in theme A the ring turns blood red at 10 s: amber at 11 s, red at 9 s @S15 (1.5m)
+  ✘   3 [chromium] › tests/e2e/theme-a-day.spec.ts:64:1 › [R24] in theme A an open accusation tally reaches the laptop only after God posts it; a closed vote never shows counts, only its outcome @S15 (10.4s)
+  ✘   4 [chromium] › tests/e2e/theme-a-day.spec.ts:93:1 › [R23] in theme A the laptop shows one face-down card per tied player, flips each called number, and exactly one is red @S15 (10.3s)
+  ✘   5 [chromium] › tests/e2e/theme-a-day.spec.ts:119:1 › [R16] in theme A only the drawer's phone shows the card before God publishes it; after publishing the laptop shows its name and text; other phones never show it @S15 (10.5s)
+  ✘   6 [chromium] › tests/e2e/theme-a-day.spec.ts:152:1 › [UX1] in theme A after «پایان بازی» the laptop's end scene finishes within 4 s and every page shows every role; each phone shows its own role and the winners @S15 (12.7s)
+  ✘   7 [chromium] › tests/e2e/theme-a-day.spec.ts:189:1 › [SECRECY:player] in theme A, from dealing to before the end no phone's DOM holds a role name other than its own and the public ones, nor a card it did not draw before publishing @S15 (10.5s)
+  ✘   8 [chromium] › tests/e2e/theme-a-day.spec.ts:218:1 › [SECRECY:public] in theme A, from dealing to before the end the laptop's DOM holds no role name except public ones, no closed-vote count and no unpublished card @S15 (10.9s)
+  ✘   9 [chromium] › tests/e2e/theme-a.spec.ts:13:1 › [UX10] God can pick «شب نوآر» when creating a game; phones and the laptop show theme A's lobby; «پرونده» stays greyed; after dealing the theme is fixed @S15 (10.2s)
+  ✘  10 [chromium] › tests/e2e/theme-a.spec.ts:50:1 › [UX10] every player and public screen of a theme-A game is drawn by theme A: lobby, role card, night, morning, day, vote, midday, lottery, card, out and end @S15 (421ms)
+  ✘  11 [chromium] › tests/e2e/theme-a.spec.ts:144:1 › [R32] in theme A a game with only Simple citizens and Simple mafia runs from lobby to the citizens' win @S15 (10.3s)
+  ✘  12 [chromium] › tests/e2e/theme-a.spec.ts:194:1 › [UX10] with reduced motion theme A only fades: no running animation changes transform @S15 (747ms)
+  ✘  13 [chromium] › tests/e2e/theme-a.spec.ts:238:1 › [UX9] in theme A the timer, seats and counts show Persian digits and the timer digits use Lalezar @S15 (10.4s)
+  ✘  14 [webkit] › tests/e2e/theme-a-day.spec.ts:14:1 › [A5] in theme A the remaining time on the speaker's phone, God's console and the laptop agree within 300 ms @S15 (11.7s)
+  ✘  15 [webkit] › tests/e2e/theme-a-day.spec.ts:48:3 › a paused long turn at 11 s in theme A › [UX4] in theme A the ring turns blood red at 10 s: amber at 11 s, red at 9 s @S15 (1.5m)
+  ✘  16 [webkit] › tests/e2e/theme-a-day.spec.ts:64:1 › [R24] in theme A an open accusation tally reaches the laptop only after God posts it; a closed vote never shows counts, only its outcome @S15 (11.1s)
+  ✘  17 [webkit] › tests/e2e/theme-a-day.spec.ts:93:1 › [R23] in theme A the laptop shows one face-down card per tied player, flips each called number, and exactly one is red @S15 (10.7s)
+  ✘  18 [webkit] › tests/e2e/theme-a-day.spec.ts:119:1 › [R16] in theme A only the drawer's phone shows the card before God publishes it; after publishing the laptop shows its name and text; other phones never show it @S15 (11.1s)
+  ✘  19 [webkit] › tests/e2e/theme-a-day.spec.ts:152:1 › [UX1] in theme A after «پایان بازی» the laptop's end scene finishes within 4 s and every page shows every role; each phone shows its own role and the winners @S15 (13.2s)
+  ✘  20 [webkit] › tests/e2e/theme-a-day.spec.ts:189:1 › [SECRECY:player] in theme A, from dealing to before the end no phone's DOM holds a role name other than its own and the public ones, nor a card it did not draw before publishing @S15 (11.0s)
+  ✘  21 [webkit] › tests/e2e/theme-a-day.spec.ts:218:1 › [SECRECY:public] in theme A, from dealing to before the end the laptop's DOM holds no role name except public ones, no closed-vote count and no unpublished card @S15 (11.4s)
+  ✘  22 [webkit] › tests/e2e/theme-a.spec.ts:13:1 › [UX10] God can pick «شب نوآر» when creating a game; phones and the laptop show theme A's lobby; «پرونده» stays greyed; after dealing the theme is fixed @S15 (10.5s)
+  ✘  23 [webkit] › tests/e2e/theme-a.spec.ts:50:1 › [UX10] every player and public screen of a theme-A game is drawn by theme A: lobby, role card, night, morning, day, vote, midday, lottery, card, out and end @S15 (972ms)
+  ✘  24 [webkit] › tests/e2e/theme-a.spec.ts:144:1 › [R32] in theme A a game with only Simple citizens and Simple mafia runs from lobby to the citizens' win @S15 (10.6s)
+  ✓  25 [webkit] › tests/e2e/theme-a.spec.ts:194:1 › [UX10] with reduced motion theme A only fades: no running animation changes transform @S15 (1.6s)
+  ✘  26 [webkit] › tests/e2e/theme-a.spec.ts:238:1 › [UX9] in theme A the timer, seats and counts show Persian digits and the timer digits use Lalezar @S15 (10.8s)
+
+
+  1) [chromium] › tests/e2e/theme-a-day.spec.ts:14:1 › [A5] in theme A the remaining time on the speaker's phone, God's console and the laptop agree within 300 ms @S15 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-ring][data-size="phone"] .a-ring__bar')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-ring][data-size="phone"] .a-ring__bar') with timeout 10000ms
+      - waiting for locator('[data-ring][data-size="phone"] .a-ring__bar')
+
+
+      23 |   const pages = [phone, god, screen];
+      24 |   for (const p of pages) await expect(p.locator('[data-remaining-ms]').first()).toBeVisible();
+    > 25 |   await expect(phone.locator('[data-ring][data-size="phone"] .a-ring__bar')).toBeVisible();
+         |                                                                              ^
+      26 |   await expect(screen.locator('[data-ring][data-size="tv"] .a-ring__bar')).toBeVisible();
+      27 |   const agree = async () => {
+      28 |     await expect.poll(async () => spread(await Promise.all(pages.map(endEstimate))), { timeout: 6000 }).toBeLessThan(300);
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/theme-a-day.spec.ts:25:78
+
+    Error Context: reports/playwright/theme-a-day--A5-in-theme-A-63ce2-top-agree-within-300-ms-S15-chromium/error-context.md
+
+  2) [chromium] › tests/e2e/theme-a-day.spec.ts:48:3 › a paused long turn at 11 s in theme A › [UX4] in theme A the ring turns blood red at 10 s: amber at 11 s, red at 9 s @S15 
+
+    Test timeout of 90000ms exceeded.
+
+    Error: locator.evaluate: Target page, context or browser has been closed
+    Call log:
+      - waiting for locator('[data-ring] .a-ring__bar')
+
+
+       at s15-helpers.ts:27
+
+      25 |
+      26 | /** The stroke colour of theme A's ring bar. */
+    > 27 | export const barColourA = (page: Page): Promise<string> => page.locator('[data-ring] .a-ring__bar').evaluate((el) => getComputedStyle(el).stroke);
+         |                                                                                                     ^
+      28 |
+      29 | /** The page is drawn by theme A: its html theme, every screen inside a layout-a root, and no `b-` class outside reused parts. */
+      30 | export async function drawnByA(page: Page, what: string): Promise<void> {
+        at barColourA (/Users/vahid/MyProjects/mafia-game-board/tests/e2e/s15-helpers.ts:27:101)
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/theme-a-day.spec.ts:55:18
+
+    Error Context: reports/playwright/theme-a-day-a-paused-long--7cf32-mber-at-11-s-red-at-9-s-S15-chromium/error-context.md
+
+  3) [chromium] › tests/e2e/theme-a-day.spec.ts:64:1 › [R24] in theme A an open accusation tally reaches the laptop only after God posts it; a closed vote never shows counts, only its outcome @S15 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('[data-layout="a"] [data-vote-banner][data-visibility="open"]')
+    Expected substring: "دست‌ها بالا؛ خدا داره می‌شمره."
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" locator('[data-layout="a"] [data-vote-banner][data-visibility="open"]') with timeout 10000ms
+      - waiting for locator('[data-layout="a"] [data-vote-banner][data-visibility="open"]')
+
+
+      71 |   await node.send('openVote', { kind: 'accusation' });
+      72 |   await node.send('setVoteCounts', { counts: { [A]: 5, [B]: 6 } });
+    > 73 |   await expect(screen.locator('[data-layout="a"] [data-vote-banner][data-visibility="open"]')).toContainText(t('public.vote.open'));
+         |                                                                                                ^
+      74 |   await expect(screen.locator('[data-tally]')).toHaveCount(0);
+      75 |   await node.send('postTally');
+      76 |   await expect(screen.locator(`[data-tally-of="${A}"]`)).toContainText(t('public.tally.votes', { n: 5 }));
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/theme-a-day.spec.ts:73:96
+
+    Error Context: reports/playwright/theme-a-day--R24-in-theme--ac9d4-counts-only-its-outcome-S15-chromium/error-context.md
+
+  4) [chromium] › tests/e2e/theme-a-day.spec.ts:93:1 › [R23] in theme A the laptop shows one face-down card per tied player, flips each called number, and exactly one is red @S15 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('[data-layout="a"] [data-lottery]')
+    Expected substring: "قرعهٔ مرگ"
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" locator('[data-layout="a"] [data-lottery]') with timeout 10000ms
+      - waiting for locator('[data-layout="a"] [data-lottery]')
+
+
+      100 |   await vote(node, 'elimination', { [A]: 3, [B]: 3 });
+      101 |   await expectStage(node, 'lottery');
+    > 102 |   await expect(screen.locator('[data-layout="a"] [data-lottery]')).toContainText(t('public.lottery.title'));
+          |                                                                    ^
+      103 |   await expect(screen.locator('[data-lottery] [data-card]')).toHaveCount(2);
+      104 |   await expect(screen.locator('[data-lottery] [data-red], [data-lottery] [data-safe]')).toHaveCount(0);
+      105 |   await node.send('shuffleLottery');
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/theme-a-day.spec.ts:102:68
+
+    Error Context: reports/playwright/theme-a-day--R23-in-theme--dfb64--and-exactly-one-is-red-S15-chromium/error-context.md
+
+  5) [chromium] › tests/e2e/theme-a-day.spec.ts:119:1 › [R16] in theme A only the drawer's phone shows the card before God publishes it; after publishing the laptop shows its name and text; other phones never show it @S15 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('[data-layout="a"] [data-last-move]')
+    Expected substring: "مسیر سبز"
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" locator('[data-layout="a"] [data-last-move]') with timeout 10000ms
+      - waiting for locator('[data-layout="a"] [data-last-move]')
+
+
+      128 |   await voteOutSimple(node, 0);
+      129 |   await node.send('drawCard', { playerId: D });
+    > 130 |   await expect(pd.locator('[data-layout="a"] [data-last-move]')).toContainText(cardName('greenPath'));
+          |                                                                  ^
+      131 |   await expect(pd.locator('[data-last-move]')).toContainText(cardTodo('greenPath'));
+      132 |   await expect(pd.locator('[data-last-move]')).toContainText(t('player.lastMove.secret'));
+      133 |   await expect(pd.locator('[data-last-move]')).not.toHaveAttribute('data-published', '');
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/theme-a-day.spec.ts:130:66
+
+    Error Context: reports/playwright/theme-a-day--R16-in-theme--0d9ef-er-phones-never-show-it-S15-chromium/error-context.md
+
+  6) [chromium] › tests/e2e/theme-a-day.spec.ts:152:1 › [UX1] in theme A after «پایان بازی» the laptop's end scene finishes within 4 s and every page shows every role; each phone shows its own role and the winners @S15 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-screen="end"][data-layout="a"]')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-screen="end"][data-layout="a"]') with timeout 10000ms
+      - waiting for locator('[data-screen="end"][data-layout="a"]')
+
+
+      165 |   await hold(god, '[data-action="end-game"]', 1900);
+      166 |   const end = screen.locator('[data-screen="end"][data-layout="a"]');
+    > 167 |   await expect(end).toBeVisible();
+          |                     ^
+      168 |   const began = Date.now();
+      169 |   await expect(end).toContainText(t('end.citizens'));
+      170 |   await expect(end).toContainText(t('public.end.citizens'));
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/theme-a-day.spec.ts:167:21
+
+    Error Context: reports/playwright/theme-a-day--UX1-in-theme--71c50-wn-role-and-the-winners-S15-chromium/error-context.md
+
+  7) [chromium] › tests/e2e/theme-a-day.spec.ts:189:1 › [SECRECY:player] in theme A, from dealing to before the end no phone's DOM holds a role name other than its own and the public ones, nor a card it did not draw before publishing @S15 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: locator('[data-layout="a"] [data-phase-title]')
+    Expected: "روز ۲"
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" locator('[data-layout="a"] [data-phase-title]') with timeout 10000ms
+      - waiting for locator('[data-layout="a"] [data-phase-title]')
+
+
+      200 |     },
+      201 |   );
+    > 202 |   await expect(phones[0].locator('[data-layout="a"] [data-phase-title]')).toHaveText(t('phase.day', { n: 2 }));
+          |                                                                           ^
+      203 |   const drawn = gameOf(node).lastMoves;
+      204 |   expect(drawn.length).toBeGreaterThan(0);
+      205 |   for (let i = 0; i < phones.length; i++) {
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/theme-a-day.spec.ts:202:75
+
+    Error Context: reports/playwright/theme-a-day--SECRECY-playe-861b0--draw-before-publishing-S15-chromium/error-context.md
+
+  8) [chromium] › tests/e2e/theme-a-day.spec.ts:218:1 › [SECRECY:public] in theme A, from dealing to before the end the laptop's DOM holds no role name except public ones, no closed-vote count and no unpublished card @S15 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-layout="a"]')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-layout="a"]') with timeout 10000ms
+      - waiting for locator('[data-layout="a"]')
+
+
+      234 |   );
+      235 |   await screen.waitForTimeout(500);
+    > 236 |   await expect(screen.locator('[data-layout="a"]')).toBeVisible();
+          |                                                     ^
+      237 |   const text = await seenText(screen);
+      238 |   expect(text).toContain(t('public.stage.lottery'));
+      239 |   expect(roleNamesIn(text)).toEqual([]);
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/theme-a-day.spec.ts:236:53
+
+    Error Context: reports/playwright/theme-a-day--SECRECY-publi-88e43-and-no-unpublished-card-S15-chromium/error-context.md
+
+  9) [chromium] › tests/e2e/theme-a.spec.ts:13:1 › [UX10] God can pick «شب نوآر» when creating a game; phones and the laptop show theme A's lobby; «پرونده» stays greyed; after dealing the theme is fixed @S15 
+
+    Error: expect(locator).toBeEnabled() failed
+
+    Locator:  locator('[data-theme-choice="a"]')
+    Expected: enabled
+    Received: disabled
+    Timeout:  10000ms
+
+    Call log:
+      - Expect "toBeEnabled" locator('[data-theme-choice="a"]') with timeout 10000ms
+      - waiting for locator('[data-theme-choice="a"]')
+        24 × locator resolved to <button disabled type="button" class="theme-card" aria-pressed="false" data-theme-choice="a">…</button>
+           - unexpected value "disabled"
+
+
+      14 |   test.setTimeout(120_000);
+      15 |   const god = await godConsole();
+    > 16 |   await expect(god.locator('[data-theme-choice="a"]')).toBeEnabled();
+         |                                                        ^
+      17 |   await expect(god.locator('[data-theme-choice="c"]')).toBeDisabled();
+      18 |   await expect(god.locator('[data-theme-choice="c"]')).toContainText(t('theme.comingSoon'));
+      19 |   await god.locator('[data-theme-choice="a"]').click();
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/theme-a.spec.ts:16:56
+
+    Error Context: reports/playwright/theme-a--UX10-God-can-pick-fc738-ling-the-theme-is-fixed-S15-chromium/error-context.md
+
+  10) [chromium] › tests/e2e/theme-a.spec.ts:50:1 › [UX10] every player and public screen of a theme-A game is drawn by theme A: lobby, role card, night, morning, day, vote, midday, lottery, card, out and end @S15 
+
+    Error: laptop lobby: screens outside layout a
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "lobby",
+    + ]
+
+       at s15-helpers.ts:41
+
+      39 |   });
+      40 |   expect(found.screens, `${what}: a screen is shown`).toBeGreaterThan(0);
+    > 41 |   expect(found.loose, `${what}: screens outside layout a`).toEqual([]);
+         |                                                            ^
+      42 |   expect(found.b, `${what}: b- classes`).toEqual([]);
+      43 | }
+      44 |
+        at drawnByA (/Users/vahid/MyProjects/mafia-game-board/tests/e2e/s15-helpers.ts:41:60)
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/theme-a.spec.ts:64:5
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/s15-helpers.ts:15:5
+        at toDay (/Users/vahid/MyProjects/mafia-game-board/tests/e2e/s13-helpers.ts:26:19)
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/theme-a.spec.ts:59:3
+
+    Error Context: reports/playwright/theme-a--UX10-every-player-444a0-ottery-card-out-and-end-S15-chromium/error-context.md
+
+  11) [chromium] › tests/e2e/theme-a.spec.ts:144:1 › [R32] in theme A a game with only Simple citizens and Simple mafia runs from lobby to the citizens' win @S15 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-screen="lobby"][data-layout="a"]')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-screen="lobby"][data-layout="a"]') with timeout 10000ms
+      - waiting for locator('[data-screen="lobby"][data-layout="a"]')
+
+
+      148 |   await node.send('createGame', { theme: 'a' });
+      149 |   const screen = await device('/screen');
+    > 150 |   await expect(screen.locator('[data-screen="lobby"][data-layout="a"]')).toBeVisible();
+          |                                                                          ^
+      151 |   const node3 = [await phone('رضا'), await phone('نگار'), await phone('امید')];
+      152 |   const added = await node.addPlayers(3);
+      153 |   const ids = gameOf(node).players.map((p) => p.id);
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/theme-a.spec.ts:150:74
+
+    Error Context: reports/playwright/theme-a--R32-in-theme-A-a--263fb-bby-to-the-citizens-win-S15-chromium/error-context.md
+
+  12) [chromium] › tests/e2e/theme-a.spec.ts:194:1 › [UX10] with reduced motion theme A only fades: no running animation changes transform @S15 
+
+    Error: endGame refused: noWin
+
+       at fixtures.ts:116
+
+      114 |             off();
+      115 |             if (e.ack.ok) resolve();
+    > 116 |             else reject(new Error(`${type} refused: ${e.ack.refused.key}`));
+          |                         ^
+      117 |           });
+      118 |         });
+      119 |         await untilView(conn, (v) => JSON.stringify(v) !== before);
+        at fn (/Users/vahid/MyProjects/mafia-game-board/tests/e2e/fixtures.ts:116:25)
+        at emit (/Users/vahid/MyProjects/mafia-game-board/src/client/shared/net/connect.ts:138:38)
+        at onFrame (/Users/vahid/MyProjects/mafia-game-board/src/client/shared/net/connect.ts:221:9)
+        at WebSocket.sock.onmessage (/Users/vahid/MyProjects/mafia-game-board/src/client/shared/net/connect.ts:270:24)
+
+    Error Context: reports/playwright/theme-a--UX10-with-reduced-89ab3-ation-changes-transform-S15-chromium/error-context.md
+
+  13) [chromium] › tests/e2e/theme-a.spec.ts:238:1 › [UX9] in theme A the timer, seats and counts show Persian digits and the timer digits use Lalezar @S15 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-ring] .a-ring__digits')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-ring] .a-ring__digits') with timeout 10000ms
+      - waiting for locator('[data-ring] .a-ring__digits')
+
+
+      252 |   const phone = await phoneOf(device, srv, A.id);
+      253 |   await node.send('startSpeaker', { playerId: A.id });
+    > 254 |   await expect(phone.locator('[data-ring] .a-ring__digits')).toBeVisible();
+          |                                                              ^
+      255 |   await expect(screen.locator('[data-ring] .a-ring__digits')).toBeVisible();
+      256 |   for (const p of [phone, screen]) {
+      257 |     expect(await p.locator('[data-ring] .a-ring__digits').innerText()).toMatch(/^[۰-۹:\s]+$/);
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/theme-a.spec.ts:254:62
+
+    Error Context: reports/playwright/theme-a--UX9-in-theme-A-th-91d21-imer-digits-use-Lalezar-S15-chromium/error-context.md
+
+  14) [webkit] › tests/e2e/theme-a-day.spec.ts:14:1 › [A5] in theme A the remaining time on the speaker's phone, God's console and the laptop agree within 300 ms @S15 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-ring][data-size="phone"] .a-ring__bar')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-ring][data-size="phone"] .a-ring__bar') with timeout 10000ms
+      - waiting for locator('[data-ring][data-size="phone"] .a-ring__bar')
+
+
+      23 |   const pages = [phone, god, screen];
+      24 |   for (const p of pages) await expect(p.locator('[data-remaining-ms]').first()).toBeVisible();
+    > 25 |   await expect(phone.locator('[data-ring][data-size="phone"] .a-ring__bar')).toBeVisible();
+         |                                                                              ^
+      26 |   await expect(screen.locator('[data-ring][data-size="tv"] .a-ring__bar')).toBeVisible();
+      27 |   const agree = async () => {
+      28 |     await expect.poll(async () => spread(await Promise.all(pages.map(endEstimate))), { timeout: 6000 }).toBeLessThan(300);
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/theme-a-day.spec.ts:25:78
+
+    Error Context: reports/playwright/theme-a-day--A5-in-theme-A-63ce2-top-agree-within-300-ms-S15-webkit/error-context.md
+
+  15) [webkit] › tests/e2e/theme-a-day.spec.ts:48:3 › a paused long turn at 11 s in theme A › [UX4] in theme A the ring turns blood red at 10 s: amber at 11 s, red at 9 s @S15 
+
+    Test timeout of 90000ms exceeded.
+
+    Error: locator.evaluate: Target page, context or browser has been closed
+    Call log:
+      - waiting for locator('[data-ring] .a-ring__bar')
+
+
+       at s15-helpers.ts:27
+
+      25 |
+      26 | /** The stroke colour of theme A's ring bar. */
+    > 27 | export const barColourA = (page: Page): Promise<string> => page.locator('[data-ring] .a-ring__bar').evaluate((el) => getComputedStyle(el).stroke);
+         |                                                                                                     ^
+      28 |
+      29 | /** The page is drawn by theme A: its html theme, every screen inside a layout-a root, and no `b-` class outside reused parts. */
+      30 | export async function drawnByA(page: Page, what: string): Promise<void> {
+        at barColourA (/Users/vahid/MyProjects/mafia-game-board/tests/e2e/s15-helpers.ts:27:101)
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/theme-a-day.spec.ts:55:18
+
+    Error Context: reports/playwright/theme-a-day-a-paused-long--7cf32-mber-at-11-s-red-at-9-s-S15-webkit/error-context.md
+
+  16) [webkit] › tests/e2e/theme-a-day.spec.ts:64:1 › [R24] in theme A an open accusation tally reaches the laptop only after God posts it; a closed vote never shows counts, only its outcome @S15 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('[data-layout="a"] [data-vote-banner][data-visibility="open"]')
+    Expected substring: "دست‌ها بالا؛ خدا داره می‌شمره."
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" locator('[data-layout="a"] [data-vote-banner][data-visibility="open"]') with timeout 10000ms
+      - waiting for locator('[data-layout="a"] [data-vote-banner][data-visibility="open"]')
+
+
+      71 |   await node.send('openVote', { kind: 'accusation' });
+      72 |   await node.send('setVoteCounts', { counts: { [A]: 5, [B]: 6 } });
+    > 73 |   await expect(screen.locator('[data-layout="a"] [data-vote-banner][data-visibility="open"]')).toContainText(t('public.vote.open'));
+         |                                                                                                ^
+      74 |   await expect(screen.locator('[data-tally]')).toHaveCount(0);
+      75 |   await node.send('postTally');
+      76 |   await expect(screen.locator(`[data-tally-of="${A}"]`)).toContainText(t('public.tally.votes', { n: 5 }));
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/theme-a-day.spec.ts:73:96
+
+    Error Context: reports/playwright/theme-a-day--R24-in-theme--ac9d4-counts-only-its-outcome-S15-webkit/error-context.md
+
+  17) [webkit] › tests/e2e/theme-a-day.spec.ts:93:1 › [R23] in theme A the laptop shows one face-down card per tied player, flips each called number, and exactly one is red @S15 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('[data-layout="a"] [data-lottery]')
+    Expected substring: "قرعهٔ مرگ"
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" locator('[data-layout="a"] [data-lottery]') with timeout 10000ms
+      - waiting for locator('[data-layout="a"] [data-lottery]')
+
+
+      100 |   await vote(node, 'elimination', { [A]: 3, [B]: 3 });
+      101 |   await expectStage(node, 'lottery');
+    > 102 |   await expect(screen.locator('[data-layout="a"] [data-lottery]')).toContainText(t('public.lottery.title'));
+          |                                                                    ^
+      103 |   await expect(screen.locator('[data-lottery] [data-card]')).toHaveCount(2);
+      104 |   await expect(screen.locator('[data-lottery] [data-red], [data-lottery] [data-safe]')).toHaveCount(0);
+      105 |   await node.send('shuffleLottery');
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/theme-a-day.spec.ts:102:68
+
+    Error Context: reports/playwright/theme-a-day--R23-in-theme--dfb64--and-exactly-one-is-red-S15-webkit/error-context.md
+
+  18) [webkit] › tests/e2e/theme-a-day.spec.ts:119:1 › [R16] in theme A only the drawer's phone shows the card before God publishes it; after publishing the laptop shows its name and text; other phones never show it @S15 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('[data-layout="a"] [data-last-move]')
+    Expected substring: "مسیر سبز"
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" locator('[data-layout="a"] [data-last-move]') with timeout 10000ms
+      - waiting for locator('[data-layout="a"] [data-last-move]')
+
+
+      128 |   await voteOutSimple(node, 0);
+      129 |   await node.send('drawCard', { playerId: D });
+    > 130 |   await expect(pd.locator('[data-layout="a"] [data-last-move]')).toContainText(cardName('greenPath'));
+          |                                                                  ^
+      131 |   await expect(pd.locator('[data-last-move]')).toContainText(cardTodo('greenPath'));
+      132 |   await expect(pd.locator('[data-last-move]')).toContainText(t('player.lastMove.secret'));
+      133 |   await expect(pd.locator('[data-last-move]')).not.toHaveAttribute('data-published', '');
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/theme-a-day.spec.ts:130:66
+
+    Error Context: reports/playwright/theme-a-day--R16-in-theme--0d9ef-er-phones-never-show-it-S15-webkit/error-context.md
+
+  19) [webkit] › tests/e2e/theme-a-day.spec.ts:152:1 › [UX1] in theme A after «پایان بازی» the laptop's end scene finishes within 4 s and every page shows every role; each phone shows its own role and the winners @S15 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-screen="end"][data-layout="a"]')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-screen="end"][data-layout="a"]') with timeout 10000ms
+      - waiting for locator('[data-screen="end"][data-layout="a"]')
+
+
+      165 |   const end = screen.locator('[data-screen="end"][data-layout="a"]');
+      166 |   await expect(end).toBeVisible();
+    > 167 |   const began = Date.now();
+          |                     ^
+      168 |   await expect(end).toContainText(t('end.citizens'));
+      169 |   await expect(end).toContainText(t('public.end.citizens'));
+      170 |   const players = gameOf(node).players;
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/theme-a-day.spec.ts:167:21
+
+    Error Context: reports/playwright/theme-a-day--UX1-in-theme--71c50-wn-role-and-the-winners-S15-webkit/error-context.md
+
+  20) [webkit] › tests/e2e/theme-a-day.spec.ts:189:1 › [SECRECY:player] in theme A, from dealing to before the end no phone's DOM holds a role name other than its own and the public ones, nor a card it did not draw before publishing @S15 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: locator('[data-layout="a"] [data-phase-title]')
+    Expected: "روز ۲"
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" locator('[data-layout="a"] [data-phase-title]') with timeout 10000ms
+      - waiting for locator('[data-layout="a"] [data-phase-title]')
+
+
+      200 |   );
+      201 |   await expect(phones[0].locator('[data-layout="a"] [data-phase-title]')).toHaveText(t('phase.day', { n: 2 }));
+    > 202 |   const drawn = gameOf(node).lastMoves;
+          |                                        ^
+      203 |   expect(drawn.length).toBeGreaterThan(0);
+      204 |   for (let i = 0; i < phones.length; i++) {
+      205 |     await phones[i].waitForTimeout(300);
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/theme-a-day.spec.ts:202:75
+
+    Error Context: reports/playwright/theme-a-day--SECRECY-playe-861b0--draw-before-publishing-S15-webkit/error-context.md
+
+  21) [webkit] › tests/e2e/theme-a-day.spec.ts:218:1 › [SECRECY:public] in theme A, from dealing to before the end the laptop's DOM holds no role name except public ones, no closed-vote count and no unpublished card @S15 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-layout="a"]')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-layout="a"]') with timeout 10000ms
+      - waiting for locator('[data-layout="a"]')
+
+
+      234 |   await screen.waitForTimeout(500);
+      235 |   await expect(screen.locator('[data-layout="a"]')).toBeVisible();
+    > 236 |   const text = await seenText(screen);
+          |                                       ^
+      237 |   expect(text).toContain(t('public.stage.lottery'));
+      238 |   expect(roleNamesIn(text)).toEqual([]);
+      239 |   expect(before).not.toContain(unpublished);
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/theme-a-day.spec.ts:236:53
+
+    Error Context: reports/playwright/theme-a-day--SECRECY-publi-88e43-and-no-unpublished-card-S15-webkit/error-context.md
+
+  22) [webkit] › tests/e2e/theme-a.spec.ts:13:1 › [UX10] God can pick «شب نوآر» when creating a game; phones and the laptop show theme A's lobby; «پرونده» stays greyed; after dealing the theme is fixed @S15 
+
+    Error: expect(locator).toBeEnabled() failed
+
+    Locator:  locator('[data-theme-choice="a"]')
+    Expected: enabled
+    Received: disabled
+    Timeout:  10000ms
+
+    Call log:
+      - Expect "toBeEnabled" locator('[data-theme-choice="a"]') with timeout 10000ms
+      - waiting for locator('[data-theme-choice="a"]')
+        24 × locator resolved to <button disabled type="button" class="theme-card" aria-pressed="false" data-theme-choice="a">…</button>
+           - unexpected value "disabled"
+
+
+      14 |   test.setTimeout(120_000);
+      15 |   const god = await godConsole();
+    > 16 |   await expect(god.locator('[data-theme-choice="a"]')).toBeEnabled();
+         |                                                        ^
+      17 |   await expect(god.locator('[data-theme-choice="c"]')).toBeDisabled();
+      18 |   await expect(god.locator('[data-theme-choice="c"]')).toContainText(t('theme.comingSoon'));
+      19 |   await god.locator('[data-theme-choice="a"]').click();
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/theme-a.spec.ts:16:56
+
+    Error Context: reports/playwright/theme-a--UX10-God-can-pick-fc738-ling-the-theme-is-fixed-S15-webkit/error-context.md
+
+  23) [webkit] › tests/e2e/theme-a.spec.ts:50:1 › [UX10] every player and public screen of a theme-A game is drawn by theme A: lobby, role card, night, morning, day, vote, midday, lottery, card, out and end @S15 
+
+    Error: laptop lobby: screens outside layout a
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "lobby",
+    + ]
+
+       at s15-helpers.ts:41
+
+      39 |   });
+      40 |   expect(found.screens, `${what}: a screen is shown`).toBeGreaterThan(0);
+    > 41 |   expect(found.loose, `${what}: screens outside layout a`).toEqual([]);
+         |                                                            ^
+      42 |   expect(found.b, `${what}: b- classes`).toEqual([]);
+      43 | }
+      44 |
+        at drawnByA (/Users/vahid/MyProjects/mafia-game-board/tests/e2e/s15-helpers.ts:41:60)
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/theme-a.spec.ts:64:5
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/s15-helpers.ts:15:5
+        at toDay (/Users/vahid/MyProjects/mafia-game-board/tests/e2e/s13-helpers.ts:26:19)
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/theme-a.spec.ts:59:3
+
+    Error Context: reports/playwright/theme-a--UX10-every-player-444a0-ottery-card-out-and-end-S15-webkit/error-context.md
+
+  24) [webkit] › tests/e2e/theme-a.spec.ts:144:1 › [R32] in theme A a game with only Simple citizens and Simple mafia runs from lobby to the citizens' win @S15 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-screen="lobby"][data-layout="a"]')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-screen="lobby"][data-layout="a"]') with timeout 10000ms
+      - waiting for locator('[data-screen="lobby"][data-layout="a"]')
+
+
+      148 |   await expect(screen.locator('[data-screen="lobby"][data-layout="a"]')).toBeVisible();
+      149 |   const node3 = [await phone('رضا'), await phone('نگار'), await phone('امید')];
+    > 150 |   const added = await node.addPlayers(3);
+          |                                          ^
+      151 |   const ids = gameOf(node).players.map((p) => p.id);
+      152 |   expect(ids).toHaveLength(6);
+      153 |   await node.send('changeSettings', { patch: { roleList: ['simpleMafia', 'simpleMafia'], cards: [] } });
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/theme-a.spec.ts:150:74
+
+    Error Context: reports/playwright/theme-a--R32-in-theme-A-a--263fb-bby-to-the-citizens-win-S15-webkit/error-context.md
+
+  25) [webkit] › tests/e2e/theme-a.spec.ts:238:1 › [UX9] in theme A the timer, seats and counts show Persian digits and the timer digits use Lalezar @S15 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-ring] .a-ring__digits')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-ring] .a-ring__digits') with timeout 10000ms
+      - waiting for locator('[data-ring] .a-ring__digits')
+
+
+      252 |   for (const p of [phone, screen]) {
+      253 |     expect(await p.locator('[data-ring] .a-ring__digits').innerText()).toMatch(/^[۰-۹:\s]+$/);
+    > 254 |     expect(await p.locator('[data-ring] .a-ring__digits').evaluate((e) => getComputedStyle(e).fontFamily)).toContain('Lalezar');
+          |                                                              ^
+      255 |     expect(await visibleText(p)).not.toMatch(/[0-9]/);
+      256 |   }
+      257 |   await phone.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/theme-a.spec.ts:254:62
+
+    Error Context: reports/playwright/theme-a--UX9-in-theme-A-th-91d21-imer-digits-use-Lalezar-S15-webkit/error-context.md
+
+  25 failed
+    [chromium] › tests/e2e/theme-a-day.spec.ts:14:1 › [A5] in theme A the remaining time on the speaker's phone, God's console and the laptop agree within 300 ms @S15 
+    [chromium] › tests/e2e/theme-a-day.spec.ts:48:3 › a paused long turn at 11 s in theme A › [UX4] in theme A the ring turns blood red at 10 s: amber at 11 s, red at 9 s @S15 
+    [chromium] › tests/e2e/theme-a-day.spec.ts:64:1 › [R24] in theme A an open accusation tally reaches the laptop only after God posts it; a closed vote never shows counts, only its outcome @S15 
+    [chromium] › tests/e2e/theme-a-day.spec.ts:93:1 › [R23] in theme A the laptop shows one face-down card per tied player, flips each called number, and exactly one is red @S15 
+    [chromium] › tests/e2e/theme-a-day.spec.ts:119:1 › [R16] in theme A only the drawer's phone shows the card before God publishes it; after publishing the laptop shows its name and text; other phones never show it @S15 
+    [chromium] › tests/e2e/theme-a-day.spec.ts:152:1 › [UX1] in theme A after «پایان بازی» the laptop's end scene finishes within 4 s and every page shows every role; each phone shows its own role and the winners @S15 
+    [chromium] › tests/e2e/theme-a-day.spec.ts:189:1 › [SECRECY:player] in theme A, from dealing to before the end no phone's DOM holds a role name other than its own and the public ones, nor a card it did not draw before publishing @S15 
+    [chromium] › tests/e2e/theme-a-day.spec.ts:218:1 › [SECRECY:public] in theme A, from dealing to before the end the laptop's DOM holds no role name except public ones, no closed-vote count and no unpublished card @S15 
+    [chromium] › tests/e2e/theme-a.spec.ts:13:1 › [UX10] God can pick «شب نوآر» when creating a game; phones and the laptop show theme A's lobby; «پرونده» stays greyed; after dealing the theme is fixed @S15 
+    [chromium] › tests/e2e/theme-a.spec.ts:50:1 › [UX10] every player and public screen of a theme-A game is drawn by theme A: lobby, role card, night, morning, day, vote, midday, lottery, card, out and end @S15 
+    [chromium] › tests/e2e/theme-a.spec.ts:144:1 › [R32] in theme A a game with only Simple citizens and Simple mafia runs from lobby to the citizens' win @S15 
+    [chromium] › tests/e2e/theme-a.spec.ts:194:1 › [UX10] with reduced motion theme A only fades: no running animation changes transform @S15 
+    [chromium] › tests/e2e/theme-a.spec.ts:238:1 › [UX9] in theme A the timer, seats and counts show Persian digits and the timer digits use Lalezar @S15 
+    [webkit] › tests/e2e/theme-a-day.spec.ts:14:1 › [A5] in theme A the remaining time on the speaker's phone, God's console and the laptop agree within 300 ms @S15 
+    [webkit] › tests/e2e/theme-a-day.spec.ts:48:3 › a paused long turn at 11 s in theme A › [UX4] in theme A the ring turns blood red at 10 s: amber at 11 s, red at 9 s @S15 
+    [webkit] › tests/e2e/theme-a-day.spec.ts:64:1 › [R24] in theme A an open accusation tally reaches the laptop only after God posts it; a closed vote never shows counts, only its outcome @S15 
+    [webkit] › tests/e2e/theme-a-day.spec.ts:93:1 › [R23] in theme A the laptop shows one face-down card per tied player, flips each called number, and exactly one is red @S15 
+    [webkit] › tests/e2e/theme-a-day.spec.ts:119:1 › [R16] in theme A only the drawer's phone shows the card before God publishes it; after publishing the laptop shows its name and text; other phones never show it @S15 
+    [webkit] › tests/e2e/theme-a-day.spec.ts:152:1 › [UX1] in theme A after «پایان بازی» the laptop's end scene finishes within 4 s and every page shows every role; each phone shows its own role and the winners @S15 
+    [webkit] › tests/e2e/theme-a-day.spec.ts:189:1 › [SECRECY:player] in theme A, from dealing to before the end no phone's DOM holds a role name other than its own and the public ones, nor a card it did not draw before publishing @S15 
+    [webkit] › tests/e2e/theme-a-day.spec.ts:218:1 › [SECRECY:public] in theme A, from dealing to before the end the laptop's DOM holds no role name except public ones, no closed-vote count and no unpublished card @S15 
+    [webkit] › tests/e2e/theme-a.spec.ts:13:1 › [UX10] God can pick «شب نوآر» when creating a game; phones and the laptop show theme A's lobby; «پرونده» stays greyed; after dealing the theme is fixed @S15 
+    [webkit] › tests/e2e/theme-a.spec.ts:50:1 › [UX10] every player and public screen of a theme-A game is drawn by theme A: lobby, role card, night, morning, day, vote, midday, lottery, card, out and end @S15 
+    [webkit] › tests/e2e/theme-a.spec.ts:144:1 › [R32] in theme A a game with only Simple citizens and Simple mafia runs from lobby to the citizens' win @S15 
+    [webkit] › tests/e2e/theme-a.spec.ts:238:1 › [UX9] in theme A the timer, seats and counts show Persian digits and the timer digits use Lalezar @S15 
+  1 passed (7.0m)
+done
+
+=== Re-run of two tests after fixing their endings (still against the pre-S15 build) ===
+
+> mafia-nights@0.1.0 e2e
+> playwright test --grep reduced motion theme A|every player and public screen of a theme-A
+
+
+Running 4 tests using 1 worker
+
+  ✘  1 [chromium] › tests/e2e/theme-a.spec.ts:50:1 › [UX10] every player and public screen of a theme-A game is drawn by theme A: lobby, role card, night, morning, day, vote, midday, lottery, card, out and end @S15 (748ms)
+  ✘  2 [chromium] › tests/e2e/theme-a.spec.ts:200:1 › [UX10] with reduced motion theme A only fades: no running animation changes transform @S15 (10.6s)
+  ✘  3 [webkit] › tests/e2e/theme-a.spec.ts:50:1 › [UX10] every player and public screen of a theme-A game is drawn by theme A: lobby, role card, night, morning, day, vote, midday, lottery, card, out and end @S15 (1.5s)
+  ✘  4 [webkit] › tests/e2e/theme-a.spec.ts:200:1 › [UX10] with reduced motion theme A only fades: no running animation changes transform @S15 (11.2s)
+
+
+  1) [chromium] › tests/e2e/theme-a.spec.ts:50:1 › [UX10] every player and public screen of a theme-A game is drawn by theme A: lobby, role card, night, morning, day, vote, midday, lottery, card, out and end @S15 
+
+    Error: laptop lobby: screens outside layout a
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "lobby",
+    + ]
+
+
+      39 |   });
+      40 |   expect(found.screens, `${what}: a screen is shown`).toBeGreaterThan(0);
+    > 41 |   expect(found.loose, `${what}: screens outside layout a`).toEqual([]);
+         |                                                            ^
+      42 |   expect(found.b, `${what}: b- classes`).toEqual([]);
+      43 | }
+      44 |
+
+
+  2) [chromium] › tests/e2e/theme-a.spec.ts:200:1 › [UX10] with reduced motion theme A only fades: no running animation changes transform @S15 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-layout="a"] [data-role-face]')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-layout="a"] [data-role-face]') with timeout 10000ms
+      - waiting for locator('[data-layout="a"] [data-role-face]')
+
+
+      213 |   await holder.locator('[data-role-card]').hover();
+      214 |   await holder.mouse.down();
+    > 215 |   await expect(holder.locator('[data-layout="a"] [data-role-face]')).toBeVisible();
+          |                                                                      ^
+      216 |   expect((await animatedProperties(holder)).filter((p) => MOVES.includes(p))).toEqual([]);
+      217 |   await holder.mouse.up();
+      218 |   // The last-move card of the Godfather, voted out: it turns over with a fade only.
+
+
+  3) [webkit] › tests/e2e/theme-a.spec.ts:50:1 › [UX10] every player and public screen of a theme-A game is drawn by theme A: lobby, role card, night, morning, day, vote, midday, lottery, card, out and end @S15 
+
+    Error: laptop lobby: screens outside layout a
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "lobby",
+    + ]
+
+
+      39 |   });
+      40 |   expect(found.screens, `${what}: a screen is shown`).toBeGreaterThan(0);
+    > 41 |   expect(found.loose, `${what}: screens outside layout a`).toEqual([]);
+         |                                                            ^
+      42 |   expect(found.b, `${what}: b- classes`).toEqual([]);
+      43 | }
+      44 |
+
+
+  4) [webkit] › tests/e2e/theme-a.spec.ts:200:1 › [UX10] with reduced motion theme A only fades: no running animation changes transform @S15 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-layout="a"] [data-role-face]')
+    Expected: visible
