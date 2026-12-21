@@ -238,7 +238,8 @@ user's approval at `/build-step` (at most two, worktrees, see Global rules).
 | S12 | Emblems, card backs and avatars | M3 | W10 | S10 | standard | `assets/emblems/`, `assets/cardbacks/`, `assets/avatars/`, `assets/manifest.json`, `tests/assets/` | H(S12) |
 | S13 | God day console | M4 | W11 | S11, S12 | standard | `src/client/god/`, `src/client/shared/` except `net/`, `src/client/fa.json`, `tests/e2e/`, `tests/shots/`, `tests/fixtures/games/` | V(S13) |
 | S19 | Day and night number in the views | M4 | W11b | S13 | core | `src/views/`, `src/protocol/`, `tests/views/`, `tests/protocol/` | V(S19) |
-| S14 | Player and public day, cards and end (theme B) | M4 | W12 | S13, S19 | standard | `src/client/player/`, `src/client/public/`, `src/client/themes/b/`, `src/client/shared/` except `net/`, `src/client/fa.json`, `tests/e2e/`, `tests/shots/`, `tests/fixtures/games/` | H(S14) |
+| S20 | Public view: last-move card only on the day it was published | M4 | W11c | S19 | core | `src/views/`, `tests/views/` | V(S20) |
+| S14 | Player and public day, cards and end (theme B) | M4 | W12 | S13, S19, S20 | standard | `src/client/player/`, `src/client/public/`, `src/client/themes/b/`, `src/client/shared/` except `net/`, `src/client/fa.json`, `tests/e2e/`, `tests/shots/`, `tests/fixtures/games/` | H(S14) |
 | S15 | Theme A layouts | M5 | W13 | S14 | standard | `src/client/themes/a/`, `src/client/fa.json`, `tests/e2e/`, `tests/shots/` | V(S15) |
 | S16 | Theme C layouts | M5 | W14 | S15 | standard | `src/client/themes/c/`, `src/client/fa.json`, `tests/e2e/`, `tests/shots/` | H(S16) |
 | S17 | Recap and session history | M6 | W15 | S14 | core | `src/engine/recap.ts`, `tests/engine/recap/`, `src/views/`, `src/server/store/`, `src/client/god/`, `src/client/player/`, `src/client/public/`, `src/client/themes/`, `src/client/fa.json`, `content/narration.json`, `tests/views/`, `tests/protocol/`, `tests/e2e/`, `tests/shots/`, `tests/fixtures/games/` | V(S17) |
@@ -895,6 +896,36 @@ audience may see beyond these two numbers.
 - [ ] No file under `src/client/` changed.
 **Verification.** `scripts/verify.sh S19`; `verifier` (secrecy review).
 **Human check.** None; the numbers are drawn and checked in S14.
+
+## Step S20 — Public view: last-move card only on the day it was published
+**Milestone:** M4 — Day, cards and end
+**Tier:** core
+**Rules:** —
+**UX:** —
+**Owned paths:** `src/views/`, `tests/views/`
+**Arms:** —
+**Goal.** The public view's `card` shows a last-move card only while the current day's draw is published. Today
+`PublicView.card` is set from `published.card`, which the engine never clears (`evolve.ts` `CardPublished`;
+`DayStarted` copies it), so from day 3 on the room's screen would show day 2's card, also while today's drawer
+holds a new, unpublished one. Found by the S14 planner (2026-12-21); the user chose this fix (a) on 2026-12-21.
+The id S20 is out of order for the same reason as S19. Run it after S19 and before S14.
+**In scope.**
+- In the public view, carry `card` only when the latest last-move draw (`lastMoves.at(-1)`) is published, its day
+  is today, and the phase is day. Otherwise `card` is absent.
+- View tests for: published today (card shown), published on an earlier day (absent), today's draw not yet
+  published (absent), night and morning (absent), and a `[SECRECY:public]` case that an unpublished card never
+  reaches the public view.
+**Out of scope.** The engine (it keeps the record); the player and God views; any screen or string.
+**Mandatory reading.** `CLAUDE.md`; `plans/S14/plan.md` decision 1; `src/views/public.ts` and `types.ts`; the
+engine's last-move card state (`src/engine/` `evolve.ts`, read only); `plans/S19/verification.md`.
+**Tasks.** View tests first, seen failing; then the rule.
+**Acceptance.**
+- [ ] The public view shows the card only while the current day's draw is published (view tests).
+- [ ] The secrecy tests pass unchanged; the diff adds no role and no secret state to any non-God view.
+- [ ] Existing view tests keep every assertion.
+- [ ] No file under `src/client/`, `src/engine/` or `src/protocol/` changed.
+**Verification.** `scripts/verify.sh S20`; `verifier` (secrecy review).
+**Human check.** None; the card is drawn and checked in S14.
 
 ## Step S14 — Player and public day, cards and end (theme B)
 **Milestone:** M4 — Day, cards and end
