@@ -244,7 +244,7 @@ user's approval at `/build-step` (at most two, worktrees, see Global rules).
 | S21 | Remote review: recorded game and review page | M5 | W13b | S15 | standard | `playwright.review.config.ts`, `tests/review/`, `scripts/review/`, `content/review.json`, `package.json`, `package-lock.json`, `README.md` | V(S21) |
 | S22 | Challenges: one per player per round, any time in the speaking stage | M4 | W13c | S14, S15 | core | `src/engine/`, `tests/engine/`, `tests/fixtures/`, `src/views/`, `tests/views/`, `tests/protocol/`, `docs/design/rules.md`, `tests/e2e/`, `tests/shots/`, and, only to fix a defect that the new no-current-speaker e2e test finds, `src/client/god/`, `src/client/player/`, `src/client/public/`, `src/client/themes/` | V(S22) |
 | S16 | Theme C layouts | M5 | W14 | S15 | standard | `src/client/themes/c/`, `src/client/fa.json`, `tests/e2e/`, `tests/shots/`, `src/client/player/PlayerApp.tsx`, `src/client/public/PublicApp.tsx`, `src/client/god/themes.ts`, `tests/review/game.spec.ts` | H(S16) |
-| S17 | Recap and session history | M6 | W15 | S14 | core | `src/engine/recap.ts`, `tests/engine/recap/`, `src/views/`, `src/server/store/`, `src/client/god/`, `src/client/player/`, `src/client/public/`, `src/client/themes/`, `src/client/fa.json`, `content/narration.json`, `tests/views/`, `tests/protocol/`, `tests/e2e/`, `tests/shots/`, `tests/fixtures/games/` | V(S17) |
+| S17 | Recap and session history | M6 | W15 | S14 | core | `src/engine/recap.ts`, `tests/engine/recap/`, `src/views/`, `src/server/store/`, `src/client/god/`, `src/client/player/`, `src/client/public/`, `src/client/themes/`, `src/client/fa.json`, `content/narration.json`, `tests/views/`, `tests/protocol/`, `tests/e2e/`, `tests/shots/`, `tests/fixtures/games/`, `src/server/game/room.ts` | V(S17) |
 | S18 | Motion and finish | M6 | W16 | S16, S17 | standard | `src/client/` except `src/client/shared/net/`, `README.md`, `tests/e2e/`, `tests/shots/` | H(S18) |
 
 "Except" entries are not prefixes the gate understands: `plans/ACTIVE` lists the allowed prefixes (for example
@@ -1099,7 +1099,7 @@ theme reads best across the room.
 **Tier:** core
 **Rules:** —
 **UX:** UX8
-**Owned paths:** `src/engine/recap.ts`, `tests/engine/recap/`, `src/views/`, `src/server/store/`, `src/client/god/`, `src/client/player/`, `src/client/public/`, `src/client/themes/`, `src/client/fa.json`, `content/narration.json`, `tests/views/`, `tests/protocol/`, `tests/e2e/`, `tests/shots/`, `tests/fixtures/games/`
+**Owned paths:** `src/engine/recap.ts`, `tests/engine/recap/`, `src/views/`, `src/server/store/`, `src/client/god/`, `src/client/player/`, `src/client/public/`, `src/client/themes/`, `src/client/fa.json`, `content/narration.json`, `tests/views/`, `tests/protocol/`, `tests/e2e/`, `tests/shots/`, `tests/fixtures/games/`, `src/server/game/room.ts` (added 2026-12-21 at the user's approval of plans/S17/plan.md decision 1: nothing else reacts to `GameEnded`, and the history write, its undo and the recap for the views go there)
 **Arms:** —
 **Goal.** After the end, every screen can show a timeline of the game, and finished games are listed on the
 laptop with winners, rosters and roles.
