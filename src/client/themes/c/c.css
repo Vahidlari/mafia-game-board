@@ -1402,7 +1402,8 @@ from {
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 28px;
-  color: #6b604d;
+  /* S17: the dark pencil ink, 5.6:1 on the photo grey (was #6b604d, 3.6:1). */
+  color: var(--accent-dim);
 }
 
 [data-layout='c'] img.avatar {
@@ -2990,4 +2991,10 @@ from {
 .c-end--tv .c-end__title {
     animation-name: c-fade;
   }
+}
+
+/* S17: the connection label in the dark pencil ink (the muted ink is 3.7:1 on paper); not on God's night console,
+   where `--accent-dim` is a dim border tone. */
+:where(html:not([data-night]))[data-theme='c'] .conn {
+  color: var(--accent-dim);
 }

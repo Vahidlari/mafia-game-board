@@ -25,6 +25,15 @@ html[data-night] {
   --btn-primary-border: color-mix(in srgb, var(--night-ink) 40%, var(--night-bg));
   background: var(--night-bg);
 }
+/* S17 fix round 3: theme C's muted ink (#7c7262) is 3.7 to 3.9:1 on the carbon night; at night its secondary texts
+   use the night ink (5.0:1 on the page, 4.7:1 on a card), as the night rule asks. Its photo tiles stay manila, so
+   their initials take the carbon (5.3:1 through the night's 60 % opacity). */
+html[data-night][data-theme='c'] {
+  --muted: var(--night-ink);
+}
+html[data-night][data-theme='c'] .avatar {
+  color: var(--night-bg);
+}
 
 .title--god {
   font-size: 24px;
@@ -1659,4 +1668,94 @@ html[data-night] .avatar {
 }
 .lottery-cards {
   margin-block-start: auto;
+}
+
+/* S17: the recap on God's end screen and the history on the create screen. */
+.recap--god {
+  margin-block-start: calc(var(--space) * 4);
+}
+.recap--god .recap-round {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space) * 1);
+}
+.recap--god .recap-round__head {
+  font-size: 1.1em;
+}
+.history {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space) * 2);
+  margin-block-start: calc(var(--space) * 4);
+}
+.history__list,
+.history__roster {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space) * 2);
+}
+.history__game {
+  border: 1px solid var(--track);
+  border-radius: var(--radius-tile);
+  padding: calc(var(--space) * 2);
+}
+.history__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  min-block-size: 48px;
+  gap: calc(var(--space) * 1) calc(var(--space) * 3);
+  inline-size: 100%;
+  background: none;
+  border: 0;
+  padding: 0;
+  text-align: start;
+  cursor: pointer;
+}
+.history__winner {
+  color: var(--accent);
+}
+.history__count,
+.history__theme {
+  color: var(--muted);
+}
+.history__roster {
+  margin-block-start: calc(var(--space) * 2);
+}
+.history__player {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space) * 2);
+}
+.history__player .avatar {
+  inline-size: 32px;
+  block-size: 32px;
+  font-size: 16px;
+}
+.history__player .seat__n {
+  font-size: 15px;
+}
+.history__role {
+  margin-inline-start: auto;
+  color: var(--muted);
+}
+.profile__games {
+  margin-inline-start: auto;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+/* Theme C: the muted ink is too light on manila and paper; these texts use the dark pencil ink (4.5:1 or more).
+   Not at night: there `--accent-dim` is a dim border tone (god.css top), and the muted ink is the readable one.
+   The `:where()` keeps the old weight, so the laptop's own `.c-tv .topbar .conn` still wins. */
+:where(html:not([data-night]))[data-theme='c'] .conn,
+:where(html:not([data-night]))[data-theme='c'] .sheet__label,
+:where(html:not([data-night]))[data-theme='c'] .profile__games,
+:where(html:not([data-night]))[data-theme='c'] .history__role,
+:where(html:not([data-night]))[data-theme='c'] .history__count,
+:where(html:not([data-night]))[data-theme='c'] .history__theme {
+  color: var(--accent-dim);
 }

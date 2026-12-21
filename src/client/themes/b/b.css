@@ -1803,3 +1803,8 @@ body:has(.b-morning) {
     animation: none;
   }
 }
+
+/* S17: on the laptop's end scene every text is 20 px or more (the winner tag was 0.85em). */
+.b-end__roster .b-tag {
+  font-size: 20px;
+}

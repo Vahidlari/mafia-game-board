@@ -1,0 +1,193 @@
+# S17 tests seen failing before the code (2026-12-21)
+
+## 1. vitest, before any S17 module exists
+$ npx vitest run tests/engine/recap tests/views/recap.test.ts tests/views/jalali.test.ts tests/protocol/history.test.ts
+ FAIL  tests/protocol/history.test.ts [ tests/protocol/history.test.ts ]
+Error: Cannot find module '../../src/engine/recap.ts' imported from /Users/vahid/MyProjects/mafia-game-board/tests/protocol/history.test.ts
+ FAIL  tests/views/jalali.test.ts [ tests/views/jalali.test.ts ]
+Error: Cannot find module '../../src/client/god/jalali.ts' imported from /Users/vahid/MyProjects/mafia-game-board/tests/views/jalali.test.ts
+ FAIL  tests/views/recap.test.ts [ tests/views/recap.test.ts ]
+Error: Cannot find module '../../src/engine/recap.ts' imported from /Users/vahid/MyProjects/mafia-game-board/tests/views/recap.test.ts
+ FAIL  tests/engine/recap/recap.test.ts [ tests/engine/recap/recap.test.ts ]
+Error: Cannot find module '../../../src/engine/recap.ts' imported from /Users/vahid/MyProjects/mafia-game-board/tests/engine/recap/recap.test.ts
+ Test Files  4 failed (4)
+      Tests  no tests
+
+## 2. vitest, with only the interfaces (recap() returns no rounds, toJalali returns zeros, no views, store or room change)
+$ npx vitest run tests/engine/recap tests/views/recap.test.ts tests/views/jalali.test.ts tests/protocol/history.test.ts
+   × [UX9] the God console's Solar Hijri dates match Node's Persian calendar for every day from 2020 to 2035 31ms
+   ✓ [SECRECY:player] on every event prefix before GameEnded of end and endRecap, no phone view has a recap key, even with ctx.recap set, and leaks() is empty 156ms
+   ✓ [SECRECY:public] on every event prefix before GameEnded of end and endRecap, the public view has no recap key, even with ctx.recap set, and leaks() is empty 64ms
+   × [SECRECY:player] after GameEnded a phone's recap has no Dizziness act, no void, no ineffective Mayor call, no role id, and leaks() is empty 3ms
+   × [SECRECY:public] after GameEnded the public recap has no Dizziness act, no void, no ineffective Mayor call, no role id, and leaks() is empty 1ms
+   × [S17] God's view holds the full recap after the end, history only with no game open, and each profile's games count 3ms
+   × [S17] the recap of the S8 end fixture and of endRecap lists every item kind in the right night or day 5ms
+   × [R5] [R6] [R7] [R10] shots give an act and «died», or «saved: doctor | shield»; the Bodyguard taking the shot dies 6ms
+   × [R8] [R9] the Professional's act, his own death on a citizen, and a Lecter save as «saved: lecter» 1ms
+   × [R11] [R12] [R25] the Detective's act carries the answer given (Godfather, Joker mark); mark, buy and silence acts 2ms
+   × [R13] the sacrifice act, the Sleepwalker's death and the voided shot as «saved: sleepwalker» 1ms
+   × [R14] [R15] [R30] the Final Shot act opens night n+1; Insomnia is flagged with no items; night 0 has no items 2ms
+   × [R19] the Dizziness act, and void on the dizzy player's acts and on a spent Mayor call 1ms
+   × [R26] each challenge is a day item naming only the challenger, before the first speaker and between turns 1ms
+   × [R21] [R22] [R23] [R27] defense, stays, tie, noElimination, out (vote, lottery, mayor) and every Mayor call, by day 1ms
+   × [R17] [R18] [R20] card items: Green Path and Red Carpet targets, Beautiful Mind right and wrong, no role named 1ms
+   × [A1] an overridden death line shows as confirmed; recap is pure (same output twice, input unchanged) 1ms
+     × [SECRECY:player] over a real game no phone frame before GameEnded holds a recap key; every phone frame after it does 5ms
+     × [SECRECY:public] over a real game no public frame before GameEnded holds a recap key; every public frame after it does 1ms
+     × [A6] undoing GameEnded deletes the history file and takes the recap off every frame; ending again writes one file 1ms
+     × [A6] GameEnded writes data/history/<date>-<gameId>.json with theme, winner, every player's role and the recap; God's history lists it after a server restart 2ms
+   × [A6] when the history file cannot be written, endGame is refused saveFailed and the game is not ended 463ms
+ FAIL  tests/views/jalali.test.ts > [UX9] the God console's Solar Hijri dates match Node's Persian calendar for every day from 2020 to 2035
+AssertionError: expected [ …(5) ] to deeply equal []
+ FAIL  tests/views/recap.test.ts > [SECRECY:player] after GameEnded a phone's recap has no Dizziness act, no void, no ineffective Mayor call, no role id, and leaks() is empty
+AssertionError: end p1: expected undefined to be defined
+ FAIL  tests/views/recap.test.ts > [SECRECY:public] after GameEnded the public recap has no Dizziness act, no void, no ineffective Mayor call, no role id, and leaks() is empty
+AssertionError: expected undefined to be defined
+ FAIL  tests/views/recap.test.ts > [S17] God's view holds the full recap after the end, history only with no game open, and each profile's games count
+AssertionError: expected undefined to deeply equal { winner: null, rounds: [] }
+ FAIL  tests/protocol/history.test.ts > a real game to the end, undone and ended again > [SECRECY:player] over a real game no phone frame before GameEnded holds a recap key; every phone frame after it does
+AssertionError: p4e3d0d81: expected false to be true // Object.is equality
+ FAIL  tests/protocol/history.test.ts > a real game to the end, undone and ended again > [SECRECY:public] over a real game no public frame before GameEnded holds a recap key; every public frame after it does
+AssertionError: expected false to be true // Object.is equality
+ FAIL  tests/protocol/history.test.ts > a real game to the end, undone and ended again > [A6] undoing GameEnded deletes the history file and takes the recap off every frame; ending again writes one file
+AssertionError: expected [] to have a length of 1 but got +0
+ FAIL  tests/protocol/history.test.ts > a real game to the end, undone and ended again > [A6] GameEnded writes data/history/<date>-<gameId>.json with theme, winner, every player's role and the recap; God's history lists it after a server restart
+AssertionError: expected undefined to be '2027-01-15-g466e122b.json' // Object.is equality
+ FAIL  tests/protocol/history.test.ts > [A6] when the history file cannot be written, endGame is refused saveFailed and the game is not ended
+AssertionError: expected { frame: 'ack', …(2) } to match object { ok: false, …(1) }
+ FAIL  tests/engine/recap/recap.test.ts > [S17] the recap of the S8 end fixture and of endRecap lists every item kind in the right night or day
+AssertionError: expected null to be 'citizen' // Object.is equality
+ FAIL  tests/engine/recap/recap.test.ts > [R5] [R6] [R7] [R10] shots give an act and «died», or «saved: doctor | shield»; the Bodyguard taking the shot dies
+Error: no night 1
+ FAIL  tests/engine/recap/recap.test.ts > [R8] [R9] the Professional's act, his own death on a citizen, and a Lecter save as «saved: lecter»
+Error: no night 1
+ FAIL  tests/engine/recap/recap.test.ts > [R11] [R12] [R25] the Detective's act carries the answer given (Godfather, Joker mark); mark, buy and silence acts
+Error: no night 1
+ FAIL  tests/engine/recap/recap.test.ts > [R13] the sacrifice act, the Sleepwalker's death and the voided shot as «saved: sleepwalker»
+Error: no night 1
+ FAIL  tests/engine/recap/recap.test.ts > [R14] [R15] [R30] the Final Shot act opens night n+1; Insomnia is flagged with no items; night 0 has no items
+Error: no night 0
+ FAIL  tests/engine/recap/recap.test.ts > [R19] the Dizziness act, and void on the dizzy player's acts and on a spent Mayor call
+Error: no night 1
+ FAIL  tests/engine/recap/recap.test.ts > [R26] each challenge is a day item naming only the challenger, before the first speaker and between turns
+Error: no day 1
+ FAIL  tests/engine/recap/recap.test.ts > [R21] [R22] [R23] [R27] defense, stays, tie, noElimination, out (vote, lottery, mayor) and every Mayor call, by day
+Error: no day 1
+ FAIL  tests/engine/recap/recap.test.ts > [R17] [R18] [R20] card items: Green Path and Red Carpet targets, Beautiful Mind right and wrong, no role named
+Error: no day 1
+ FAIL  tests/engine/recap/recap.test.ts > [A1] an overridden death line shows as confirmed; recap is pure (same output twice, input unchanged)
+Error: no night 1
+ Test Files  4 failed (4)
+      Tests  20 failed | 2 passed (22)
+
+## 3. e2e @S17 in Chromium, before the code (dist built at S16; WebKit not run for the red pass)
+$ caffeinate -d -i -u npx playwright test --grep "@S17" --project=chromium --reporter=list
+  ✘   1 [chromium] › tests/e2e/history.spec.ts:11:1 › [A6] a finished game is in God's «بازی‌های قبلی» after a server restart with its winners and every role; the add-player sheet shows «۱ بازی» @S17 (1.4s)
+  ✘   2 [chromium] › tests/e2e/history.spec.ts:39:1 › [UX5] undoing «پایان بازی» takes the recap off every screen and the game out of God's history @S17 (12.4s)
+  ✘   3 [chromium] › tests/e2e/history.spec.ts:70:3 › at T0 › [UX9] recap round and page numbers, history dates and games counts use Persian digits; the history date is ۲۵ دی ۱۴۰۵ for T0 @S17 (10.5s)
+  ✘   4 [chromium] › tests/e2e/recap.spec.ts:39:5 › theme a › [UX10] in theme a the laptop's end scene shows the recap hint; a key opens the timeline drawn by that theme; ArrowLeft and clicks page on, ArrowRight back, and after the last page the end scene returns @S17 (443ms)
+  ✘   5 [chromium] › tests/e2e/recap.spec.ts:78:5 › theme a › [UX10] in theme a the phone's end screen opens the timeline drawn by that theme and «برگرد» returns @S17 (291ms)
+  ✘   6 [chromium] › tests/e2e/recap.spec.ts:39:5 › theme b › [UX10] in theme b the laptop's end scene shows the recap hint; a key opens the timeline drawn by that theme; ArrowLeft and clicks page on, ArrowRight back, and after the last page the end scene returns @S17 (326ms)
+  ✘   7 [chromium] › tests/e2e/recap.spec.ts:78:5 › theme b › [UX10] in theme b the phone's end screen opens the timeline drawn by that theme and «برگرد» returns @S17 (303ms)
+  ✘   8 [chromium] › tests/e2e/recap.spec.ts:39:5 › theme c › [UX10] in theme c the laptop's end scene shows the recap hint; a key opens the timeline drawn by that theme; ArrowLeft and clicks page on, ArrowRight back, and after the last page the end scene returns @S17 (319ms)
+  ✘   9 [chromium] › tests/e2e/recap.spec.ts:78:5 › theme c › [UX10] in theme c the phone's end screen opens the timeline drawn by that theme and «برگرد» returns @S17 (275ms)
+  ✘  10 [chromium] › tests/e2e/recap.spec.ts:107:3 › the 20-player game › [UX10] in every theme the laptop's recap pages of the 20-player game stay inside 1280×720: no scroll, nothing below 720, no text under 20 px, at most 6 lines per column @S17 (10.3s)
+  ✘  11 [chromium] › tests/e2e/recap.spec.ts:130:1 › [R26] the recap lists each challenge under its day with only the challenger's name @S17 (2.0m)
+  ✘  12 [chromium] › tests/e2e/recap.spec.ts:151:1 › [R19] after the end no phone and not the laptop shows the Dizziness target; God's recap shows it @S17 (10.7s)
+  ✘  13 [chromium] › tests/e2e/recap.spec.ts:186:1 › [SECRECY:player] in every theme, before «پایان بازی» no phone's DOM holds a recap item or a role name other than its own and the public ones @S17 (11.5s)
+  ✘  14 [chromium] › tests/e2e/recap.spec.ts:205:1 › [SECRECY:public] in every theme, before «پایان بازی» the laptop's DOM holds no recap item and no role name except public ones @S17 (10.7s)
+    Error: missing string: god.history.title
+    Error: expect(locator).toBeVisible() failed
+    Error: expect(locator).toContainText(expected) failed
+    Error: missing string: recap.hint
+    Error: missing string: recap.open
+    Error: missing string: recap.hint
+    Error: missing string: recap.open
+    Error: missing string: recap.hint
+    Error: missing string: recap.open
+    Error: expect(locator).toBeVisible() failed
+    Error: locator.click: Target page, context or browser has been closed
+    Error: expect(locator).toHaveCount(expected) failed
+    Error: expect(locator).toBeVisible() failed
+    Error: expect(locator).toBeVisible() failed
+  14 failed
+
+Tests 31 and 32 ([SECRECY:*] e2e) fail at their positive control after «پایان بازی» (no recap yet); their pre-end checks are guards.
+
+## 4. Tests 12 and 13 are guards: they pass before the code because nothing adds a recap. Shown failing on a
+deliberate leak (views add ctx.recap before the end; the change was reverted at once):
+   × [SECRECY:player] on every event prefix before GameEnded of end and endRecap, no phone view has a recap key, even with ctx.recap set, and leaks() is empty 445ms
+   × [SECRECY:public] on every event prefix before GameEnded of end and endRecap, the public view has no recap key, even with ctx.recap set, and leaks() is empty 91ms
+AssertionError: expected [ 'end@2 p1: recap key', …(13649) ] to deeply equal []
+      Tests  2 failed | 3 skipped (5)
+AssertionError: expected [ 'end@1: recap key', …(1207) ] to deeply equal []
+
+## 5. Fix round 1: the two new protocol tests (verifier risk 4), shown failing on deliberate faults (no history
+removal after a failed game-file write; loadHistory without the zod check and the skip), then the code restored:
+   × [A6] when the game file cannot be written after the history file, endGame is refused saveFailed, the history file is removed and the game is not ended 487ms
+   × [A6] unreadable history files are skipped and left as they are; God's history lists the readable ones 7ms
+AssertionError: expected [ '2026-12-21-g5ddb3d2c.json' ] to deeply equal []
+SyntaxError: Unexpected token 'o', "not json {" is not valid JSON
+      Tests  2 failed | 5 skipped (7)
+
+## 6. Fix round 2 (verifier risk B): test 20's exact-line clause, shown failing on a deliberate fault (the terminal line
+removed from the history-write failure in room.ts; the refusal is unchanged), then the code restored:
+   × [A6] when the history file cannot be written, endGame is refused saveFailed and the game is not ended 704ms
+AssertionError: expected +0 to be 1 // Object.is equality
+- Expected
++ Received
+ ❯ tests/protocol/history.test.ts:170:56
+      Tests  1 failed | 6 skipped (7)
+
+## 7. Fix round 3: checks 7, 7b and 7c against the round-2 CSS (night rules unscoped, no finale margin)
+Shots: SHOTS_ONLY filtered run into the scratchpad with the CSS of fix round 2 restored for the run; the 'no layout for public-tv-end(-a)' lines come from the filter (those two shots were not taken).
+```
+no layout for public-tv-end
+no layout for public-tv-end-a
+public-tv-recap-last-c: the winners line starts at 566.8, the lowest column ends at 569.8
+public-tv-recap-last-c: the winners line ends at 674.1, the footer starts at 671
+FAIL: S17: the laptop recap pages and end scenes stay inside 1280x720, text 20 px or more, at most 6 lines a column, the hint clear
+public-tv-recap-endRecap-c-p11: the winners line starts at 566.8, the lowest column ends at 569.8
+public-tv-recap-endRecap-c-p11: the winners line ends at 674.1, the footer starts at 671
+public-tv-recap-endLong-c-p14: the winners line starts at 566.8, the lowest column ends at 569.8
+public-tv-recap-endLong-c-p14: the winners line ends at 674.1, the footer starts at 671
+FAIL: S17: every recap page of both games in every theme fits, with no row past its column and no column over the footer
+god-phone-night-c: 1.52:1 for color(srgb 0.220784 0.207451 0.175294) on rgb(20, 19, 15)
+god-phone-night-c: 3.93:1 for rgb(124, 114, 98) on rgb(20, 19, 15)
+god-phone-night-c: 3.93:1 for rgb(124, 114, 98) on rgb(20, 19, 15)
+god-phone-night-c: 3.93:1 for rgb(124, 114, 98) on rgb(20, 19, 15)
+god-phone-night-c: 3.65:1 for rgb(124, 114, 98) on rgb(28, 27, 22)
+god-phone-night-c: 3.65:1 for rgb(124, 114, 98) on rgb(28, 27, 22)
+god-phone-night-c: 3.65:1 for rgb(124, 114, 98) on rgb(28, 27, 22)
+god-phone-night-c: 3.65:1 for rgb(124, 114, 98) on rgb(28, 27, 22)
+god-phone-night-c: 3.65:1 for rgb(124, 114, 98) on rgb(28, 27, 22)
+god-phone-night-c: 3.65:1 for rgb(124, 114, 98) on rgb(28, 27, 22)
+god-phone-night-c: 3.65:1 for rgb(124, 114, 98) on rgb(28, 27, 22)
+god-phone-night-c: 3.65:1 for rgb(124, 114, 98) on rgb(28, 27, 22)
+god-phone-night-show-c: 1.41:1 for color(srgb 0.220784 0.207451 0.175294) on rgb(28, 27, 22)
+god-phone-night-show-c: 2.01:1 for rgb(141, 132, 114) on rgb(147, 139, 119)
+god-phone-night-show-c: 3.65:1 for rgb(124, 114, 98) on rgb(28, 27, 22)
+god-phone-night-show-c: 2.01:1 for rgb(141, 132, 114) on rgb(147, 139, 119)
+god-phone-night-show-c: 3.65:1 for rgb(124, 114, 98) on rgb(28, 27, 22)
+god-phone-night-show-c: 2.01:1 for rgb(141, 132, 114) on rgb(147, 139, 119)
+god-phone-night-show-c: 3.65:1 for rgb(124, 114, 98) on rgb(28, 27, 22)
+god-phone-night-show-c: 2.01:1 for rgb(141, 132, 114) on rgb(147, 139, 119)
+god-phone-night-show-c: 3.65:1 for rgb(124, 114, 98) on rgb(28, 27, 22)
+god-phone-night-show-c: 2.01:1 for rgb(141, 132, 114) on rgb(147, 139, 119)
+god-phone-night-show-c: 3.65:1 for rgb(124, 114, 98) on rgb(28, 27, 22)
+god-phone-night-show-c: 2.01:1 for rgb(141, 132, 114) on rgb(147, 139, 119)
+god-phone-night-show-c: 3.65:1 for rgb(124, 114, 98) on rgb(28, 27, 22)
+god-phone-night-show-c: 2.01:1 for rgb(141, 132, 114) on rgb(147, 139, 119)
+god-phone-night-show-c: 3.65:1 for rgb(124, 114, 98) on rgb(28, 27, 22)
+god-phone-night-show-c: 2.01:1 for rgb(141, 132, 114) on rgb(147, 139, 119)
+god-phone-night-show-c: 3.65:1 for rgb(124, 114, 98) on rgb(28, 27, 22)
+god-phone-night-show-c: 2.01:1 for rgb(141, 132, 114) on rgb(147, 139, 119)
+god-phone-night-show-c: 3.65:1 for rgb(124, 114, 98) on rgb(28, 27, 22)
+god-phone-night-show-c: 2.01:1 for rgb(141, 132, 114) on rgb(147, 139, 119)
+god-phone-night-show-c: 3.65:1 for rgb(124, 114, 98) on rgb(28, 27, 22)
+god-phone-night-show-c: 2.01:1 for rgb(141, 132, 114) on rgb(147, 139, 119)
+god-phone-night-show-c: 3.65:1 for rgb(124, 114, 98) on rgb(28, 27, 22)
+god-phone-night-show-c: 2.01:1 for rgb(141, 132, 114) on rgb(147, 139, 119)
+god-phone-night-show-c: 3.65:1 for rgb(124, 114, 98) on rgb(28, 27, 22)
+FAIL: S17: every visible text in the theme-C S17 shots is at least 4.5:1
+```

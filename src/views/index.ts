@@ -15,7 +15,7 @@ export function viewFor(game: Game | null, audience: ViewAudience, ctx: ViewCtx)
       return publicView(game, ctx);
     case 'player': {
       const p = game && audience.playerId ? game.players.find((x) => x.id === audience.playerId) : undefined;
-      return game && p ? playerView(game, p) : joinView(game, ctx);
+      return game && p ? playerView(game, p, ctx) : joinView(game, ctx);
     }
   }
 }

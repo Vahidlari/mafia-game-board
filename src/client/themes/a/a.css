@@ -1750,3 +1750,12 @@ from {
 .a-end__roster .a-tag--win {
   font-size: 22px;
 }
+
+/* S17: on the laptop's end scene every text is 20 px or more (the out badge was 18 px), and the badge sits on the
+   circle's lower edge so the initial stays visible. */
+.a-end__roster .a-tag--over {
+  font-size: 20px;
+  inset-block-start: auto;
+  inset-block-end: -14px;
+  translate: 50% 0;
+}

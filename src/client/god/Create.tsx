@@ -1,6 +1,7 @@
 // A new game, theme first (UX13): three previews in each theme's own tokens. A and C are not built yet.
 import { useState } from 'react';
 import { t } from '../shared/i18n.ts';
+import { History } from './History.tsx';
 import { THEMES, isBuilt } from './themes.ts';
 import type { ThemeId } from './types.ts';
 import type { God } from './useGod.ts';
@@ -40,6 +41,7 @@ export function Create({ god }: { god: God }) {
             </button>
           ))}
         </div>
+        <History entries={god.view.history ?? []} />
       </div>
       <div className="god-actions">
         <button className="btn btn--primary" type="button" data-action="create" onClick={() => god.send('createGame', { theme })}>

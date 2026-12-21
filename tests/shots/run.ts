@@ -1,5 +1,6 @@
 // `npm run shots`: photographs every state in Chromium and writes, into $SHOTS_DIR (default reports/shots/):
-//   <view>-<size>[-<state>].png, visible-text.json, layout-a.json, layout-b.json, layout-c.json, external-requests.json
+//   <view>-<size>[-<state>].png, visible-text.json, layout-a.json, layout-b.json, layout-c.json, layout-recap.json,
+//   external-requests.json
 import { execSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
@@ -12,6 +13,7 @@ import { publicStates } from './states/public.ts';
 import { measureC, type CBoxes } from './measureC.ts';
 import { themeAStates } from './states/themeA.ts';
 import { themeCStates } from './states/themeC.ts';
+import { everyRecapPage, godNightStatesC, isGodNightC, isRecapLayout, isRecapState, recapStates } from './states/recap.ts';
 
 const out = path.resolve(process.env.SHOTS_DIR ?? 'reports/shots');
 
@@ -45,6 +47,157 @@ function measureLayout(page: Page, prefix: 'a' | 'b' = 'a'): Promise<Omit<Layout
       stageBottom: stage.length ? Math.round(Math.max(...stage) * 10) / 10 : null,
     };
   }, prefix);
+}
+
+/** S17: the laptop recap and end pages: the page's scroll height, the lowest box, text under 20 px, lines per column. */
+type RecapLayoutEntry = {
+  name: string;
+  viewport: { width: number; height: number };
+  bottom: number;
+  scrollHeight: number;
+  small: string[];
+  lines: number[];
+  /** The end scene's recap hint: its box, and the texts it covers. */
+  hint: { top: number; bottom: number; covers: string[] } | null;
+  /** Each column's bottom and its rows' lowest bottom (no row may pass its frame), and the footer's top. */
+  cols: { round: string; bottom: number; itemsBottom: number }[];
+  footTop: number | null;
+  /** Fix round 3: the winners' line on the last page, its on-screen box (the tilt included), or null. */
+  winner: { top: number; bottom: number } | null;
+};
+function measureRecap(page: Page): Promise<Omit<RecapLayoutEntry, 'name' | 'viewport'>> {
+  return page.evaluate(() => {
+    const root = (document.querySelector('[data-screen="recap"], [data-screen="end"]') ?? document.body) as HTMLElement;
+    const all = [root, ...root.querySelectorAll('*')];
+    const visible = (el: Element) => {
+      const r = el.getBoundingClientRect();
+      const cs = getComputedStyle(el);
+      return r.width > 0 && r.height > 0 && cs.visibility !== 'hidden' && cs.display !== 'none';
+    };
+    const bottom = Math.max(...all.filter(visible).map((e) => e.getBoundingClientRect().bottom));
+    const small: string[] = [];
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+      const el = n.parentElement;
+      const text = (n.textContent ?? '').trim();
+      if (!text || !el || !visible(el)) continue;
+      const size = parseFloat(getComputedStyle(el).fontSize);
+      if (size < 20) small.push(`${size}px ${text.slice(0, 30)}`);
+    }
+    const lines = [...root.querySelectorAll('[data-recap-col]')].map((c) => c.querySelectorAll('[data-recap-item]').length);
+    const hintEl = root.querySelector('[data-recap-hint]');
+    let hint: { top: number; bottom: number; covers: string[] } | null = null;
+    if (hintEl && visible(hintEl)) {
+      const h = hintEl.getBoundingClientRect();
+      const covers: string[] = [];
+      const hits = (r: DOMRect) => r.width > 0 && r.left < h.right && h.left < r.right && r.top < h.bottom && h.top < r.bottom;
+      // Text by its glyph boxes (a heading's block is wider than its words); pictures by their boxes.
+      const texts = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      for (let n = texts.nextNode(); n; n = texts.nextNode()) {
+        const el = n.parentElement;
+        if (!el || hintEl.contains(el) || !(n.textContent ?? '').trim() || !visible(el)) continue;
+        const range = document.createRange();
+        range.selectNodeContents(n);
+        if ([...range.getClientRects()].some(hits)) covers.push((n.textContent ?? '').trim().slice(0, 30));
+      }
+      for (const el of root.querySelectorAll('img, svg, .avatar')) if (visible(el) && hits(el.getBoundingClientRect())) covers.push(el.tagName.toLowerCase());
+      hint = { top: Math.round(h.top * 10) / 10, bottom: Math.round(h.bottom * 10) / 10, covers };
+    }
+    const r1 = (x: number) => Math.round(x * 10) / 10;
+    const cols = [...root.querySelectorAll('[data-recap-col]')].map((c) => {
+      const all = [...c.querySelectorAll('*')].filter(visible).map((e) => e.getBoundingClientRect().bottom);
+      return { round: c.getAttribute('data-recap-round') ?? '', bottom: r1(c.getBoundingClientRect().bottom), itemsBottom: r1(all.length ? Math.max(...all) : 0) };
+    });
+    const foot = root.querySelector('[data-recap-page]');
+    const footTop = foot ? r1(foot.getBoundingClientRect().top) : null;
+    // getBoundingClientRect is the box after the transform, so a tilted stamp is measured by its corners.
+    const winEl = root.querySelector('[data-recap-item="winner"]');
+    const w = winEl && visible(winEl) ? winEl.getBoundingClientRect() : null;
+    const winner = w ? { top: r1(w.top), bottom: r1(w.bottom) } : null;
+    return { bottom: r1(bottom), scrollHeight: Math.max(document.documentElement.scrollHeight, document.body.scrollHeight), small, lines, hint, cols, footTop, winner };
+  });
+}
+
+/**
+ * The contrast (WCAG) of every visible text against what is behind it, walking up the tree: the text pixel and a
+ * background pixel next to it are composited through every ancestor's background and opacity (an opacity groups
+ * its whole subtree, as the browser draws it), then over the page. Texts under 4.5:1 are listed. Fix round 3: colours
+ * given as `color(srgb ...)` (what `color-mix()` computes to) are read too; a colour in any other form is listed as
+ * unreadable, never skipped.
+ */
+function measureContrast(page: Page): Promise<{ low: { text: string; ratio: number; color: string; background: string }[]; checked: number }> {
+  return page.evaluate(() => {
+    type C = [number, number, number, number];
+    let unread: string;
+    const parse = (v: string): C => {
+      const m = v.match(/rgba?\(([^)]+)\)/);
+      if (m) {
+        const p = m[1].split(/[ ,/]+/).filter(Boolean).map(Number);
+        return [p[0], p[1], p[2], p.length > 3 ? p[3] : 1];
+      }
+      const s = v.match(/color\(srgb ([^)]+)\)/);
+      if (s) {
+        const p = s[1].split(/[ /]+/).filter(Boolean).map(Number);
+        return [p[0] * 255, p[1] * 255, p[2] * 255, p.length > 3 ? p[3] : 1];
+      }
+      if (v !== 'transparent') unread = v;
+      return [0, 0, 0, 0];
+    };
+    const over = (top: C, under: C): C => {
+      const a = top[3] + under[3] * (1 - top[3]);
+      if (a === 0) return [0, 0, 0, 0];
+      return [0, 1, 2].map((i) => (top[i] * top[3] + under[i] * under[3] * (1 - top[3])) / a).concat(a) as C;
+    };
+    /** The text colour and the background beside it, as drawn on the page. */
+    const drawn = (el: Element, color: C): { fg: C; bg: C } => {
+      let fg: C = color;
+      let bg: C = [0, 0, 0, 0];
+      for (let e: Element | null = el; e; e = e.parentElement) {
+        const cs = getComputedStyle(e);
+        const layer = parse(cs.backgroundColor);
+        fg = over(fg, layer);
+        bg = over(bg, layer);
+        const o = Number(cs.opacity);
+        fg = [fg[0], fg[1], fg[2], fg[3] * o];
+        bg = [bg[0], bg[1], bg[2], bg[3] * o];
+      }
+      const canvas: C = [255, 255, 255, 1];
+      return { fg: over(fg, canvas), bg: over(bg, canvas) };
+    };
+    const lum = (c: C) => {
+      const ch = c.slice(0, 3).map((v) => {
+        const x = v / 255;
+        return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4;
+      });
+      return 0.2126 * ch[0] + 0.7152 * ch[1] + 0.0722 * ch[2];
+    };
+    const low: { text: string; ratio: number; color: string; background: string }[] = [];
+    let checked = 0;
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+      const el = n.parentElement;
+      const text = (n.textContent ?? '').trim();
+      if (!text || !el) continue;
+      const r = el.getBoundingClientRect();
+      const cs = getComputedStyle(el);
+      if (r.width === 0 || r.height === 0 || cs.visibility === 'hidden' || cs.display === 'none') continue;
+      if (r.bottom < 0 || r.top > innerHeight) continue;
+      // Text under a sheet or another layer is not seen: the topmost element at the text's centre must be its own.
+      const range = document.createRange();
+      range.selectNodeContents(n);
+      const box = range.getBoundingClientRect();
+      const top = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2);
+      if (top && top !== el && !el.contains(top) && !top.contains(el)) continue;
+      unread = '';
+      const { fg, bg } = drawn(el, parse(cs.color));
+      const [a, b] = [lum(fg), lum(bg)].sort((x, y) => y - x);
+      const ratio = unread ? 0 : Math.round(((a + 0.05) / (b + 0.05)) * 100) / 100;
+      checked++;
+      if (unread) low.push({ text: text.slice(0, 30), ratio, color: `unreadable ${unread}`, background: '' });
+      else if (ratio < 4.5) low.push({ text: text.slice(0, 30), ratio, color: cs.color, background: `rgb(${bg.slice(0, 3).map(Math.round).join(', ')})` });
+    }
+    return { low, checked };
+  });
 }
 
 /** Visible text, title, labels, placeholders and alt text; elements with data-latin are left out. */
@@ -88,10 +241,15 @@ const layout: LayoutEntry[] = [];
 const layoutB: LayoutEntry[] = [];
 /** S16: theme C's laptop shots with their boxes, and the phone shots with their horizontal overflow. */
 const layoutC: ((Omit<LayoutEntry, 'roster' | 'stageBottom'> & Partial<CBoxes> & { roster?: LayoutEntry['roster']; stageBottom?: LayoutEntry['stageBottom'] }) | { name: string; viewport: { width: number; height: number }; overflowX: boolean })[] = [];
+const layoutRecap: RecapLayoutEntry[] = [];
+/** S17 fix round 2: every page of both recap games in every theme, measured like layout-recap.json. */
+const recapEveryPage: (RecapLayoutEntry & { theme: string; game: string; page: number; pages: number })[] = [];
+/** S17 fix round 2: the contrast of every visible text in the theme-C S17 shots (fix round 3: and God's night console). */
+const contrastC: { name: string; low: { text: string; ratio: number; color: string; background: string }[]; checked: number }[] = [];
 const problems: string[] = [];
 const browser = await chromium.launch();
 try {
-  for (const state of [...netcheckStates, ...godStates, ...nightStates, ...dayStates, ...playerStates, ...publicStates, ...themeAStates, ...themeCStates]) {
+  for (const state of [...netcheckStates, ...godStates, ...nightStates, ...dayStates, ...playerStates, ...publicStates, ...themeAStates, ...themeCStates, ...recapStates, ...godNightStatesC]) {
     const name = [state.view, state.size, state.state].filter(Boolean).join('-');
     // A working filter for iterating on one theme: SHOTS_ONLY=-c keeps only the names that match it.
     if (process.env.SHOTS_ONLY && !new RegExp(process.env.SHOTS_ONLY).test(name)) continue;
@@ -112,6 +270,8 @@ try {
       await page.waitForTimeout(350);
       await page.screenshot({ path: path.join(out, `${name}.png`) });
       texts.push({ view: state.view, size: state.size, state: state.state ?? null, texts: await collectText(page) });
+      if ((isRecapState(state) && state.state?.endsWith('-c')) || isGodNightC(state)) contrastC.push({ name, ...(await measureContrast(page)) });
+      if (isRecapLayout(state)) layoutRecap.push({ name, viewport: page.viewportSize() ?? { width: 0, height: 0 }, ...(await measureRecap(page)) });
       if (state.view === 'public' && state.state?.endsWith('-c')) {
         layoutC.push({ name, viewport: page.viewportSize() ?? { width: 0, height: 0 }, ...(await measureC(page)) });
       } else if (state.view === 'player' && state.state?.endsWith('-c')) {
@@ -128,6 +288,26 @@ try {
       await close();
     }
   }
+  // S17 fix round 2: every page of both recap games in every theme.
+  if (!process.env.SHOTS_ONLY || new RegExp(process.env.SHOTS_ONLY).test('public-tv-recap')) {
+    for (const run of everyRecapPage) {
+      const { ctx, close } = await createCtx(browser, external);
+      try {
+        const page = await run.open(ctx);
+        const pages = Number(await page.locator('[data-recap-page]').getAttribute('data-pages'));
+        for (let n = 1; n <= pages; n++) {
+          await page.waitForSelector(`[data-recap-page][data-page="${n}"]`);
+          recapEveryPage.push({ theme: run.theme, game: run.game, page: n, pages, name: `public-tv-recap-${run.game}-${run.theme}-p${n}`, viewport: page.viewportSize() ?? { width: 0, height: 0 }, ...(await measureRecap(page)) });
+          await page.keyboard.press('ArrowLeft');
+        }
+        console.log(`pages ${run.game}-${run.theme}: ${pages}`);
+      } catch (e) {
+        problems.push(`recap pages ${run.game}-${run.theme}: ${(e as Error).message}`);
+      } finally {
+        await close();
+      }
+    }
+  }
 } finally {
   await browser.close();
 }
@@ -136,6 +316,9 @@ writeFileSync(path.join(out, 'visible-text.json'), JSON.stringify(texts, null, 2
 writeFileSync(path.join(out, 'layout-a.json'), JSON.stringify(layout, null, 2));
 writeFileSync(path.join(out, 'layout-c.json'), JSON.stringify(layoutC, null, 2));
 writeFileSync(path.join(out, 'layout-b.json'), JSON.stringify(layoutB, null, 2));
+writeFileSync(path.join(out, 'layout-recap.json'), JSON.stringify(layoutRecap, null, 2));
+writeFileSync(path.join(out, 'layout-recap-pages.json'), JSON.stringify(recapEveryPage, null, 2));
+writeFileSync(path.join(out, 'contrast-c.json'), JSON.stringify(contrastC, null, 2));
 writeFileSync(path.join(out, 'external-requests.json'), JSON.stringify([...new Set(external)], null, 2));
 if (problems.length) {
   for (const p of problems) console.error(`shots: ${p}`);

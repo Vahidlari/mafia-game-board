@@ -1,0 +1,4530 @@
+{
+ "events": [
+  {
+   "seq": 0,
+   "at": 1800000000000,
+   "type": "GameCreated",
+   "payload": {
+    "gameId": "g1",
+    "theme": "b"
+   },
+   "commandId": "f1",
+   "actor": "god:test"
+  },
+  {
+   "seq": 1,
+   "at": 1800000000000,
+   "type": "PlayerAdded",
+   "payload": {
+    "playerId": "p1",
+    "profile": {
+     "profileId": "pr1",
+     "name": "سارا",
+     "avatar": "a1"
+    },
+    "hasPhone": true
+   },
+   "commandId": "f2",
+   "actor": "god:test"
+  },
+  {
+   "seq": 2,
+   "at": 1800000000000,
+   "type": "PlayerAdded",
+   "payload": {
+    "playerId": "p2",
+    "profile": {
+     "profileId": "pr2",
+     "name": "علی",
+     "avatar": "a2"
+    },
+    "hasPhone": true
+   },
+   "commandId": "f3",
+   "actor": "god:test"
+  },
+  {
+   "seq": 3,
+   "at": 1800000000000,
+   "type": "PlayerAdded",
+   "payload": {
+    "playerId": "p3",
+    "profile": {
+     "profileId": "pr3",
+     "name": "مریم",
+     "avatar": "a3"
+    },
+    "hasPhone": true
+   },
+   "commandId": "f4",
+   "actor": "god:test"
+  },
+  {
+   "seq": 4,
+   "at": 1800000000000,
+   "type": "PlayerAdded",
+   "payload": {
+    "playerId": "p4",
+    "profile": {
+     "profileId": "pr4",
+     "name": "رضا",
+     "avatar": "a4"
+    },
+    "hasPhone": true
+   },
+   "commandId": "f5",
+   "actor": "god:test"
+  },
+  {
+   "seq": 5,
+   "at": 1800000000000,
+   "type": "PlayerAdded",
+   "payload": {
+    "playerId": "p5",
+    "profile": {
+     "profileId": "pr5",
+     "name": "نگار",
+     "avatar": "a5"
+    },
+    "hasPhone": true
+   },
+   "commandId": "f6",
+   "actor": "god:test"
+  },
+  {
+   "seq": 6,
+   "at": 1800000000000,
+   "type": "PlayerAdded",
+   "payload": {
+    "playerId": "p6",
+    "profile": {
+     "profileId": "pr6",
+     "name": "امید",
+     "avatar": "a6"
+    },
+    "hasPhone": true
+   },
+   "commandId": "f7",
+   "actor": "god:test"
+  },
+  {
+   "seq": 7,
+   "at": 1800000000000,
+   "type": "PlayerAdded",
+   "payload": {
+    "playerId": "p7",
+    "profile": {
+     "profileId": "pr7",
+     "name": "لیلا",
+     "avatar": "a7"
+    },
+    "hasPhone": true
+   },
+   "commandId": "f8",
+   "actor": "god:test"
+  },
+  {
+   "seq": 8,
+   "at": 1800000000000,
+   "type": "PlayerAdded",
+   "payload": {
+    "playerId": "p8",
+    "profile": {
+     "profileId": "pr8",
+     "name": "حسین",
+     "avatar": "a8"
+    },
+    "hasPhone": true
+   },
+   "commandId": "f9",
+   "actor": "god:test"
+  },
+  {
+   "seq": 9,
+   "at": 1800000000000,
+   "type": "PlayerAdded",
+   "payload": {
+    "playerId": "p9",
+    "profile": {
+     "profileId": "pr9",
+     "name": "پریسا",
+     "avatar": "a9"
+    },
+    "hasPhone": true
+   },
+   "commandId": "f10",
+   "actor": "god:test"
+  },
+  {
+   "seq": 10,
+   "at": 1800000000000,
+   "type": "PlayerAdded",
+   "payload": {
+    "playerId": "p10",
+    "profile": {
+     "profileId": "pr10",
+     "name": "بهرام",
+     "avatar": "a10"
+    },
+    "hasPhone": true
+   },
+   "commandId": "f11",
+   "actor": "god:test"
+  },
+  {
+   "seq": 11,
+   "at": 1800000000000,
+   "type": "PlayerAdded",
+   "payload": {
+    "playerId": "p11",
+    "profile": {
+     "profileId": "pr11",
+     "name": "شیما",
+     "avatar": "a11"
+    },
+    "hasPhone": true
+   },
+   "commandId": "f12",
+   "actor": "god:test"
+  },
+  {
+   "seq": 12,
+   "at": 1800000000000,
+   "type": "PlayerAdded",
+   "payload": {
+    "playerId": "p12",
+    "profile": {
+     "profileId": "pr12",
+     "name": "کاوه",
+     "avatar": "a12"
+    },
+    "hasPhone": true
+   },
+   "commandId": "f13",
+   "actor": "god:test"
+  },
+  {
+   "seq": 13,
+   "at": 1800000000000,
+   "type": "PlayerAdded",
+   "payload": {
+    "playerId": "p13",
+    "profile": {
+     "profileId": "pr13",
+     "name": "نسرین",
+     "avatar": "a1"
+    },
+    "hasPhone": true
+   },
+   "commandId": "f14",
+   "actor": "god:test"
+  },
+  {
+   "seq": 14,
+   "at": 1800000000000,
+   "type": "PlayerAdded",
+   "payload": {
+    "playerId": "p14",
+    "profile": {
+     "profileId": "pr14",
+     "name": "آرش",
+     "avatar": "a2"
+    },
+    "hasPhone": true
+   },
+   "commandId": "f15",
+   "actor": "god:test"
+  },
+  {
+   "seq": 15,
+   "at": 1800000000000,
+   "type": "PlayerAdded",
+   "payload": {
+    "playerId": "p15",
+    "profile": {
+     "profileId": "pr15",
+     "name": "مینا",
+     "avatar": "a3"
+    },
+    "hasPhone": true
+   },
+   "commandId": "f16",
+   "actor": "god:test"
+  },
+  {
+   "seq": 16,
+   "at": 1800000000000,
+   "type": "PlayerAdded",
+   "payload": {
+    "playerId": "p16",
+    "profile": {
+     "profileId": "pr16",
+     "name": "داریوش",
+     "avatar": "a4"
+    },
+    "hasPhone": true
+   },
+   "commandId": "f17",
+   "actor": "god:test"
+  },
+  {
+   "seq": 17,
+   "at": 1800000000000,
+   "type": "PlayerAdded",
+   "payload": {
+    "playerId": "p17",
+    "profile": {
+     "profileId": "pr17",
+     "name": "یاسمن",
+     "avatar": "a5"
+    },
+    "hasPhone": true
+   },
+   "commandId": "f18",
+   "actor": "god:test"
+  },
+  {
+   "seq": 18,
+   "at": 1800000000000,
+   "type": "PlayerAdded",
+   "payload": {
+    "playerId": "p18",
+    "profile": {
+     "profileId": "pr18",
+     "name": "فرهاد",
+     "avatar": "a6"
+    },
+    "hasPhone": true
+   },
+   "commandId": "f19",
+   "actor": "god:test"
+  },
+  {
+   "seq": 19,
+   "at": 1800000000000,
+   "type": "PlayerAdded",
+   "payload": {
+    "playerId": "p19",
+    "profile": {
+     "profileId": "pr19",
+     "name": "الهام",
+     "avatar": "a7"
+    },
+    "hasPhone": true
+   },
+   "commandId": "f20",
+   "actor": "god:test"
+  },
+  {
+   "seq": 20,
+   "at": 1800000000000,
+   "type": "PlayerAdded",
+   "payload": {
+    "playerId": "p20",
+    "profile": {
+     "profileId": "pr20",
+     "name": "بابک",
+     "avatar": "a8"
+    },
+    "hasPhone": true
+   },
+   "commandId": "f21",
+   "actor": "god:test"
+  },
+  {
+   "seq": 21,
+   "at": 1800000000000,
+   "type": "SettingsChanged",
+   "payload": {
+    "patch": {
+     "roleList": [
+      "godfather",
+      "drLecter",
+      "simpleMafia",
+      "simpleMafia",
+      "doctor",
+      "detective",
+      "professional",
+      "psychiatrist"
+     ],
+     "cards": []
+    }
+   },
+   "commandId": "f22",
+   "actor": "god:test"
+  },
+  {
+   "seq": 22,
+   "at": 1800000000000,
+   "type": "SeatsSet",
+   "payload": {
+    "order": [
+     "p1",
+     "p2",
+     "p3",
+     "p4",
+     "p5",
+     "p6",
+     "p7",
+     "p8",
+     "p9",
+     "p10",
+     "p11",
+     "p12",
+     "p13",
+     "p14",
+     "p15",
+     "p16",
+     "p17",
+     "p18",
+     "p19",
+     "p20"
+    ]
+   },
+   "commandId": "f23",
+   "actor": "god:test"
+  },
+  {
+   "seq": 23,
+   "at": 1800000000000,
+   "type": "SetupConfirmed",
+   "payload": {
+    "settings": {
+     "roleList": [
+      "godfather",
+      "drLecter",
+      "simpleMafia",
+      "simpleMafia",
+      "doctor",
+      "detective",
+      "professional",
+      "psychiatrist"
+     ],
+     "dealing": "auto",
+     "nightOrder": [
+      "sleepwalker",
+      "mafia",
+      "drLecter",
+      "joker",
+      "psychiatrist",
+      "seller",
+      "doctor",
+      "detective",
+      "professional",
+      "dieHard"
+     ],
+     "firstNight": "intro",
+     "cards": [],
+     "timersSec": {
+      "long": 60,
+      "challenge": 30,
+      "defense": 60
+     },
+     "accusationVisibility": "open",
+     "fastMode": false,
+     "playerCount": 20
+    },
+    "warnings": [
+     {
+      "key": "mafiaSuggestion",
+      "params": {
+       "suggested": 6,
+       "players": 20
+      }
+     }
+    ]
+   },
+   "commandId": "f24",
+   "actor": "god:test"
+  },
+  {
+   "seq": 24,
+   "at": 1800000000000,
+   "type": "RolesDealt",
+   "payload": {
+    "assignments": {
+     "p1": "simpleCitizen",
+     "p2": "simpleCitizen",
+     "p3": "psychiatrist",
+     "p4": "doctor",
+     "p5": "detective",
+     "p6": "simpleCitizen",
+     "p7": "simpleCitizen",
+     "p8": "simpleCitizen",
+     "p9": "simpleCitizen",
+     "p10": "simpleMafia",
+     "p11": "simpleCitizen",
+     "p12": "simpleCitizen",
+     "p13": "simpleMafia",
+     "p14": "simpleCitizen",
+     "p15": "professional",
+     "p16": "simpleCitizen",
+     "p17": "simpleCitizen",
+     "p18": "simpleCitizen",
+     "p19": "drLecter",
+     "p20": "godfather"
+    }
+   },
+   "commandId": "f25",
+   "actor": "god:test"
+  },
+  {
+   "seq": 25,
+   "at": 1800000000000,
+   "type": "DeckShuffled",
+   "payload": {
+    "order": []
+   },
+   "commandId": "f25",
+   "actor": "god:test"
+  },
+  {
+   "seq": 26,
+   "at": 1800000000000,
+   "type": "NightStarted",
+   "payload": {
+    "n": 0,
+    "script": [
+     {
+      "kind": "introMafia"
+     }
+    ],
+    "fakeWakePausesMs": []
+   },
+   "commandId": "f26",
+   "actor": "god:test"
+  },
+  {
+   "seq": 27,
+   "at": 1800000000000,
+   "type": "NightStepAdvanced",
+   "payload": {},
+   "commandId": "f27",
+   "actor": "god:test"
+  },
+  {
+   "seq": 28,
+   "at": 1800000000000,
+   "type": "DayStarted",
+   "payload": {
+    "startSeat": 1
+   },
+   "commandId": "f28",
+   "actor": "god:test"
+  },
+  {
+   "seq": 29,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p1"
+   },
+   "commandId": "f29",
+   "actor": "god:test"
+  },
+  {
+   "seq": 30,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f30",
+   "actor": "god:test"
+  },
+  {
+   "seq": 31,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p2"
+   },
+   "commandId": "f31",
+   "actor": "god:test"
+  },
+  {
+   "seq": 32,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f32",
+   "actor": "god:test"
+  },
+  {
+   "seq": 33,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p3"
+   },
+   "commandId": "f33",
+   "actor": "god:test"
+  },
+  {
+   "seq": 34,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f34",
+   "actor": "god:test"
+  },
+  {
+   "seq": 35,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p4"
+   },
+   "commandId": "f35",
+   "actor": "god:test"
+  },
+  {
+   "seq": 36,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f36",
+   "actor": "god:test"
+  },
+  {
+   "seq": 37,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p5"
+   },
+   "commandId": "f37",
+   "actor": "god:test"
+  },
+  {
+   "seq": 38,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f38",
+   "actor": "god:test"
+  },
+  {
+   "seq": 39,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p6"
+   },
+   "commandId": "f39",
+   "actor": "god:test"
+  },
+  {
+   "seq": 40,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f40",
+   "actor": "god:test"
+  },
+  {
+   "seq": 41,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p7"
+   },
+   "commandId": "f41",
+   "actor": "god:test"
+  },
+  {
+   "seq": 42,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f42",
+   "actor": "god:test"
+  },
+  {
+   "seq": 43,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p8"
+   },
+   "commandId": "f43",
+   "actor": "god:test"
+  },
+  {
+   "seq": 44,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f44",
+   "actor": "god:test"
+  },
+  {
+   "seq": 45,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p9"
+   },
+   "commandId": "f45",
+   "actor": "god:test"
+  },
+  {
+   "seq": 46,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f46",
+   "actor": "god:test"
+  },
+  {
+   "seq": 47,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p10"
+   },
+   "commandId": "f47",
+   "actor": "god:test"
+  },
+  {
+   "seq": 48,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f48",
+   "actor": "god:test"
+  },
+  {
+   "seq": 49,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p11"
+   },
+   "commandId": "f49",
+   "actor": "god:test"
+  },
+  {
+   "seq": 50,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f50",
+   "actor": "god:test"
+  },
+  {
+   "seq": 51,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p12"
+   },
+   "commandId": "f51",
+   "actor": "god:test"
+  },
+  {
+   "seq": 52,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f52",
+   "actor": "god:test"
+  },
+  {
+   "seq": 53,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p13"
+   },
+   "commandId": "f53",
+   "actor": "god:test"
+  },
+  {
+   "seq": 54,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f54",
+   "actor": "god:test"
+  },
+  {
+   "seq": 55,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p14"
+   },
+   "commandId": "f55",
+   "actor": "god:test"
+  },
+  {
+   "seq": 56,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f56",
+   "actor": "god:test"
+  },
+  {
+   "seq": 57,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p15"
+   },
+   "commandId": "f57",
+   "actor": "god:test"
+  },
+  {
+   "seq": 58,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f58",
+   "actor": "god:test"
+  },
+  {
+   "seq": 59,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p16"
+   },
+   "commandId": "f59",
+   "actor": "god:test"
+  },
+  {
+   "seq": 60,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f60",
+   "actor": "god:test"
+  },
+  {
+   "seq": 61,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p17"
+   },
+   "commandId": "f61",
+   "actor": "god:test"
+  },
+  {
+   "seq": 62,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f62",
+   "actor": "god:test"
+  },
+  {
+   "seq": 63,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p18"
+   },
+   "commandId": "f63",
+   "actor": "god:test"
+  },
+  {
+   "seq": 64,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f64",
+   "actor": "god:test"
+  },
+  {
+   "seq": 65,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p19"
+   },
+   "commandId": "f65",
+   "actor": "god:test"
+  },
+  {
+   "seq": 66,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f66",
+   "actor": "god:test"
+  },
+  {
+   "seq": 67,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p20"
+   },
+   "commandId": "f67",
+   "actor": "god:test"
+  },
+  {
+   "seq": 68,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f68",
+   "actor": "god:test"
+  },
+  {
+   "seq": 69,
+   "at": 1800000000000,
+   "type": "VoteOpened",
+   "payload": {
+    "kind": "accusation",
+    "visibility": "open",
+    "accused": [
+     "p1",
+     "p2",
+     "p3",
+     "p4",
+     "p5",
+     "p6",
+     "p7",
+     "p8",
+     "p9",
+     "p10",
+     "p11",
+     "p12",
+     "p13",
+     "p14",
+     "p15",
+     "p16",
+     "p17",
+     "p18",
+     "p19",
+     "p20"
+    ]
+   },
+   "commandId": "f69",
+   "actor": "god:test"
+  },
+  {
+   "seq": 70,
+   "at": 1800000000000,
+   "type": "VoteCountsSet",
+   "payload": {
+    "counts": {
+     "p1": 10
+    }
+   },
+   "commandId": "f70",
+   "actor": "god:test"
+  },
+  {
+   "seq": 71,
+   "at": 1800000000000,
+   "type": "VoteApplied",
+   "payload": {
+    "outcome": {
+     "kind": "defense",
+     "players": [
+      "p1"
+     ]
+    }
+   },
+   "commandId": "f71",
+   "actor": "god:test"
+  },
+  {
+   "seq": 72,
+   "at": 1800000000000,
+   "type": "VoteOpened",
+   "payload": {
+    "kind": "elimination",
+    "visibility": "open",
+    "accused": [
+     "p1"
+    ]
+   },
+   "commandId": "f72",
+   "actor": "god:test"
+  },
+  {
+   "seq": 73,
+   "at": 1800000000000,
+   "type": "VoteCountsSet",
+   "payload": {
+    "counts": {
+     "p1": 10
+    }
+   },
+   "commandId": "f73",
+   "actor": "god:test"
+  },
+  {
+   "seq": 74,
+   "at": 1800000000000,
+   "type": "VoteApplied",
+   "payload": {
+    "outcome": {
+     "kind": "eliminated",
+     "playerId": "p1"
+    }
+   },
+   "commandId": "f74",
+   "actor": "god:test"
+  },
+  {
+   "seq": 75,
+   "at": 1800000000000,
+   "type": "Eliminated",
+   "payload": {
+    "playerId": "p1",
+    "cause": "vote"
+   },
+   "commandId": "f74",
+   "actor": "god:test"
+  },
+  {
+   "seq": 76,
+   "at": 1800000000000,
+   "type": "NightCalled",
+   "payload": {},
+   "commandId": "f75",
+   "actor": "god:test"
+  },
+  {
+   "seq": 77,
+   "at": 1800000000000,
+   "type": "NightStarted",
+   "payload": {
+    "n": 1,
+    "script": [
+     {
+      "kind": "mafia",
+      "fake": null
+     },
+     {
+      "kind": "role",
+      "roleId": "drLecter",
+      "fake": null
+     },
+     {
+      "kind": "role",
+      "roleId": "psychiatrist",
+      "fake": null
+     },
+     {
+      "kind": "role",
+      "roleId": "doctor",
+      "fake": null
+     },
+     {
+      "kind": "role",
+      "roleId": "detective",
+      "fake": null
+     },
+     {
+      "kind": "role",
+      "roleId": "professional",
+      "fake": null
+     }
+    ],
+    "fakeWakePausesMs": [
+     7508,
+     5010,
+     7110,
+     8925,
+     8874,
+     6124
+    ]
+   },
+   "commandId": "f75",
+   "actor": "god:test"
+  },
+  {
+   "seq": 78,
+   "at": 1800000000000,
+   "type": "NightInputSet",
+   "payload": {
+    "step": "0:mafia",
+    "choice": {
+     "target": "p2"
+    }
+   },
+   "commandId": "f76",
+   "actor": "god:test"
+  },
+  {
+   "seq": 79,
+   "at": 1800000000000,
+   "type": "NightStepAdvanced",
+   "payload": {},
+   "commandId": "f77",
+   "actor": "god:test"
+  },
+  {
+   "seq": 80,
+   "at": 1800000000000,
+   "type": "NightStepAdvanced",
+   "payload": {},
+   "commandId": "f78",
+   "actor": "god:test"
+  },
+  {
+   "seq": 81,
+   "at": 1800000000000,
+   "type": "NightStepAdvanced",
+   "payload": {},
+   "commandId": "f79",
+   "actor": "god:test"
+  },
+  {
+   "seq": 82,
+   "at": 1800000000000,
+   "type": "NightInputSet",
+   "payload": {
+    "step": "3:doctor",
+    "choice": {
+     "target": "p10"
+    }
+   },
+   "commandId": "f80",
+   "actor": "god:test"
+  },
+  {
+   "seq": 83,
+   "at": 1800000000000,
+   "type": "NightStepAdvanced",
+   "payload": {},
+   "commandId": "f81",
+   "actor": "god:test"
+  },
+  {
+   "seq": 84,
+   "at": 1800000000000,
+   "type": "NightInputSet",
+   "payload": {
+    "step": "4:detective",
+    "choice": {
+     "target": "p10",
+     "answer": "mafia"
+    }
+   },
+   "commandId": "f82",
+   "actor": "god:test"
+  },
+  {
+   "seq": 85,
+   "at": 1800000000000,
+   "type": "NightStepAdvanced",
+   "payload": {},
+   "commandId": "f83",
+   "actor": "god:test"
+  },
+  {
+   "seq": 86,
+   "at": 1800000000000,
+   "type": "NightStepAdvanced",
+   "payload": {},
+   "commandId": "f84",
+   "actor": "god:test"
+  },
+  {
+   "seq": 87,
+   "at": 1800000000000,
+   "type": "NightConfirmed",
+   "payload": {
+    "effects": {
+     "deaths": [
+      "p2"
+     ],
+     "shieldBreaks": [],
+     "spentUses": [],
+     "silenced": [],
+     "purchase": null,
+     "dizziness": null,
+     "inquiry": null
+    },
+    "lines": [
+     {
+      "key": "death:p2",
+      "subject": "p2",
+      "outcome": {
+       "key": "dies"
+      },
+      "reason": {
+       "key": "mafiaShot"
+      }
+     },
+     {
+      "key": "answer:p10",
+      "subject": "p10",
+      "outcome": {
+       "key": "saysMafia"
+      },
+      "reason": {
+       "key": "detectiveAnswer"
+      }
+     }
+    ]
+   },
+   "commandId": "f85",
+   "actor": "god:test"
+  },
+  {
+   "seq": 88,
+   "at": 1800000000000,
+   "type": "MorningItemPublished",
+   "payload": {
+    "item": "end"
+   },
+   "commandId": "f86",
+   "actor": "god:test"
+  },
+  {
+   "seq": 89,
+   "at": 1800000000000,
+   "type": "MorningItemPublished",
+   "payload": {
+    "item": "dead"
+   },
+   "commandId": "f87",
+   "actor": "god:test"
+  },
+  {
+   "seq": 90,
+   "at": 1800000000000,
+   "type": "DayStarted",
+   "payload": {
+    "startSeat": 1
+   },
+   "commandId": "f88",
+   "actor": "god:test"
+  },
+  {
+   "seq": 91,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p3"
+   },
+   "commandId": "f89",
+   "actor": "god:test"
+  },
+  {
+   "seq": 92,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f90",
+   "actor": "god:test"
+  },
+  {
+   "seq": 93,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p4"
+   },
+   "commandId": "f91",
+   "actor": "god:test"
+  },
+  {
+   "seq": 94,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f92",
+   "actor": "god:test"
+  },
+  {
+   "seq": 95,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p5"
+   },
+   "commandId": "f93",
+   "actor": "god:test"
+  },
+  {
+   "seq": 96,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f94",
+   "actor": "god:test"
+  },
+  {
+   "seq": 97,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p6"
+   },
+   "commandId": "f95",
+   "actor": "god:test"
+  },
+  {
+   "seq": 98,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f96",
+   "actor": "god:test"
+  },
+  {
+   "seq": 99,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p7"
+   },
+   "commandId": "f97",
+   "actor": "god:test"
+  },
+  {
+   "seq": 100,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f98",
+   "actor": "god:test"
+  },
+  {
+   "seq": 101,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p8"
+   },
+   "commandId": "f99",
+   "actor": "god:test"
+  },
+  {
+   "seq": 102,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f100",
+   "actor": "god:test"
+  },
+  {
+   "seq": 103,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p9"
+   },
+   "commandId": "f101",
+   "actor": "god:test"
+  },
+  {
+   "seq": 104,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f102",
+   "actor": "god:test"
+  },
+  {
+   "seq": 105,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p10"
+   },
+   "commandId": "f103",
+   "actor": "god:test"
+  },
+  {
+   "seq": 106,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f104",
+   "actor": "god:test"
+  },
+  {
+   "seq": 107,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p11"
+   },
+   "commandId": "f105",
+   "actor": "god:test"
+  },
+  {
+   "seq": 108,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f106",
+   "actor": "god:test"
+  },
+  {
+   "seq": 109,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p12"
+   },
+   "commandId": "f107",
+   "actor": "god:test"
+  },
+  {
+   "seq": 110,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f108",
+   "actor": "god:test"
+  },
+  {
+   "seq": 111,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p13"
+   },
+   "commandId": "f109",
+   "actor": "god:test"
+  },
+  {
+   "seq": 112,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f110",
+   "actor": "god:test"
+  },
+  {
+   "seq": 113,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p14"
+   },
+   "commandId": "f111",
+   "actor": "god:test"
+  },
+  {
+   "seq": 114,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f112",
+   "actor": "god:test"
+  },
+  {
+   "seq": 115,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p15"
+   },
+   "commandId": "f113",
+   "actor": "god:test"
+  },
+  {
+   "seq": 116,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f114",
+   "actor": "god:test"
+  },
+  {
+   "seq": 117,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p16"
+   },
+   "commandId": "f115",
+   "actor": "god:test"
+  },
+  {
+   "seq": 118,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f116",
+   "actor": "god:test"
+  },
+  {
+   "seq": 119,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p17"
+   },
+   "commandId": "f117",
+   "actor": "god:test"
+  },
+  {
+   "seq": 120,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f118",
+   "actor": "god:test"
+  },
+  {
+   "seq": 121,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p18"
+   },
+   "commandId": "f119",
+   "actor": "god:test"
+  },
+  {
+   "seq": 122,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f120",
+   "actor": "god:test"
+  },
+  {
+   "seq": 123,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p19"
+   },
+   "commandId": "f121",
+   "actor": "god:test"
+  },
+  {
+   "seq": 124,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f122",
+   "actor": "god:test"
+  },
+  {
+   "seq": 125,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p20"
+   },
+   "commandId": "f123",
+   "actor": "god:test"
+  },
+  {
+   "seq": 126,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f124",
+   "actor": "god:test"
+  },
+  {
+   "seq": 127,
+   "at": 1800000000000,
+   "type": "VoteOpened",
+   "payload": {
+    "kind": "accusation",
+    "visibility": "open",
+    "accused": [
+     "p3",
+     "p4",
+     "p5",
+     "p6",
+     "p7",
+     "p8",
+     "p9",
+     "p10",
+     "p11",
+     "p12",
+     "p13",
+     "p14",
+     "p15",
+     "p16",
+     "p17",
+     "p18",
+     "p19",
+     "p20"
+    ]
+   },
+   "commandId": "f125",
+   "actor": "god:test"
+  },
+  {
+   "seq": 128,
+   "at": 1800000000000,
+   "type": "VoteCountsSet",
+   "payload": {
+    "counts": {
+     "p3": 9
+    }
+   },
+   "commandId": "f126",
+   "actor": "god:test"
+  },
+  {
+   "seq": 129,
+   "at": 1800000000000,
+   "type": "VoteApplied",
+   "payload": {
+    "outcome": {
+     "kind": "defense",
+     "players": [
+      "p3"
+     ]
+    }
+   },
+   "commandId": "f127",
+   "actor": "god:test"
+  },
+  {
+   "seq": 130,
+   "at": 1800000000000,
+   "type": "VoteOpened",
+   "payload": {
+    "kind": "elimination",
+    "visibility": "open",
+    "accused": [
+     "p3"
+    ]
+   },
+   "commandId": "f128",
+   "actor": "god:test"
+  },
+  {
+   "seq": 131,
+   "at": 1800000000000,
+   "type": "VoteCountsSet",
+   "payload": {
+    "counts": {
+     "p3": 9
+    }
+   },
+   "commandId": "f129",
+   "actor": "god:test"
+  },
+  {
+   "seq": 132,
+   "at": 1800000000000,
+   "type": "VoteApplied",
+   "payload": {
+    "outcome": {
+     "kind": "eliminated",
+     "playerId": "p3"
+    }
+   },
+   "commandId": "f130",
+   "actor": "god:test"
+  },
+  {
+   "seq": 133,
+   "at": 1800000000000,
+   "type": "Eliminated",
+   "payload": {
+    "playerId": "p3",
+    "cause": "vote"
+   },
+   "commandId": "f130",
+   "actor": "god:test"
+  },
+  {
+   "seq": 134,
+   "at": 1800000000000,
+   "type": "NightCalled",
+   "payload": {},
+   "commandId": "f131",
+   "actor": "god:test"
+  },
+  {
+   "seq": 135,
+   "at": 1800000000000,
+   "type": "NightStarted",
+   "payload": {
+    "n": 2,
+    "script": [
+     {
+      "kind": "mafia",
+      "fake": null
+     },
+     {
+      "kind": "role",
+      "roleId": "drLecter",
+      "fake": null
+     },
+     {
+      "kind": "role",
+      "roleId": "psychiatrist",
+      "fake": {
+       "key": "dead"
+      }
+     },
+     {
+      "kind": "role",
+      "roleId": "doctor",
+      "fake": null
+     },
+     {
+      "kind": "role",
+      "roleId": "detective",
+      "fake": null
+     },
+     {
+      "kind": "role",
+      "roleId": "professional",
+      "fake": null
+     }
+    ],
+    "fakeWakePausesMs": [
+     7508,
+     5010,
+     7110,
+     8925,
+     8874,
+     6124
+    ]
+   },
+   "commandId": "f131",
+   "actor": "god:test"
+  },
+  {
+   "seq": 136,
+   "at": 1800000000000,
+   "type": "NightInputSet",
+   "payload": {
+    "step": "0:mafia",
+    "choice": {
+     "target": "p6"
+    }
+   },
+   "commandId": "f132",
+   "actor": "god:test"
+  },
+  {
+   "seq": 137,
+   "at": 1800000000000,
+   "type": "NightStepAdvanced",
+   "payload": {},
+   "commandId": "f133",
+   "actor": "god:test"
+  },
+  {
+   "seq": 138,
+   "at": 1800000000000,
+   "type": "NightStepAdvanced",
+   "payload": {},
+   "commandId": "f134",
+   "actor": "god:test"
+  },
+  {
+   "seq": 139,
+   "at": 1800000000000,
+   "type": "NightStepAdvanced",
+   "payload": {},
+   "commandId": "f135",
+   "actor": "god:test"
+  },
+  {
+   "seq": 140,
+   "at": 1800000000000,
+   "type": "NightInputSet",
+   "payload": {
+    "step": "3:doctor",
+    "choice": {
+     "target": "p10"
+    }
+   },
+   "commandId": "f136",
+   "actor": "god:test"
+  },
+  {
+   "seq": 141,
+   "at": 1800000000000,
+   "type": "NightStepAdvanced",
+   "payload": {},
+   "commandId": "f137",
+   "actor": "god:test"
+  },
+  {
+   "seq": 142,
+   "at": 1800000000000,
+   "type": "NightInputSet",
+   "payload": {
+    "step": "4:detective",
+    "choice": {
+     "target": "p10",
+     "answer": "mafia"
+    }
+   },
+   "commandId": "f138",
+   "actor": "god:test"
+  },
+  {
+   "seq": 143,
+   "at": 1800000000000,
+   "type": "NightStepAdvanced",
+   "payload": {},
+   "commandId": "f139",
+   "actor": "god:test"
+  },
+  {
+   "seq": 144,
+   "at": 1800000000000,
+   "type": "NightStepAdvanced",
+   "payload": {},
+   "commandId": "f140",
+   "actor": "god:test"
+  },
+  {
+   "seq": 145,
+   "at": 1800000000000,
+   "type": "NightConfirmed",
+   "payload": {
+    "effects": {
+     "deaths": [
+      "p6"
+     ],
+     "shieldBreaks": [],
+     "spentUses": [],
+     "silenced": [],
+     "purchase": null,
+     "dizziness": null,
+     "inquiry": null
+    },
+    "lines": [
+     {
+      "key": "death:p6",
+      "subject": "p6",
+      "outcome": {
+       "key": "dies"
+      },
+      "reason": {
+       "key": "mafiaShot"
+      }
+     },
+     {
+      "key": "answer:p10",
+      "subject": "p10",
+      "outcome": {
+       "key": "saysMafia"
+      },
+      "reason": {
+       "key": "detectiveAnswer"
+      }
+     }
+    ]
+   },
+   "commandId": "f141",
+   "actor": "god:test"
+  },
+  {
+   "seq": 146,
+   "at": 1800000000000,
+   "type": "MorningItemPublished",
+   "payload": {
+    "item": "end"
+   },
+   "commandId": "f142",
+   "actor": "god:test"
+  },
+  {
+   "seq": 147,
+   "at": 1800000000000,
+   "type": "MorningItemPublished",
+   "payload": {
+    "item": "dead"
+   },
+   "commandId": "f143",
+   "actor": "god:test"
+  },
+  {
+   "seq": 148,
+   "at": 1800000000000,
+   "type": "DayStarted",
+   "payload": {
+    "startSeat": 1
+   },
+   "commandId": "f144",
+   "actor": "god:test"
+  },
+  {
+   "seq": 149,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p4"
+   },
+   "commandId": "f145",
+   "actor": "god:test"
+  },
+  {
+   "seq": 150,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f146",
+   "actor": "god:test"
+  },
+  {
+   "seq": 151,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p5"
+   },
+   "commandId": "f147",
+   "actor": "god:test"
+  },
+  {
+   "seq": 152,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f148",
+   "actor": "god:test"
+  },
+  {
+   "seq": 153,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p7"
+   },
+   "commandId": "f149",
+   "actor": "god:test"
+  },
+  {
+   "seq": 154,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f150",
+   "actor": "god:test"
+  },
+  {
+   "seq": 155,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p8"
+   },
+   "commandId": "f151",
+   "actor": "god:test"
+  },
+  {
+   "seq": 156,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f152",
+   "actor": "god:test"
+  },
+  {
+   "seq": 157,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p9"
+   },
+   "commandId": "f153",
+   "actor": "god:test"
+  },
+  {
+   "seq": 158,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f154",
+   "actor": "god:test"
+  },
+  {
+   "seq": 159,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p10"
+   },
+   "commandId": "f155",
+   "actor": "god:test"
+  },
+  {
+   "seq": 160,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f156",
+   "actor": "god:test"
+  },
+  {
+   "seq": 161,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p11"
+   },
+   "commandId": "f157",
+   "actor": "god:test"
+  },
+  {
+   "seq": 162,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f158",
+   "actor": "god:test"
+  },
+  {
+   "seq": 163,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p12"
+   },
+   "commandId": "f159",
+   "actor": "god:test"
+  },
+  {
+   "seq": 164,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f160",
+   "actor": "god:test"
+  },
+  {
+   "seq": 165,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p13"
+   },
+   "commandId": "f161",
+   "actor": "god:test"
+  },
+  {
+   "seq": 166,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f162",
+   "actor": "god:test"
+  },
+  {
+   "seq": 167,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p14"
+   },
+   "commandId": "f163",
+   "actor": "god:test"
+  },
+  {
+   "seq": 168,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f164",
+   "actor": "god:test"
+  },
+  {
+   "seq": 169,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p15"
+   },
+   "commandId": "f165",
+   "actor": "god:test"
+  },
+  {
+   "seq": 170,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f166",
+   "actor": "god:test"
+  },
+  {
+   "seq": 171,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p16"
+   },
+   "commandId": "f167",
+   "actor": "god:test"
+  },
+  {
+   "seq": 172,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f168",
+   "actor": "god:test"
+  },
+  {
+   "seq": 173,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p17"
+   },
+   "commandId": "f169",
+   "actor": "god:test"
+  },
+  {
+   "seq": 174,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f170",
+   "actor": "god:test"
+  },
+  {
+   "seq": 175,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p18"
+   },
+   "commandId": "f171",
+   "actor": "god:test"
+  },
+  {
+   "seq": 176,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f172",
+   "actor": "god:test"
+  },
+  {
+   "seq": 177,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p19"
+   },
+   "commandId": "f173",
+   "actor": "god:test"
+  },
+  {
+   "seq": 178,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f174",
+   "actor": "god:test"
+  },
+  {
+   "seq": 179,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p20"
+   },
+   "commandId": "f175",
+   "actor": "god:test"
+  },
+  {
+   "seq": 180,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f176",
+   "actor": "god:test"
+  },
+  {
+   "seq": 181,
+   "at": 1800000000000,
+   "type": "VoteOpened",
+   "payload": {
+    "kind": "accusation",
+    "visibility": "open",
+    "accused": [
+     "p4",
+     "p5",
+     "p7",
+     "p8",
+     "p9",
+     "p10",
+     "p11",
+     "p12",
+     "p13",
+     "p14",
+     "p15",
+     "p16",
+     "p17",
+     "p18",
+     "p19",
+     "p20"
+    ]
+   },
+   "commandId": "f177",
+   "actor": "god:test"
+  },
+  {
+   "seq": 182,
+   "at": 1800000000000,
+   "type": "VoteCountsSet",
+   "payload": {
+    "counts": {
+     "p7": 8
+    }
+   },
+   "commandId": "f178",
+   "actor": "god:test"
+  },
+  {
+   "seq": 183,
+   "at": 1800000000000,
+   "type": "VoteApplied",
+   "payload": {
+    "outcome": {
+     "kind": "defense",
+     "players": [
+      "p7"
+     ]
+    }
+   },
+   "commandId": "f179",
+   "actor": "god:test"
+  },
+  {
+   "seq": 184,
+   "at": 1800000000000,
+   "type": "VoteOpened",
+   "payload": {
+    "kind": "elimination",
+    "visibility": "open",
+    "accused": [
+     "p7"
+    ]
+   },
+   "commandId": "f180",
+   "actor": "god:test"
+  },
+  {
+   "seq": 185,
+   "at": 1800000000000,
+   "type": "VoteCountsSet",
+   "payload": {
+    "counts": {
+     "p7": 8
+    }
+   },
+   "commandId": "f181",
+   "actor": "god:test"
+  },
+  {
+   "seq": 186,
+   "at": 1800000000000,
+   "type": "VoteApplied",
+   "payload": {
+    "outcome": {
+     "kind": "eliminated",
+     "playerId": "p7"
+    }
+   },
+   "commandId": "f182",
+   "actor": "god:test"
+  },
+  {
+   "seq": 187,
+   "at": 1800000000000,
+   "type": "Eliminated",
+   "payload": {
+    "playerId": "p7",
+    "cause": "vote"
+   },
+   "commandId": "f182",
+   "actor": "god:test"
+  },
+  {
+   "seq": 188,
+   "at": 1800000000000,
+   "type": "NightCalled",
+   "payload": {},
+   "commandId": "f183",
+   "actor": "god:test"
+  },
+  {
+   "seq": 189,
+   "at": 1800000000000,
+   "type": "NightStarted",
+   "payload": {
+    "n": 3,
+    "script": [
+     {
+      "kind": "mafia",
+      "fake": null
+     },
+     {
+      "kind": "role",
+      "roleId": "drLecter",
+      "fake": null
+     },
+     {
+      "kind": "role",
+      "roleId": "psychiatrist",
+      "fake": {
+       "key": "dead"
+      }
+     },
+     {
+      "kind": "role",
+      "roleId": "doctor",
+      "fake": null
+     },
+     {
+      "kind": "role",
+      "roleId": "detective",
+      "fake": null
+     },
+     {
+      "kind": "role",
+      "roleId": "professional",
+      "fake": null
+     }
+    ],
+    "fakeWakePausesMs": [
+     7508,
+     5010,
+     7110,
+     8925,
+     8874,
+     6124
+    ]
+   },
+   "commandId": "f183",
+   "actor": "god:test"
+  },
+  {
+   "seq": 190,
+   "at": 1800000000000,
+   "type": "NightInputSet",
+   "payload": {
+    "step": "0:mafia",
+    "choice": {
+     "target": "p8"
+    }
+   },
+   "commandId": "f184",
+   "actor": "god:test"
+  },
+  {
+   "seq": 191,
+   "at": 1800000000000,
+   "type": "NightStepAdvanced",
+   "payload": {},
+   "commandId": "f185",
+   "actor": "god:test"
+  },
+  {
+   "seq": 192,
+   "at": 1800000000000,
+   "type": "NightStepAdvanced",
+   "payload": {},
+   "commandId": "f186",
+   "actor": "god:test"
+  },
+  {
+   "seq": 193,
+   "at": 1800000000000,
+   "type": "NightStepAdvanced",
+   "payload": {},
+   "commandId": "f187",
+   "actor": "god:test"
+  },
+  {
+   "seq": 194,
+   "at": 1800000000000,
+   "type": "NightInputSet",
+   "payload": {
+    "step": "3:doctor",
+    "choice": {
+     "target": "p10"
+    }
+   },
+   "commandId": "f188",
+   "actor": "god:test"
+  },
+  {
+   "seq": 195,
+   "at": 1800000000000,
+   "type": "NightStepAdvanced",
+   "payload": {},
+   "commandId": "f189",
+   "actor": "god:test"
+  },
+  {
+   "seq": 196,
+   "at": 1800000000000,
+   "type": "NightInputSet",
+   "payload": {
+    "step": "4:detective",
+    "choice": {
+     "target": "p10",
+     "answer": "mafia"
+    }
+   },
+   "commandId": "f190",
+   "actor": "god:test"
+  },
+  {
+   "seq": 197,
+   "at": 1800000000000,
+   "type": "NightStepAdvanced",
+   "payload": {},
+   "commandId": "f191",
+   "actor": "god:test"
+  },
+  {
+   "seq": 198,
+   "at": 1800000000000,
+   "type": "NightStepAdvanced",
+   "payload": {},
+   "commandId": "f192",
+   "actor": "god:test"
+  },
+  {
+   "seq": 199,
+   "at": 1800000000000,
+   "type": "NightConfirmed",
+   "payload": {
+    "effects": {
+     "deaths": [
+      "p8"
+     ],
+     "shieldBreaks": [],
+     "spentUses": [],
+     "silenced": [],
+     "purchase": null,
+     "dizziness": null,
+     "inquiry": null
+    },
+    "lines": [
+     {
+      "key": "death:p8",
+      "subject": "p8",
+      "outcome": {
+       "key": "dies"
+      },
+      "reason": {
+       "key": "mafiaShot"
+      }
+     },
+     {
+      "key": "answer:p10",
+      "subject": "p10",
+      "outcome": {
+       "key": "saysMafia"
+      },
+      "reason": {
+       "key": "detectiveAnswer"
+      }
+     }
+    ]
+   },
+   "commandId": "f193",
+   "actor": "god:test"
+  },
+  {
+   "seq": 200,
+   "at": 1800000000000,
+   "type": "MorningItemPublished",
+   "payload": {
+    "item": "end"
+   },
+   "commandId": "f194",
+   "actor": "god:test"
+  },
+  {
+   "seq": 201,
+   "at": 1800000000000,
+   "type": "MorningItemPublished",
+   "payload": {
+    "item": "dead"
+   },
+   "commandId": "f195",
+   "actor": "god:test"
+  },
+  {
+   "seq": 202,
+   "at": 1800000000000,
+   "type": "DayStarted",
+   "payload": {
+    "startSeat": 1
+   },
+   "commandId": "f196",
+   "actor": "god:test"
+  },
+  {
+   "seq": 203,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p4"
+   },
+   "commandId": "f197",
+   "actor": "god:test"
+  },
+  {
+   "seq": 204,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f198",
+   "actor": "god:test"
+  },
+  {
+   "seq": 205,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p5"
+   },
+   "commandId": "f199",
+   "actor": "god:test"
+  },
+  {
+   "seq": 206,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f200",
+   "actor": "god:test"
+  },
+  {
+   "seq": 207,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p9"
+   },
+   "commandId": "f201",
+   "actor": "god:test"
+  },
+  {
+   "seq": 208,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f202",
+   "actor": "god:test"
+  },
+  {
+   "seq": 209,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p10"
+   },
+   "commandId": "f203",
+   "actor": "god:test"
+  },
+  {
+   "seq": 210,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f204",
+   "actor": "god:test"
+  },
+  {
+   "seq": 211,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p11"
+   },
+   "commandId": "f205",
+   "actor": "god:test"
+  },
+  {
+   "seq": 212,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f206",
+   "actor": "god:test"
+  },
+  {
+   "seq": 213,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p12"
+   },
+   "commandId": "f207",
+   "actor": "god:test"
+  },
+  {
+   "seq": 214,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f208",
+   "actor": "god:test"
+  },
+  {
+   "seq": 215,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p13"
+   },
+   "commandId": "f209",
+   "actor": "god:test"
+  },
+  {
+   "seq": 216,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f210",
+   "actor": "god:test"
+  },
+  {
+   "seq": 217,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p14"
+   },
+   "commandId": "f211",
+   "actor": "god:test"
+  },
+  {
+   "seq": 218,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f212",
+   "actor": "god:test"
+  },
+  {
+   "seq": 219,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p15"
+   },
+   "commandId": "f213",
+   "actor": "god:test"
+  },
+  {
+   "seq": 220,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f214",
+   "actor": "god:test"
+  },
+  {
+   "seq": 221,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p16"
+   },
+   "commandId": "f215",
+   "actor": "god:test"
+  },
+  {
+   "seq": 222,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f216",
+   "actor": "god:test"
+  },
+  {
+   "seq": 223,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p17"
+   },
+   "commandId": "f217",
+   "actor": "god:test"
+  },
+  {
+   "seq": 224,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f218",
+   "actor": "god:test"
+  },
+  {
+   "seq": 225,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p18"
+   },
+   "commandId": "f219",
+   "actor": "god:test"
+  },
+  {
+   "seq": 226,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f220",
+   "actor": "god:test"
+  },
+  {
+   "seq": 227,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p19"
+   },
+   "commandId": "f221",
+   "actor": "god:test"
+  },
+  {
+   "seq": 228,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f222",
+   "actor": "god:test"
+  },
+  {
+   "seq": 229,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p20"
+   },
+   "commandId": "f223",
+   "actor": "god:test"
+  },
+  {
+   "seq": 230,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f224",
+   "actor": "god:test"
+  },
+  {
+   "seq": 231,
+   "at": 1800000000000,
+   "type": "VoteOpened",
+   "payload": {
+    "kind": "accusation",
+    "visibility": "open",
+    "accused": [
+     "p4",
+     "p5",
+     "p9",
+     "p10",
+     "p11",
+     "p12",
+     "p13",
+     "p14",
+     "p15",
+     "p16",
+     "p17",
+     "p18",
+     "p19",
+     "p20"
+    ]
+   },
+   "commandId": "f225",
+   "actor": "god:test"
+  },
+  {
+   "seq": 232,
+   "at": 1800000000000,
+   "type": "VoteCountsSet",
+   "payload": {
+    "counts": {
+     "p10": 7
+    }
+   },
+   "commandId": "f226",
+   "actor": "god:test"
+  },
+  {
+   "seq": 233,
+   "at": 1800000000000,
+   "type": "VoteApplied",
+   "payload": {
+    "outcome": {
+     "kind": "defense",
+     "players": [
+      "p10"
+     ]
+    }
+   },
+   "commandId": "f227",
+   "actor": "god:test"
+  },
+  {
+   "seq": 234,
+   "at": 1800000000000,
+   "type": "VoteOpened",
+   "payload": {
+    "kind": "elimination",
+    "visibility": "open",
+    "accused": [
+     "p10"
+    ]
+   },
+   "commandId": "f228",
+   "actor": "god:test"
+  },
+  {
+   "seq": 235,
+   "at": 1800000000000,
+   "type": "VoteCountsSet",
+   "payload": {
+    "counts": {
+     "p10": 7
+    }
+   },
+   "commandId": "f229",
+   "actor": "god:test"
+  },
+  {
+   "seq": 236,
+   "at": 1800000000000,
+   "type": "VoteApplied",
+   "payload": {
+    "outcome": {
+     "kind": "eliminated",
+     "playerId": "p10"
+    }
+   },
+   "commandId": "f230",
+   "actor": "god:test"
+  },
+  {
+   "seq": 237,
+   "at": 1800000000000,
+   "type": "Eliminated",
+   "payload": {
+    "playerId": "p10",
+    "cause": "vote"
+   },
+   "commandId": "f230",
+   "actor": "god:test"
+  },
+  {
+   "seq": 238,
+   "at": 1800000000000,
+   "type": "NightCalled",
+   "payload": {},
+   "commandId": "f231",
+   "actor": "god:test"
+  },
+  {
+   "seq": 239,
+   "at": 1800000000000,
+   "type": "NightStarted",
+   "payload": {
+    "n": 4,
+    "script": [
+     {
+      "kind": "mafia",
+      "fake": null
+     },
+     {
+      "kind": "role",
+      "roleId": "drLecter",
+      "fake": null
+     },
+     {
+      "kind": "role",
+      "roleId": "psychiatrist",
+      "fake": {
+       "key": "dead"
+      }
+     },
+     {
+      "kind": "role",
+      "roleId": "doctor",
+      "fake": null
+     },
+     {
+      "kind": "role",
+      "roleId": "detective",
+      "fake": null
+     },
+     {
+      "kind": "role",
+      "roleId": "professional",
+      "fake": null
+     }
+    ],
+    "fakeWakePausesMs": [
+     7508,
+     5010,
+     7110,
+     8925,
+     8874,
+     6124
+    ]
+   },
+   "commandId": "f231",
+   "actor": "god:test"
+  },
+  {
+   "seq": 240,
+   "at": 1800000000000,
+   "type": "NightInputSet",
+   "payload": {
+    "step": "0:mafia",
+    "choice": {
+     "target": "p9"
+    }
+   },
+   "commandId": "f232",
+   "actor": "god:test"
+  },
+  {
+   "seq": 241,
+   "at": 1800000000000,
+   "type": "NightStepAdvanced",
+   "payload": {},
+   "commandId": "f233",
+   "actor": "god:test"
+  },
+  {
+   "seq": 242,
+   "at": 1800000000000,
+   "type": "NightStepAdvanced",
+   "payload": {},
+   "commandId": "f234",
+   "actor": "god:test"
+  },
+  {
+   "seq": 243,
+   "at": 1800000000000,
+   "type": "NightStepAdvanced",
+   "payload": {},
+   "commandId": "f235",
+   "actor": "god:test"
+  },
+  {
+   "seq": 244,
+   "at": 1800000000000,
+   "type": "NightInputSet",
+   "payload": {
+    "step": "3:doctor",
+    "choice": {
+     "target": "p13"
+    }
+   },
+   "commandId": "f236",
+   "actor": "god:test"
+  },
+  {
+   "seq": 245,
+   "at": 1800000000000,
+   "type": "NightStepAdvanced",
+   "payload": {},
+   "commandId": "f237",
+   "actor": "god:test"
+  },
+  {
+   "seq": 246,
+   "at": 1800000000000,
+   "type": "NightInputSet",
+   "payload": {
+    "step": "4:detective",
+    "choice": {
+     "target": "p13",
+     "answer": "mafia"
+    }
+   },
+   "commandId": "f238",
+   "actor": "god:test"
+  },
+  {
+   "seq": 247,
+   "at": 1800000000000,
+   "type": "NightStepAdvanced",
+   "payload": {},
+   "commandId": "f239",
+   "actor": "god:test"
+  },
+  {
+   "seq": 248,
+   "at": 1800000000000,
+   "type": "NightStepAdvanced",
+   "payload": {},
+   "commandId": "f240",
+   "actor": "god:test"
+  },
+  {
+   "seq": 249,
+   "at": 1800000000000,
+   "type": "NightConfirmed",
+   "payload": {
+    "effects": {
+     "deaths": [
+      "p9"
+     ],
+     "shieldBreaks": [],
+     "spentUses": [],
+     "silenced": [],
+     "purchase": null,
+     "dizziness": null,
+     "inquiry": null
+    },
+    "lines": [
+     {
+      "key": "death:p9",
+      "subject": "p9",
+      "outcome": {
+       "key": "dies"
+      },
+      "reason": {
+       "key": "mafiaShot"
+      }
+     },
+     {
+      "key": "answer:p13",
+      "subject": "p13",
+      "outcome": {
+       "key": "saysMafia"
+      },
+      "reason": {
+       "key": "detectiveAnswer"
+      }
+     }
+    ]
+   },
+   "commandId": "f241",
+   "actor": "god:test"
+  },
+  {
+   "seq": 250,
+   "at": 1800000000000,
+   "type": "MorningItemPublished",
+   "payload": {
+    "item": "end"
+   },
+   "commandId": "f242",
+   "actor": "god:test"
+  },
+  {
+   "seq": 251,
+   "at": 1800000000000,
+   "type": "MorningItemPublished",
+   "payload": {
+    "item": "dead"
+   },
+   "commandId": "f243",
+   "actor": "god:test"
+  },
+  {
+   "seq": 252,
+   "at": 1800000000000,
+   "type": "DayStarted",
+   "payload": {
+    "startSeat": 1
+   },
+   "commandId": "f244",
+   "actor": "god:test"
+  },
+  {
+   "seq": 253,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p4"
+   },
+   "commandId": "f245",
+   "actor": "god:test"
+  },
+  {
+   "seq": 254,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f246",
+   "actor": "god:test"
+  },
+  {
+   "seq": 255,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p5"
+   },
+   "commandId": "f247",
+   "actor": "god:test"
+  },
+  {
+   "seq": 256,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f248",
+   "actor": "god:test"
+  },
+  {
+   "seq": 257,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p11"
+   },
+   "commandId": "f249",
+   "actor": "god:test"
+  },
+  {
+   "seq": 258,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f250",
+   "actor": "god:test"
+  },
+  {
+   "seq": 259,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p12"
+   },
+   "commandId": "f251",
+   "actor": "god:test"
+  },
+  {
+   "seq": 260,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f252",
+   "actor": "god:test"
+  },
+  {
+   "seq": 261,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p13"
+   },
+   "commandId": "f253",
+   "actor": "god:test"
+  },
+  {
+   "seq": 262,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f254",
+   "actor": "god:test"
+  },
+  {
+   "seq": 263,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p14"
+   },
+   "commandId": "f255",
+   "actor": "god:test"
+  },
+  {
+   "seq": 264,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f256",
+   "actor": "god:test"
+  },
+  {
+   "seq": 265,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p15"
+   },
+   "commandId": "f257",
+   "actor": "god:test"
+  },
+  {
+   "seq": 266,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f258",
+   "actor": "god:test"
+  },
+  {
+   "seq": 267,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p16"
+   },
+   "commandId": "f259",
+   "actor": "god:test"
+  },
+  {
+   "seq": 268,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f260",
+   "actor": "god:test"
+  },
+  {
+   "seq": 269,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p17"
+   },
+   "commandId": "f261",
+   "actor": "god:test"
+  },
+  {
+   "seq": 270,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f262",
+   "actor": "god:test"
+  },
+  {
+   "seq": 271,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p18"
+   },
+   "commandId": "f263",
+   "actor": "god:test"
+  },
+  {
+   "seq": 272,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f264",
+   "actor": "god:test"
+  },
+  {
+   "seq": 273,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p19"
+   },
+   "commandId": "f265",
+   "actor": "god:test"
+  },
+  {
+   "seq": 274,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f266",
+   "actor": "god:test"
+  },
+  {
+   "seq": 275,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p20"
+   },
+   "commandId": "f267",
+   "actor": "god:test"
+  },
+  {
+   "seq": 276,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f268",
+   "actor": "god:test"
+  },
+  {
+   "seq": 277,
+   "at": 1800000000000,
+   "type": "VoteOpened",
+   "payload": {
+    "kind": "accusation",
+    "visibility": "open",
+    "accused": [
+     "p4",
+     "p5",
+     "p11",
+     "p12",
+     "p13",
+     "p14",
+     "p15",
+     "p16",
+     "p17",
+     "p18",
+     "p19",
+     "p20"
+    ]
+   },
+   "commandId": "f269",
+   "actor": "god:test"
+  },
+  {
+   "seq": 278,
+   "at": 1800000000000,
+   "type": "VoteCountsSet",
+   "payload": {
+    "counts": {
+     "p13": 6
+    }
+   },
+   "commandId": "f270",
+   "actor": "god:test"
+  },
+  {
+   "seq": 279,
+   "at": 1800000000000,
+   "type": "VoteApplied",
+   "payload": {
+    "outcome": {
+     "kind": "defense",
+     "players": [
+      "p13"
+     ]
+    }
+   },
+   "commandId": "f271",
+   "actor": "god:test"
+  },
+  {
+   "seq": 280,
+   "at": 1800000000000,
+   "type": "VoteOpened",
+   "payload": {
+    "kind": "elimination",
+    "visibility": "open",
+    "accused": [
+     "p13"
+    ]
+   },
+   "commandId": "f272",
+   "actor": "god:test"
+  },
+  {
+   "seq": 281,
+   "at": 1800000000000,
+   "type": "VoteCountsSet",
+   "payload": {
+    "counts": {
+     "p13": 6
+    }
+   },
+   "commandId": "f273",
+   "actor": "god:test"
+  },
+  {
+   "seq": 282,
+   "at": 1800000000000,
+   "type": "VoteApplied",
+   "payload": {
+    "outcome": {
+     "kind": "eliminated",
+     "playerId": "p13"
+    }
+   },
+   "commandId": "f274",
+   "actor": "god:test"
+  },
+  {
+   "seq": 283,
+   "at": 1800000000000,
+   "type": "Eliminated",
+   "payload": {
+    "playerId": "p13",
+    "cause": "vote"
+   },
+   "commandId": "f274",
+   "actor": "god:test"
+  },
+  {
+   "seq": 284,
+   "at": 1800000000000,
+   "type": "NightCalled",
+   "payload": {},
+   "commandId": "f275",
+   "actor": "god:test"
+  },
+  {
+   "seq": 285,
+   "at": 1800000000000,
+   "type": "NightStarted",
+   "payload": {
+    "n": 5,
+    "script": [
+     {
+      "kind": "mafia",
+      "fake": null
+     },
+     {
+      "kind": "role",
+      "roleId": "drLecter",
+      "fake": null
+     },
+     {
+      "kind": "role",
+      "roleId": "psychiatrist",
+      "fake": {
+       "key": "dead"
+      }
+     },
+     {
+      "kind": "role",
+      "roleId": "doctor",
+      "fake": null
+     },
+     {
+      "kind": "role",
+      "roleId": "detective",
+      "fake": null
+     },
+     {
+      "kind": "role",
+      "roleId": "professional",
+      "fake": null
+     }
+    ],
+    "fakeWakePausesMs": [
+     7508,
+     5010,
+     7110,
+     8925,
+     8874,
+     6124
+    ]
+   },
+   "commandId": "f275",
+   "actor": "god:test"
+  },
+  {
+   "seq": 286,
+   "at": 1800000000000,
+   "type": "NightInputSet",
+   "payload": {
+    "step": "0:mafia",
+    "choice": {
+     "target": "p11"
+    }
+   },
+   "commandId": "f276",
+   "actor": "god:test"
+  },
+  {
+   "seq": 287,
+   "at": 1800000000000,
+   "type": "NightStepAdvanced",
+   "payload": {},
+   "commandId": "f277",
+   "actor": "god:test"
+  },
+  {
+   "seq": 288,
+   "at": 1800000000000,
+   "type": "NightStepAdvanced",
+   "payload": {},
+   "commandId": "f278",
+   "actor": "god:test"
+  },
+  {
+   "seq": 289,
+   "at": 1800000000000,
+   "type": "NightStepAdvanced",
+   "payload": {},
+   "commandId": "f279",
+   "actor": "god:test"
+  },
+  {
+   "seq": 290,
+   "at": 1800000000000,
+   "type": "NightInputSet",
+   "payload": {
+    "step": "3:doctor",
+    "choice": {
+     "target": "p19"
+    }
+   },
+   "commandId": "f280",
+   "actor": "god:test"
+  },
+  {
+   "seq": 291,
+   "at": 1800000000000,
+   "type": "NightStepAdvanced",
+   "payload": {},
+   "commandId": "f281",
+   "actor": "god:test"
+  },
+  {
+   "seq": 292,
+   "at": 1800000000000,
+   "type": "NightInputSet",
+   "payload": {
+    "step": "4:detective",
+    "choice": {
+     "target": "p19",
+     "answer": "mafia"
+    }
+   },
+   "commandId": "f282",
+   "actor": "god:test"
+  },
+  {
+   "seq": 293,
+   "at": 1800000000000,
+   "type": "NightStepAdvanced",
+   "payload": {},
+   "commandId": "f283",
+   "actor": "god:test"
+  },
+  {
+   "seq": 294,
+   "at": 1800000000000,
+   "type": "NightStepAdvanced",
+   "payload": {},
+   "commandId": "f284",
+   "actor": "god:test"
+  },
+  {
+   "seq": 295,
+   "at": 1800000000000,
+   "type": "NightConfirmed",
+   "payload": {
+    "effects": {
+     "deaths": [
+      "p11"
+     ],
+     "shieldBreaks": [],
+     "spentUses": [],
+     "silenced": [],
+     "purchase": null,
+     "dizziness": null,
+     "inquiry": null
+    },
+    "lines": [
+     {
+      "key": "death:p11",
+      "subject": "p11",
+      "outcome": {
+       "key": "dies"
+      },
+      "reason": {
+       "key": "mafiaShot"
+      }
+     },
+     {
+      "key": "answer:p19",
+      "subject": "p19",
+      "outcome": {
+       "key": "saysMafia"
+      },
+      "reason": {
+       "key": "detectiveAnswer"
+      }
+     }
+    ]
+   },
+   "commandId": "f285",
+   "actor": "god:test"
+  },
+  {
+   "seq": 296,
+   "at": 1800000000000,
+   "type": "MorningItemPublished",
+   "payload": {
+    "item": "end"
+   },
+   "commandId": "f286",
+   "actor": "god:test"
+  },
+  {
+   "seq": 297,
+   "at": 1800000000000,
+   "type": "MorningItemPublished",
+   "payload": {
+    "item": "dead"
+   },
+   "commandId": "f287",
+   "actor": "god:test"
+  },
+  {
+   "seq": 298,
+   "at": 1800000000000,
+   "type": "DayStarted",
+   "payload": {
+    "startSeat": 1
+   },
+   "commandId": "f288",
+   "actor": "god:test"
+  },
+  {
+   "seq": 299,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p4"
+   },
+   "commandId": "f289",
+   "actor": "god:test"
+  },
+  {
+   "seq": 300,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f290",
+   "actor": "god:test"
+  },
+  {
+   "seq": 301,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p5"
+   },
+   "commandId": "f291",
+   "actor": "god:test"
+  },
+  {
+   "seq": 302,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f292",
+   "actor": "god:test"
+  },
+  {
+   "seq": 303,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p12"
+   },
+   "commandId": "f293",
+   "actor": "god:test"
+  },
+  {
+   "seq": 304,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f294",
+   "actor": "god:test"
+  },
+  {
+   "seq": 305,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p14"
+   },
+   "commandId": "f295",
+   "actor": "god:test"
+  },
+  {
+   "seq": 306,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f296",
+   "actor": "god:test"
+  },
+  {
+   "seq": 307,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p15"
+   },
+   "commandId": "f297",
+   "actor": "god:test"
+  },
+  {
+   "seq": 308,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f298",
+   "actor": "god:test"
+  },
+  {
+   "seq": 309,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p16"
+   },
+   "commandId": "f299",
+   "actor": "god:test"
+  },
+  {
+   "seq": 310,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f300",
+   "actor": "god:test"
+  },
+  {
+   "seq": 311,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p17"
+   },
+   "commandId": "f301",
+   "actor": "god:test"
+  },
+  {
+   "seq": 312,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f302",
+   "actor": "god:test"
+  },
+  {
+   "seq": 313,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p18"
+   },
+   "commandId": "f303",
+   "actor": "god:test"
+  },
+  {
+   "seq": 314,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f304",
+   "actor": "god:test"
+  },
+  {
+   "seq": 315,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p19"
+   },
+   "commandId": "f305",
+   "actor": "god:test"
+  },
+  {
+   "seq": 316,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f306",
+   "actor": "god:test"
+  },
+  {
+   "seq": 317,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p20"
+   },
+   "commandId": "f307",
+   "actor": "god:test"
+  },
+  {
+   "seq": 318,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f308",
+   "actor": "god:test"
+  },
+  {
+   "seq": 319,
+   "at": 1800000000000,
+   "type": "VoteOpened",
+   "payload": {
+    "kind": "accusation",
+    "visibility": "open",
+    "accused": [
+     "p4",
+     "p5",
+     "p12",
+     "p14",
+     "p15",
+     "p16",
+     "p17",
+     "p18",
+     "p19",
+     "p20"
+    ]
+   },
+   "commandId": "f309",
+   "actor": "god:test"
+  },
+  {
+   "seq": 320,
+   "at": 1800000000000,
+   "type": "VoteCountsSet",
+   "payload": {
+    "counts": {
+     "p19": 5
+    }
+   },
+   "commandId": "f310",
+   "actor": "god:test"
+  },
+  {
+   "seq": 321,
+   "at": 1800000000000,
+   "type": "VoteApplied",
+   "payload": {
+    "outcome": {
+     "kind": "defense",
+     "players": [
+      "p19"
+     ]
+    }
+   },
+   "commandId": "f311",
+   "actor": "god:test"
+  },
+  {
+   "seq": 322,
+   "at": 1800000000000,
+   "type": "VoteOpened",
+   "payload": {
+    "kind": "elimination",
+    "visibility": "open",
+    "accused": [
+     "p19"
+    ]
+   },
+   "commandId": "f312",
+   "actor": "god:test"
+  },
+  {
+   "seq": 323,
+   "at": 1800000000000,
+   "type": "VoteCountsSet",
+   "payload": {
+    "counts": {
+     "p19": 5
+    }
+   },
+   "commandId": "f313",
+   "actor": "god:test"
+  },
+  {
+   "seq": 324,
+   "at": 1800000000000,
+   "type": "VoteApplied",
+   "payload": {
+    "outcome": {
+     "kind": "eliminated",
+     "playerId": "p19"
+    }
+   },
+   "commandId": "f314",
+   "actor": "god:test"
+  },
+  {
+   "seq": 325,
+   "at": 1800000000000,
+   "type": "Eliminated",
+   "payload": {
+    "playerId": "p19",
+    "cause": "vote"
+   },
+   "commandId": "f314",
+   "actor": "god:test"
+  },
+  {
+   "seq": 326,
+   "at": 1800000000000,
+   "type": "NightCalled",
+   "payload": {},
+   "commandId": "f315",
+   "actor": "god:test"
+  },
+  {
+   "seq": 327,
+   "at": 1800000000000,
+   "type": "NightStarted",
+   "payload": {
+    "n": 6,
+    "script": [
+     {
+      "kind": "mafia",
+      "fake": null
+     },
+     {
+      "kind": "role",
+      "roleId": "drLecter",
+      "fake": {
+       "key": "dead"
+      }
+     },
+     {
+      "kind": "role",
+      "roleId": "psychiatrist",
+      "fake": {
+       "key": "dead"
+      }
+     },
+     {
+      "kind": "role",
+      "roleId": "doctor",
+      "fake": null
+     },
+     {
+      "kind": "role",
+      "roleId": "detective",
+      "fake": null
+     },
+     {
+      "kind": "role",
+      "roleId": "professional",
+      "fake": null
+     }
+    ],
+    "fakeWakePausesMs": [
+     7508,
+     5010,
+     7110,
+     8925,
+     8874,
+     6124
+    ]
+   },
+   "commandId": "f315",
+   "actor": "god:test"
+  },
+  {
+   "seq": 328,
+   "at": 1800000000000,
+   "type": "NightInputSet",
+   "payload": {
+    "step": "0:mafia",
+    "choice": {
+     "target": "p12"
+    }
+   },
+   "commandId": "f316",
+   "actor": "god:test"
+  },
+  {
+   "seq": 329,
+   "at": 1800000000000,
+   "type": "NightStepAdvanced",
+   "payload": {},
+   "commandId": "f317",
+   "actor": "god:test"
+  },
+  {
+   "seq": 330,
+   "at": 1800000000000,
+   "type": "NightStepAdvanced",
+   "payload": {},
+   "commandId": "f318",
+   "actor": "god:test"
+  },
+  {
+   "seq": 331,
+   "at": 1800000000000,
+   "type": "NightStepAdvanced",
+   "payload": {},
+   "commandId": "f319",
+   "actor": "god:test"
+  },
+  {
+   "seq": 332,
+   "at": 1800000000000,
+   "type": "NightInputSet",
+   "payload": {
+    "step": "3:doctor",
+    "choice": {
+     "target": "p20"
+    }
+   },
+   "commandId": "f320",
+   "actor": "god:test"
+  },
+  {
+   "seq": 333,
+   "at": 1800000000000,
+   "type": "NightStepAdvanced",
+   "payload": {},
+   "commandId": "f321",
+   "actor": "god:test"
+  },
+  {
+   "seq": 334,
+   "at": 1800000000000,
+   "type": "NightInputSet",
+   "payload": {
+    "step": "4:detective",
+    "choice": {
+     "target": "p20",
+     "answer": "citizen"
+    }
+   },
+   "commandId": "f322",
+   "actor": "god:test"
+  },
+  {
+   "seq": 335,
+   "at": 1800000000000,
+   "type": "NightStepAdvanced",
+   "payload": {},
+   "commandId": "f323",
+   "actor": "god:test"
+  },
+  {
+   "seq": 336,
+   "at": 1800000000000,
+   "type": "NightStepAdvanced",
+   "payload": {},
+   "commandId": "f324",
+   "actor": "god:test"
+  },
+  {
+   "seq": 337,
+   "at": 1800000000000,
+   "type": "NightConfirmed",
+   "payload": {
+    "effects": {
+     "deaths": [
+      "p12"
+     ],
+     "shieldBreaks": [],
+     "spentUses": [],
+     "silenced": [],
+     "purchase": null,
+     "dizziness": null,
+     "inquiry": null
+    },
+    "lines": [
+     {
+      "key": "death:p12",
+      "subject": "p12",
+      "outcome": {
+       "key": "dies"
+      },
+      "reason": {
+       "key": "mafiaShot"
+      }
+     },
+     {
+      "key": "answer:p20",
+      "subject": "p20",
+      "outcome": {
+       "key": "saysCitizen"
+      },
+      "reason": {
+       "key": "detectiveAnswer"
+      }
+     }
+    ]
+   },
+   "commandId": "f325",
+   "actor": "god:test"
+  },
+  {
+   "seq": 338,
+   "at": 1800000000000,
+   "type": "MorningItemPublished",
+   "payload": {
+    "item": "end"
+   },
+   "commandId": "f326",
+   "actor": "god:test"
+  },
+  {
+   "seq": 339,
+   "at": 1800000000000,
+   "type": "MorningItemPublished",
+   "payload": {
+    "item": "dead"
+   },
+   "commandId": "f327",
+   "actor": "god:test"
+  },
+  {
+   "seq": 340,
+   "at": 1800000000000,
+   "type": "DayStarted",
+   "payload": {
+    "startSeat": 1
+   },
+   "commandId": "f328",
+   "actor": "god:test"
+  },
+  {
+   "seq": 341,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p4"
+   },
+   "commandId": "f329",
+   "actor": "god:test"
+  },
+  {
+   "seq": 342,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f330",
+   "actor": "god:test"
+  },
+  {
+   "seq": 343,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p5"
+   },
+   "commandId": "f331",
+   "actor": "god:test"
+  },
+  {
+   "seq": 344,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f332",
+   "actor": "god:test"
+  },
+  {
+   "seq": 345,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p14"
+   },
+   "commandId": "f333",
+   "actor": "god:test"
+  },
+  {
+   "seq": 346,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f334",
+   "actor": "god:test"
+  },
+  {
+   "seq": 347,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p15"
+   },
+   "commandId": "f335",
+   "actor": "god:test"
+  },
+  {
+   "seq": 348,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f336",
+   "actor": "god:test"
+  },
+  {
+   "seq": 349,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p16"
+   },
+   "commandId": "f337",
+   "actor": "god:test"
+  },
+  {
+   "seq": 350,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f338",
+   "actor": "god:test"
+  },
+  {
+   "seq": 351,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p17"
+   },
+   "commandId": "f339",
+   "actor": "god:test"
+  },
+  {
+   "seq": 352,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f340",
+   "actor": "god:test"
+  },
+  {
+   "seq": 353,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p18"
+   },
+   "commandId": "f341",
+   "actor": "god:test"
+  },
+  {
+   "seq": 354,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f342",
+   "actor": "god:test"
+  },
+  {
+   "seq": 355,
+   "at": 1800000000000,
+   "type": "ChallengeStarted",
+   "payload": {
+    "playerId": "p20"
+   },
+   "commandId": "f343",
+   "actor": "god:test"
+  },
+  {
+   "seq": 356,
+   "at": 1800000000000,
+   "type": "TimerElapsed",
+   "payload": {
+    "kind": "challenge"
+   },
+   "commandId": "f344",
+   "actor": "god:test"
+  },
+  {
+   "seq": 357,
+   "at": 1800000000000,
+   "type": "VoteOpened",
+   "payload": {
+    "kind": "accusation",
+    "visibility": "open",
+    "accused": [
+     "p4",
+     "p5",
+     "p14",
+     "p15",
+     "p16",
+     "p17",
+     "p18",
+     "p20"
+    ]
+   },
+   "commandId": "f345",
+   "actor": "god:test"
+  },
+  {
+   "seq": 358,
+   "at": 1800000000000,
+   "type": "VoteCountsSet",
+   "payload": {
+    "counts": {
+     "p20": 4
+    }
+   },
+   "commandId": "f346",
+   "actor": "god:test"
+  },
+  {
+   "seq": 359,
+   "at": 1800000000000,
+   "type": "VoteApplied",
+   "payload": {
+    "outcome": {
+     "kind": "defense",
+     "players": [
+      "p20"
+     ]
+    }
+   },
+   "commandId": "f347",
+   "actor": "god:test"
+  },
+  {
+   "seq": 360,
+   "at": 1800000000000,
+   "type": "VoteOpened",
+   "payload": {
+    "kind": "elimination",
+    "visibility": "open",
+    "accused": [
+     "p20"
+    ]
+   },
+   "commandId": "f348",
+   "actor": "god:test"
+  },
+  {
+   "seq": 361,
+   "at": 1800000000000,
+   "type": "VoteCountsSet",
+   "payload": {
+    "counts": {
+     "p20": 4
+    }
+   },
+   "commandId": "f349",
+   "actor": "god:test"
+  },
+  {
+   "seq": 362,
+   "at": 1800000000000,
+   "type": "VoteApplied",
+   "payload": {
+    "outcome": {
+     "kind": "eliminated",
+     "playerId": "p20"
+    }
+   },
+   "commandId": "f350",
+   "actor": "god:test"
+  },
+  {
+   "seq": 363,
+   "at": 1800000000000,
+   "type": "Eliminated",
+   "payload": {
+    "playerId": "p20",
+    "cause": "vote"
+   },
+   "commandId": "f350",
+   "actor": "god:test"
+  },
+  {
+   "seq": 364,
+   "at": 1800000000000,
+   "type": "GameEnded",
+   "payload": {
+    "winner": "citizen"
+   },
+   "commandId": "f351",
+   "actor": "god:test"
+  }
+ ],
+ "clock": 1800000010000,
+ "seed": 7
+}

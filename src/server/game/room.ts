@@ -1,14 +1,17 @@
 // The game room (S8): God's commands run as zod → server action or engine `decide` → append → save → `evolve`.
 // A failed save refuses `saveFailed` and changes nothing. Views come only from `viewFor` (A3). Claims live in the
-// sessions (decision 4); the room only tells them which players still exist.
+// sessions (decision 4); the room only tells them which players still exist. S17: `GameEnded` writes the history file
+// before the game file, undoing it removes the file, and the views get the recap once the game has ended.
 import path from 'node:path';
-import { decide, evolve, fold, type Actor, type Command, type Game, type GameEvent, type Reason } from '../../engine/index.ts';
+import { decide, evolve, fold, roleOf, type Actor, type Command, type Game, type GameEvent, type Reason } from '../../engine/index.ts';
+import { recap, type Recap } from '../../engine/recap.ts';
 import type { Ack, JoinFrame } from '../../protocol/frames.ts';
 import { parseGodCommand, type GodCommand, type ServerPayloads } from '../../protocol/game.ts';
 import type { ServerKey } from '../../protocol/keys.ts';
 import { viewFor, stepAt, type ViewCtx } from '../../views/index.ts';
 import type { Audience, Env, JoinCtx, Room, RoomCommand, RoomCtx } from '../gateway/room.ts';
 import { MAX_UNDONE, saveGame, scanGames, undoPlan, type GameFile } from '../store/game.ts';
+import { loadHistory, localDate, removeHistory, writeHistory, type HistoryEntry } from '../store/history.ts';
 import { loadPrefs, savePrefs, type Prefs } from '../store/prefs.ts';
 import { loadProfiles, saveProfiles, type Profile } from '../store/profiles.ts';
 import { cleanName, newId } from './commands.ts';
@@ -44,6 +47,7 @@ export function createGameRoom(deps: GameRoomDeps): GameRoom {
   const gamesDir = path.join(deps.dataDir, 'games');
   const profilesFile = path.join(deps.dataDir, 'profiles.json');
   const prefsFile = path.join(deps.dataDir, 'prefs.json');
+  const historyDir = path.join(deps.dataDir, 'history');
 
   const scan = scanGames(gamesDir);
   for (const file of scan.bad) deps.line('gameFileBad', { file });
@@ -57,6 +61,42 @@ export function createGameRoom(deps: GameRoomDeps): GameRoom {
   let profiles: Profile[] = loadedProfiles.profiles;
   let prefs: Prefs = loadPrefs(prefsFile);
   const acks = new Map<string, Ack>();
+  let history: HistoryEntry[] = loadHistory(historyDir);
+  /** The recap of the current log, computed once per log after the end. */
+  let recapMemo: { events: GameEvent[]; recap: Recap } | null = null;
+  const currentRecap = (): Recap | undefined => {
+    if (!game?.ended) return undefined;
+    if (recapMemo?.events !== events) recapMemo = { events, recap: recap(events) };
+    return recapMemo.recap;
+  };
+  const gamesByProfile = (): Record<string, number> => {
+    const count: Record<string, number> = {};
+    for (const h of history) for (const p of h.players) count[p.profileId] = (count[p.profileId] ?? 0) + 1;
+    return count;
+  };
+  /** The history summary of an ended game (decision 7). */
+  const summary = (g: Game, log: GameEvent[], at: number): HistoryEntry => ({
+    format: 1,
+    gameId: g.id,
+    date: localDate(at),
+    endedAt: at,
+    theme: g.theme,
+    winner: g.ended?.winner ?? 'citizen',
+    players: g.players
+      .slice()
+      .sort((a, b) => (a.seat ?? Infinity) - (b.seat ?? Infinity))
+      .map((p) => ({ id: p.id, profileId: p.profileId, name: p.name, avatar: p.avatar, seat: p.seat, alive: p.alive, role: roleOf(g, p.id) })),
+    recap: recap(log),
+  });
+  /** Removes an undone end's history file; the terminal says so if that fails. */
+  const dropHistory = (gameId: string) => {
+    try {
+      removeHistory(historyDir, gameId);
+    } catch {
+      deps.line('saveFailed');
+    }
+    history = history.filter((h) => h.gameId !== gameId);
+  };
 
   const syncClaims = () => deps.sessions.prune(game ? game.players.map((p) => p.id) : []);
   syncClaims();
@@ -106,7 +146,22 @@ export function createGameRoom(deps: GameRoomDeps): GameRoom {
     let next = base;
     for (const e of decision.events) next = evolve(next, e);
     if (!next) return refusal('badCommand');
-    if (!persist(next.id, { format: 1, events: nextEvents, undone: nextUndone })) return refusal('saveFailed');
+    // The end: the history file first; if it cannot be written nothing changes; if the game file then fails, it goes.
+    const ended = decision.events.find((e) => e.type === 'GameEnded');
+    const entry = ended ? summary(next, nextEvents, ended.at) : null;
+    if (entry) {
+      try {
+        writeHistory(historyDir, entry);
+      } catch {
+        deps.line('saveFailed');
+        return refusal('saveFailed');
+      }
+    }
+    if (!persist(next.id, { format: 1, events: nextEvents, undone: nextUndone })) {
+      if (entry) dropHistory(entry.gameId);
+      return refusal('saveFailed');
+    }
+    if (entry) history = [entry, ...history.filter((h) => h.gameId !== entry.gameId)];
     events = nextEvents;
     undone = nextUndone;
     game = next;
@@ -163,6 +218,8 @@ export function createGameRoom(deps: GameRoomDeps): GameRoom {
         if (!game || !plan) return refusal('nothingToUndo');
         const nextUndone = [...undone, id].slice(-MAX_UNDONE);
         if (!persist(game.id, { format: 1, events: plan.keep, undone: nextUndone })) return refusal('saveFailed');
+        const unended = !!game.ended && !plan.keep.some((e) => e.type === 'GameEnded');
+        if (unended) dropHistory(game.id);
         events = plan.keep;
         undone = nextUndone;
         game = fold(events);
@@ -213,6 +270,10 @@ export function createGameRoom(deps: GameRoomDeps): GameRoom {
     connected: ctx.connected,
     log: god ? events : [],
     undoable: god && game ? (undoPlan(events)?.removed ?? null) : null,
+    // S17: the views add the recap only after the end, the history only for God with no game open.
+    recap: currentRecap(),
+    history: god ? history : [],
+    gamesByProfile: god ? gamesByProfile() : {},
   });
 
   const room: GameRoom = {

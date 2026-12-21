@@ -1,9 +1,10 @@
 // A joined phone's view (architecture "Audience filtering", S8 decision 11): own seat, role, timer and card; the
 // roster; the speaker; this morning's published items; the end; the day and night numbers (S19). At night only the
-// theme, the phase and the night number (decision 5, S19 decision 3).
+// theme, the phase and the night number (decision 5, S19 decision 3). After the end the recap (S17).
 import { roleOf, type Game, type Player } from '../engine/index.ts';
+import { roomRecap } from './recap.ts';
 import { ownTimer, phaseNumbers, publishedMorning, roster, visibleAlive } from './shared.ts';
-import type { PlayerView } from './types.ts';
+import type { PlayerView, ViewCtx } from './types.ts';
 
 /** R31: dealt roles show once dealt; registered roles once the registration night has ended (decision 5). */
 function roleShown(game: Game): boolean {
@@ -12,7 +13,7 @@ function roleShown(game: Game): boolean {
   return game.phase === 'morning' || (game.phase === 'day' && !game.day?.intro);
 }
 
-export function playerView(game: Game, p: Player): PlayerView {
+export function playerView(game: Game, p: Player, ctx: ViewCtx): PlayerView {
   const numbers = phaseNumbers(game);
   if (game.phase === 'night' && !game.ended) {
     const night: PlayerView = { kind: 'game', audience: 'player', theme: game.theme, phase: 'night' };
@@ -32,6 +33,10 @@ export function playerView(game: Game, p: Player): PlayerView {
   if (draw && game.phase === 'day') view.card = { card: draw.card, published: draw.published };
   const morning = publishedMorning(game);
   if (morning.length) view.morning = morning;
-  if (game.ended) view.ended = { winner: game.ended.winner };
+  if (game.ended) {
+    view.ended = { winner: game.ended.winner };
+    // S17: the timeline, after the end only, without the Dizziness pick (decision 3).
+    if (ctx.recap) view.recap = roomRecap(ctx.recap);
+  }
   return view;
 }

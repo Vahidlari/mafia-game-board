@@ -1,6 +1,10 @@
-// After the held end-game tap (UX1): the winners and every player's role, in seat order.
-import type { ReactNode } from 'react';
+// After the held end-game tap (UX1): the winners and every player's role, in seat order; then the full recap (S17),
+// with the Dizziness pick and every act that had no effect.
+import { useMemo, type ReactNode } from 'react';
 import { roleOf } from '../../engine/index.ts';
+import type { RosterEntry } from '../../views/types.ts';
+import { RecapRounds } from '../themes/recap/Line.tsx';
+import { recapRounds } from '../themes/recap/rows.ts';
 import { t } from '../shared/i18n.ts';
 import { Emblem } from '../shared/ui/Emblem.tsx';
 import { Who } from './day/bits.tsx';
@@ -10,6 +14,15 @@ import type { GameGod } from './useGod.ts';
 export function End({ god, toast }: { god: GameGod; toast: ReactNode }) {
   const { game } = god;
   const winner = game.ended?.winner === 'mafia' ? 'mafia' : 'citizens';
+  const recap = god.view.recap;
+  const rounds = useMemo(() => {
+    if (!recap) return [];
+    const roster: RosterEntry[] = game.players.map((p) => {
+      const role = roleOf(game, p.id);
+      return { id: p.id, name: p.name, avatar: p.avatar, seat: p.seat, alive: p.alive, ...(role ? { publicRole: role } : {}) };
+    });
+    return recapRounds(recap, roster, 'god');
+  }, [recap, game]);
   return (
     <>
       <div className="god-scroll end" data-screen="end" data-winner={winner}>
@@ -29,6 +42,12 @@ export function End({ god, toast }: { god: GameGod; toast: ReactNode }) {
             );
           })}
         </ul>
+        {rounds.length > 0 && (
+          <section className="recap recap--god" data-recap>
+            <h3 className="setting__label">{t('recap.title')}</h3>
+            <RecapRounds rounds={rounds} className="recap-rounds--god" />
+          </section>
+        )}
         <p className="hint">{t('god.end.close')}</p>
       </div>
       <div className="god-actions">{toast}</div>

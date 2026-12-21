@@ -1,4 +1,4 @@
-// The phone at the end: your role, who won, and every role.
+// The phone at the end: your role, who won, every role, and the button to the recap (S17).
 import type { PlayerView, RosterEntry } from '../../../../views/types.ts';
 import { toFaDigits } from '../../../shared/format.ts';
 import { t } from '../../../shared/i18n.ts';
@@ -26,7 +26,7 @@ function Row({ p, winner, me }: { p: RosterEntry; winner: 'citizen' | 'mafia'; m
   );
 }
 
-export function End({ view, me, status }: { view: PlayerView; me: NonNullable<PlayerView['me']>; status: Status }) {
+export function End({ view, me, status, onRecap }: { view: PlayerView; me: NonNullable<PlayerView['me']>; status: Status; onRecap?: () => void }) {
   const winner = (view.ended as NonNullable<PlayerView['ended']>).winner;
   const mine = me.ownRole;
   const won = mine !== undefined && ROLE_SIDE[mine] === winner;
@@ -37,6 +37,11 @@ export function End({ view, me, status }: { view: PlayerView; me: NonNullable<Pl
       <p className="b-end__result" data-end-result>
         {won ? t('player.end.won') : t('player.end.lost')}
       </p>
+      {view.recap && onRecap && (
+        <button type="button" className="btn btn--primary recap-open" data-action="recap" onClick={onRecap}>
+          {t('recap.open')}
+        </button>
+      )}
       {mine && (
         <section className="b-end__mine" data-end-mine>
           <h3 className="b-label">{t('player.end.mine')}</h3>

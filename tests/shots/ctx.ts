@@ -1,14 +1,14 @@
 // What a screenshot state can use: a real server with a controllable clock, a Node God client that sends
 // real commands, and helpers that open browser pages on the phone and tv sizes.
 import { readFileSync } from 'node:fs';
-import { mkdir, mkdtemp, realpath, rm, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, mkdtemp, realpath, rm, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import type { Browser, BrowserContext, Page } from '@playwright/test';
 import { startServer, type RunningServer } from '../../src/server/app.ts';
 import { connect, type Connection, type NetEvent } from '../../src/client/shared/net/index.ts';
 import { seeded } from '../fixtures/engine.ts';
-import { fixtureFile, type FixtureGame, type FixtureName, type S10FixtureName, type S11FixtureName, type S13FixtureName, type S14FixtureName, type S9FixtureName } from '../fixtures/games/build.ts';
+import { fixtureFile, historyFixtureFile, HISTORY_FIXTURES, type FixtureGame, type FixtureName, type S10FixtureName, type S11FixtureName, type S13FixtureName, type S14FixtureName, type S17FixtureName, type S9FixtureName } from '../fixtures/games/build.ts';
 
 export type Size = 'phone' | 'tv';
 export type View = 'player' | 'god' | 'public';
@@ -59,7 +59,9 @@ export type Ctx = {
    * Restarts the server as the game room on a fixture game (tests/fixtures/games/), at its clock and seed. An ended
    * fixture is loaded without its last event and ended by a real `endGame` (ended games are never reloaded).
    */
-  startGame(name: FixtureName | S9FixtureName | S10FixtureName | S11FixtureName | S13FixtureName | S14FixtureName): Promise<void>;
+  startGame(name: FixtureName | S9FixtureName | S10FixtureName | S11FixtureName | S13FixtureName | S14FixtureName | S17FixtureName): Promise<void>;
+  /** S17: puts the three history fixtures in the data folder, and their players as saved profiles (read at the next boot). */
+  seedHistory(): Promise<void>;
   /** Restarts the server as the game room with no game. */
   noGame(): Promise<void>;
   /** Sends a game-room command as the Node God and waits for its ack and the next view. */
@@ -269,6 +271,17 @@ export async function createCtx(browser: Browser, external: string[]): Promise<{
       room = 'game';
       await writeFile(path.join(dataDir, 'prefs.json'), `${JSON.stringify({ lastTheme: ctx.theme })}\n`);
       await boot();
+    },
+    async seedHistory() {
+      const dir = path.join(dataDir, 'history');
+      await mkdir(dir, { recursive: true });
+      const profiles = new Map<string, { profileId: string; name: string; avatar: string | null }>();
+      for (const name of HISTORY_FIXTURES) {
+        const entry = JSON.parse(readFileSync(historyFixtureFile(name), 'utf8')) as { date: string; gameId: string; players: { profileId: string; name: string }[] };
+        await copyFile(historyFixtureFile(name), path.join(dir, `${entry.date}-${entry.gameId}.json`));
+        for (const p of entry.players) if (!profiles.has(p.profileId)) profiles.set(p.profileId, { profileId: p.profileId, name: p.name, avatar: null });
+      }
+      await writeFile(path.join(dataDir, 'profiles.json'), `${JSON.stringify({ profiles: [...profiles.values()] })}\n`);
     },
     async god(type, payload = {}) {
       const conn = await ctx.godConn();

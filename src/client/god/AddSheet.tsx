@@ -32,6 +32,11 @@ export function AddSheet({ god, onClose }: { god: GameGod; onClose(): void }) {
                   <button className="profile__add" type="button" data-profile={p.profileId} onClick={() => god.send('addPlayer', { profileId: p.profileId })}>
                     <Avatar name={p.name} avatar={p.avatar} />
                     <Name>{p.name}</Name>
+                    {p.games !== undefined && (
+                      <span className="profile__games" data-profile-games>
+                        {t('god.history.games', { n: p.games })}
+                      </span>
+                    )}
                   </button>
                   <button
                     className="btn profile__edit"

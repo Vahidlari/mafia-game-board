@@ -1,0 +1,639 @@
+{
+ "format": 1,
+ "gameId": "h1",
+ "date": "2027-01-14",
+ "endedAt": 1799913600000,
+ "theme": "c",
+ "winner": "citizen",
+ "players": [
+  {
+   "id": "p1",
+   "profileId": "pr1",
+   "name": "سارا",
+   "avatar": "a1",
+   "seat": 1,
+   "alive": false,
+   "role": "godfather"
+  },
+  {
+   "id": "p2",
+   "profileId": "pr2",
+   "name": "علی",
+   "avatar": "a2",
+   "seat": 2,
+   "alive": false,
+   "role": "drLecter"
+  },
+  {
+   "id": "p3",
+   "profileId": "pr3",
+   "name": "مریم",
+   "avatar": "a3",
+   "seat": 3,
+   "alive": false,
+   "role": "joker"
+  },
+  {
+   "id": "p4",
+   "profileId": "pr4",
+   "name": "رضا",
+   "avatar": "a4",
+   "seat": 4,
+   "alive": false,
+   "role": "bodyguard"
+  },
+  {
+   "id": "p5",
+   "profileId": "pr5",
+   "name": "نگار",
+   "avatar": "a5",
+   "seat": 5,
+   "alive": true,
+   "role": "doctor"
+  },
+  {
+   "id": "p6",
+   "profileId": "pr6",
+   "name": "امید",
+   "avatar": "a6",
+   "seat": 6,
+   "alive": true,
+   "role": "detective"
+  },
+  {
+   "id": "p7",
+   "profileId": "pr7",
+   "name": "لیلا",
+   "avatar": "a7",
+   "seat": 7,
+   "alive": false,
+   "role": "professional"
+  },
+  {
+   "id": "p8",
+   "profileId": "pr8",
+   "name": "حسین",
+   "avatar": "a8",
+   "seat": 8,
+   "alive": false,
+   "role": "dieHard"
+  },
+  {
+   "id": "p9",
+   "profileId": "pr9",
+   "name": "پریسا",
+   "avatar": "a9",
+   "seat": 9,
+   "alive": false,
+   "role": "mayor"
+  },
+  {
+   "id": "p10",
+   "profileId": "pr10",
+   "name": "بهرام",
+   "avatar": "a10",
+   "seat": 10,
+   "alive": false,
+   "role": "psychiatrist"
+  },
+  {
+   "id": "p11",
+   "profileId": "pr11",
+   "name": "شیما",
+   "avatar": "a11",
+   "seat": 11,
+   "alive": false,
+   "role": "seller"
+  },
+  {
+   "id": "p12",
+   "profileId": "pr12",
+   "name": "کاوه",
+   "avatar": "a12",
+   "seat": 12,
+   "alive": false,
+   "role": "sleepwalker"
+  }
+ ],
+ "recap": {
+  "winner": "citizen",
+  "rounds": [
+   {
+    "phase": "night",
+    "n": 0,
+    "items": []
+   },
+   {
+    "phase": "day",
+    "n": 1,
+    "items": [
+     {
+      "kind": "challenge",
+      "who": "p3"
+     },
+     {
+      "kind": "challenge",
+      "who": "p5"
+     },
+     {
+      "kind": "defense",
+      "who": [
+       "p4"
+      ]
+     },
+     {
+      "kind": "out",
+      "who": "p4",
+      "cause": "vote"
+     },
+     {
+      "kind": "card",
+      "who": "p4",
+      "card": "greenPath",
+      "target": "p6"
+     }
+    ]
+   },
+   {
+    "phase": "night",
+    "n": 1,
+    "items": [
+     {
+      "kind": "act",
+      "act": "mafiaShot",
+      "target": "p10"
+     },
+     {
+      "kind": "act",
+      "act": "save",
+      "by": "p2",
+      "target": "p2"
+     },
+     {
+      "kind": "act",
+      "act": "mark",
+      "by": "p3",
+      "target": "p3"
+     },
+     {
+      "kind": "act",
+      "act": "silence",
+      "by": "p10",
+      "target": "p7"
+     },
+     {
+      "kind": "act",
+      "act": "buy",
+      "by": "p11",
+      "target": "p2"
+     },
+     {
+      "kind": "act",
+      "act": "save",
+      "by": "p5",
+      "target": "p10"
+     },
+     {
+      "kind": "act",
+      "act": "ask",
+      "by": "p6",
+      "target": "p1",
+      "answer": "citizen"
+     },
+     {
+      "kind": "act",
+      "act": "shoot",
+      "by": "p7",
+      "target": "p2"
+     },
+     {
+      "kind": "act",
+      "act": "inquiry",
+      "by": "p8"
+     },
+     {
+      "kind": "saved",
+      "who": "p2",
+      "how": "lecter"
+     },
+     {
+      "kind": "saved",
+      "who": "p10",
+      "how": "save"
+     }
+    ]
+   },
+   {
+    "phase": "day",
+    "n": 2,
+    "items": [
+     {
+      "kind": "defense",
+      "who": [
+       "p3",
+       "p10"
+      ]
+     },
+     {
+      "kind": "mayorCall",
+      "pick": "pass"
+     },
+     {
+      "kind": "tie",
+      "who": [
+       "p3",
+       "p10"
+      ]
+     },
+     {
+      "kind": "out",
+      "who": "p10",
+      "cause": "lottery"
+     },
+     {
+      "kind": "card",
+      "who": "p10",
+      "card": "insomnia"
+     }
+    ]
+   },
+   {
+    "phase": "night",
+    "n": 2,
+    "items": [],
+    "insomnia": true
+   },
+   {
+    "phase": "day",
+    "n": 3,
+    "items": [
+     {
+      "kind": "defense",
+      "who": [
+       "p6",
+       "p11"
+      ]
+     },
+     {
+      "kind": "mayorCall",
+      "pick": "cancel"
+     }
+    ]
+   },
+   {
+    "phase": "night",
+    "n": 3,
+    "items": [
+     {
+      "kind": "act",
+      "act": "sacrifice",
+      "by": "p12"
+     },
+     {
+      "kind": "act",
+      "act": "mafiaShot",
+      "target": "p5"
+     },
+     {
+      "kind": "act",
+      "act": "save",
+      "by": "p5",
+      "target": "p6"
+     },
+     {
+      "kind": "act",
+      "act": "ask",
+      "by": "p6",
+      "target": "p3",
+      "answer": "mafia"
+     },
+     {
+      "kind": "saved",
+      "who": "p5",
+      "how": "sacrifice"
+     },
+     {
+      "kind": "died",
+      "who": "p12"
+     }
+    ]
+   },
+   {
+    "phase": "day",
+    "n": 4,
+    "items": [
+     {
+      "kind": "defense",
+      "who": [
+       "p6"
+      ]
+     },
+     {
+      "kind": "stays",
+      "who": "p6"
+     }
+    ]
+   },
+   {
+    "phase": "night",
+    "n": 4,
+    "items": [
+     {
+      "kind": "act",
+      "act": "mafiaShot",
+      "target": "p8"
+     },
+     {
+      "kind": "act",
+      "act": "mark",
+      "by": "p3",
+      "target": "p5"
+     },
+     {
+      "kind": "act",
+      "act": "save",
+      "by": "p5",
+      "target": "p6"
+     },
+     {
+      "kind": "act",
+      "act": "ask",
+      "by": "p6",
+      "target": "p2",
+      "answer": "mafia"
+     },
+     {
+      "kind": "act",
+      "act": "shoot",
+      "by": "p7",
+      "target": "p9"
+     },
+     {
+      "kind": "died",
+      "who": "p7"
+     },
+     {
+      "kind": "saved",
+      "who": "p8",
+      "how": "shield"
+     }
+    ]
+   },
+   {
+    "phase": "day",
+    "n": 5,
+    "items": [
+     {
+      "kind": "defense",
+      "who": [
+       "p3"
+      ]
+     },
+     {
+      "kind": "out",
+      "who": "p3",
+      "cause": "vote"
+     },
+     {
+      "kind": "card",
+      "who": "p3",
+      "card": "redCarpet",
+      "target": "p1"
+     }
+    ]
+   },
+   {
+    "phase": "night",
+    "n": 5,
+    "items": [
+     {
+      "kind": "act",
+      "act": "mafiaShot",
+      "target": "p5"
+     },
+     {
+      "kind": "act",
+      "act": "save",
+      "by": "p5",
+      "target": "p5"
+     },
+     {
+      "kind": "act",
+      "act": "ask",
+      "by": "p6",
+      "target": "p1",
+      "answer": "citizen"
+     },
+     {
+      "kind": "act",
+      "act": "inquiry",
+      "by": "p8"
+     },
+     {
+      "kind": "saved",
+      "who": "p5",
+      "how": "save"
+     }
+    ]
+   },
+   {
+    "phase": "day",
+    "n": 6,
+    "items": [
+     {
+      "kind": "defense",
+      "who": [
+       "p1",
+       "p11"
+      ]
+     },
+     {
+      "kind": "mayorCall",
+      "pick": "pass"
+     },
+     {
+      "kind": "out",
+      "who": "p11",
+      "cause": "vote"
+     },
+     {
+      "kind": "card",
+      "who": "p11",
+      "card": "beautifulMind",
+      "target": "p6",
+      "right": true
+     }
+    ]
+   },
+   {
+    "phase": "night",
+    "n": 6,
+    "items": [
+     {
+      "kind": "act",
+      "act": "mafiaShot",
+      "target": "p9"
+     },
+     {
+      "kind": "act",
+      "act": "save",
+      "by": "p5",
+      "target": "p8"
+     },
+     {
+      "kind": "act",
+      "act": "ask",
+      "by": "p6",
+      "target": "p2",
+      "answer": "mafia"
+     },
+     {
+      "kind": "died",
+      "who": "p9"
+     }
+    ]
+   },
+   {
+    "phase": "day",
+    "n": 7,
+    "items": [
+     {
+      "kind": "defense",
+      "who": [
+       "p8"
+      ]
+     },
+     {
+      "kind": "out",
+      "who": "p8",
+      "cause": "vote"
+     },
+     {
+      "kind": "card",
+      "who": "p8",
+      "card": "dizziness"
+     }
+    ]
+   },
+   {
+    "phase": "night",
+    "n": 7,
+    "items": [
+     {
+      "kind": "act",
+      "act": "dizziness",
+      "by": "p8",
+      "target": "p6"
+     },
+     {
+      "kind": "act",
+      "act": "mafiaShot",
+      "target": "p11"
+     },
+     {
+      "kind": "act",
+      "act": "save",
+      "by": "p5",
+      "target": "p11"
+     },
+     {
+      "kind": "act",
+      "act": "ask",
+      "by": "p6",
+      "target": "p1",
+      "answer": "citizen",
+      "void": true
+     },
+     {
+      "kind": "saved",
+      "who": "p11",
+      "how": "save"
+     }
+    ]
+   },
+   {
+    "phase": "day",
+    "n": 8,
+    "items": [
+     {
+      "kind": "defense",
+      "who": [
+       "p2"
+      ]
+     },
+     {
+      "kind": "out",
+      "who": "p2",
+      "cause": "other"
+     },
+     {
+      "kind": "noElimination"
+     }
+    ]
+   },
+   {
+    "phase": "night",
+    "n": 8,
+    "items": [
+     {
+      "kind": "act",
+      "act": "save",
+      "by": "p5",
+      "target": "p6"
+     },
+     {
+      "kind": "act",
+      "act": "ask",
+      "by": "p6",
+      "target": "p1",
+      "answer": "citizen"
+     }
+    ]
+   },
+   {
+    "phase": "day",
+    "n": 9,
+    "items": [
+     {
+      "kind": "defense",
+      "who": [
+       "p11"
+      ]
+     },
+     {
+      "kind": "out",
+      "who": "p11",
+      "cause": "vote"
+     },
+     {
+      "kind": "card",
+      "who": "p11",
+      "card": "finalShot"
+     }
+    ]
+   },
+   {
+    "phase": "night",
+    "n": 9,
+    "items": [
+     {
+      "kind": "act",
+      "act": "finalShot",
+      "by": "p11",
+      "target": "p1"
+     },
+     {
+      "kind": "act",
+      "act": "save",
+      "by": "p5",
+      "target": "p6"
+     },
+     {
+      "kind": "died",
+      "who": "p1"
+     }
+    ]
+   }
+  ]
+ }
+}

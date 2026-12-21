@@ -1,0 +1,333 @@
+/* The recap (S17), drawn with each theme's tokens; per-theme touches sit under [data-layout]. Logical properties only.
+   The laptop page is a fixed-height flex column that never scrolls: every text 20 px or more, rows 24 px or more.
+   No transition and no animation: tests read these values. */
+
+.recap {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space) * 3);
+}
+
+.recap-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1.3;
+  margin: 0;
+}
+
+.recap-round__head {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1.3;
+  margin: 0;
+}
+
+.recap-round__rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.recap-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.5em;
+  min-block-size: 24px;
+  padding-block: 0.25em;
+  padding-inline-start: 0.75em;
+  border-inline-start: 3px solid var(--accent-2);
+}
+
+.recap-line[data-recap-item='died'],
+.recap-line[data-recap-item='out'] {
+  border-inline-start-color: var(--danger);
+}
+
+.recap-line[data-recap-item='saved'] {
+  border-inline-start-color: var(--accent);
+}
+
+.recap-line[data-recap-item='note'] {
+  color: var(--muted);
+  border-inline-start-color: transparent;
+}
+
+.recap-line[data-recap-item='winner'] {
+  font-family: var(--font-display);
+  color: var(--accent);
+  border-inline-start-color: var(--accent);
+}
+
+.recap-line__role {
+  color: var(--muted);
+  font-size: 0.9em;
+}
+
+.recap-line__note {
+  color: var(--caution);
+  font-size: 0.9em;
+}
+
+.recap-line [data-latin='name'] {
+  font-weight: 700;
+}
+
+/* The phone: one scrolling page. */
+.recap--phone .recap-title {
+  font-size: 1.5em;
+}
+
+.recap-rounds {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space) * 4);
+}
+
+.recap--phone .recap-round {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space) * 1.5);
+  padding: calc(var(--space) * 3);
+  border-radius: var(--radius-tile);
+  background: var(--card-bg);
+  border: var(--frame-border);
+}
+
+.recap--phone .recap-round__head {
+  font-size: 1.2em;
+}
+
+.recap-back {
+  align-self: stretch;
+}
+
+/* The back button stays within thumb reach while the timeline scrolls. */
+.recap--phone .recap-back {
+  position: sticky;
+  inset-block-end: max(calc(var(--space) * 3), env(safe-area-inset-bottom));
+  z-index: 2;
+  min-block-size: 52px;
+  background: var(--surface);
+  border: var(--frame-border);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+
+/* The laptop: a page of two columns, the earlier round on the right (RTL). The columns fill the page. */
+.page:has(> .recap--tv) {
+  block-size: 100vh;
+  block-size: 100dvh;
+  overflow: hidden;
+}
+
+.recap--tv {
+  flex: 1;
+  min-block-size: 0;
+  overflow: hidden;
+  font-size: 28px;
+  line-height: 1.25;
+  cursor: pointer;
+  gap: calc(var(--space) * 2);
+}
+
+.recap--tv .recap-title {
+  font-size: 36px;
+  text-align: center;
+}
+
+.recap-cols {
+  flex: 1;
+  min-block-size: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: minmax(0, 1fr);
+  gap: calc(var(--space) * 5);
+}
+
+.recap-col {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space) * 2);
+  min-block-size: 0;
+  padding: calc(var(--space) * 4) calc(var(--space) * 5);
+  border-radius: var(--frame-radius);
+  background: var(--frame-bg);
+  border: var(--frame-border);
+  box-shadow: var(--frame-shadow);
+}
+
+.recap--tv .recap-round__head {
+  font-size: 32px;
+}
+
+.recap--tv .recap-line {
+  padding-block: 0.15em;
+}
+
+.recap--tv .recap-line__role,
+.recap--tv .recap-line__note {
+  font-size: 24px;
+}
+
+.recap--tv .recap-round__rows {
+  gap: calc(var(--space) * 1.5);
+}
+
+/* The finale: on the last page the winners stand as a large centred headline under both columns, drawn per theme. */
+.recap-finale {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.recap--tv .recap-line[data-recap-item='winner'] {
+  justify-content: center;
+  padding-block: calc(var(--space) * 3);
+  border-inline-start-width: 0;
+  padding-inline-start: 0;
+  font-size: 56px;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.recap-foot {
+  display: flex;
+  justify-content: space-between;
+  font-size: 20px;
+  color: var(--muted);
+}
+
+.recap-hint {
+  position: fixed;
+  inset-inline: 0;
+  inset-block-end: calc(var(--space) * 3);
+  margin: 0;
+  text-align: center;
+  font-size: 20px;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+/* Theme touches. A: amber spotlight edge. B: gold on deep blue, rounded tiles. C: dossier paper, typed lines. */
+[data-layout='a'] .recap-col {
+  background: radial-gradient(ellipse 90% 70% at 50% 0%, rgba(240, 166, 70, 0.1), transparent 70%), var(--frame-bg);
+}
+
+[data-layout='a'].recap--tv .recap-line[data-recap-item='winner'] {
+  color: var(--accent);
+  text-shadow: 0 0 28px rgba(240, 166, 70, 0.45);
+}
+
+/* B: arch-topped panels, like the tiled arches of the theme. */
+[data-layout='b'] .recap-col,
+[data-layout='b'].recap--phone .recap-round {
+  border-start-start-radius: 50% 64px;
+  border-start-end-radius: 50% 64px;
+  border-end-start-radius: 14px;
+  border-end-end-radius: 14px;
+  padding-block-start: calc(var(--space) * 9);
+}
+
+[data-layout='b'] .recap-round__head {
+  text-align: center;
+}
+
+[data-layout='b'].recap--tv .recap-line[data-recap-item='winner'] {
+  font-family: var(--font-display);
+  color: var(--accent);
+  font-size: 64px;
+}
+
+[data-layout='b'] .recap-line[data-recap-item='winner']::before,
+[data-layout='b'] .recap-line[data-recap-item='note']::before {
+  display: none;
+}
+
+[data-layout='b'] .recap-line {
+  border-inline-start-width: 0;
+  padding-inline-start: 0;
+}
+
+[data-layout='b'] .recap-line::before {
+  content: '';
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: 50%;
+  background: var(--accent-2);
+  align-self: center;
+}
+
+[data-layout='b'] .recap-line[data-recap-item='died']::before,
+[data-layout='b'] .recap-line[data-recap-item='out']::before {
+  background: var(--danger);
+}
+
+/* C: each round is a manila folder; its header is the folder's tab. Muted text uses the dark pencil ink (4.5:1). */
+[data-layout='c'] .recap-col,
+[data-layout='c'].recap--phone .recap-round {
+  position: relative;
+  border-radius: 2px 2px 4px 4px;
+  margin-block-start: 44px;
+}
+
+[data-layout='c'] .recap-round__head {
+  position: absolute;
+  inset-block-start: -44px;
+  inset-inline-start: -1px;
+  padding: 0 calc(var(--space) * 4);
+  line-height: 44px;
+  border: var(--frame-border);
+  border-block-end: 0;
+  border-radius: 8px 8px 0 0;
+  background: inherit;
+  color: var(--accent);
+}
+
+[data-layout='c'].recap--phone .recap-round {
+  background: var(--surface);
+}
+
+[data-layout='c'] .recap-line__role,
+[data-layout='c'] .recap-line[data-recap-item='note'],
+[data-layout='c'] .recap-foot,
+.c-end--tv .recap-hint,
+[data-theme='c'] .recap--god .recap-line__role,
+[data-theme='c'] .recap--god .recap-line[data-recap-item='note'] {
+  color: var(--accent-dim);
+}
+
+[data-theme='c'] .recap--god .recap-line__note {
+  color: var(--danger);
+}
+
+[data-layout='c'].recap--tv .recap-line[data-recap-item='winner'] {
+  align-self: center;
+  padding: 0 calc(var(--space) * 5);
+  border: 5px solid var(--danger);
+  border-radius: 6px;
+  color: var(--danger);
+  font-family: var(--font-display);
+  font-weight: 700;
+  transform: rotate(-5deg);
+  background: rgba(247, 241, 227, 0.78);
+}
+
+/* The tilted stamp reaches about 11 px past its own box: room above (from the folders) and below (to the footer). */
+[data-layout='c'].recap--tv .recap-finale {
+  margin-block: 16px;
+}
+
+/* Theme B's end roster reaches the bottom edge: its hint sits in the free top corner, across from the connection dot. */
+.b-end--tv .recap-hint {
+  inset-block: calc(var(--space) * 5) auto;
+  inset-inline: auto calc(var(--space) * 6);
+  max-inline-size: 360px;
+  text-align: start;
+  line-height: 1.4;
+}

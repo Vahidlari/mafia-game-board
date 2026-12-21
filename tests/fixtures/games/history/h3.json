@@ -1,0 +1,879 @@
+{
+ "format": 1,
+ "gameId": "h3",
+ "date": "2027-01-06",
+ "endedAt": 1799222400000,
+ "theme": "a",
+ "winner": "citizen",
+ "players": [
+  {
+   "id": "p1",
+   "profileId": "pr1",
+   "name": "سارا",
+   "avatar": "a1",
+   "seat": 1,
+   "alive": false,
+   "role": "simpleCitizen"
+  },
+  {
+   "id": "p2",
+   "profileId": "pr2",
+   "name": "علی",
+   "avatar": "a2",
+   "seat": 2,
+   "alive": false,
+   "role": "simpleCitizen"
+  },
+  {
+   "id": "p3",
+   "profileId": "pr3",
+   "name": "مریم",
+   "avatar": "a3",
+   "seat": 3,
+   "alive": false,
+   "role": "psychiatrist"
+  },
+  {
+   "id": "p4",
+   "profileId": "pr4",
+   "name": "رضا",
+   "avatar": "a4",
+   "seat": 4,
+   "alive": true,
+   "role": "doctor"
+  },
+  {
+   "id": "p5",
+   "profileId": "pr5",
+   "name": "نگار",
+   "avatar": "a5",
+   "seat": 5,
+   "alive": true,
+   "role": "detective"
+  },
+  {
+   "id": "p6",
+   "profileId": "pr6",
+   "name": "امید",
+   "avatar": "a6",
+   "seat": 6,
+   "alive": false,
+   "role": "simpleCitizen"
+  },
+  {
+   "id": "p7",
+   "profileId": "pr7",
+   "name": "لیلا",
+   "avatar": "a7",
+   "seat": 7,
+   "alive": false,
+   "role": "simpleCitizen"
+  },
+  {
+   "id": "p8",
+   "profileId": "pr8",
+   "name": "حسین",
+   "avatar": "a8",
+   "seat": 8,
+   "alive": false,
+   "role": "simpleCitizen"
+  },
+  {
+   "id": "p9",
+   "profileId": "pr9",
+   "name": "پریسا",
+   "avatar": "a9",
+   "seat": 9,
+   "alive": false,
+   "role": "simpleCitizen"
+  },
+  {
+   "id": "p10",
+   "profileId": "pr10",
+   "name": "بهرام",
+   "avatar": "a10",
+   "seat": 10,
+   "alive": false,
+   "role": "simpleMafia"
+  },
+  {
+   "id": "p11",
+   "profileId": "pr11",
+   "name": "شیما",
+   "avatar": "a11",
+   "seat": 11,
+   "alive": false,
+   "role": "simpleCitizen"
+  },
+  {
+   "id": "p12",
+   "profileId": "pr12",
+   "name": "کاوه",
+   "avatar": "a12",
+   "seat": 12,
+   "alive": false,
+   "role": "simpleCitizen"
+  },
+  {
+   "id": "p13",
+   "profileId": "pr13",
+   "name": "نسرین",
+   "avatar": "a1",
+   "seat": 13,
+   "alive": false,
+   "role": "simpleMafia"
+  },
+  {
+   "id": "p14",
+   "profileId": "pr14",
+   "name": "آرش",
+   "avatar": "a2",
+   "seat": 14,
+   "alive": true,
+   "role": "simpleCitizen"
+  },
+  {
+   "id": "p15",
+   "profileId": "pr15",
+   "name": "مینا",
+   "avatar": "a3",
+   "seat": 15,
+   "alive": true,
+   "role": "professional"
+  },
+  {
+   "id": "p16",
+   "profileId": "pr16",
+   "name": "داریوش",
+   "avatar": "a4",
+   "seat": 16,
+   "alive": true,
+   "role": "simpleCitizen"
+  },
+  {
+   "id": "p17",
+   "profileId": "pr17",
+   "name": "یاسمن",
+   "avatar": "a5",
+   "seat": 17,
+   "alive": true,
+   "role": "simpleCitizen"
+  },
+  {
+   "id": "p18",
+   "profileId": "pr18",
+   "name": "فرهاد",
+   "avatar": "a6",
+   "seat": 18,
+   "alive": true,
+   "role": "simpleCitizen"
+  },
+  {
+   "id": "p19",
+   "profileId": "pr19",
+   "name": "الهام",
+   "avatar": "a7",
+   "seat": 19,
+   "alive": false,
+   "role": "drLecter"
+  },
+  {
+   "id": "p20",
+   "profileId": "pr20",
+   "name": "بابک",
+   "avatar": "a8",
+   "seat": 20,
+   "alive": false,
+   "role": "godfather"
+  }
+ ],
+ "recap": {
+  "winner": "citizen",
+  "rounds": [
+   {
+    "phase": "night",
+    "n": 0,
+    "items": []
+   },
+   {
+    "phase": "day",
+    "n": 1,
+    "items": [
+     {
+      "kind": "challenge",
+      "who": "p1"
+     },
+     {
+      "kind": "challenge",
+      "who": "p2"
+     },
+     {
+      "kind": "challenge",
+      "who": "p3"
+     },
+     {
+      "kind": "challenge",
+      "who": "p4"
+     },
+     {
+      "kind": "challenge",
+      "who": "p5"
+     },
+     {
+      "kind": "challenge",
+      "who": "p6"
+     },
+     {
+      "kind": "challenge",
+      "who": "p7"
+     },
+     {
+      "kind": "challenge",
+      "who": "p8"
+     },
+     {
+      "kind": "challenge",
+      "who": "p9"
+     },
+     {
+      "kind": "challenge",
+      "who": "p10"
+     },
+     {
+      "kind": "challenge",
+      "who": "p11"
+     },
+     {
+      "kind": "challenge",
+      "who": "p12"
+     },
+     {
+      "kind": "challenge",
+      "who": "p13"
+     },
+     {
+      "kind": "challenge",
+      "who": "p14"
+     },
+     {
+      "kind": "challenge",
+      "who": "p15"
+     },
+     {
+      "kind": "challenge",
+      "who": "p16"
+     },
+     {
+      "kind": "challenge",
+      "who": "p17"
+     },
+     {
+      "kind": "challenge",
+      "who": "p18"
+     },
+     {
+      "kind": "challenge",
+      "who": "p19"
+     },
+     {
+      "kind": "challenge",
+      "who": "p20"
+     },
+     {
+      "kind": "defense",
+      "who": [
+       "p1"
+      ]
+     },
+     {
+      "kind": "out",
+      "who": "p1",
+      "cause": "vote"
+     }
+    ]
+   },
+   {
+    "phase": "night",
+    "n": 1,
+    "items": [
+     {
+      "kind": "act",
+      "act": "mafiaShot",
+      "target": "p2"
+     },
+     {
+      "kind": "act",
+      "act": "save",
+      "by": "p4",
+      "target": "p10"
+     },
+     {
+      "kind": "act",
+      "act": "ask",
+      "by": "p5",
+      "target": "p10",
+      "answer": "mafia"
+     },
+     {
+      "kind": "died",
+      "who": "p2"
+     }
+    ]
+   },
+   {
+    "phase": "day",
+    "n": 2,
+    "items": [
+     {
+      "kind": "challenge",
+      "who": "p3"
+     },
+     {
+      "kind": "challenge",
+      "who": "p4"
+     },
+     {
+      "kind": "challenge",
+      "who": "p5"
+     },
+     {
+      "kind": "challenge",
+      "who": "p6"
+     },
+     {
+      "kind": "challenge",
+      "who": "p7"
+     },
+     {
+      "kind": "challenge",
+      "who": "p8"
+     },
+     {
+      "kind": "challenge",
+      "who": "p9"
+     },
+     {
+      "kind": "challenge",
+      "who": "p10"
+     },
+     {
+      "kind": "challenge",
+      "who": "p11"
+     },
+     {
+      "kind": "challenge",
+      "who": "p12"
+     },
+     {
+      "kind": "challenge",
+      "who": "p13"
+     },
+     {
+      "kind": "challenge",
+      "who": "p14"
+     },
+     {
+      "kind": "challenge",
+      "who": "p15"
+     },
+     {
+      "kind": "challenge",
+      "who": "p16"
+     },
+     {
+      "kind": "challenge",
+      "who": "p17"
+     },
+     {
+      "kind": "challenge",
+      "who": "p18"
+     },
+     {
+      "kind": "challenge",
+      "who": "p19"
+     },
+     {
+      "kind": "challenge",
+      "who": "p20"
+     },
+     {
+      "kind": "defense",
+      "who": [
+       "p3"
+      ]
+     },
+     {
+      "kind": "out",
+      "who": "p3",
+      "cause": "vote"
+     }
+    ]
+   },
+   {
+    "phase": "night",
+    "n": 2,
+    "items": [
+     {
+      "kind": "act",
+      "act": "mafiaShot",
+      "target": "p6"
+     },
+     {
+      "kind": "act",
+      "act": "save",
+      "by": "p4",
+      "target": "p10"
+     },
+     {
+      "kind": "act",
+      "act": "ask",
+      "by": "p5",
+      "target": "p10",
+      "answer": "mafia"
+     },
+     {
+      "kind": "died",
+      "who": "p6"
+     }
+    ]
+   },
+   {
+    "phase": "day",
+    "n": 3,
+    "items": [
+     {
+      "kind": "challenge",
+      "who": "p4"
+     },
+     {
+      "kind": "challenge",
+      "who": "p5"
+     },
+     {
+      "kind": "challenge",
+      "who": "p7"
+     },
+     {
+      "kind": "challenge",
+      "who": "p8"
+     },
+     {
+      "kind": "challenge",
+      "who": "p9"
+     },
+     {
+      "kind": "challenge",
+      "who": "p10"
+     },
+     {
+      "kind": "challenge",
+      "who": "p11"
+     },
+     {
+      "kind": "challenge",
+      "who": "p12"
+     },
+     {
+      "kind": "challenge",
+      "who": "p13"
+     },
+     {
+      "kind": "challenge",
+      "who": "p14"
+     },
+     {
+      "kind": "challenge",
+      "who": "p15"
+     },
+     {
+      "kind": "challenge",
+      "who": "p16"
+     },
+     {
+      "kind": "challenge",
+      "who": "p17"
+     },
+     {
+      "kind": "challenge",
+      "who": "p18"
+     },
+     {
+      "kind": "challenge",
+      "who": "p19"
+     },
+     {
+      "kind": "challenge",
+      "who": "p20"
+     },
+     {
+      "kind": "defense",
+      "who": [
+       "p7"
+      ]
+     },
+     {
+      "kind": "out",
+      "who": "p7",
+      "cause": "vote"
+     }
+    ]
+   },
+   {
+    "phase": "night",
+    "n": 3,
+    "items": [
+     {
+      "kind": "act",
+      "act": "mafiaShot",
+      "target": "p8"
+     },
+     {
+      "kind": "act",
+      "act": "save",
+      "by": "p4",
+      "target": "p10"
+     },
+     {
+      "kind": "act",
+      "act": "ask",
+      "by": "p5",
+      "target": "p10",
+      "answer": "mafia"
+     },
+     {
+      "kind": "died",
+      "who": "p8"
+     }
+    ]
+   },
+   {
+    "phase": "day",
+    "n": 4,
+    "items": [
+     {
+      "kind": "challenge",
+      "who": "p4"
+     },
+     {
+      "kind": "challenge",
+      "who": "p5"
+     },
+     {
+      "kind": "challenge",
+      "who": "p9"
+     },
+     {
+      "kind": "challenge",
+      "who": "p10"
+     },
+     {
+      "kind": "challenge",
+      "who": "p11"
+     },
+     {
+      "kind": "challenge",
+      "who": "p12"
+     },
+     {
+      "kind": "challenge",
+      "who": "p13"
+     },
+     {
+      "kind": "challenge",
+      "who": "p14"
+     },
+     {
+      "kind": "challenge",
+      "who": "p15"
+     },
+     {
+      "kind": "challenge",
+      "who": "p16"
+     },
+     {
+      "kind": "challenge",
+      "who": "p17"
+     },
+     {
+      "kind": "challenge",
+      "who": "p18"
+     },
+     {
+      "kind": "challenge",
+      "who": "p19"
+     },
+     {
+      "kind": "challenge",
+      "who": "p20"
+     },
+     {
+      "kind": "defense",
+      "who": [
+       "p10"
+      ]
+     },
+     {
+      "kind": "out",
+      "who": "p10",
+      "cause": "vote"
+     }
+    ]
+   },
+   {
+    "phase": "night",
+    "n": 4,
+    "items": [
+     {
+      "kind": "act",
+      "act": "mafiaShot",
+      "target": "p9"
+     },
+     {
+      "kind": "act",
+      "act": "save",
+      "by": "p4",
+      "target": "p13"
+     },
+     {
+      "kind": "act",
+      "act": "ask",
+      "by": "p5",
+      "target": "p13",
+      "answer": "mafia"
+     },
+     {
+      "kind": "died",
+      "who": "p9"
+     }
+    ]
+   },
+   {
+    "phase": "day",
+    "n": 5,
+    "items": [
+     {
+      "kind": "challenge",
+      "who": "p4"
+     },
+     {
+      "kind": "challenge",
+      "who": "p5"
+     },
+     {
+      "kind": "challenge",
+      "who": "p11"
+     },
+     {
+      "kind": "challenge",
+      "who": "p12"
+     },
+     {
+      "kind": "challenge",
+      "who": "p13"
+     },
+     {
+      "kind": "challenge",
+      "who": "p14"
+     },
+     {
+      "kind": "challenge",
+      "who": "p15"
+     },
+     {
+      "kind": "challenge",
+      "who": "p16"
+     },
+     {
+      "kind": "challenge",
+      "who": "p17"
+     },
+     {
+      "kind": "challenge",
+      "who": "p18"
+     },
+     {
+      "kind": "challenge",
+      "who": "p19"
+     },
+     {
+      "kind": "challenge",
+      "who": "p20"
+     },
+     {
+      "kind": "defense",
+      "who": [
+       "p13"
+      ]
+     },
+     {
+      "kind": "out",
+      "who": "p13",
+      "cause": "vote"
+     }
+    ]
+   },
+   {
+    "phase": "night",
+    "n": 5,
+    "items": [
+     {
+      "kind": "act",
+      "act": "mafiaShot",
+      "target": "p11"
+     },
+     {
+      "kind": "act",
+      "act": "save",
+      "by": "p4",
+      "target": "p19"
+     },
+     {
+      "kind": "act",
+      "act": "ask",
+      "by": "p5",
+      "target": "p19",
+      "answer": "mafia"
+     },
+     {
+      "kind": "died",
+      "who": "p11"
+     }
+    ]
+   },
+   {
+    "phase": "day",
+    "n": 6,
+    "items": [
+     {
+      "kind": "challenge",
+      "who": "p4"
+     },
+     {
+      "kind": "challenge",
+      "who": "p5"
+     },
+     {
+      "kind": "challenge",
+      "who": "p12"
+     },
+     {
+      "kind": "challenge",
+      "who": "p14"
+     },
+     {
+      "kind": "challenge",
+      "who": "p15"
+     },
+     {
+      "kind": "challenge",
+      "who": "p16"
+     },
+     {
+      "kind": "challenge",
+      "who": "p17"
+     },
+     {
+      "kind": "challenge",
+      "who": "p18"
+     },
+     {
+      "kind": "challenge",
+      "who": "p19"
+     },
+     {
+      "kind": "challenge",
+      "who": "p20"
+     },
+     {
+      "kind": "defense",
+      "who": [
+       "p19"
+      ]
+     },
+     {
+      "kind": "out",
+      "who": "p19",
+      "cause": "vote"
+     }
+    ]
+   },
+   {
+    "phase": "night",
+    "n": 6,
+    "items": [
+     {
+      "kind": "act",
+      "act": "mafiaShot",
+      "target": "p12"
+     },
+     {
+      "kind": "act",
+      "act": "save",
+      "by": "p4",
+      "target": "p20"
+     },
+     {
+      "kind": "act",
+      "act": "ask",
+      "by": "p5",
+      "target": "p20",
+      "answer": "citizen"
+     },
+     {
+      "kind": "died",
+      "who": "p12"
+     }
+    ]
+   },
+   {
+    "phase": "day",
+    "n": 7,
+    "items": [
+     {
+      "kind": "challenge",
+      "who": "p4"
+     },
+     {
+      "kind": "challenge",
+      "who": "p5"
+     },
+     {
+      "kind": "challenge",
+      "who": "p14"
+     },
+     {
+      "kind": "challenge",
+      "who": "p15"
+     },
+     {
+      "kind": "challenge",
+      "who": "p16"
+     },
+     {
+      "kind": "challenge",
+      "who": "p17"
+     },
+     {
+      "kind": "challenge",
+      "who": "p18"
+     },
+     {
+      "kind": "challenge",
+      "who": "p20"
+     },
+     {
+      "kind": "defense",
+      "who": [
+       "p20"
+      ]
+     },
+     {
+      "kind": "out",
+      "who": "p20",
+      "cause": "vote"
+     }
+    ]
+   }
+  ]
+ }
+}

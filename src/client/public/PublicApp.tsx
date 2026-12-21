@@ -12,8 +12,10 @@ import { isMidday } from '../themes/b/public/midday.ts';
 import { Midday } from '../themes/b/public/Midday.tsx';
 import { Morning } from '../themes/b/public/Morning.tsx';
 import { Night } from '../themes/b/public/Night.tsx';
+import { Recap } from '../themes/b/public/Recap.tsx';
 import { Waiting } from '../themes/b/public/Waiting.tsx';
 import '../themes/b/b.css';
+import { useRecapPages } from './useRecapPages.ts';
 
 export type PublicLayouts = {
   Waiting: typeof Waiting;
@@ -24,14 +26,17 @@ export type PublicLayouts = {
   Day: typeof Day;
   Midday: typeof Midday;
   End: typeof End;
+  /** The paged timeline after the end (S17). */
+  Recap: typeof Recap;
 };
 
-const publicB: PublicLayouts = { Waiting, Lobby, Board, Night, Morning, Day, Midday, End };
+const publicB: PublicLayouts = { Waiting, Lobby, Board, Night, Morning, Day, Midday, End, Recap };
 
 export function PublicApp({ view: raw, snapshot }: ScreenProps) {
   const view = raw as PublicView;
   const L = { a: publicA, b: publicB, c: publicC }[view.theme];
-  if (view.ended) return <L.End view={view} status={snapshot.status} />;
+  const recap = useRecapPages(view);
+  if (view.ended) return recap.open ? <L.Recap view={view} recap={recap} /> : <L.End view={view} status={snapshot.status} />;
   if (view.phase === 'night') return <L.Night />;
   if (view.phase === 'none') return <L.Waiting view={view} status={snapshot.status} />;
   if (view.phase === 'lobby') return <L.Lobby view={view} status={snapshot.status} />;

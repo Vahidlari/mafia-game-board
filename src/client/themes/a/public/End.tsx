@@ -9,6 +9,7 @@ import type { Status } from '../../../shared/net/index.ts';
 import { ROLE_SIDE } from '../../../shared/roles.ts';
 import { Portrait } from '../Portrait.tsx';
 import { Emblem } from '../../../shared/ui/Emblem.tsx';
+import '../../recap/recap.css';
 
 export function End({ view, status }: { view: PublicView; status: Status }) {
   const winner = (view.ended as NonNullable<PublicView['ended']>).winner;
@@ -42,6 +43,11 @@ export function End({ view, status }: { view: PublicView; status: Status }) {
           );
         })}
       </ol>
+      {view.recap && (
+        <p className="recap-hint" data-recap-hint>
+          {t('recap.hint')}
+        </p>
+      )}
     </div>
   );
 }

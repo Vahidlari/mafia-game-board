@@ -1,0 +1,162 @@
+{
+ "format": 1,
+ "gameId": "h2",
+ "date": "2027-01-12",
+ "endedAt": 1799740800000,
+ "theme": "b",
+ "winner": "citizen",
+ "players": [
+  {
+   "id": "p1",
+   "profileId": "pr1",
+   "name": "سارا",
+   "avatar": "a1",
+   "seat": 1,
+   "alive": true,
+   "role": "dieHard"
+  },
+  {
+   "id": "p2",
+   "profileId": "pr2",
+   "name": "علی",
+   "avatar": "a2",
+   "seat": 2,
+   "alive": true,
+   "role": "professional"
+  },
+  {
+   "id": "p3",
+   "profileId": "pr3",
+   "name": "مریم",
+   "avatar": "a3",
+   "seat": 3,
+   "alive": false,
+   "role": "simpleCitizen"
+  },
+  {
+   "id": "p4",
+   "profileId": "pr4",
+   "name": "رضا",
+   "avatar": "a4",
+   "seat": 4,
+   "alive": false,
+   "role": "drLecter"
+  },
+  {
+   "id": "p5",
+   "profileId": "pr5",
+   "name": "نگار",
+   "avatar": "a5",
+   "seat": 5,
+   "alive": false,
+   "role": "simpleMafia"
+  },
+  {
+   "id": "p6",
+   "profileId": "pr6",
+   "name": "امید",
+   "avatar": "a6",
+   "seat": 6,
+   "alive": true,
+   "role": "doctor"
+  },
+  {
+   "id": "p7",
+   "profileId": "pr7",
+   "name": "لیلا",
+   "avatar": "a7",
+   "seat": 7,
+   "alive": true,
+   "role": "detective"
+  },
+  {
+   "id": "p8",
+   "profileId": "pr8",
+   "name": "حسین",
+   "avatar": "a8",
+   "seat": 8,
+   "alive": true,
+   "role": "psychiatrist"
+  },
+  {
+   "id": "p9",
+   "profileId": "pr9",
+   "name": "پریسا",
+   "avatar": "a9",
+   "seat": 9,
+   "alive": true,
+   "role": "simpleCitizen"
+  },
+  {
+   "id": "p10",
+   "profileId": "pr10",
+   "name": "بهرام",
+   "avatar": "a10",
+   "seat": 10,
+   "alive": false,
+   "role": "godfather"
+  }
+ ],
+ "recap": {
+  "winner": "citizen",
+  "rounds": [
+   {
+    "phase": "night",
+    "n": 0,
+    "items": []
+   },
+   {
+    "phase": "day",
+    "n": 1,
+    "items": []
+   },
+   {
+    "phase": "night",
+    "n": 1,
+    "items": [
+     {
+      "kind": "act",
+      "act": "mafiaShot",
+      "target": "p3"
+     },
+     {
+      "kind": "act",
+      "act": "silence",
+      "by": "p8",
+      "target": "p9"
+     },
+     {
+      "kind": "act",
+      "act": "inquiry",
+      "by": "p1"
+     },
+     {
+      "kind": "died",
+      "who": "p3"
+     }
+    ]
+   },
+   {
+    "phase": "day",
+    "n": 2,
+    "items": [
+     {
+      "kind": "out",
+      "who": "p4",
+      "cause": "other"
+     },
+     {
+      "kind": "out",
+      "who": "p5",
+      "cause": "other"
+     },
+     {
+      "kind": "out",
+      "who": "p10",
+      "cause": "other"
+     }
+    ]
+   }
+  ]
+ }
+}
