@@ -66,3 +66,5 @@ round 2 PASS (`plans/S22/ui-review.md`).
   turn it holds; R26 does not forbid it and no test covers it.
 - `S22.sh` check 9 covers only the two S22 day shots in theme B; theme B's `public-tv-last10` has no roster in `layout-b.json`.
 - The S21 recording must be regenerated (`npm run review`) so the user can see the new behaviour.
+
+**Waived 2026-12-22:** asked again at the close of S18, the user chose "Waive both" for the M4 and M5 device checks. No device session was done; the human check is waived, not done. The pages cut off in the M4 recording (known issues a to d) are still open for `/tweak` or an "M4 review fixes" step. (M4 check; see `plans/S14/verification.md`)

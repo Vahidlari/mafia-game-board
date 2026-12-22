@@ -63,3 +63,5 @@ again at S14.
 - The terminal start-up message should also show the public-screen link: `/tweak` (D8; `src/server/terminal.ts`,
   `content/terminal.json`, Persian label).
 - The WebKit e2e tests need the Mac's display awake.
+
+**Waived 2026-12-22:** asked again at the close of S18, the user chose "Waive both" for the M4 and M5 device checks. No device session was done; the human check is waived, not done. The pages cut off in the M4 recording (known issues a to d) are still open for `/tweak` or an "M4 review fixes" step. (M4 check; see `plans/S14/verification.md`)

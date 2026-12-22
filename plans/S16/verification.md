@@ -57,3 +57,5 @@ Fix rounds: round 1 (gate: Persian comments in `themes/c/`, one spec title), rou
 - The two old e2e titles about «پرونده» greyed are now false (`god-lobby.spec.ts` @S9, `theme-a.spec.ts` @S15).
 - Themes A and B still wrap the roster past 720 px with 13 or more players (S16 does not own them); no `public-tv-last10` roster in `layout-b.json`.
 - The phone turn screen shows no «بعد از تو» line (needs a queue in `PlayerView`); the `MarkSheet` and the earlier S14, S15 and S22 tweaks still stand.
+
+**Waived 2026-12-22:** asked again at the close of S18, the user chose "Waive both" for the M4 and M5 device checks. No device session was done; the human check is waived, not done. The pages cut off in the M4 recording (known issues a to d) are still open for `/tweak` or an "M4 review fixes" step. (M5 check, S16)

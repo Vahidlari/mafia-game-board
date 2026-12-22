@@ -75,3 +75,5 @@ device check stays deferred. The user's exact list of cut-off pages is not recor
 - The build notes say "99 images"; there are 98 PNGs (99 is the view-render count).
 - The architecture's "Audience filtering" line (S19, S20) is still to be edited by `/tweak`.
 - The WebKit e2e tests need the Mac's display awake.
+
+**Waived 2026-12-22:** asked again at the close of S18, the user chose "Waive both" for the M4 and M5 device checks. No device session was done; the human check is waived, not done. The pages cut off in the M4 recording (known issues a to d) are still open for `/tweak` or an "M4 review fixes" step. (M4 check; see `plans/S14/verification.md`)

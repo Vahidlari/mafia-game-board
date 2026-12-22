@@ -43,3 +43,5 @@ Plan decisions 1 to 5 as picked, including decision 3: the night number is allow
   (`plans/S19/build-log.txt`).
 - S14 must use `dayNumber` for «صبح روز n», not the public screen's existing `n`; the introduction night is
   `nightNumber: 0` («شب معارفه»).
+
+**Waived 2026-12-22:** asked again at the close of S18, the user chose "Waive both" for the M4 and M5 device checks. No device session was done; the human check is waived, not done. The pages cut off in the M4 recording (known issues a to d) are still open for `/tweak` or an "M4 review fixes" step. (M4 check; see `plans/S14/verification.md`)

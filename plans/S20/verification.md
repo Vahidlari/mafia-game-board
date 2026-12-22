@@ -44,3 +44,5 @@ Plan decisions 1 to 5 as picked.
 - The engine keeps `published.card` for the whole game and the God view still gets it; clearing it would be a later
   engine step.
 - The S14 plan must be revised to use this fix (its decision 1 and test 11).
+
+**Waived 2026-12-22:** asked again at the close of S18, the user chose "Waive both" for the M4 and M5 device checks. No device session was done; the human check is waived, not done. The pages cut off in the M4 recording (known issues a to d) are still open for `/tweak` or an "M4 review fixes" step. (M4 check; see `plans/S14/verification.md`)
