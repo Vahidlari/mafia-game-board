@@ -1,0 +1,335 @@
+S25 tests before the code (2026-12-22, base ce70250). Command:
+npx vitest run tests/engine/cards/record.test.ts tests/protocol/record-card.test.ts
+Titles 5, 6 and 8 guard behaviour that must not move and pass by design (plan, Tests first).
+
+
+ RUN  v5.1.2 /Users/vahid/MyProjects/mafia-game-board
+
+ ❯ tests/engine/cards/record.test.ts (8 tests | 5 failed) 33ms
+   × [R16] manual dealing: the drawer takes Red Carpet at the table, God records it, and that player's draw is Red Carpet 14ms
+   × [R16] manual dealing: Insomnia recorded on day 2 is not offered on day 3 and recording it is refused 5ms
+   × [R16] automatic dealing: a drawCard that names a card is refused and nothing is drawn 2ms
+   × [R16] manual dealing: only cards switched on and not yet recorded are offered, in fixed order; a card switched off, an unknown card and no card at all are refused 1ms
+   ✓ [R16] automatic dealing: over a game the app draws the deck in its shuffled order, each card once, then the deck is empty 4ms
+   ✓ [R16] manual dealing: who may draw, one card a day, the empty deck and the waiting night are refused as with automatic dealing 1ms
+   × [R16] manual dealing: undoing a recorded card offers it again and another card can be recorded 1ms
+   ✓ [A1] logs written before this step fold to the same state: endRecap, and a manual game whose card the app drew 5ms
+ ❯ tests/protocol/record-card.test.ts (5 tests | 5 failed) 5532ms
+   × [A4] drawCard takes a known card id or none; an unknown card or an extra key is refused badCommand 1245ms
+   × [SECRECY:player] manual dealing: a recorded card reaches only the drawer's phone before publishing; no other phone frame holds the card or its id 1119ms
+   × [SECRECY:public] manual dealing: no public frame holds a recorded card before God publishes it, and undoing the record sends the laptop nothing about it 1052ms
+   × [SECRECY:player] a refused record (switched off, already recorded, named in an automatic game, or sent by a phone) sends no phone a new frame with a card 1064ms
+   × [R16] manual dealing: after a server restart the recorded card is still on the drawer's phone and is not offered again 1051ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/protocol/record-card.test.ts > [A4] drawCard takes a known card id or none; an unknown card or an extra key is refused badCommand
+AssertionError: {"playerId":"p2f4384f9"}: expected undefined to deeply equal { key: 'badCommand' }
+
+- Expected:
+{
+  "key": "badCommand",
+}
+
++ Received:
+undefined
+
+ ❯ tests/protocol/record-card.test.ts:66:85
+     64|     { playerId: out },
+     65|   ]) {
+     66|     expect((await t.attempt('drawCard', payload)).refused, JSON.string…
+       |                                                                                     ^
+     67|   }
+     68|   expect(todaysDraw(g(t))).toBeUndefined();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  tests/protocol/record-card.test.ts > [SECRECY:player] manual dealing: a recorded card reaches only the drawer's phone before publishing; no other phone frame holds the card or its id
+Error: drawCard refused: {"key":"badCommand"}
+ ❯ Object.step tests/helpers/game.ts:116:26
+    114|     async step(type, payload = {}) {
+    115|       const ack = await attempt(type, payload);
+    116|       if (!ack.ok) throw new Error(`${type} refused: ${JSON.stringify(…
+       |                          ^
+    117|       return ack;
+    118|     },
+ ❯ tests/protocol/record-card.test.ts:84:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+ FAIL  tests/protocol/record-card.test.ts > [SECRECY:public] manual dealing: no public frame holds a recorded card before God publishes it, and undoing the record sends the laptop nothing about it
+Error: drawCard refused: {"key":"badCommand"}
+ ❯ Object.step tests/helpers/game.ts:116:26
+    114|     async step(type, payload = {}) {
+    115|       const ack = await attempt(type, payload);
+    116|       if (!ack.ok) throw new Error(`${type} refused: ${JSON.stringify(…
+       |                          ^
+    117|       return ack;
+    118|     },
+ ❯ tests/protocol/record-card.test.ts:98:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+
+ FAIL  tests/protocol/record-card.test.ts > [SECRECY:player] a refused record (switched off, already recorded, named in an automatic game, or sent by a phone) sends no phone a new frame with a card
+AssertionError: switched off: expected { key: 'badCommand' } to deeply equal { key: 'cardNotOffered' }
+
+- Expected
++ Received
+
+  {
+-   "key": "cardNotOffered",
++   "key": "badCommand",
+  }
+
+ ❯ quiet tests/protocol/record-card.test.ts:120:43
+    118|   const quiet = async (table: Table, label: string, send: () => Promis…
+    119|     const from = marks(table);
+    120|     expect((await send()).refused, label).toEqual({ key });
+       |                                           ^
+    121|     await table.barrier();
+    122|     for (const [c, n] of from) expect(rawSince(c, n), label).toEqual([…
+ ❯ tests/protocol/record-card.test.ts:130:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯
+
+ FAIL  tests/protocol/record-card.test.ts > [R16] manual dealing: after a server restart the recorded card is still on the drawer's phone and is not offered again
+Error: drawCard refused: {"key":"badCommand"}
+ ❯ Object.step tests/helpers/game.ts:116:26
+    114|     async step(type, payload = {}) {
+    115|       const ack = await attempt(type, payload);
+    116|       if (!ack.ok) throw new Error(`${type} refused: ${JSON.stringify(…
+       |                          ^
+    117|       return ack;
+    118|     },
+ ❯ tests/protocol/record-card.test.ts:155:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯
+
+ FAIL  tests/engine/cards/record.test.ts > [R16] manual dealing: the drawer takes Red Carpet at the table, God records it, and that player's draw is Red Carpet
+AssertionError: expected { seq: 40, at: 1800000000000, …(4) } to match object { Object (type, payload) }
+(4 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "payload": {
+-     "card": "redCarpet",
++     "card": "dizziness",
+      "playerId": "p10",
+    },
+    "type": "CardDrawn",
+  }
+
+ ❯ tests/engine/cards/record.test.ts:36:27
+     34|   expect(nextCard(out.state)).not.toBe('redCarpet');
+     35|   const g = more(out, [cmd('drawCard', { playerId: 'p10', card: 'redCa…
+     36|   expect(g.events.at(-1)).toMatchObject({ type: 'CardDrawn', payload: …
+       |                           ^
+     37|   expect(todaysDraw(g.state)).toEqual({ day: 1, playerId: 'p10', card:…
+     38|   expect(g.state.drawn).toEqual(['redCarpet']);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯
+
+ FAIL  tests/engine/cards/record.test.ts > [R16] manual dealing: Insomnia recorded on day 2 is not offered on day 3 and recording it is refused
+TypeError: cardsLeft is not a function
+ ❯ tests/engine/cards/record.test.ts:49:10
+     47|   expect(g.state.day?.n).toBe(2);
+     48|   g = outByVote(g, 'p10');
+     49|   expect(cardsLeft(g.state)).toContain('insomnia');
+       |          ^
+     50|   g = passNight(publish(draw(g, 'insomnia')));
+     51|   expect(g.state.day?.n).toBe(3);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/10]⎯
+
+ FAIL  tests/engine/cards/record.test.ts > [R16] automatic dealing: a drawCard that names a card is refused and nothing is drawn
+AssertionError: greenPath: expected { ok: true, …(1) } to deeply equal { ok: false, …(1) }
+
+- Expected
++ Received
+
+  {
+-   "ok": false,
+-   "refused": {
+-     "key": "badCommand",
++   "events": [
++     {
++       "actor": "god:test",
++       "at": 1800000000000,
++       "commandId": "c117",
++       "payload": {
++         "card": "insomnia",
++         "playerId": "p10",
+        },
++       "seq": 26,
++       "type": "CardDrawn",
++     },
++   ],
++   "ok": true,
+  }
+
+ ❯ tests/engine/cards/record.test.ts:63:65
+     61|   // Any card key: the card the app would draw, another one, an unknow…
+     62|   for (const card of [...CARD_IDS, 'sunset', '', null, undefined]) {
+     63|     expect(tryDraw(g, { playerId: 'p10', card }), String(card)).toEqua…
+       |                                                                 ^
+     64|   }
+     65|   expect(g.state.drawn).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/10]⎯
+
+ FAIL  tests/engine/cards/record.test.ts > [R16] manual dealing: only cards switched on and not yet recorded are offered, in fixed order; a card switched off, an unknown card and no card at all are refused
+TypeError: cardsLeft is not a function
+ ❯ tests/engine/cards/record.test.ts:71:10
+     69| test('[R16] manual dealing: only cards switched on and not yet recorde…
+     70|   let g = outByVote(cast(BASE, { cards: ['finalShot', 'insomnia', 'red…
+     71|   expect(cardsLeft(g.state)).toEqual(['greenPath', 'redCarpet', 'insom…
+       |          ^
+     72|   for (const card of ['beautifulMind', 'dizziness'] as CardId[]) {
+     73|     expect(tryDraw(g, { playerId: 'p10', card }), card).toEqual(refuse…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/10]⎯
+
+ FAIL  tests/engine/cards/record.test.ts > [R16] manual dealing: undoing a recorded card offers it again and another card can be recorded
+TypeError: cardsLeft is not a function
+ ❯ tests/engine/cards/record.test.ts:137:10
+    135|   const out = outByVote(cast(BASE), 'p10');
+    136|   const wrong = draw(out, 'greenPath');
+    137|   expect(cardsLeft(wrong.state)).not.toContain('greenPath');
+       |          ^
+    138|   // Undo: the log without the last event.
+    139|   const events = wrong.events.slice(0, -1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/10]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  10 failed | 3 passed (13)
+   Start at  21:45:37
+   Duration  6.07s (tests 92%, import 4%, transform 4%)
+
+JUNIT report written to /Users/vahid/MyProjects/mafia-game-board/reports/vitest.xml
+
+=== e2e titles 14-17, Chromium, with the god panel of ce70250 put back temporarily (run after the build; title 17 is a guard) ===
+
+Running 4 tests using 1 worker
+
+  ✘  1 [chromium] › tests/e2e/record-card.spec.ts:18:1 › [R16] manual dealing: God sees only the cards switched on, with art and name, and no draw button; one tap records the card and it shows on the drawer's phone while the laptop and another phone show nothing @S25 (11.0s)
+  ✘  2 [chromium] › tests/e2e/record-card.spec.ts:53:1 › [UX15] a wrong tap is undone by holding undo: the cards are offered again, the drawer's phone drops the card, and another card can be recorded, chosen and published @S25 (1.5m)
+  ✘  3 [chromium] › tests/e2e/record-card.spec.ts:83:1 › [R16] manual dealing on day 2: the card recorded on day 1 is not offered; when no card is left God sees «کارتی توی دسته نمونده» and can call the night @S25 (10.4s)
+  ✓  4 [chromium] › tests/e2e/record-card.spec.ts:117:1 › [R16] automatic dealing: God sees the draw button and no card list, and the app draws @S25 (368ms)
+
+
+  1) [chromium] › tests/e2e/record-card.spec.ts:18:1 › [R16] manual dealing: God sees only the cards switched on, with art and name, and no draw button; one tap records the card and it shows on the drawer's phone while the laptop and another phone show nothing @S25 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-card-picker]')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-card-picker]') with timeout 10000ms
+      - waiting for locator('[data-card-picker]')
+
+
+      28 |   await expect(otherPhone.locator('[data-screen="home"]')).toBeVisible();
+      29 |   await voteOut(node, out);
+    > 30 |   await expect(god.locator('[data-card-picker]')).toBeVisible();
+         |                                                   ^
+      31 |   expect(await offered(god)).toEqual(['greenPath', 'redCarpet', 'insomnia', 'finalShot']);
+      32 |   await expect(god.locator('.card-panel')).toContainText(t('god.card.record', { name: nameOf(node, out) }));
+      33 |   for (const id of ['greenPath', 'redCarpet', 'insomnia', 'finalShot'] as const) {
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/record-card.spec.ts:30:51
+
+    Error Context: reports/playwright/record-card--R16-manual-de-83b0d-ther-phone-show-nothing-S25-chromium/error-context.md
+
+  2) [chromium] › tests/e2e/record-card.spec.ts:53:1 › [UX15] a wrong tap is undone by holding undo: the cards are offered again, the drawer's phone drops the card, and another card can be recorded, chosen and published @S25 
+
+    Test timeout of 90000ms exceeded.
+
+    Error: locator.click: Target page, context or browser has been closed
+    Call log:
+      - waiting for locator('[data-card-pick="insomnia"]')
+
+
+      59 |   const phone = await phoneOf(device, srv, out);
+      60 |   await voteOut(node, out);
+    > 61 |   await pick(god, 'insomnia').click();
+         |                               ^
+      62 |   await expect(phone.locator('[data-last-move]')).toContainText(cardName('insomnia'));
+      63 |   // A short press does nothing; the hold takes the card back.
+      64 |   await hold(god, '.undo-toast .undo-btn', 300);
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/record-card.spec.ts:61:31
+
+    Error Context: reports/playwright/record-card--UX15-a-wrong--885f9-ed-chosen-and-published-S25-chromium/error-context.md
+
+  3) [chromium] › tests/e2e/record-card.spec.ts:83:1 › [R16] manual dealing on day 2: the card recorded on day 1 is not offered; when no card is left God sees «کارتی توی دسته نمونده» and can call the night @S25 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-card-picker]')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-card-picker]') with timeout 10000ms
+      - waiting for locator('[data-card-picker]')
+
+
+      87 |   const ids = await toDayManual(node, 8, SMALL, { cards: ['greenPath', 'redCarpet'] });
+      88 |   await voteOut(node, ids[7]);
+    > 89 |   await expect(god.locator('[data-card-picker]')).toBeVisible();
+         |                                                   ^
+      90 |   expect(await offered(god)).toEqual(['greenPath', 'redCarpet']);
+      91 |   await pick(god, 'redCarpet').click();
+      92 |   // Both cards change a later vote (into defense, or out of it), so they go to someone these votes never name.
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/record-card.spec.ts:89:51
+
+    Error Context: reports/playwright/record-card--R16-manual-de-1b2f2--and-can-call-the-night-S25-chromium/error-context.md
+
+  3 failed
+    [chromium] › tests/e2e/record-card.spec.ts:18:1 › [R16] manual dealing: God sees only the cards switched on, with art and name, and no draw button; one tap records the card and it shows on the drawer's phone while the laptop and another phone show nothing @S25 
+    [chromium] › tests/e2e/record-card.spec.ts:53:1 › [UX15] a wrong tap is undone by holding undo: the cards are offered again, the drawer's phone drops the card, and another card can be recorded, chosen and published @S25 
+    [chromium] › tests/e2e/record-card.spec.ts:83:1 › [R16] manual dealing on day 2: the card recorded on day 1 is not offered; when no card is left God sees «کارتی توی دسته نمونده» and can call the night @S25 
+  1 passed (1.9m)
+
+=== fix round 1: title 15 with the new assertion (nobody selected after an undo), before the fix ===
+
+Running 1 test using 1 worker
+
+  ✘  1 [chromium] › tests/e2e/record-card.spec.ts:53:1 › [UX15] a wrong tap is undone by holding undo: the cards are offered again, the drawer's phone drops the card, and another card can be recorded, chosen and published @S25 (13.7s)
+
+
+  1) [chromium] › tests/e2e/record-card.spec.ts:53:1 › [UX15] a wrong tap is undone by holding undo: the cards are offered again, the drawer's phone drops the card, and another card can be recorded, chosen and published @S25 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('[data-card-target][aria-pressed="true"]')
+    Expected: 0
+    Received: 1
+    Timeout:  10000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('[data-card-target][aria-pressed="true"]') with timeout 10000ms
+      - waiting for locator('[data-card-target][aria-pressed="true"]')
+        24 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+      78 |   await pick(god, 'greenPath').click();
+      79 |   await expect(god.locator('[data-card-panel][data-card="greenPath"]')).toBeVisible();
+    > 80 |   await expect(god.locator('[data-card-target][aria-pressed="true"]')).toHaveCount(0);
+         |                                                                        ^
+      81 |   await expect(phone.locator('[data-last-move]')).toContainText(cardName('greenPath'));
+      82 |   await expect(god.locator('[data-action="publish-card"]')).toBeDisabled();
+      83 |   await god.locator(`[data-card-target="${ids[6]}"]`).click();
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/record-card.spec.ts:80:72
+
+    Error Context: reports/playwright/record-card--UX15-a-wrong--885f9-ed-chosen-and-published-S25-chromium/error-context.md
+
+  1 failed
+    [chromium] › tests/e2e/record-card.spec.ts:53:1 › [UX15] a wrong tap is undone by holding undo: the cards are offered again, the drawer's phone drops the card, and another card can be recorded, chosen and published @S25 

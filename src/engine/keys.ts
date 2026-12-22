@@ -52,6 +52,8 @@ export const ENGINE_KEYS = {
     'choiceFirst',
     'cardPending',
     'roleNotOffered',
+    // S25
+    'cardNotOffered',
   ],
   warning: ['mafiaSuggestion', 'bodyguardWithoutGodfather', 'jokerWithoutDetective', 'lecterWithoutProfessional'],
   registration: ['mafiaCount', 'roleTapped', 'roleMissing'],

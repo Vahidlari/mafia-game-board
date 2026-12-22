@@ -4,6 +4,7 @@ import {
   cardOffer,
   mayorCall,
   morningItems,
+  nextCard,
   roleOf,
   thresholds,
   todaysDraw,
@@ -32,8 +33,19 @@ export function outByVote(g: G, id: string): G {
   return vote(d, { [id]: Math.max(1, thresholds(d.state).elimination) });
 }
 
-/** The drawer draws the next card. */
-export const draw = (g: G): G => more(g, [cmd('drawCard', { playerId: drawer(g) })]);
+/**
+ * The drawer draws. Manual dealing (S25): God records `card`, by default the next card of the shuffled deck; with an
+ * empty deck no card is named. Automatic dealing: the app draws, and no card is named.
+ */
+export function draw(g: G, card?: CardId): G {
+  const playerId = drawer(g);
+  if (g.state.settings.dealing !== 'manual') {
+    if (card) throw new Error('the app draws the card with automatic dealing');
+    return more(g, [cmd('drawCard', { playerId })]);
+  }
+  const named = card ?? nextCard(g.state);
+  return more(g, [cmd('drawCard', named ? { playerId, card: named } : { playerId })]);
+}
 
 /** God enters the drawer's choice. */
 export const choose = (g: G, choice: CardChoice): G => more(g, [cmd('setCardChoice', { choice })]);

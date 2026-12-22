@@ -1,6 +1,6 @@
 // R16 the last-move deck: the next card of the order shuffled at dealing, the day's draw, what the drawer may
 // choose, and whether the night must still wait for the card (S7 decisions 2 and 4). Nothing is shuffled here.
-import type { CardId, PlayerId, RoleId } from '../ids.ts';
+import { CARD_IDS, type CardId, type PlayerId, type RoleId } from '../ids.ts';
 import { livingBySeat, sideIn } from '../night/abilities.ts';
 import { byFixedOrder, ROLES } from '../roles.ts';
 import { dealList } from '../setup.ts';
@@ -20,6 +20,11 @@ export type CardOffer = {
 /** The first card of the shuffled deck not drawn yet, or null when the deck is empty or off. */
 export function nextCard(state: Game): CardId | null {
   return state.deck.find((c) => !state.drawn.includes(c)) ?? null;
+}
+
+/** The cards switched on and not drawn yet, in fixed order: what God may record with manual dealing (S25). */
+export function cardsLeft(state: Game): CardId[] {
+  return CARD_IDS.filter((c) => state.deck.includes(c) && !state.drawn.includes(c));
 }
 
 /** The draw of a given day. */

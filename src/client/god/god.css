@@ -1584,6 +1584,39 @@ html[data-night] .avatar {
   border-radius: var(--radius-card);
   border: 2px solid var(--accent);
 }
+/* S25: the cards still in the paper deck, one tap records; two rows of three. */
+.card-picks {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(var(--space) * 2);
+}
+.card-picks__label {
+  font-size: 16px;
+}
+.card-pick {
+  inline-size: 100%;
+  block-size: 100%;
+  min-block-size: var(--touch-god);
+  padding: calc(var(--space) * 2) calc(var(--space) * 1);
+  border-radius: var(--radius-tile);
+  border: 1px solid var(--accent-dim);
+  background: var(--card-bg);
+  color: var(--ink);
+}
+.card-picks .card-art {
+  gap: calc(var(--space) * 3);
+}
+.card-picks .card-art__mask {
+  inline-size: 56px;
+  block-size: 56px;
+}
+.card-picks .card-art__name {
+  font-size: 18px;
+  line-height: 1.5;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
 .day-picks {
   max-block-size: 36vh;
   overflow-y: auto;

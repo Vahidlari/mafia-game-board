@@ -23,7 +23,8 @@ export function Over({ god, toast }: { god: GameGod; toast: ReactNode }) {
       <div className="god-scroll day" data-screen="day" data-stage="over">
         <NarrationLine game={game} event={event} names={names} className="narration narration--day" />
         {out?.cause === 'lottery' && day.lottery?.redIndex !== undefined && <LotteryCards god={god} />}
-        {out && <LastMove god={god} slot={slot} />}
+        {/* The key drops a picked player or role when the card is undone (S25). */}
+        {out && <LastMove key={draw?.card ?? 'none'} god={god} slot={slot} />}
       </div>
       <div className="god-actions">
         {toast}

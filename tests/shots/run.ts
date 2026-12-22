@@ -1,7 +1,8 @@
 // `npm run shots`: photographs every state in Chromium and writes, into $SHOTS_DIR (default reports/shots/):
 //   <view>-<size>[-<state>].png, visible-text.json, layout-a.json, layout-b.json, layout-c.json, layout-recap.json,
 //   motion-s18.json (the `-rm` shots), contrast-c.json (every `-c` shot), external-requests.json; S23: dom-s23.json,
-//   layout-s23.json and layout-recap-pages-revealed.json; S24: dom-s24.json and layout-s24.json
+//   layout-s23.json and layout-recap-pages-revealed.json; S24: dom-s24.json and layout-s24.json;
+//   S25: layout-s25.json
 import { execSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
@@ -16,6 +17,7 @@ import { themeAStates } from './states/themeA.ts';
 import { themeCStates } from './states/themeC.ts';
 import { isMotionState, motionStates } from './states/motion.ts';
 import { isS24, measurePortrait, portraitStates, smallInSurface } from './states/portraits.ts';
+import { cardPickStates, isS25, measureCardPick } from './states/cardPick.ts';
 import { everyRecapPage, everyRevealedPage, godNightStatesC, isGodNightC, isRecapLayout, isS23Dom, isS23Phone, recapStates, revealStates } from './states/recap.ts';
 
 const out = path.resolve(process.env.SHOTS_DIR ?? 'reports/shots');
@@ -347,10 +349,12 @@ const revealedEveryPage: (RecapLayoutEntry & { theme: string; game: string; page
 /** S24: the portrait frame's markers per state, and the phone texts under 15 px with the face's overflow. */
 const domS24: ({ name: string } & Awaited<ReturnType<typeof measurePortrait>>)[] = [];
 const layoutS24: { name: string; viewport: { width: number; height: number }; small: string[]; faceOut: string[]; scrollX: boolean; frame: [number, number] | null; imgBox: [number, number] | null }[] = [];
+/** S25: God's list of paper cards: order, boxes, text size, sideways scroll and the names' contrast. */
+const layoutS25: ({ name: string } & Awaited<ReturnType<typeof measureCardPick>> & { contrast: { checked: number; low: { text: string; ratio: number }[] } })[] = [];
 const problems: string[] = [];
 const browser = await chromium.launch();
 try {
-  for (const state of [...netcheckStates, ...godStates, ...nightStates, ...dayStates, ...playerStates, ...publicStates, ...themeAStates, ...themeCStates, ...recapStates, ...godNightStatesC, ...motionStates, ...revealStates, ...portraitStates]) {
+  for (const state of [...netcheckStates, ...godStates, ...nightStates, ...dayStates, ...playerStates, ...publicStates, ...themeAStates, ...themeCStates, ...recapStates, ...godNightStatesC, ...motionStates, ...revealStates, ...portraitStates, ...cardPickStates]) {
     const name = [state.view, state.size, state.state].filter(Boolean).join('-');
     // A working filter for iterating on one theme: SHOTS_ONLY=-c keeps only the names that match it.
     if (process.env.SHOTS_ONLY && !new RegExp(process.env.SHOTS_ONLY).test(name)) continue;
@@ -394,6 +398,9 @@ try {
       if (early) {
         domS24.push({ name, ...early.dom });
         layoutS24.push({ name, viewport: page.viewportSize() ?? { width: 0, height: 0 }, small: early.small, faceOut: early.dom.faceOut, scrollX: early.dom.scrollX, frame: early.dom.frame, imgBox: early.dom.imgBox });
+      }
+      if (isS25(state)) {
+        layoutS25.push({ name, ...(await measureCardPick(page)), contrast: { checked: contrast.checked, low: contrast.low.map((l) => ({ text: l.text, ratio: l.ratio })) } });
       }
       if (isS23Phone(state)) layoutS23.push({ name, viewport: page.viewportSize() ?? { width: 0, height: 0 }, small: await smallPhoneText(page) });
       if (isRecapLayout(state)) layoutRecap.push({ name, viewport: page.viewportSize() ?? { width: 0, height: 0 }, ...(await measureRecap(page)) });
@@ -470,6 +477,7 @@ writeFileSync(path.join(out, 'contrast-b.json'), JSON.stringify(contrastB, null,
 writeFileSync(path.join(out, 'dom-s23.json'), JSON.stringify(domS23, null, 2));
 writeFileSync(path.join(out, 'dom-s24.json'), JSON.stringify(domS24, null, 2));
 writeFileSync(path.join(out, 'layout-s24.json'), JSON.stringify(layoutS24, null, 2));
+writeFileSync(path.join(out, 'layout-s25.json'), JSON.stringify(layoutS25, null, 2));
 writeFileSync(path.join(out, 'layout-s23.json'), JSON.stringify(layoutS23, null, 2));
 writeFileSync(path.join(out, 'layout-recap-pages-revealed.json'), JSON.stringify(revealedEveryPage, null, 2));
 writeFileSync(path.join(out, 'external-requests.json'), JSON.stringify([...new Set(external)], null, 2));

@@ -6,7 +6,8 @@ import { fold, morningItems, roleOf, speakingOrder, thresholds, type GameEvent, 
 import { recap } from '../../../src/engine/recap.ts';
 import { at } from '../day.ts';
 import { cmd, dealtGame, env, lobby, more, pid, seatedGame, T0 } from '../engine.ts';
-import { BASE, confirm, night, who, type G } from '../night.ts';
+import { draw, finishCard, outByVote, passNight } from '../cards.ts';
+import { BASE, cast, confirm, night, who, type G } from '../night.ts';
 
 export const FIXTURE_NAMES = ['lobby', 'dealt', 'night', 'morning', 'day', 'vote', 'end'] as const;
 export type FixtureName = (typeof FIXTURE_NAMES)[number];
@@ -25,6 +26,9 @@ export type S13FixtureName = (typeof S13_FIXTURES)[number];
 /** Day moments (S14). */
 export const S14_FIXTURES = ['dayTimer'] as const;
 export type S14FixtureName = (typeof S14_FIXTURES)[number];
+/** Paper last-move cards (S25): a player is out and God is about to record his card. */
+export const S25_FIXTURES = ['cardPick', 'cardPickLeft'] as const;
+export type S25FixtureName = (typeof S25_FIXTURES)[number];
 export type FixtureGame = { events: GameEvent[]; clock: number; seed: number };
 
 /** The seed of the deal, and of the server's random source after loading. */
@@ -269,7 +273,7 @@ function buildEndRecap(): G {
   ]);
   // The Bodyguard is voted out and draws Green Path for the Detective.
   g = voteOutAlone(g, 'p4');
-  g = more(g, [cmd('drawCard', { playerId: 'p4' }), cmd('setCardChoice', { choice: { target: 'p6' } }), cmd('publishCard', {}), cmd('callNight', {})]);
+  g = more(g, [cmd('drawCard', { playerId: 'p4', card: 'greenPath' }), cmd('setCardChoice', { choice: { target: 'p6' } }), cmd('publishCard', {}), cmd('callNight', {})]);
   // Night 1: the Doctor saves the mafia's target, Dr. Lecter saves himself from the Professional, the Joker marks
   // himself, the Detective asks about the Godfather, the Psychiatrist silences the Professional, the Seller buys
   // Dr. Lecter, the Die-hard asks an inquiry.
@@ -278,7 +282,7 @@ function buildEndRecap(): G {
   // he draws Insomnia.
   g = sendToDefense(g, ['p3', 'p10'], 'pass');
   g = eliminationVote(g, { p3: 3, p10: 3 });
-  g = more(g, [cmd('pickLottery', { playerId: 'p10' }), cmd('drawCard', { playerId: 'p10' }), cmd('publishCard', {}), cmd('callNight', {})]);
+  g = more(g, [cmd('pickLottery', { playerId: 'p10' }), cmd('drawCard', { playerId: 'p10', card: 'insomnia' }), cmd('publishCard', {}), cmd('callNight', {})]);
   // Night 2 is the Insomnia night; day 3: the Mayor cancels the vote.
   g = more(g, [cmd('startDay', { startSeat: 1 })]);
   g = sendToDefense(g, ['p6', 'p11'], 'cancel');
@@ -293,19 +297,19 @@ function buildEndRecap(): G {
   g = playNight(g, { mafia: 'p8', joker: 'p5', doctor: 'p6', detective: 'p2', professional: 'p9' });
   // Day 5: the Joker is voted out and draws Red Carpet for the Godfather.
   g = voteOutAlone(g, 'p3');
-  g = more(g, [cmd('drawCard', { playerId: 'p3' }), cmd('setCardChoice', { choice: { target: 'p1' } }), cmd('publishCard', {}), cmd('callNight', {})]);
+  g = more(g, [cmd('drawCard', { playerId: 'p3', card: 'redCarpet' }), cmd('setCardChoice', { choice: { target: 'p1' } }), cmd('publishCard', {}), cmd('callNight', {})]);
   // Night 5: the Doctor saves himself, the Die-hard asks his second inquiry.
   g = playNight(g, { mafia: 'p5', doctor: 'p5', detective: 'p1', dieHard: 'use' });
   // Day 6: the Godfather (Red Carpet) and the Seller in defense; the spent Mayor passes; the Seller is voted out, draws
   // Beautiful Mind, names the Detective right and returns.
   g = sendToDefense(g, ['p11'], 'pass');
   g = eliminationVote(g, { p11: 3, p1: 1 });
-  g = more(g, [cmd('drawCard', { playerId: 'p11' }), cmd('setCardChoice', { choice: { target: 'p6', role: 'detective' } }), cmd('publishCard', {}), cmd('callNight', {})]);
+  g = more(g, [cmd('drawCard', { playerId: 'p11', card: 'beautifulMind' }), cmd('setCardChoice', { choice: { target: 'p6', role: 'detective' } }), cmd('publishCard', {}), cmd('callNight', {})]);
   // Night 6: the Mayor is shot.
   g = playNight(g, { mafia: 'p9', doctor: 'p8', detective: 'p2' });
   // Day 7: the Die-hard is voted out and draws Dizziness.
   g = voteOutAlone(g, 'p8');
-  g = more(g, [cmd('drawCard', { playerId: 'p8' }), cmd('publishCard', {}), cmd('callNight', {})]);
+  g = more(g, [cmd('drawCard', { playerId: 'p8', card: 'dizziness' }), cmd('publishCard', {}), cmd('callNight', {})]);
   // Night 7: the drawer makes the Detective dizzy; his question has no effect; the Doctor saves the Seller.
   g = playNight(g, { card: 'p6', mafia: 'p11', doctor: 'p11', detective: 'p1' });
   // Day 8: Dr. Lecter alone in defense leaves the table during the vote: nobody is eliminated.
@@ -315,10 +319,22 @@ function buildEndRecap(): G {
   g = playNight(g, { doctor: 'p6', detective: 'p1' });
   // Day 9: the Seller is voted out and draws the Final Shot.
   g = voteOutAlone(g, 'p11');
-  g = more(g, [cmd('drawCard', { playerId: 'p11' }), cmd('publishCard', {}), cmd('callNight', {})]);
+  g = more(g, [cmd('drawCard', { playerId: 'p11', card: 'finalShot' }), cmd('publishCard', {}), cmd('callNight', {})]);
   // Night 9: the Final Shot kills the Godfather; the citizens win.
   g = playNight(g, { card: 'p1', doctor: 'p6' }, true);
   return more(g, [cmd('endGame', {})]);
+}
+
+/** Paper cards, twelve players by seat (TWELVE, then two Simple citizens). `cardPick`: day 1, p4 out, all six cards to
+ * pick from. `cardPickLeft`: Final Shot switched off, Green Path recorded on day 1, day 2, p12 out, four cards left. */
+export function buildS25FixtureGames(): Record<S25FixtureName, FixtureGame> {
+  const out = (x: G): FixtureGame => ({ events: renumber(x.events), clock: FIXTURE_CLOCK, seed: FIXTURE_SEED });
+  const seats: RoleId[] = [...TWELVE, 'simpleCitizen', 'simpleCitizen'];
+  const six: Settings['cards'] = ['greenPath', 'redCarpet', 'beautifulMind', 'insomnia', 'dizziness', 'finalShot'];
+  const pick = outByVote(cast(seats, { cards: six }), 'p4');
+  const dayOne = finishCard(draw(outByVote(cast(seats, { cards: six.filter((c) => c !== 'finalShot') }), 'p4'), 'greenPath'));
+  const left = outByVote(passNight(dayOne, { mafia: null }), 'p12');
+  return { cardPick: out(pick), cardPickLeft: out(left) };
 }
 
 /** Twenty players, seven days: every living player takes a challenge each day; mafia shots each night. */
@@ -381,7 +397,7 @@ export function buildHistoryFixtures(): Record<(typeof HISTORY_FIXTURES)[number]
 }
 export const historyFixtureFile = (name: (typeof HISTORY_FIXTURES)[number]) => new URL(`./history/${name}.json`, import.meta.url);
 
-export const fixtureFile = (name: FixtureName | S9FixtureName | S10FixtureName | S11FixtureName | S13FixtureName | S14FixtureName | S17FixtureName) => new URL(`./${name}.json`, import.meta.url);
+export const fixtureFile = (name: FixtureName | S9FixtureName | S10FixtureName | S11FixtureName | S13FixtureName | S14FixtureName | S17FixtureName | S25FixtureName) => new URL(`./${name}.json`, import.meta.url);
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const games = buildFixtureGames();
@@ -398,6 +414,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   for (const name of S14_FIXTURES) writeFileSync(fixtureFile(name), `${JSON.stringify(s14[name], null, 1)}\n`);
   const s17 = buildS17FixtureGames();
   for (const name of S17_FIXTURES) writeFileSync(fixtureFile(name), `${JSON.stringify(s17[name], null, 1)}\n`);
+  const s25 = buildS25FixtureGames();
+  for (const name of S25_FIXTURES) writeFileSync(fixtureFile(name), `${JSON.stringify(s25[name], null, 1)}\n`);
   const history = buildHistoryFixtures();
   for (const name of HISTORY_FIXTURES) writeFileSync(historyFixtureFile(name), `${JSON.stringify(history[name], null, 1)}\n`);
 }

@@ -1,7 +1,7 @@
 // The command union. S3 implements lobby, setup, seating, dealing and the introduction night; S4 the night
 // and the morning; S6 the day and the end; S7 the last-move cards. Every declared command is implemented.
 import type { Actor, EliminationCause, Profile, VoteKind, Visibility } from './events.ts';
-import type { PlayerId, RoleId, ThemeId } from './ids.ts';
+import type { CardId, PlayerId, RoleId, ThemeId } from './ids.ts';
 import type { CardChoice, Choice, LineKey, MayorChoice, MorningItem, Outcome, Settings, StepKey } from './types.ts';
 
 type Empty = Record<string, never>;
@@ -48,7 +48,8 @@ export type CommandPayloads = {
   eliminate: { playerId: PlayerId; cause: EliminationCause };
   callNight: Empty;
   // Cards (S7)
-  drawCard: { playerId: PlayerId };
+  /** `card` is what the player drew at the table: manual dealing only, and required there (S25, R16). */
+  drawCard: { playerId: PlayerId; card?: CardId };
   setCardChoice: { choice: CardChoice };
   publishCard: Empty;
   // End

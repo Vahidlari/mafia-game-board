@@ -1,9 +1,10 @@
 // The last-move card of the day (R16 to R20): God draws it for the player who went out, enters what the drawer says
-// and publishes it. A Beautiful Mind guess lists every role in the game for any drawer (decision 3); the engine
-// refuses a mafia role for a mafia drawer.
+// and publishes it. With paper cards the player draws at the table and God taps the card he took (S25). A Beautiful
+// Mind guess lists every role in the game for any drawer (decision 3); the engine refuses a mafia role for a mafia
+// drawer.
 import { useState, type ReactElement } from 'react';
 import { createPortal } from 'react-dom';
-import { byFixedOrder, CARD_DATA, cardOffer, dealList, nextCard, todaysDraw, type RoleId } from '../../../engine/index.ts';
+import { byFixedOrder, CARD_DATA, cardOffer, cardsLeft, dealList, nextCard, todaysDraw, type RoleId } from '../../../engine/index.ts';
 import { cardEffect, cardTodo, roleName } from '../../shared/content.ts';
 import { t, Text } from '../../shared/i18n.ts';
 import { Name } from '../../shared/Name.tsx';
@@ -26,6 +27,25 @@ export function LastMove({ god, slot }: { god: GameGod; slot?: HTMLElement | nul
   const drawer = playerOf(game, drawerId);
   const drawerName = <Name>{drawer.name}</Name>;
   if (!draw || !offer) {
+    if (game.settings.dealing === 'manual' && nextCard(game)) {
+      return (
+        <section className="card-panel">
+          <NarrationLine game={game} event="cardDraw" names={[drawer.name]} />
+          <h3 className="setting__label card-picks__label">
+            <Text k="god.card.record" params={{ name: drawerName }} />
+          </h3>
+          <ul className="card-picks" data-card-picker>
+            {cardsLeft(game).map((id) => (
+              <li key={id}>
+                <button className="card-pick" type="button" data-card-pick={id} onClick={() => god.send('drawCard', { playerId: drawerId, card: id })}>
+                  <CardArt id={id} />
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      );
+    }
     return (
       <section className="card-panel">
         {nextCard(game) ? (

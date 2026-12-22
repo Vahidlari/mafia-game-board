@@ -189,7 +189,7 @@ describe('manual dealing with a right Beautiful Mind guess', () => {
     afterIntro = p.lastView()?.view;
     // Day 1: seat 10 (a Simple citizen) is voted out, draws Beautiful Mind and rightly names seat 5 as the Detective.
     await outByVote(t, seat(10));
-    await t.step('drawCard', { playerId: seat(10) });
+    await t.step('drawCard', { playerId: seat(10), card: 'beautifulMind' });
     await t.step('setCardChoice', { choice: { target: seat(5), role: 'detective' } });
     await t.step('publishCard');
     await mafiaLeave(t);

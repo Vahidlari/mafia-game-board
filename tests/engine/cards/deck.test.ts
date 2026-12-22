@@ -15,7 +15,7 @@ import {
 import { cmd, dealtGame, env, more } from '../../fixtures/engine.ts';
 import { leave, toDefense, typesSince } from '../../fixtures/day.ts';
 import { choose, draw, drawer, finishCard, outByVote, passNight, publish } from '../../fixtures/cards.ts';
-import { ALL, BASE, alive, cast, fullNight, player, tryCmd, type G } from '../../fixtures/night.ts';
+import { ALL, BASE, alive, cast, castAuto, fullNight, player, tryCmd, type G } from '../../fixtures/night.ts';
 
 // BASE: p1 Godfather, p2 Dr. Lecter, p3 Simple mafia, p4 Doctor, p5 Detective, p6 Professional, p7 Die-hard,
 // p8 Psychiatrist, p9 and p10 Simple citizens. ALL: p1 Godfather, p2 Dr. Lecter, p3 Joker, p4 Bodyguard,
@@ -197,7 +197,8 @@ test('[R16] repeated card commands are refused; a choice may change until publis
 });
 
 test('[A1] undoing CardDrawn and drawing again gives the same card from the same remaining deck', () => {
-  const out = outByVote(cast(BASE, { cards: ['greenPath', 'redCarpet', 'insomnia'] }), 'p10');
+  // Automatic dealing: the only mode where the app draws (S25).
+  const out = outByVote(castAuto(10, { roleList: BASE.filter((r) => r !== C), cards: ['greenPath', 'redCarpet', 'insomnia'] }), 'p10');
   const g = draw(out);
   const drawnEvent = g.events.at(-1);
   expect(drawnEvent?.type).toBe('CardDrawn');

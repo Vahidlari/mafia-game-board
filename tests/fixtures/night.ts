@@ -68,6 +68,13 @@ export function cast(roles: RoleId[], patch: Partial<Settings> = {}, startSeat =
   return more(reg, [...Array.from({ length: steps }, () => cmd('advanceStep', {})), cmd('startDay', { startSeat })]);
 }
 
+/** An automatic game of n players (roles by the seeded deal), the introduction night walked, day 1 started (S25). */
+export function castAuto(n: number, patch: Partial<Settings> = {}, seed = 1): G {
+  const g = more(dealtGame(n, { ...patch, dealing: 'auto' }, seed), [cmd('startNight', {})]);
+  const steps = g.state.night?.steps.length ?? 0;
+  return more(g, [...Array.from({ length: steps }, () => cmd('advanceStep', {})), cmd('startDay', { startSeat: 1 })]);
+}
+
 /** The id of the k-th (from 0) player holding a role. */
 export function who(g: G, role: RoleId, k = 0): string {
   const hits = g.state.players.filter((p) => p.role === role || (!p.role && role === 'simpleCitizen'));

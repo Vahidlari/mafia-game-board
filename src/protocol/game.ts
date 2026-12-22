@@ -112,7 +112,7 @@ export const ENGINE_PAYLOADS = {
   pickLottery: obj({ playerId: id, card: seat.optional() }),
   eliminate: obj({ playerId: id, cause: z.enum(CAUSES) }),
   callNight: empty,
-  drawCard: obj({ playerId: id }),
+  drawCard: obj({ playerId: id, card: z.enum(CARDS).optional() }),
   setCardChoice: obj({ choice: obj({ target: id, role: role.optional() }) }),
   publishCard: empty,
   endGame: empty,
