@@ -1,0 +1,326 @@
+
+Running 12 tests using 1 worker
+
+  ✘   1 [chromium] › tests/e2e/remove-player.spec.ts:29:1 › [UX17] each saved profile in the add-player sheet has a button that says edit and delete; a short press on delete keeps the profile, the hold deletes it from the sheet and from a phone's join list @S27 (816ms)
+  ✘   2 [chromium] › tests/e2e/remove-player.spec.ts:52:1 › [UX17] in the lobby one held action removes a joined player and deletes the profile: the public screen, God's list, the add-player sheet, another phone's join list and his own phone no longer show him; a short press changes nothing @S27 (776ms)
+  ✘   3 [chromium] › tests/e2e/remove-player.spec.ts:89:1 › [UX17] remove from this game takes one tap, leaves the public screen, keeps the saved profile and can be undone from the toast @S27 (10.4s)
+  ✘   4 [chromium] › tests/e2e/remove-player.spec.ts:115:1 › [UX17] after delete for good no undo toast shows; undo from the log brings the player back to the game without a saved profile, and he can be deleted again without a refusal @S27 (45.1s)
+  ✘   5 [chromium] › tests/e2e/remove-player.spec.ts:141:1 › [UX17] after dealing God has no remove or delete control, and deleting a player's profile is refused @S27 (10.4s)
+  ✘   6 [chromium] › tests/e2e/remove-player.spec.ts:157:1 › [UX17] deleting a profile leaves the finished games as they were: the history still lists him by name and role @S27 (2.0m)
+  ✘   7 [webkit] › tests/e2e/remove-player.spec.ts:29:1 › [UX17] each saved profile in the add-player sheet has a button that says edit and delete; a short press on delete keeps the profile, the hold deletes it from the sheet and from a phone's join list @S27 (11.8s)
+  ✘   8 [webkit] › tests/e2e/remove-player.spec.ts:52:1 › [UX17] in the lobby one held action removes a joined player and deletes the profile: the public screen, God's list, the add-player sheet, another phone's join list and his own phone no longer show him; a short press changes nothing @S27 (12.2s)
+  ✘   9 [webkit] › tests/e2e/remove-player.spec.ts:89:1 › [UX17] remove from this game takes one tap, leaves the public screen, keeps the saved profile and can be undone from the toast @S27 (11.0s)
+  ✘  10 [webkit] › tests/e2e/remove-player.spec.ts:115:1 › [UX17] after delete for good no undo toast shows; undo from the log brings the player back to the game without a saved profile, and he can be deleted again without a refusal @S27 (45.1s)
+  ✘  11 [webkit] › tests/e2e/remove-player.spec.ts:141:1 › [UX17] after dealing God has no remove or delete control, and deleting a player's profile is refused @S27 (10.9s)
+  ✘  12 [webkit] › tests/e2e/remove-player.spec.ts:157:1 › [UX17] deleting a profile leaves the finished games as they were: the history still lists him by name and role @S27 (2.0m)
+
+
+  1) [chromium] › tests/e2e/remove-player.spec.ts:29:1 › [UX17] each saved profile in the add-player sheet has a button that says edit and delete; a short press on delete keeps the profile, the hold deletes it from the sheet and from a phone's join list @S27 
+
+    Error: missing string: god.profile.edit
+
+       at ../../src/client/shared/i18n.ts:20
+
+      18 | const missing = (key: string): string => {
+      19 |   if (import.meta.env?.PROD) return key;
+    > 20 |   throw new Error(`missing string: ${key}`);
+         |         ^
+      21 | };
+      22 |
+      23 | export function t(key: string, params?: Record<string, Param>): string {
+        at missing (/Users/vahid/MyProjects/mafia-game-board/src/client/shared/i18n.ts:20:9)
+        at t (/Users/vahid/MyProjects/mafia-game-board/src/client/shared/i18n.ts:24:31)
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/remove-player.spec.ts:39:61
+
+    Error Context: reports/playwright/remove-player--UX17-each-s-fd5ac-rom-a-phone-s-join-list-S27-chromium/error-context.md
+
+  2) [chromium] › tests/e2e/remove-player.spec.ts:52:1 › [UX17] in the lobby one held action removes a joined player and deletes the profile: the public screen, God's list, the add-player sheet, another phone's join list and his own phone no longer show him; a short press changes nothing @S27 
+
+    Error: missing string: god.player.delete
+
+       at ../../src/client/shared/i18n.ts:20
+
+      18 | const missing = (key: string): string => {
+      19 |   if (import.meta.env?.PROD) return key;
+    > 20 |   throw new Error(`missing string: ${key}`);
+         |         ^
+      21 | };
+      22 |
+      23 | export function t(key: string, params?: Record<string, Param>): string {
+        at missing (/Users/vahid/MyProjects/mafia-game-board/src/client/shared/i18n.ts:20:9)
+        at t (/Users/vahid/MyProjects/mafia-game-board/src/client/shared/i18n.ts:24:31)
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/remove-player.spec.ts:65:55
+
+    Error Context: reports/playwright/remove-player--UX17-in-the-96443-t-press-changes-nothing-S27-chromium/error-context.md
+
+  3) [chromium] › tests/e2e/remove-player.spec.ts:89:1 › [UX17] remove from this game takes one tap, leaves the public screen, keeps the saved profile and can be undone from the toast @S27 
+
+    Error: expect(locator).not.toHaveClass(expected) failed
+
+    Locator: locator('[data-sheet="player"] .remove')
+    Expected pattern: not /btn--reject/
+    Received string: "btn btn--god btn--reject remove"
+    Timeout: 10000ms
+
+    Call log:
+      - Expect "not toHaveClass" locator('[data-sheet="player"] .remove') with timeout 10000ms
+      - waiting for locator('[data-sheet="player"] .remove')
+        24 × locator resolved to <button type="button" class="btn btn--god btn--reject remove">بیرون از این بازی</button>
+           - unexpected value "btn btn--god btn--reject remove"
+
+
+       97 |   const remove = god.locator('[data-sheet="player"] .remove');
+       98 |   await expect(remove).toHaveText(t('god.player.remove'));
+    >  99 |   await expect(remove).not.toHaveClass(/btn--reject/);
+          |                            ^
+      100 |   await expect(god.locator(DELETE_PLAYER)).toHaveClass(/btn--reject/);
+      101 |   await remove.click();
+      102 |   await expect(tile(god, SARA)).toHaveCount(0);
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/remove-player.spec.ts:99:28
+
+    Error Context: reports/playwright/remove-player--UX17-remove-de05b-e-undone-from-the-toast-S27-chromium/error-context.md
+
+  4) [chromium] › tests/e2e/remove-player.spec.ts:115:1 › [UX17] after delete for good no undo toast shows; undo from the log brings the player back to the game without a saved profile, and he can be deleted again without a refusal @S27 
+
+    Test timeout of 45000ms exceeded.
+
+    Error: locator.hover: Target page, context or browser has been closed
+    Call log:
+      - waiting for locator('[data-sheet="player"] [data-action="delete-player"]')
+
+
+       at s11-helpers.ts:87
+
+      85 |
+      86 | export async function hold(page: Page, selector: string, ms: number): Promise<void> {
+    > 87 |   await page.locator(selector).hover();
+         |                                ^
+      88 |   await page.mouse.down();
+      89 |   await page.waitForTimeout(ms);
+      90 |   await page.mouse.up();
+        at hold (/Users/vahid/MyProjects/mafia-game-board/tests/e2e/s11-helpers.ts:87:32)
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/remove-player.spec.ts:120:9
+
+    Error Context: reports/playwright/remove-player--UX17-after--a876b-again-without-a-refusal-S27-chromium/error-context.md
+
+  5) [chromium] › tests/e2e/remove-player.spec.ts:141:1 › [UX17] after dealing God has no remove or delete control, and deleting a player's profile is refused @S27 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('[data-player], .add-player, .remove, [data-action="delete-player"], [data-action="delete-profile"]')
+    Expected: 0
+    Received: 8
+    Timeout:  10000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('[data-player], .add-player, .remove, [data-action="delete-player"], [data-action="delete-profile"]') with timeout 10000ms
+      - waiting for locator('[data-player], .add-player, .remove, [data-action="delete-player"], [data-action="delete-profile"]')
+        24 × locator resolved to 8 elements
+           - unexpected value "8"
+
+
+      149 |   await node.send('deal');
+      150 |   await expect(god.locator('[data-screen="dealt"]')).toBeVisible();
+    > 151 |   await expect(god.locator('[data-player], .add-player, .remove, [data-action="delete-player"], [data-action="delete-profile"]')).toHaveCount(0);
+          |                                                                                                                                   ^
+      152 |   const profileId = node.view().game?.players[0].profileId as string;
+      153 |   await expect(node.send('deleteProfile', { profileId })).rejects.toThrow('profileInGame');
+      154 |   expect(node.view().profiles.map((p) => p.profileId)).toContain(profileId);
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/remove-player.spec.ts:151:131
+
+    Error Context: reports/playwright/remove-player--UX17-after--650a3-er-s-profile-is-refused-S27-chromium/error-context.md
+
+  6) [chromium] › tests/e2e/remove-player.spec.ts:157:1 › [UX17] deleting a profile leaves the finished games as they were: the history still lists him by name and role @S27 
+
+    Test timeout of 120000ms exceeded.
+
+    Error: locator.hover: Target page, context or browser has been closed
+    Call log:
+      - waiting for locator('[data-sheet="add"] [data-action="delete-profile"]')
+
+
+       at s11-helpers.ts:87
+
+      85 |
+      86 | export async function hold(page: Page, selector: string, ms: number): Promise<void> {
+    > 87 |   await page.locator(selector).hover();
+         |                                ^
+      88 |   await page.mouse.down();
+      89 |   await page.waitForTimeout(ms);
+      90 |   await page.mouse.up();
+        at hold (/Users/vahid/MyProjects/mafia-game-board/tests/e2e/s11-helpers.ts:87:32)
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/remove-player.spec.ts:175:9
+
+    Error Context: reports/playwright/remove-player--UX17-deleti-6f41e-ts-him-by-name-and-role-S27-chromium/error-context.md
+
+  7) [webkit] › tests/e2e/remove-player.spec.ts:29:1 › [UX17] each saved profile in the add-player sheet has a button that says edit and delete; a short press on delete keeps the profile, the hold deletes it from the sheet and from a phone's join list @S27 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: locator('[data-sheet="add"]').locator('.profile__edit')
+    Timeout: 10000ms
+    - Expected  - 2
+    + Received  + 2
+
+      Array [
+    -   "ویرایش و حذف",
+    -   "ویرایش و حذف",
+    +   "تغییر اسم",
+    +   "تغییر اسم",
+      ]
+
+    Call log:
+      - Expect "toHaveText" locator('[data-sheet="add"]').locator('.profile__edit') with timeout 10000ms
+      - waiting for locator('[data-sheet="add"]').locator('.profile__edit')
+        24 × locator resolved to 2 elements
+
+
+      37 |   await god.locator('.add-player').click();
+      38 |   const sheet = god.locator('[data-sheet="add"]');
+    > 39 |   await expect(sheet.locator('.profile__edit')).toHaveText([t('god.profile.edit'), t('god.profile.edit')]);
+         |                                                 ^
+      40 |   await sheet.locator('li', { hasText: SARA }).locator('.profile__edit').click();
+      41 |   await hold(god, DELETE_PROFILE, 300);
+      42 |   await expect(sheet.locator('[data-profile]', { hasText: SARA })).toBeVisible();
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/remove-player.spec.ts:39:49
+
+    Error Context: reports/playwright/remove-player--UX17-each-s-fd5ac-rom-a-phone-s-join-list-S27-webkit/error-context.md
+
+  8) [webkit] › tests/e2e/remove-player.spec.ts:52:1 › [UX17] in the lobby one held action removes a joined player and deletes the profile: the public screen, God's list, the add-player sheet, another phone's join list and his own phone no longer show him; a short press changes nothing @S27 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: locator('[data-sheet="player"] [data-action="delete-player"]')
+    Expected: "حذف برای همیشه"
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" locator('[data-sheet="player"] [data-action="delete-player"]') with timeout 10000ms
+      - waiting for locator('[data-sheet="player"] [data-action="delete-player"]')
+
+
+      63 |
+      64 |   await tile(god, SARA).click();
+    > 65 |   await expect(god.locator(DELETE_PLAYER)).toHaveText(t('god.player.delete'));
+         |                                            ^
+      66 |   await expect(god.locator('[data-sheet="player"]')).toContainText(t('god.player.deleteHold'));
+      67 |   await hold(god, DELETE_PLAYER, 300);
+      68 |   await expect(god.locator(DELETE_PLAYER)).toBeVisible();
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/remove-player.spec.ts:65:44
+
+    Error Context: reports/playwright/remove-player--UX17-in-the-96443-t-press-changes-nothing-S27-webkit/error-context.md
+
+  9) [webkit] › tests/e2e/remove-player.spec.ts:89:1 › [UX17] remove from this game takes one tap, leaves the public screen, keeps the saved profile and can be undone from the toast @S27 
+
+    Error: expect(locator).not.toHaveClass(expected) failed
+
+    Locator: locator('[data-sheet="player"] .remove')
+    Expected pattern: not /btn--reject/
+    Received string: "btn btn--god btn--reject remove"
+    Timeout: 10000ms
+
+    Call log:
+      - Expect "not toHaveClass" locator('[data-sheet="player"] .remove') with timeout 10000ms
+      - waiting for locator('[data-sheet="player"] .remove')
+        24 × locator resolved to <button type="button" class="btn btn--god btn--reject remove">بیرون از این بازی</button>
+           - unexpected value "btn btn--god btn--reject remove"
+
+
+       97 |   const remove = god.locator('[data-sheet="player"] .remove');
+       98 |   await expect(remove).toHaveText(t('god.player.remove'));
+    >  99 |   await expect(remove).not.toHaveClass(/btn--reject/);
+          |                            ^
+      100 |   await expect(god.locator(DELETE_PLAYER)).toHaveClass(/btn--reject/);
+      101 |   await remove.click();
+      102 |   await expect(tile(god, SARA)).toHaveCount(0);
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/remove-player.spec.ts:99:28
+
+    Error Context: reports/playwright/remove-player--UX17-remove-de05b-e-undone-from-the-toast-S27-webkit/error-context.md
+
+  10) [webkit] › tests/e2e/remove-player.spec.ts:115:1 › [UX17] after delete for good no undo toast shows; undo from the log brings the player back to the game without a saved profile, and he can be deleted again without a refusal @S27 
+
+    Test timeout of 45000ms exceeded.
+
+    Error: locator.hover: Target page, context or browser has been closed
+    Call log:
+      - waiting for locator('[data-sheet="player"] [data-action="delete-player"]')
+
+
+       at s11-helpers.ts:87
+
+      85 |
+      86 | export async function hold(page: Page, selector: string, ms: number): Promise<void> {
+    > 87 |   await page.locator(selector).hover();
+         |                                ^
+      88 |   await page.mouse.down();
+      89 |   await page.waitForTimeout(ms);
+      90 |   await page.mouse.up();
+        at hold (/Users/vahid/MyProjects/mafia-game-board/tests/e2e/s11-helpers.ts:87:32)
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/remove-player.spec.ts:120:9
+
+    Error Context: reports/playwright/remove-player--UX17-after--a876b-again-without-a-refusal-S27-webkit/error-context.md
+
+  11) [webkit] › tests/e2e/remove-player.spec.ts:141:1 › [UX17] after dealing God has no remove or delete control, and deleting a player's profile is refused @S27 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('[data-player], .add-player, .remove, [data-action="delete-player"], [data-action="delete-profile"]')
+    Expected: 0
+    Received: 8
+    Timeout:  10000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('[data-player], .add-player, .remove, [data-action="delete-player"], [data-action="delete-profile"]') with timeout 10000ms
+      - waiting for locator('[data-player], .add-player, .remove, [data-action="delete-player"], [data-action="delete-profile"]')
+        24 × locator resolved to 8 elements
+           - unexpected value "8"
+
+
+      149 |   await node.send('deal');
+      150 |   await expect(god.locator('[data-screen="dealt"]')).toBeVisible();
+    > 151 |   await expect(god.locator('[data-player], .add-player, .remove, [data-action="delete-player"], [data-action="delete-profile"]')).toHaveCount(0);
+          |                                                                                                                                   ^
+      152 |   const profileId = node.view().game?.players[0].profileId as string;
+      153 |   await expect(node.send('deleteProfile', { profileId })).rejects.toThrow('profileInGame');
+      154 |   expect(node.view().profiles.map((p) => p.profileId)).toContain(profileId);
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/remove-player.spec.ts:151:131
+
+    Error Context: reports/playwright/remove-player--UX17-after--650a3-er-s-profile-is-refused-S27-webkit/error-context.md
+
+  12) [webkit] › tests/e2e/remove-player.spec.ts:157:1 › [UX17] deleting a profile leaves the finished games as they were: the history still lists him by name and role @S27 
+
+    Test timeout of 120000ms exceeded.
+
+    Error: locator.hover: Target page, context or browser has been closed
+    Call log:
+      - waiting for locator('[data-sheet="add"] [data-action="delete-profile"]')
+
+
+       at s11-helpers.ts:87
+
+      85 |
+      86 | export async function hold(page: Page, selector: string, ms: number): Promise<void> {
+    > 87 |   await page.locator(selector).hover();
+         |                                ^
+      88 |   await page.mouse.down();
+      89 |   await page.waitForTimeout(ms);
+      90 |   await page.mouse.up();
+        at hold (/Users/vahid/MyProjects/mafia-game-board/tests/e2e/s11-helpers.ts:87:32)
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/remove-player.spec.ts:175:9
+
+    Error Context: reports/playwright/remove-player--UX17-deleti-6f41e-ts-him-by-name-and-role-S27-webkit/error-context.md
+
+  12 failed
+    [chromium] › tests/e2e/remove-player.spec.ts:29:1 › [UX17] each saved profile in the add-player sheet has a button that says edit and delete; a short press on delete keeps the profile, the hold deletes it from the sheet and from a phone's join list @S27 
+    [chromium] › tests/e2e/remove-player.spec.ts:52:1 › [UX17] in the lobby one held action removes a joined player and deletes the profile: the public screen, God's list, the add-player sheet, another phone's join list and his own phone no longer show him; a short press changes nothing @S27 
+    [chromium] › tests/e2e/remove-player.spec.ts:89:1 › [UX17] remove from this game takes one tap, leaves the public screen, keeps the saved profile and can be undone from the toast @S27 
+    [chromium] › tests/e2e/remove-player.spec.ts:115:1 › [UX17] after delete for good no undo toast shows; undo from the log brings the player back to the game without a saved profile, and he can be deleted again without a refusal @S27 
+    [chromium] › tests/e2e/remove-player.spec.ts:141:1 › [UX17] after dealing God has no remove or delete control, and deleting a player's profile is refused @S27 
+    [chromium] › tests/e2e/remove-player.spec.ts:157:1 › [UX17] deleting a profile leaves the finished games as they were: the history still lists him by name and role @S27 
+    [webkit] › tests/e2e/remove-player.spec.ts:29:1 › [UX17] each saved profile in the add-player sheet has a button that says edit and delete; a short press on delete keeps the profile, the hold deletes it from the sheet and from a phone's join list @S27 
+    [webkit] › tests/e2e/remove-player.spec.ts:52:1 › [UX17] in the lobby one held action removes a joined player and deletes the profile: the public screen, God's list, the add-player sheet, another phone's join list and his own phone no longer show him; a short press changes nothing @S27 
+    [webkit] › tests/e2e/remove-player.spec.ts:89:1 › [UX17] remove from this game takes one tap, leaves the public screen, keeps the saved profile and can be undone from the toast @S27 
+    [webkit] › tests/e2e/remove-player.spec.ts:115:1 › [UX17] after delete for good no undo toast shows; undo from the log brings the player back to the game without a saved profile, and he can be deleted again without a refusal @S27 
+    [webkit] › tests/e2e/remove-player.spec.ts:141:1 › [UX17] after dealing God has no remove or delete control, and deleting a player's profile is refused @S27 
+    [webkit] › tests/e2e/remove-player.spec.ts:157:1 › [UX17] deleting a profile leaves the finished games as they were: the history still lists him by name and role @S27 

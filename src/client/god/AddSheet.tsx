@@ -31,12 +31,14 @@ export function AddSheet({ god, onClose }: { god: GameGod; onClose(): void }) {
                 <div className="profile">
                   <button className="profile__add" type="button" data-profile={p.profileId} onClick={() => god.send('addPlayer', { profileId: p.profileId })}>
                     <Avatar name={p.name} avatar={p.avatar} />
-                    <Name>{p.name}</Name>
-                    {p.games !== undefined && (
-                      <span className="profile__games" data-profile-games>
-                        {t('god.history.games', { n: p.games })}
-                      </span>
-                    )}
+                    <span className="profile__who">
+                      <Name>{p.name}</Name>
+                      {p.games !== undefined && (
+                        <span className="profile__games" data-profile-games>
+                          {t('god.history.games', { n: p.games })}
+                        </span>
+                      )}
+                    </span>
                   </button>
                   <button
                     className="btn profile__edit"
@@ -44,7 +46,7 @@ export function AddSheet({ god, onClose }: { god: GameGod; onClose(): void }) {
                     aria-expanded={editing?.profileId === p.profileId}
                     onClick={() => setEditing(editing?.profileId === p.profileId ? null : { profileId: p.profileId, name: p.name })}
                   >
-                    {t('god.profile.rename')}
+                    {t('god.profile.edit')}
                   </button>
                 </div>
                 {editing?.profileId === p.profileId && (
@@ -71,7 +73,7 @@ export function AddSheet({ god, onClose }: { god: GameGod; onClose(): void }) {
                         {t('god.profile.save')}
                       </button>
                     </form>
-                    <HoldButton className="btn btn--god btn--reject" onHold={() => god.send('deleteProfile', { profileId: p.profileId })}>
+                    <HoldButton className="btn btn--god btn--reject" action="delete-profile" onHold={() => god.send('deleteProfile', { profileId: p.profileId })}>
                       {t('god.profile.delete')}
                     </HoldButton>
                     <p className="hint">{t('god.profile.deleteHold')}</p>

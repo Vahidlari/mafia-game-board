@@ -672,19 +672,31 @@ html[data-night] .sheet {
 }
 .profile__add {
   flex: 1;
+  min-inline-size: 0;
   display: flex;
   align-items: center;
-  gap: calc(var(--space) * 3);
+  gap: 8px;
   min-block-size: var(--touch-god);
-  padding: calc(var(--space) * 1) calc(var(--space) * 3);
+  padding: calc(var(--space) * 1) 8px;
   border-radius: var(--radius-tile);
   border: 1px solid var(--accent-dim);
   background: var(--card-bg);
   color: var(--ink);
 }
 .profile__edit {
+  flex-shrink: 0;
   min-block-size: var(--touch-god);
-  font-size: 13px;
+  padding-inline: 8px;
+  font-size: 15px;
+}
+.profile__who {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-inline-size: 0;
+  text-align: start;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
 }
 .profile__panel {
   display: flex;
@@ -1856,4 +1868,18 @@ html[data-night][data-theme='c'] .role-portrait--c::before {
 }
 html[data-night][data-theme='c'] .role-portrait--c .role-portrait__emblem {
   inset: 7px 7px 20px;
+}
+
+/* S27: the add-player and player sheets. No text under 15 px, and the red text holds 4.5:1 (the border stays red). */
+.sheet:is([data-sheet='add'], [data-sheet='player']) :is(.hint, .sheet__label) {
+  font-size: 15px;
+}
+html[data-theme='c']:not([data-night]) .sheet:is([data-sheet='add'], [data-sheet='player']) .hint {
+  color: var(--accent-dim);
+}
+.sheet:is([data-sheet='add'], [data-sheet='player']) .btn--reject {
+  color: color-mix(in srgb, var(--danger) 55%, var(--ink));
+}
+.profile__who .profile__games {
+  margin-inline-start: 0;
 }
