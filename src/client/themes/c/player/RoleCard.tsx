@@ -7,6 +7,8 @@ import { roleCard } from '../../../shared/content.ts';
 import { t } from '../../../shared/i18n.ts';
 import { ROLE_SIDE, type RoleId } from '../../../shared/roles.ts';
 import { Emblem } from '../../../shared/ui/Emblem.tsx';
+import { RolePortrait } from '../../../shared/ui/RolePortrait.tsx';
+import { usePortrait } from '../../../shared/ui/usePortrait.ts';
 import { Folder, Stamp } from '../Marks.tsx';
 
 function Back({ text }: { text: string }) {
@@ -24,6 +26,7 @@ const isHoldKey = (e: KeyboardEvent) => e.key === ' ' || e.key === 'Enter';
 
 export function RoleCard({ role }: { role: RoleId | undefined }) {
   const { held, show, hide } = useCard();
+  const portrait = usePortrait(role);
   if (!role) {
     return (
       <div className="c-card c-card--paper" data-role-card>
@@ -37,6 +40,7 @@ export function RoleCard({ role }: { role: RoleId | undefined }) {
         className="c-card"
         data-role-card
         data-held={held ? '' : undefined}
+        data-portrait-ready={portrait.ready ? '' : undefined}
         role="button"
         tabIndex={0}
         onPointerDown={(e) => e.button === 0 && show()}
@@ -53,8 +57,11 @@ export function RoleCard({ role }: { role: RoleId | undefined }) {
       >
         <Back text={t('player.card.hold')} />
         {held && (
-          <div className="c-card__face" data-role-face data-side={ROLE_SIDE[role]}>
-            <Emblem id={role} />
+          <div className="c-card__face role-face" data-role-face data-side={ROLE_SIDE[role]}>
+            <RolePortrait role={role} theme="c" url={portrait.url} ready={portrait.ready} />
+            <div className="role-face__id">
+              <Emblem id={role} />
+            </div>
             <span className="c-side">{t(`side.${ROLE_SIDE[role]}`)}</span>
             <p className="c-card__text">{roleCard(role)}</p>
           </div>

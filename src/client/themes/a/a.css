@@ -448,7 +448,7 @@
 
 [data-side='mafia'] > .a-side {
   background: rgba(200, 50, 60, 0.2);
-  color: var(--danger);
+  color: #f08088; /* S24: the red was 3.25:1 on the card; this is above 4.5:1 */
 }
 
 /* The night on the phone: only dark. */

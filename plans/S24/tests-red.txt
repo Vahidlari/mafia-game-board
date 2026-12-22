@@ -1,0 +1,132 @@
+S24 tests, recorded before any code (base d8bf461, built dist without portraits):
+
+== vitest tests/assets/art.test.ts ==
+stderr | tests/assets/art.test.ts > [UX11] every file in assets/portraits is named by a role id, is a 512 × 512 WebP of at most 80 KB and holds no metadata
+   × [UX11] the manifest maps all 14 roles, 6 cards, 3 card backs and 26 avatars to files that exist 5ms
+   ✓ [UX11] each SVG has the 160 × 160 viewBox, round caps and joins, stroke widths 4 to 5, and no scaling transform 3ms
+   ✓ [UX11] each of the 10 portrait avatars is one 256 × 256 bare WebP of at most 40 KB inside a plain SVG wrapper 2ms
+   ✓ [UX11] every file in assets/portraits is named by a role id, is a 512 × 512 WebP of at most 80 KB and holds no metadata 1ms
+   × [UX11] the manifest lists a portrait for each of the 14 roles as portraits/<roleId>.webp, and each file passes the portrait check 1ms
+   × [UX11] assets/portraits holds exactly the 14 role portraits, each listed in the manifest 1ms
+   × [UX11] the art check fails when a portrait is missing, unlisted, misnamed or not a bare WebP 32ms
+   × [UX11] the art lookup finds every role's portrait through the real manifest, and an id without an entry gives null 0ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/assets/art.test.ts > [UX11] the manifest maps all 14 roles, 6 cards, 3 card backs and 26 avatars to files that exist
+ FAIL  tests/assets/art.test.ts > [UX11] the manifest lists a portrait for each of the 14 roles as portraits/<roleId>.webp, and each file passes the portrait check
+ FAIL  tests/assets/art.test.ts > [UX11] assets/portraits holds exactly the 14 role portraits, each listed in the manifest
+ FAIL  tests/assets/art.test.ts > [UX11] the art check fails when a portrait is missing, unlisted, misnamed or not a bare WebP
+ FAIL  tests/assets/art.test.ts > [UX11] the art lookup finds every role's portrait through the real manifest, and an id without an entry gives null
+      Tests  5 failed | 13 passed (18)
+
+== playwright --grep @S24 (chromium + webkit; failing tests, first error line each) ==
+  1) [chromium] › tests/e2e/portraits.spec.ts:16:1 › [SECRECY:player] a phone requests no role portrait before the deal, then only its own role's portrait, and at rest its page holds no portrait address @S24 
+    Error: built portrait of simpleCitizen
+  2) [chromium] › tests/e2e/portraits.spec.ts:44:1 › [SECRECY:player] with paper cards a phone requests no role portrait until the introduction night ends, then only its own @S24 
+    Error: built portrait of simpleCitizen
+  3) [chromium] › tests/e2e/portraits.spec.ts:69:3 › [SECRECY:public] in theme a the laptop requests no role portrait from the lobby through the night, the day, the end and the revealed recap @S24 
+    Error: built portrait of simpleCitizen
+  4) [chromium] › tests/e2e/portraits.spec.ts:69:3 › [SECRECY:public] in theme b the laptop requests no role portrait from the lobby through the night, the day, the end and the revealed recap @S24 
+    Error: built portrait of simpleCitizen
+  5) [chromium] › tests/e2e/portraits.spec.ts:69:3 › [SECRECY:public] in theme c the laptop requests no role portrait from the lobby through the night, the day, the end and the revealed recap @S24 
+    Error: built portrait of simpleCitizen
+  6) [chromium] › tests/e2e/portraits.spec.ts:92:3 › [UX8] in theme a God's show-role sheet requests only the picked player's portrait, on the pick, and shows it in the theme frame with the emblem seal only while held @S24 
+    Error: built portrait of simpleCitizen
+  7) [chromium] › tests/e2e/portraits.spec.ts:92:3 › [UX8] in theme b God's show-role sheet requests only the picked player's portrait, on the pick, and shows it in the theme frame with the emblem seal only while held @S24 
+    Error: built portrait of simpleCitizen
+  8) [chromium] › tests/e2e/portraits.spec.ts:92:3 › [UX8] in theme c God's show-role sheet requests only the picked player's portrait, on the pick, and shows it in the theme frame with the emblem seal only while held @S24 
+    Error: built portrait of simpleCitizen
+  9) [chromium] › tests/e2e/portraits.spec.ts:126:3 › [UX11] in theme a the held role card shows the own role's portrait in the theme frame, with the emblem seal and the role name beside it @S24 
+    Error: expect(locator).toHaveCount(expected) failed
+  10) [chromium] › tests/e2e/portraits.spec.ts:126:3 › [UX11] in theme b the held role card shows the own role's portrait in the theme frame, with the emblem seal and the role name beside it @S24 
+    Error: expect(locator).toHaveCount(expected) failed
+  11) [chromium] › tests/e2e/portraits.spec.ts:126:3 › [UX11] in theme c the held role card shows the own role's portrait in the theme frame, with the emblem seal and the role name beside it @S24 
+    Error: expect(locator).toHaveCount(expected) failed
+  12) [chromium] › tests/e2e/portraits.spec.ts:150:3 › [UX11] in theme a a portrait that cannot load leaves the role's emblem in a frame of the same size and the card still shows and hides @S24 
+    Error: expect(locator).toHaveCount(expected) failed
+  13) [chromium] › tests/e2e/portraits.spec.ts:150:3 › [UX11] in theme b a portrait that cannot load leaves the role's emblem in a frame of the same size and the card still shows and hides @S24 
+    Error: expect(locator).toHaveCount(expected) failed
+  14) [chromium] › tests/e2e/portraits.spec.ts:150:3 › [UX11] in theme c a portrait that cannot load leaves the role's emblem in a frame of the same size and the card still shows and hides @S24 
+    Error: expect(locator).toHaveCount(expected) failed
+  15) [chromium] › tests/e2e/portraits.spec.ts:185:1 › [UX11] the portrait is decoded before the first hold: the face shows it at once, and the frame keeps its size from rest to reveal @S24 
+    Error: expect(locator).toHaveCount(expected) failed
+  16) [chromium] › tests/e2e/portraits.spec.ts:218:3 › [UX4] in theme a at 360 × 640 the held card's face fits inside the card with all text at 15 px or more and no sideways scroll @S24 
+    Error: expect(locator).toHaveCount(expected) failed
+  17) [chromium] › tests/e2e/portraits.spec.ts:218:3 › [UX4] in theme b at 360 × 640 the held card's face fits inside the card with all text at 15 px or more and no sideways scroll @S24 
+    Error: expect(locator).toHaveCount(expected) failed
+  18) [chromium] › tests/e2e/portraits.spec.ts:218:3 › [UX4] in theme c at 360 × 640 the held card's face fits inside the card with all text at 15 px or more and no sideways scroll @S24 
+    Error: expect(locator).toHaveCount(expected) failed
+  19) [chromium] › tests/e2e/portraits.spec.ts:265:3 › [UX10] in theme a the portrait adds no animation or transition of its own, with or without reduced motion @S24 
+    Error: expect(locator).toHaveCount(expected) failed
+  20) [chromium] › tests/e2e/portraits.spec.ts:265:3 › [UX10] in theme b the portrait adds no animation or transition of its own, with or without reduced motion @S24 
+    Error: expect(locator).toHaveCount(expected) failed
+  21) [chromium] › tests/e2e/portraits.spec.ts:265:3 › [UX10] in theme c the portrait adds no animation or transition of its own, with or without reduced motion @S24 
+    Error: expect(locator).toHaveCount(expected) failed
+  22) [webkit] › tests/e2e/portraits.spec.ts:16:1 › [SECRECY:player] a phone requests no role portrait before the deal, then only its own role's portrait, and at rest its page holds no portrait address @S24 
+    Error: built portrait of simpleCitizen
+  23) [webkit] › tests/e2e/portraits.spec.ts:44:1 › [SECRECY:player] with paper cards a phone requests no role portrait until the introduction night ends, then only its own @S24 
+    Error: built portrait of simpleCitizen
+  24) [webkit] › tests/e2e/portraits.spec.ts:69:3 › [SECRECY:public] in theme a the laptop requests no role portrait from the lobby through the night, the day, the end and the revealed recap @S24 
+    Error: built portrait of simpleCitizen
+  25) [webkit] › tests/e2e/portraits.spec.ts:69:3 › [SECRECY:public] in theme b the laptop requests no role portrait from the lobby through the night, the day, the end and the revealed recap @S24 
+    Error: built portrait of simpleCitizen
+  26) [webkit] › tests/e2e/portraits.spec.ts:69:3 › [SECRECY:public] in theme c the laptop requests no role portrait from the lobby through the night, the day, the end and the revealed recap @S24 
+    Error: built portrait of simpleCitizen
+  27) [webkit] › tests/e2e/portraits.spec.ts:92:3 › [UX8] in theme a God's show-role sheet requests only the picked player's portrait, on the pick, and shows it in the theme frame with the emblem seal only while held @S24 
+    Error: built portrait of simpleCitizen
+  28) [webkit] › tests/e2e/portraits.spec.ts:92:3 › [UX8] in theme b God's show-role sheet requests only the picked player's portrait, on the pick, and shows it in the theme frame with the emblem seal only while held @S24 
+    Error: built portrait of simpleCitizen
+  29) [webkit] › tests/e2e/portraits.spec.ts:92:3 › [UX8] in theme c God's show-role sheet requests only the picked player's portrait, on the pick, and shows it in the theme frame with the emblem seal only while held @S24 
+    Error: built portrait of simpleCitizen
+  30) [webkit] › tests/e2e/portraits.spec.ts:126:3 › [UX11] in theme a the held role card shows the own role's portrait in the theme frame, with the emblem seal and the role name beside it @S24 
+    Error: expect(locator).toHaveCount(expected) failed
+  31) [webkit] › tests/e2e/portraits.spec.ts:126:3 › [UX11] in theme b the held role card shows the own role's portrait in the theme frame, with the emblem seal and the role name beside it @S24 
+    Error: expect(locator).toHaveCount(expected) failed
+  32) [webkit] › tests/e2e/portraits.spec.ts:126:3 › [UX11] in theme c the held role card shows the own role's portrait in the theme frame, with the emblem seal and the role name beside it @S24 
+    Error: expect(locator).toHaveCount(expected) failed
+  33) [webkit] › tests/e2e/portraits.spec.ts:150:3 › [UX11] in theme a a portrait that cannot load leaves the role's emblem in a frame of the same size and the card still shows and hides @S24 
+    Error: expect(locator).toHaveCount(expected) failed
+  34) [webkit] › tests/e2e/portraits.spec.ts:150:3 › [UX11] in theme b a portrait that cannot load leaves the role's emblem in a frame of the same size and the card still shows and hides @S24 
+    Error: expect(locator).toHaveCount(expected) failed
+  35) [webkit] › tests/e2e/portraits.spec.ts:150:3 › [UX11] in theme c a portrait that cannot load leaves the role's emblem in a frame of the same size and the card still shows and hides @S24 
+    Error: expect(locator).toHaveCount(expected) failed
+  36) [webkit] › tests/e2e/portraits.spec.ts:185:1 › [UX11] the portrait is decoded before the first hold: the face shows it at once, and the frame keeps its size from rest to reveal @S24 
+    Error: expect(locator).toHaveCount(expected) failed
+  37) [webkit] › tests/e2e/portraits.spec.ts:218:3 › [UX4] in theme a at 360 × 640 the held card's face fits inside the card with all text at 15 px or more and no sideways scroll @S24 
+    Error: expect(locator).toHaveCount(expected) failed
+  38) [webkit] › tests/e2e/portraits.spec.ts:218:3 › [UX4] in theme b at 360 × 640 the held card's face fits inside the card with all text at 15 px or more and no sideways scroll @S24 
+    Error: expect(locator).toHaveCount(expected) failed
+  39) [webkit] › tests/e2e/portraits.spec.ts:218:3 › [UX4] in theme c at 360 × 640 the held card's face fits inside the card with all text at 15 px or more and no sideways scroll @S24 
+    Error: expect(locator).toHaveCount(expected) failed
+  40) [webkit] › tests/e2e/portraits.spec.ts:265:3 › [UX10] in theme a the portrait adds no animation or transition of its own, with or without reduced motion @S24 
+    Error: expect(locator).toHaveCount(expected) failed
+
+Reasons: titles 5-8 stop at the precondition 'built portrait of simpleCitizen' (dist has no portrait files: none are in the bundle yet); titles 9-13 fail on the missing [data-role-card][data-portrait-ready] / .role-portrait frame (no portrait code exists). Vitest: the manifest has no 'portraits' key, the folder holds 12 files, checkArt does not look at portraits, and artUrl has no portraits kind.
+
+== S24 fix round 1: new assertions, recorded before the CSS fix (chromium, e2e titles 9 and 10) ==
+  1) [chromium] › tests/e2e/portraits.spec.ts:131:3 › [UX11] in theme a the held role card shows the own role's portrait in the theme frame, with the emblem seal and the role name beside it @S24 
+    Error: a tall phone gets a bigger portrait than 150 px
+    Expected: > 150
+    Received:   150
+  2) [chromium] › tests/e2e/portraits.spec.ts:131:3 › [UX11] in theme b the held role card shows the own role's portrait in the theme frame, with the emblem seal and the role name beside it @S24 
+    Error: a tall phone gets a bigger portrait than 150 px
+    Expected: > 150
+    Received:   150
+  3) [chromium] › tests/e2e/portraits.spec.ts:131:3 › [UX11] in theme c the held role card shows the own role's portrait in the theme frame, with the emblem seal and the role name beside it @S24 
+    Error: image window 134 x 121
+    Expected: <= 1
+    Received:    13
+  4) [chromium] › tests/e2e/portraits.spec.ts:164:3 › [UX11] in theme a a portrait that cannot load leaves the role's emblem in a frame of the same size and the card still shows and hides @S24 
+    Error: expect(locator).toBeVisible() failed
+    Expected: visible
+    Error: element(s) not found
+  5) [chromium] › tests/e2e/portraits.spec.ts:164:3 › [UX11] in theme b a portrait that cannot load leaves the role's emblem in a frame of the same size and the card still shows and hides @S24 
+    Error: expect(locator).toBeVisible() failed
+    Expected: visible
+    Error: element(s) not found
+  6) [chromium] › tests/e2e/portraits.spec.ts:164:3 › [UX11] in theme c a portrait that cannot load leaves the role's emblem in a frame of the same size and the card still shows and hides @S24 
+    Error: expect(locator).toBeVisible() failed
+    Expected: visible
+    Error: element(s) not found
+  6 failed
+  3 passed (1.1m)
+Reasons: title 9 a/b: the portrait is 150 px on a tall phone (no dvh clamp yet); title 9 c: the image window is 134 x 121 (the Polaroid's uneven padding crops the square picture, which cuts the baked caption); title 10: the seal stays visible in the fallback, so the emblem shows twice (the element is only 'hidden' after the card closes itself at 4 s). Title 9 theme a's vignette-mask assertion and title 12's 150/140 size assertion were not red on their own: the first sits after the size assertion that failed first; the second passes today because the size is still 150/140 at 360x640 (it guards the clamp). Title 8's earlier-log change cannot be red: the old log was not wrong, it was only later.

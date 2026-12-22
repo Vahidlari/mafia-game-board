@@ -2,10 +2,13 @@
 // only while it is held. Release, or 4 s, returns to the console.
 import { useEffect, useState } from 'react';
 import { roleOf } from '../../engine/index.ts';
-import { roleCard, roleName } from '../shared/content.ts';
+import { roleCard } from '../shared/content.ts';
 import { t, Text } from '../shared/i18n.ts';
 import { Name } from '../shared/Name.tsx';
 import { Avatar } from '../shared/ui/Avatar.tsx';
+import { Emblem } from '../shared/ui/Emblem.tsx';
+import { RolePortrait } from '../shared/ui/RolePortrait.tsx';
+import { usePortrait } from '../shared/ui/usePortrait.ts';
 import { Sheet } from '../shared/ui/Sheet.tsx';
 import { Star } from './Create.tsx';
 import type { Player } from './types.ts';
@@ -43,6 +46,7 @@ export function ShowRole({ god, onClose }: { god: GameGod; onClose(): void }) {
 function RoleCard({ god, player, onClose }: { god: GameGod; player: Player; onClose(): void }) {
   const [held, setHeld] = useState(false);
   const role = roleOf(god.game, player.id);
+  const portrait = usePortrait(role ?? undefined);
   useEffect(() => {
     if (!held) return;
     const h = setTimeout(onClose, REVEAL_MS);
@@ -55,7 +59,7 @@ function RoleCard({ god, player, onClose }: { god: GameGod; player: Player; onCl
         <Text k="god.show.hand" params={{ name: <Name>{player.name}</Name> }} />
       </p>
       <div
-        className="show-card"
+        className={held ? 'show-card role-face' : 'show-card'}
         data-held={held ? '' : undefined}
         role="button"
         tabIndex={0}
@@ -69,8 +73,10 @@ function RoleCard({ god, player, onClose }: { god: GameGod; player: Player; onCl
       >
         {held && role ? (
           <>
-            <Star />
-            <strong className="show-card__role">{roleName(role)}</strong>
+            <RolePortrait role={role} theme={god.game.theme} url={portrait.url} ready={portrait.ready} />
+            <div className="role-face__id">
+              <Emblem id={role} />
+            </div>
             <p className="show-card__text">{roleCard(role)}</p>
           </>
         ) : (

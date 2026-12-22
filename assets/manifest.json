@@ -23,6 +23,22 @@
     "dizziness": "emblems/dizziness.svg",
     "finalShot": "emblems/finalShot.svg"
   },
+  "portraits": {
+    "simpleCitizen": "portraits/simpleCitizen.webp",
+    "doctor": "portraits/doctor.webp",
+    "detective": "portraits/detective.webp",
+    "professional": "portraits/professional.webp",
+    "dieHard": "portraits/dieHard.webp",
+    "mayor": "portraits/mayor.webp",
+    "psychiatrist": "portraits/psychiatrist.webp",
+    "seller": "portraits/seller.webp",
+    "sleepwalker": "portraits/sleepwalker.webp",
+    "godfather": "portraits/godfather.webp",
+    "drLecter": "portraits/drLecter.webp",
+    "joker": "portraits/joker.webp",
+    "simpleMafia": "portraits/simpleMafia.webp",
+    "bodyguard": "portraits/bodyguard.webp"
+  },
   "cardbacks": {
     "a": "cardbacks/a.svg",
     "b": "cardbacks/b.svg",

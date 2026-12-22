@@ -147,7 +147,7 @@ export function checkSvg(kind: ArtFileKind, text: string): string[] {
   return problems;
 }
 
-type Kind = 'roles' | 'cards' | 'cardbacks' | 'avatars';
+type Kind = 'roles' | 'cards' | 'cardbacks' | 'avatars' | 'portraits';
 const KINDS: { kind: Kind; dir: string; ids: readonly string[] }[] = [
   { kind: 'roles', dir: 'emblems', ids: ROLE_IDS },
   { kind: 'cards', dir: 'emblems', ids: CARD_IDS },
@@ -184,7 +184,22 @@ export function checkArt(root: string): string[] {
       for (const p of fileKind === 'photo-avatar' ? checkPhotoSvg(body) : checkSvg(fileKind, body)) problems.push(`${file}: ${p}`);
     }
   }
-  for (const dir of ['emblems', 'cardbacks', 'avatars']) {
+  const portraits = manifest.portraits ?? {};
+  if (Object.keys(portraits).join() !== ROLE_IDS.join()) {
+    for (const id of ROLE_IDS) if (!portraits[id]) problems.push(`portraits: ${id} has no manifest entry`);
+    for (const id of Object.keys(portraits)) if (!(ROLE_IDS as readonly string[]).includes(id)) problems.push(`portraits: unknown id ${id}`);
+    if (ROLE_IDS.every((id) => portraits[id])) problems.push('portraits: keys are not in the id order');
+  }
+  for (const [id, file] of Object.entries(portraits)) {
+    listed.add(file);
+    if (file !== `portraits/${id}.webp`) problems.push(`portraits: ${id} points to ${file}`);
+    if (!existsSync(path.join(root, file))) {
+      problems.push(`portraits: ${id} has no file ${file}`);
+      continue;
+    }
+    for (const p of checkPortrait(`${id}.webp`, readFileSync(path.join(root, file)))) problems.push(p);
+  }
+  for (const dir of ['emblems', 'cardbacks', 'avatars', 'portraits']) {
     if (!existsSync(path.join(root, dir))) continue;
     for (const name of readdirSync(path.join(root, dir))) {
       if (!listed.has(`${dir}/${name}`)) problems.push(`${dir}/${name}: not listed in the manifest`);

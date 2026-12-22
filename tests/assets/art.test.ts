@@ -36,7 +36,7 @@ const all = (): [string, string][] => [...svgs('emblems', 20), ...svgs('cardback
 
 test('[UX11] the manifest maps all 14 roles, 6 cards, 3 card backs and 26 avatars to files that exist', () => {
   const m = manifest();
-  expect(Object.keys(m).sort()).toEqual(['avatars', 'cardbacks', 'cards', 'roles']);
+  expect(Object.keys(m).sort()).toEqual(['avatars', 'cardbacks', 'cards', 'portraits', 'roles']);
   expect(Object.keys(m.roles)).toEqual([...ROLE_IDS]);
   expect(Object.keys(m.cards)).toEqual([...CARD_IDS]);
   expect(Object.keys(m.cardbacks)).toEqual(BACKS);
@@ -198,4 +198,55 @@ test('[UX11] the portrait checker rejects a wrong name, size, format, metadata o
   const exif = Buffer.concat([good, Buffer.from('EXIF\x02\x00\x00\x00ab', 'latin1')]);
   exif.writeUInt32LE(exif.length - 8, 4);
   expect(checkPortrait(f, exif)).not.toEqual([]);
+});
+
+const portraitFiles = (dir: string): string[] => (existsSync(path.join(dir, 'portraits')) ? readdirSync(path.join(dir, 'portraits')).sort() : []);
+const portraitMap = (): Record<string, string> => (JSON.parse(readFileSync(path.join(assets, 'manifest.json'), 'utf8')) as { portraits?: Record<string, string> }).portraits ?? {};
+
+test('[UX11] the manifest lists a portrait for each of the 14 roles as portraits/<roleId>.webp, and each file passes the portrait check', () => {
+  const map = portraitMap();
+  expect(Object.keys(map)).toEqual([...ROLE_IDS]);
+  for (const [id, file] of Object.entries(map)) {
+    expect(file).toBe(`portraits/${id}.webp`);
+    expect(checkPortrait(`${id}.webp`, readFileSync(path.join(assets, file))), id).toEqual([]);
+  }
+});
+
+test('[UX11] assets/portraits holds exactly the 14 role portraits, each listed in the manifest', () => {
+  expect(portraitFiles(assets)).toEqual(ROLE_IDS.map((id) => `${id}.webp`).sort());
+  const listed = Object.values(portraitMap());
+  for (const f of portraitFiles(assets)) expect(listed, f).toContain(`portraits/${f}`);
+});
+
+test('[UX11] the art check fails when a portrait is missing, unlisted, misnamed or not a bare WebP', () => {
+  const copy = mkdtempSync(path.join(os.tmpdir(), 'mafia-portrait-'));
+  try {
+    cpSync(assets, copy, { recursive: true });
+    expect(checkArt(copy)).toEqual([]);
+    const fresh = () => {
+      rmSync(copy, { recursive: true, force: true });
+      cpSync(assets, copy, { recursive: true });
+    };
+    rmSync(path.join(copy, 'portraits/doctor.webp'));
+    expect(checkArt(copy).some((p) => p.includes('doctor')), 'missing').toBe(true);
+    fresh();
+    writeFileSync(path.join(copy, 'portraits/extra.webp'), readFileSync(path.join(copy, 'portraits/mayor.webp')));
+    expect(checkArt(copy).some((p) => p.includes('extra')), 'unlisted').toBe(true);
+    fresh();
+    const m = JSON.parse(readFileSync(path.join(copy, 'manifest.json'), 'utf8'));
+    m.portraits.mayor = 'portraits/Mayor.webp';
+    writeFileSync(path.join(copy, 'manifest.json'), JSON.stringify(m));
+    expect(checkArt(copy).some((p) => p.includes('mayor')), 'misnamed').toBe(true);
+    fresh();
+    writeFileSync(path.join(copy, 'portraits/joker.webp'), 'not a webp, not a webp, not a webp at all');
+    expect(checkArt(copy).some((p) => p.includes('joker')), 'not a WebP').toBe(true);
+  } finally {
+    rmSync(copy, { recursive: true, force: true });
+  }
+});
+
+test('[UX11] the art lookup finds every role\'s portrait through the real manifest, and an id without an entry gives null', () => {
+  const files = Object.fromEntries(portraitFiles(assets).map((f) => [`portraits/${f}`, `/assets/portraits/${f}`]));
+  for (const id of ROLE_IDS) expect(resolveArt(manifest(), files, 'portraits', id), id).toBe(`/assets/portraits/${id}.webp`);
+  expect(resolveArt(manifest(), files, 'portraits', 'nobody')).toBeNull();
 });

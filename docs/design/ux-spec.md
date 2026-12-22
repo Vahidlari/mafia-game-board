@@ -169,6 +169,10 @@ spec 7). A sound pack per theme is a candidate for a later update.
   (protected emblem), gore.
 - **Set:** 14 roles, 6 last-move cards, one card back per theme (A: amber wax seal; B: eight-point star; C: manila
   folder with «محرمانه» stamp).
+- **Portraits (2026-12-22, S24):** one funny illustrated portrait per role, `assets/portraits/<roleId>.webp`
+  (512 × 512 WebP), made by the product manager with an external image model. They show on the player's own role
+  card and on God's show-role card, framed by the theme (UX11); the line emblem stays beside the name as a seal and
+  as the fallback.
 
 | Role | Motif | Role | Motif |
 |---|---|---|---|
@@ -281,6 +285,8 @@ browser as a backup God console, since its screen is public.
 **Rejected:** Persian digits in the address (cannot be typed into a browser); Persian-only names (guests without a
 Persian keyboard); Latin digits anywhere else (inconsistent screens). Settles master plan Q10; the
 text checks (`strings-static`, `strings-rendered`) must allow exactly these two exceptions.
+*Note (2026-12-22, S24):* the role portraits (UX11) carry an English caption baked into the image (for example
+"detective"). It is part of the picture, not app text, and the product manager decided to keep it.
 
 ### UX10 — Three themes, each with its own layouts, chosen per game
 God picks a theme in game setup: A «شب نوآر», B «کاشی و ستاره» or C «پرونده» (mockups in
@@ -298,6 +304,11 @@ Role and card art is one set of original single-colour line emblems (SVG). Each 
 amber with spotlight; B: gold in an arch; C: ink on paper). The art manifest lets the owner replace any emblem
 with his own image later; a missing image falls back to the emblem.
 **Rejected:** full illustrations per theme (three times the artwork, which no one on the team can paint well).
+*Note (2026-12-22, S24):* the product manager now makes one illustrated portrait per role with an external image
+model (`assets/portraits/`). It is one set shared by the three themes, not three. The own role card and God's
+show-role card show the portrait in the theme's frame (A: a rounded square with an amber rim; B: an arch on navy; C:
+a taped Polaroid), with the emblem as a small seal beside the role name; the emblem fills the frame when the portrait
+is not ready or cannot load. A phone loads only its own role's portrait, after the deal; the laptop loads none.
 
 ### UX12 — No sound in this version
 The app plays no sounds: no cues, no ambient loops, on any screen. Spec 8 ("Sound") and the optional audio aid

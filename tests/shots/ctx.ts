@@ -27,6 +27,8 @@ export type OpenOptions = {
   init?: (page: Page) => Promise<void>;
   /** S18: the page asks for reduced motion (`prefers-reduced-motion: reduce`). */
   reducedMotion?: boolean;
+  /** S24: a smaller phone than the usual 390 x 844 (a shot of the smallest supported phone). */
+  viewport?: { width: number; height: number };
 };
 
 export type ThemeOf = 'a' | 'b' | 'c';
@@ -229,7 +231,7 @@ export async function createCtx(browser: Browser, external: string[]): Promise<{
     async open(view, size, opts = {}) {
       const s = SIZES[size];
       const context = await browser.newContext({
-        viewport: { width: s.width, height: s.height },
+        viewport: opts.viewport ?? { width: s.width, height: s.height },
         deviceScaleFactor: s.phone ? 2 : 1,
         isMobile: s.phone,
         hasTouch: s.phone,
