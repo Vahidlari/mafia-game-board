@@ -12,12 +12,19 @@ npm install        # once
 npm run start
 ```
 
-The terminal then shows, in English (its lines live in `content/terminal.json`), each on its own line:
+The terminal then shows, in English (its lines live in `content/terminal.json`), three groups, each with its own
+label, in this order:
 
-1. The game address, for example `http://192.168.2.100:8080/`. Phones on the same Wi-Fi open this address.
-   The number after the colon is the port (default `8080`; another one with `PORT=9090 npm run start`).
-2. A QR code for God's phone. Scan it with the phone camera; it opens the God page and pairs the phone.
-3. The same secret as a 6-digit code, to type on the God page instead of scanning. It works once.
+1. The players' address, for example `http://192.168.2.100:8080/`, and its QR code. Phones on the same Wi-Fi open
+   this address or scan the code. The number after the colon is the port (default `8080`; another one with
+   `PORT=9090 npm run start`).
+2. The shared screen's address, for example `http://192.168.2.100:8080/screen`. Open it on the laptop.
+3. God's address, for example `http://192.168.2.100:8080/god`, the QR code for God's phone (scan it with the phone
+   camera; it opens the God page and pairs the phone), and the same secret as a 6-digit code, to type on the God
+   page instead of scanning. It works once.
+
+In a short terminal window, scroll up to see the players' address. Show the terminal only to God: whoever scans God's
+QR code first becomes God.
 
 Keys in the terminal:
 
@@ -61,15 +68,15 @@ The day before:
 
 Before the guests come:
 
-- [ ] `npm run start`; read the game address, the QR code and the 6-digit code in the terminal.
+- [ ] `npm run start`; read the players', shared screen's and God's addresses and the 6-digit code in the terminal.
 - [ ] Allow `node` in the macOS firewall if it asks (see above).
-- [ ] The shared screen: open `<address>/screen` on the laptop and make it full screen, or mirror the laptop to the TV.
-- [ ] God's phone: scan the QR code (or type the 6-digit code on the God page). A spare phone can be paired too, but it must be approved from the connected God phone.
+- [ ] The shared screen: open the shared screen's address from the terminal (it ends in `/screen`) on the laptop and make it full screen, or mirror the laptop to the TV.
+- [ ] God's phone: scan God's QR code, the last one in the terminal (or open God's address and type the 6-digit code). A spare phone can be paired too, but it must be approved from the connected God phone.
 
 When the guests arrive:
 
 - [ ] Everyone is on the same Wi-Fi as the laptop. If phones cannot reach the address, use the hotspot fallback.
-- [ ] Players scan the lobby QR code on the shared screen, or open the game address, and choose or add their name.
+- [ ] Players scan the lobby QR code on the shared screen, or open the players' address, and choose or add their name.
 
 During the game:
 

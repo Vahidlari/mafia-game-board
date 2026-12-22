@@ -1,7 +1,10 @@
 {
   "started": "Game server started.",
   "modeNetcheck": "Network check mode: a demo timer only, no game.",
-  "address": "Game address; open this on the phones:",
+  "address": "Players' address; open this on the phones:",
+  "playersQr": "Or scan this code with a player's phone:",
+  "screenAddress": "Shared screen's address; open this on the laptop:",
+  "godAddress": "God's address; open this on God's phone:",
   "godQr": "God, scan this code with your phone camera:",
   "godPin": "Or type this 6-digit code on the God page:",
   "pinOnce": "This code works only once.",

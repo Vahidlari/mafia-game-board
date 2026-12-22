@@ -1,5 +1,5 @@
 // Starts the HTTP server, the /ws gateway, sessions, the room and its timer, and prints the terminal
-// block (address, God QR and code). Tests run it in process.
+// block (the players, shared screen and God addresses, two QR codes, the code). Tests run it in process.
 import { createServer, type Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import path from 'node:path';
@@ -56,9 +56,13 @@ const listen = (server: Server, port: number, host: string) =>
     });
   });
 
+function printQr(term: Terminal, url: string) {
+  for (const row of qrTerminal(url).split('\n')) if (row.trim()) term.raw(row);
+}
+
 function printPairing(term: Terminal, url: string, code: string) {
   term.line('godQr');
-  for (const row of qrTerminal(url).split('\n')) if (row.trim()) term.raw(row);
+  printQr(term, url);
   term.line('godPin');
   term.raw(code);
   term.line('pinOnce');
@@ -168,8 +172,17 @@ export async function startServer(o: ServerOptions): Promise<RunningServer> {
   rearm();
   if (sessions.wasReset) term.line('sessionsReset');
   if (!lan) term.line('noNetwork');
+  term.raw('');
   term.line('address');
   term.raw(joinUrl);
+  term.line('playersQr');
+  printQr(term, joinUrl);
+  term.raw('');
+  term.line('screenAddress');
+  term.raw(`${joinUrl}screen`);
+  term.raw('');
+  term.line('godAddress');
+  term.raw(`${joinUrl}god`);
   const firstCode = sessions.newCode();
   printPairing(term, pairUrl(firstCode), firstCode);
   term.line('newCodeKey', { key: NEW_CODE_KEY });

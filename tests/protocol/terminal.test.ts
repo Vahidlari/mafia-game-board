@@ -1,8 +1,12 @@
+import { mkdtemp, rm } from 'node:fs/promises';
 import { readFileSync } from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import { afterEach, expect, test } from 'vitest';
 import { startTestServer, type TestServer } from '../helpers/server.ts';
 import { lanAddress } from '../../src/server/lan.ts';
 import { qrTerminal } from '../../src/server/qr.ts';
+import { startServer, type RoomName, type RunningServer } from '../../src/server/app.ts';
 
 const strings = JSON.parse(readFileSync(new URL('../../content/terminal.json', import.meta.url), 'utf8')) as Record<
   string,
@@ -58,6 +62,9 @@ test('terminal.json holds every planned key, each with English text and no Persi
     'started',
     'modeNetcheck',
     'address',
+    'playersQr',
+    'screenAddress',
+    'godAddress',
     'godQr',
     'godPin',
     'pinOnce',
@@ -105,4 +112,108 @@ test('a busy port prints the portBusy line and fails', async () => {
     }),
   ).rejects.toThrow();
   expect(out).toContain(strings.portBusy.replace('{port}', String(srv.port)));
+});
+
+// S28: the terminal lists every address. The server starts directly with a fixed address, so the tests do not depend
+// on this Mac's network.
+const HOST = '192.168.2.100';
+const rows = async (url: string) => (await qrTerminal(url)).split('\n').filter((l) => l.trim());
+
+async function withServer<T>(
+  room: RoomName,
+  lan: string | null,
+  run: (s: { lines: string[]; port: number; running: RunningServer; code: () => string }) => Promise<T>,
+): Promise<T> {
+  const dataDir = await mkdtemp(path.join(os.tmpdir(), 'mafia-s28-'));
+  const lines: string[] = [];
+  const running = await startServer({
+    port: 0,
+    host: '127.0.0.1',
+    dataDir,
+    distDir: path.join(dataDir, 'no-dist'),
+    now: Date.now,
+    keepAwake: false,
+    room,
+    lanAddress: lan,
+    out: (l) => lines.push(...l.split('\n')),
+  });
+  try {
+    const codes = () => lines.filter((l) => /^\d{6}$/.test(l.trim())).map((l) => l.trim());
+    return await run({ lines, port: running.port, running, code: () => codes()[codes().length - 1] });
+  } finally {
+    await running.close();
+    await rm(dataDir, { recursive: true, force: true });
+  }
+}
+
+const quitLine = strings.quit.replace('{keys}', 'Ctrl+C');
+
+async function expectedList(host: string, port: number, code: string): Promise<string[]> {
+  return [
+    '',
+    strings.address,
+    `http://${host}:${port}/`,
+    strings.playersQr,
+    ...(await rows(`http://${host}:${port}/`)),
+    '',
+    strings.screenAddress,
+    `http://${host}:${port}/screen`,
+    '',
+    strings.godAddress,
+    `http://${host}:${port}/god`,
+    strings.godQr,
+    ...(await rows(`http://${host}:${port}/god#pair=${code}`)),
+    strings.godPin,
+    code,
+    strings.pinOnce,
+    strings.newCodeKey.replace('{key}', 'g'),
+    quitLine,
+  ];
+}
+
+const between = (lines: string[], from: string, to: string) => {
+  const a = lines.indexOf(from);
+  const b = lines.indexOf(to);
+  expect(a, `line not printed: ${from}`).toBeGreaterThanOrEqual(0);
+  expect(b, `line not printed: ${to}`).toBeGreaterThan(a);
+  return lines.slice(a, b + 1);
+};
+
+test('[D8] the terminal lists the players, the shared screen and God in order, each address under its own label', async () => {
+  await withServer('game', HOST, async ({ lines, port, code }) => {
+    const got = between(lines, strings.started, quitLine);
+    expect(got).toEqual([strings.started, ...(await expectedList(HOST, port, code()))]);
+    expect(lines.filter((l) => PLACEHOLDER.test(l))).toEqual([]);
+  });
+});
+
+test('[D8] network check mode lists the same addresses after its own line', async () => {
+  await withServer('netcheck', HOST, async ({ lines, port, code }) => {
+    const got = between(lines, strings.started, quitLine);
+    expect(got).toEqual([strings.started, strings.modeNetcheck, ...(await expectedList(HOST, port, code()))]);
+    expect(lines.filter((l) => PLACEHOLDER.test(l))).toEqual([]);
+  });
+});
+
+test('[D8] without a network the same list uses 127.0.0.1, after the noNetwork line', async () => {
+  await withServer('game', null, async ({ lines, port, code }) => {
+    const got = between(lines, strings.started, quitLine);
+    expect(got).toEqual([strings.started, strings.noNetwork, ...(await expectedList('127.0.0.1', port, code()))]);
+  });
+});
+
+test('[D8] the g key prints only a new God code, not the addresses', async () => {
+  await withServer('game', HOST, async ({ lines, port, running, code }) => {
+    const before = lines.length;
+    running.keys('g');
+    const next = code();
+    expect(lines.slice(before)).toEqual([
+      strings.newCode,
+      strings.godQr,
+      ...(await rows(`http://${HOST}:${port}/god#pair=${next}`)),
+      strings.godPin,
+      next,
+      strings.pinOnce,
+    ]);
+  });
 });

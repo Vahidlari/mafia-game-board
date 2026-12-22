@@ -1,0 +1,167 @@
+
+ RUN  v5.1.2 /Users/vahid/MyProjects/mafia-game-board
+
+ ❯ tests/protocol/terminal.test.ts (7 tests | 4 failed) 32ms
+   ✓ [D8] terminal prints address, QR and code with labels from content/terminal.json 12ms
+   × terminal.json holds every planned key, each with English text and no Persian letter 4ms
+   ✓ a busy port prints the portBusy line and fails 3ms
+   × [D8] the terminal lists the players, the shared screen and God in order, each address under its own label 4ms
+   × [D8] network check mode lists the same addresses after its own line 2ms
+   × [D8] without a network the same list uses 127.0.0.1, after the noNetwork line 2ms
+   ✓ [D8] the g key prints only a new God code, not the addresses 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/protocol/terminal.test.ts > terminal.json holds every planned key, each with English text and no Persian letter
+AssertionError: expected [ 'address', 'codeLocked', …(21) ] to deeply equal [ 'address', 'codeLocked', …(24) ]
+
+- Expected
++ Received
+
+@@ -1,11 +1,10 @@
+  [
+    "address",
+    "codeLocked",
+    "gameFileBad",
+    "gameResumed",
+-   "godAddress",
+    "godPaired",
+    "godPin",
+    "godQr",
+    "godStillConnected",
+    "keepAwake",
+@@ -14,15 +13,13 @@
+    "newCode",
+    "newCodeKey",
+    "noBuild",
+    "noNetwork",
+    "pinOnce",
+-   "playersQr",
+    "portBusy",
+    "profilesBad",
+    "quit",
+    "saveFailed",
+-   "screenAddress",
+    "sessionsReset",
+    "started",
+    "stopped",
+  ]
+
+ ❯ tests/protocol/terminal.test.ts:90:39
+     88|     'saveFailed',
+     89|   ];
+     90|   expect(Object.keys(strings).sort()).toEqual([...keys].sort());
+       |                                       ^
+     91|   const PERSIAN = /[\u0621-\u064A\u067E\u0686\u0698\u06A9\u06AF\u06CC]…
+     92|   for (const key of keys) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/protocol/terminal.test.ts > [D8] the terminal lists the players, the shared screen and God in order, each address under its own label
+AssertionError: expected [ 'Game server started.', …(25) ] to deeply equal [ 'Game server started.', '', …(47) ]
+
+- Expected
++ Received
+
+@@ -1,32 +1,9 @@
+  [
+    "Game server started.",
+-   "",
+    "Game address; open this on the phones:",
+    "http://192.168.2.100:64764/",
+-   undefined,
+-   "",
+-   undefined,
+-   "http://192.168.2.100:64764/screen",
+-   "",
+-   undefined,
+-   "http://192.168.2.100:64764/god",
+    "God, scan this code with your phone camera:",
+
+ ❯ tests/protocol/terminal.test.ts:185:17
+    183|   await withServer('game', HOST, async ({ lines, port, code }) => {
+    184|     const got = between(lines, strings.started, quitLine);
+    185|     expect(got).toEqual([strings.started, ...(await expectedList(HOST,…
+       |                 ^
+    186|     expect(lines.filter((l) => PLACEHOLDER.test(l))).toEqual([]);
+    187|   });
+ ❯ withServer tests/protocol/terminal.test.ts:142:12
+ ❯ tests/protocol/terminal.test.ts:183:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/protocol/terminal.test.ts > [D8] network check mode lists the same addresses after its own line
+AssertionError: expected [ 'Game server started.', …(26) ] to deeply equal [ 'Game server started.', …(49) ]
+
+- Expected
++ Received
+
+@@ -1,33 +1,10 @@
+  [
+    "Game server started.",
+    "Network check mode: a demo timer only, no game.",
+-   "",
+    "Game address; open this on the phones:",
+    "http://192.168.2.100:64765/",
+-   undefined,
+-   "",
+-   undefined,
+-   "http://192.168.2.100:64765/screen",
+-   "",
+-   undefined,
+-   "http://192.168.2.100:64765/god",
+    "God, scan this code with your phone camera:",
+
+ ❯ tests/protocol/terminal.test.ts:193:17
+    191|   await withServer('netcheck', HOST, async ({ lines, port, code }) => {
+    192|     const got = between(lines, strings.started, quitLine);
+    193|     expect(got).toEqual([strings.started, strings.modeNetcheck, ...(aw…
+       |                 ^
+    194|     expect(lines.filter((l) => PLACEHOLDER.test(l))).toEqual([]);
+    195|   });
+ ❯ withServer tests/protocol/terminal.test.ts:142:12
+ ❯ tests/protocol/terminal.test.ts:191:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/protocol/terminal.test.ts > [D8] without a network the same list uses 127.0.0.1, after the noNetwork line
+AssertionError: expected [ 'Game server started.', …(26) ] to deeply equal [ 'Game server started.', …(49) ]
+
+- Expected
++ Received
+
+@@ -1,33 +1,10 @@
+  [
+    "Game server started.",
+    "The laptop is not on any network. Connect Wi-Fi or turn on a phone hotspot, then start the server again.",
+-   "",
+    "Game address; open this on the phones:",
+    "http://127.0.0.1:64766/",
+-   undefined,
+-   "",
+-   undefined,
+-   "http://127.0.0.1:64766/screen",
+-   "",
+-   undefined,
+-   "http://127.0.0.1:64766/god",
+    "God, scan this code with your phone camera:",
+
+ ❯ tests/protocol/terminal.test.ts:201:17
+    199|   await withServer('game', null, async ({ lines, port, code }) => {
+    200|     const got = between(lines, strings.started, quitLine);
+    201|     expect(got).toEqual([strings.started, strings.noNetwork, ...(await…
+       |                 ^
+    202|   });
+    203| });
+ ❯ withServer tests/protocol/terminal.test.ts:142:12
+ ❯ tests/protocol/terminal.test.ts:199:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 3 passed (7)
+   Start at  19:36:58
+   Duration  288ms (import 57%, transform 24%, tests 17%, worker 2%)
+
+JUNIT report written to /Users/vahid/MyProjects/mafia-game-board/reports/vitest.xml
