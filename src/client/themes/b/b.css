@@ -482,10 +482,15 @@
   overflow-wrap: anywhere;
 }
 
-[data-alive='no'] > .avatar,
+/* S18 fix round 1: only the portrait is dimmed; the name stays at full ink (4.5:1). */
+[data-alive='no'] > .avatar {
+  opacity: 0.4;
+  filter: grayscale(1);
+}
+
 [data-alive='no'] > bdi,
 [data-alive='no'] > .b-row__name {
-  opacity: 0.4;
+  opacity: 1;
   filter: grayscale(1);
 }
 
@@ -1004,7 +1009,21 @@ body:has(.b-morning) {
 }
 
 .b-strip li[data-alive='no'] {
-  opacity: 0.55;
+  opacity: 0.6;
+}
+
+/* The strip fades as a whole: its parts are not faded a second time, and the seat and the badge stay readable. */
+.b-strip li[data-alive='no'] > .avatar,
+.b-strip li[data-alive='no'] > bdi {
+  opacity: 1;
+}
+
+.b-strip li[data-alive='no'] .b-seat__n {
+  color: #fff6e2;
+}
+
+.b-strip li[data-alive='no'] .b-tag--out {
+  color: #ffc9d1;
 }
 
 /* ---- The day, the cards and the end (S14) ---- */
@@ -1162,7 +1181,8 @@ body:has(.b-morning) {
   border-radius: 20px;
   background: linear-gradient(160deg, var(--surface-2), var(--bg));
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
-  animation: b-flip 600ms ease-out both;
+  position: relative;
+  animation: b-flip 600ms ease-out;
 }
 
 .b-lastmove__card .card-art__mask {
@@ -1192,14 +1212,53 @@ body:has(.b-morning) {
   line-height: 1.7;
 }
 
+/* A card's turn: its back swings edge-on, then the face swings in (the back layer hides at the half). */
 @keyframes b-flip {
-  from {
-    transform: rotateY(90deg);
+  0% {
+    transform: perspective(600px) rotateY(0);
+    animation-timing-function: ease-in;
+  }
+  49.9% {
+    transform: perspective(600px) rotateY(90deg);
+    animation-timing-function: step-end;
+  }
+  50% {
+    transform: perspective(600px) rotateY(-90deg);
+    animation-timing-function: ease-out;
+  }
+  100% {
+    transform: perspective(600px) rotateY(0);
+  }
+}
+
+@keyframes b-back {
+  0%,
+  49.9% {
+    opacity: 1;
+  }
+  50%,
+  100% {
     opacity: 0;
   }
-  to {
-    transform: rotateY(0);
+}
+
+@keyframes b-veil {
+  from {
     opacity: 1;
+  }
+}
+
+@keyframes b-moonrise {
+  from {
+    opacity: 0;
+    transform: translateY(150px);
+  }
+}
+
+@keyframes b-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
   }
 }
 
@@ -1518,6 +1577,7 @@ body:has(.b-morning) {
   border: 2px solid var(--accent);
   background: var(--frame-bg);
   color: var(--accent);
+  position: relative;
 }
 
 .b-lottery__face small {
@@ -1532,7 +1592,7 @@ body:has(.b-morning) {
 
 .b-lottery__card[data-red] .b-lottery__face,
 .b-lottery__card[data-safe] .b-lottery__face {
-  animation: b-flip 500ms ease-out both;
+  animation: b-flip 500ms ease-out;
 }
 
 .b-lottery__card[data-red] .b-lottery__face {
@@ -1549,7 +1609,7 @@ body:has(.b-morning) {
 
 .b-lottery__out {
   font-size: 22px;
-  color: var(--danger);
+  color: #ff8c9a;
 }
 
 .b-published {
@@ -1709,8 +1769,9 @@ body:has(.b-morning) {
   box-shadow: 0 0 0 3px rgba(220, 187, 103, 0.3);
 }
 
-.b-end__roster li[data-alive='no']:not([data-winner]) .avatar {
-  opacity: 0.7;
+.b-end__roster li[data-alive='no'] > .avatar {
+  opacity: 1;
+  filter: grayscale(1) brightness(0.9);
 }
 
 /* Out players' names at full ink; only the portrait is dimmed. */
@@ -1807,4 +1868,87 @@ body:has(.b-morning) {
 /* S17: on the laptop's end scene every text is 20 px or more (the winner tag was 0.85em). */
 .b-end__roster .b-tag {
   font-size: 20px;
+}
+
+/* S18: night falls (a dusk sky clears, the moon rises in 800 ms), the outcome pops in, the published card turns over from
+   its back. The midday sleep is still. Nothing loops; the stars stay at 4 s. */
+.b-veil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(180deg, #3b2f6b, #c25b54 95%);
+  animation: b-veil 600ms ease-out;
+}
+
+.b-night--tv:not(.b-midday) .b-moon {
+  animation: b-moonrise 800ms ease-out both;
+}
+
+.b-midday .b-spark {
+  animation: none;
+}
+
+.b-back {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: inherit;
+  border: var(--frame-border);
+  background: var(--texture), linear-gradient(var(--surface-2), var(--bg));
+  background-size: 48px 48px, auto;
+  opacity: 0;
+  pointer-events: none;
+  animation: b-back 600ms linear;
+}
+
+.b-lottery__face .b-back {
+  animation-duration: 500ms;
+}
+
+.b-back img {
+  inline-size: 56%;
+  max-block-size: 70%;
+  object-fit: contain;
+}
+
+.b-published {
+  position: relative;
+  animation: b-flip 600ms ease-out;
+}
+
+.b-outcome {
+  animation: b-pop 400ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .b-back {
+    animation: none;
+  }
+  .b-published {
+    animation: b-fade 220ms ease-out;
+  }
+  .b-outcome {
+    animation: b-fade 400ms ease-out;
+  }
+  .b-night--tv:not(.b-midday) .b-moon {
+    animation: b-fade 400ms ease-out both;
+  }
+  .b-morning:not([data-quiet]) .b-dawn {
+    transition: none;
+  }
+}
+
+/* S18 fix round 1: out players on the phones. Names stay at full ink and the tag is lighter red (4.5:1 on the row);
+   only the portrait is greyed, not faded. */
+[data-alive='no'] > .avatar {
+  opacity: 1;
+  filter: grayscale(1) brightness(0.9);
+}
+
+.b-tag--out {
+  color: #ff9aa8;
 }

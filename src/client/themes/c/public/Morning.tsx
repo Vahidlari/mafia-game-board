@@ -68,7 +68,7 @@ export function Morning({ view, status }: { view: PublicView; status: Status }) 
       <ol className="c-strip">
         {roster.map((p) => (
           <li key={p.id} data-seat={p.seat ?? ''} data-alive={p.alive ? 'yes' : 'no'}>
-            <Polaroid p={p}>{p.publicRole && <span className="c-tag">{roleName(p.publicRole)}</span>}</Polaroid>
+            <Polaroid p={p} audience="public">{p.publicRole && <span className="c-tag">{roleName(p.publicRole)}</span>}</Polaroid>
           </li>
         ))}
       </ol>

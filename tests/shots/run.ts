@@ -1,6 +1,6 @@
 // `npm run shots`: photographs every state in Chromium and writes, into $SHOTS_DIR (default reports/shots/):
 //   <view>-<size>[-<state>].png, visible-text.json, layout-a.json, layout-b.json, layout-c.json, layout-recap.json,
-//   external-requests.json
+//   motion-s18.json (the `-rm` shots), contrast-c.json (every `-c` shot), external-requests.json
 import { execSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
@@ -13,7 +13,8 @@ import { publicStates } from './states/public.ts';
 import { measureC, type CBoxes } from './measureC.ts';
 import { themeAStates } from './states/themeA.ts';
 import { themeCStates } from './states/themeC.ts';
-import { everyRecapPage, godNightStatesC, isGodNightC, isRecapLayout, isRecapState, recapStates } from './states/recap.ts';
+import { isMotionState, motionStates } from './states/motion.ts';
+import { everyRecapPage, godNightStatesC, isGodNightC, isRecapLayout, recapStates } from './states/recap.ts';
 
 const out = path.resolve(process.env.SHOTS_DIR ?? 'reports/shots');
 
@@ -125,7 +126,7 @@ function measureRecap(page: Page): Promise<Omit<RecapLayoutEntry, 'name' | 'view
  * given as `color(srgb ...)` (what `color-mix()` computes to) are read too; a colour in any other form is listed as
  * unreadable, never skipped.
  */
-function measureContrast(page: Page): Promise<{ low: { text: string; ratio: number; color: string; background: string }[]; checked: number }> {
+function measureContrast(page: Page): Promise<{ low: { text: string; ratio: number; color: string; background: string; el?: string }[]; checked: number }> {
   return page.evaluate(() => {
     type C = [number, number, number, number];
     let unread: string;
@@ -171,8 +172,9 @@ function measureContrast(page: Page): Promise<{ low: { text: string; ratio: numb
       });
       return 0.2126 * ch[0] + 0.7152 * ch[1] + 0.0722 * ch[2];
     };
-    const low: { text: string; ratio: number; color: string; background: string }[] = [];
+    const low: { text: string; ratio: number; color: string; background: string; el?: string }[] = [];
     let checked = 0;
+    const where = (e: Element) => `${e.tagName.toLowerCase()}.${[...e.classList].join('.')} < ${e.parentElement?.tagName.toLowerCase()}.${[...(e.parentElement?.classList ?? [])].join('.')}`;
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     for (let n = walker.nextNode(); n; n = walker.nextNode()) {
       const el = n.parentElement;
@@ -194,9 +196,68 @@ function measureContrast(page: Page): Promise<{ low: { text: string; ratio: numb
       const ratio = unread ? 0 : Math.round(((a + 0.05) / (b + 0.05)) * 100) / 100;
       checked++;
       if (unread) low.push({ text: text.slice(0, 30), ratio, color: `unreadable ${unread}`, background: '' });
-      else if (ratio < 4.5) low.push({ text: text.slice(0, 30), ratio, color: cs.color, background: `rgb(${bg.slice(0, 3).map(Math.round).join(', ')})` });
+      else if (ratio < 4.5) low.push({ text: text.slice(0, 30), ratio, color: cs.color, background: `rgb(${bg.slice(0, 3).map(Math.round).join(', ')})`, el: where(el) });
     }
     return { low, checked };
+  });
+}
+
+/**
+ * S18 fix round 1: the contrast of the whole page. The phone pages scroll, so the measure walks the scroller from top to
+ * bottom one screen at a time, merges what each screen found, and puts the scroll back at the top.
+ */
+async function measureContrastWhole(page: Page): Promise<{ low: { text: string; ratio: number; color: string; background: string; el?: string }[]; checked: number; first: { count: number; lowest: number | null } }> {
+  const steps = await page.evaluate(() => {
+    const root = document.scrollingElement as HTMLElement;
+    let best: HTMLElement = root;
+    let room = root.scrollHeight - innerHeight;
+    for (const e of document.querySelectorAll<HTMLElement>('*')) {
+      const o = getComputedStyle(e).overflowY;
+      if ((o === 'auto' || o === 'scroll') && e.scrollHeight - e.clientHeight > room) { best = e; room = e.scrollHeight - e.clientHeight; }
+    }
+    (window as unknown as { __scroller: HTMLElement }).__scroller = best;
+    return Math.max(0, Math.ceil(room / (innerHeight * 0.8)));
+  });
+  const merged = new Map<string, { text: string; ratio: number; color: string; background: string; el?: string }>();
+  let checked = 0;
+  let first = { count: 0, lowest: null as number | null };
+  for (let i = 0; i <= steps; i++) {
+    await page.evaluate((n) => { const sc = (window as unknown as { __scroller: HTMLElement }).__scroller; sc.scrollTop = n * innerHeight * 0.8; }, i);
+    await page.waitForTimeout(60);
+    const one = await measureContrast(page);
+    checked = Math.max(checked, one.checked);
+    // The first screen alone, as the measure was before the whole-page walk: a regression there shows on its own.
+    if (i === 0) first = { count: one.low.length, lowest: one.low.length ? Math.min(...one.low.map((l) => l.ratio)) : null };
+    for (const l of one.low) merged.set(`${l.text}|${l.el}|${l.ratio}`, l);
+  }
+  await page.evaluate(() => { (window as unknown as { __scroller: HTMLElement }).__scroller.scrollTop = 0; });
+  return { low: [...merged.values()], checked, first };
+}
+
+/** S18: where the text and pictures of a reduced-motion shot end, the text under 20 px, and the low-contrast text. */
+type MotionEntry = { name: string; viewport: { width: number; height: number }; bottom: number; scrollHeight: number; small: string[]; low: { text: string; ratio: number; color: string; background: string; el?: string }[] };
+function measureMotion(page: Page): Promise<Pick<MotionEntry, 'bottom' | 'scrollHeight' | 'small'>> {
+  return page.evaluate(() => {
+    const visible = (el: Element) => {
+      const r = el.getBoundingClientRect();
+      const cs = getComputedStyle(el);
+      return r.width > 0 && r.height > 0 && cs.visibility !== 'hidden' && cs.display !== 'none' && cs.opacity !== '0';
+    };
+    let bottom = 0;
+    const small: string[] = [];
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+      const el = n.parentElement;
+      const text = (n.textContent ?? '').trim();
+      if (!text || !el || el.closest('script, style, [data-latin-only], [aria-hidden="true"]') || !visible(el)) continue;
+      const range = document.createRange();
+      range.selectNodeContents(n);
+      for (const r of range.getClientRects()) bottom = Math.max(bottom, r.bottom);
+      const size = parseFloat(getComputedStyle(el).fontSize);
+      if (size < 20) small.push(`${size}px ${text.slice(0, 30)}`);
+    }
+    for (const el of document.querySelectorAll('img, svg, .avatar, .card-art')) if (visible(el) && !el.closest('[aria-hidden="true"]')) bottom = Math.max(bottom, el.getBoundingClientRect().bottom);
+    return { bottom: Math.round(bottom * 10) / 10, scrollHeight: Math.max(document.documentElement.scrollHeight, document.body.scrollHeight), small };
   });
 }
 
@@ -245,11 +306,15 @@ const layoutRecap: RecapLayoutEntry[] = [];
 /** S17 fix round 2: every page of both recap games in every theme, measured like layout-recap.json. */
 const recapEveryPage: (RecapLayoutEntry & { theme: string; game: string; page: number; pages: number })[] = [];
 /** S17 fix round 2: the contrast of every visible text in the theme-C S17 shots (fix round 3: and God's night console). */
-const contrastC: { name: string; low: { text: string; ratio: number; color: string; background: string }[]; checked: number }[] = [];
+const contrastC: { name: string; low: { text: string; ratio: number; color: string; background: string; el?: string }[]; checked: number }[] = [];
+const contrastA: { name: string; low: { text: string; ratio: number; color: string; background: string; el?: string }[]; checked: number }[] = [];
+const contrastB: { name: string; low: { text: string; ratio: number; color: string; background: string; el?: string }[]; checked: number }[] = [];
+/** S18: the reduced-motion shots, measured. */
+const motionS18: MotionEntry[] = [];
 const problems: string[] = [];
 const browser = await chromium.launch();
 try {
-  for (const state of [...netcheckStates, ...godStates, ...nightStates, ...dayStates, ...playerStates, ...publicStates, ...themeAStates, ...themeCStates, ...recapStates, ...godNightStatesC]) {
+  for (const state of [...netcheckStates, ...godStates, ...nightStates, ...dayStates, ...playerStates, ...publicStates, ...themeAStates, ...themeCStates, ...recapStates, ...godNightStatesC, ...motionStates]) {
     const name = [state.view, state.size, state.state].filter(Boolean).join('-');
     // A working filter for iterating on one theme: SHOTS_ONLY=-c keeps only the names that match it.
     if (process.env.SHOTS_ONLY && !new RegExp(process.env.SHOTS_ONLY).test(name)) continue;
@@ -270,7 +335,17 @@ try {
       await page.waitForTimeout(350);
       await page.screenshot({ path: path.join(out, `${name}.png`) });
       texts.push({ view: state.view, size: state.size, state: state.state ?? null, texts: await collectText(page) });
-      if ((isRecapState(state) && state.state?.endsWith('-c')) || isGodNightC(state)) contrastC.push({ name, ...(await measureContrast(page)) });
+      // S18 decision 7: the contrast of every theme-C shot, and of every reduced-motion shot.
+      // S18 fix round 1: every shot is measured over the whole page; A and B go to contrast-a.json and contrast-b.json.
+      const contrast = await measureContrastWhole(page);
+      if (state.state?.endsWith('-c') || isGodNightC(state)) contrastC.push({ name, ...contrast });
+      else if (state.state?.endsWith('-a')) contrastA.push({ name, ...contrast });
+      else contrastB.push({ name, ...contrast });
+      if (isMotionState(state)) {
+        motionS18.push({ name, viewport: page.viewportSize() ?? { width: 0, height: 0 }, ...(await measureMotion(page)), low: contrast?.low ?? [] });
+        console.log(`shot ${name}`);
+        continue;
+      }
       if (isRecapLayout(state)) layoutRecap.push({ name, viewport: page.viewportSize() ?? { width: 0, height: 0 }, ...(await measureRecap(page)) });
       if (state.view === 'public' && state.state?.endsWith('-c')) {
         layoutC.push({ name, viewport: page.viewportSize() ?? { width: 0, height: 0 }, ...(await measureC(page)) });
@@ -318,7 +393,10 @@ writeFileSync(path.join(out, 'layout-c.json'), JSON.stringify(layoutC, null, 2))
 writeFileSync(path.join(out, 'layout-b.json'), JSON.stringify(layoutB, null, 2));
 writeFileSync(path.join(out, 'layout-recap.json'), JSON.stringify(layoutRecap, null, 2));
 writeFileSync(path.join(out, 'layout-recap-pages.json'), JSON.stringify(recapEveryPage, null, 2));
+writeFileSync(path.join(out, 'motion-s18.json'), JSON.stringify(motionS18, null, 2));
 writeFileSync(path.join(out, 'contrast-c.json'), JSON.stringify(contrastC, null, 2));
+writeFileSync(path.join(out, 'contrast-a.json'), JSON.stringify(contrastA, null, 2));
+writeFileSync(path.join(out, 'contrast-b.json'), JSON.stringify(contrastB, null, 2));
 writeFileSync(path.join(out, 'external-requests.json'), JSON.stringify([...new Set(external)], null, 2));
 if (problems.length) {
   for (const p of problems) console.error(`shots: ${p}`);

@@ -24,7 +24,7 @@ export function Lobby({ view, status }: { view: PublicView; status: Status }) {
             <>
               <p className="b-heading">{t('public.lobby.count', { n: roster.length })}</p>
               <Arrivals roster={roster} />
-              <p className="b-line">{narration('lobbyWaiting', roster.length)}</p>
+              <p className="b-line" data-lobby-line>{narration('lobbyWaiting', roster.length)}</p>
             </>
           )}
         </section>

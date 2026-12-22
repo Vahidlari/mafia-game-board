@@ -485,7 +485,7 @@ body:has(.a-night) {
   inset-block-start: -20%;
   block-size: 70%;
   background: radial-gradient(ellipse at 50% 0%, rgba(240, 166, 70, 0.14), transparent 70%);
-  animation: a-fade 600ms ease-out both;
+  animation: a-fade 600ms ease-out 400ms both;
 }
 
 /* The ring: a plain ring in the spotlight. */
@@ -639,7 +639,8 @@ body:has(.a-night) {
   background: linear-gradient(180deg, #1c1b20, #0e0e11);
   border: 1px solid var(--accent);
   box-shadow: 0 0 30px rgba(240, 166, 70, 0.2);
-  animation: a-turn 600ms ease-out both;
+  position: relative;
+  animation: a-turn 600ms ease-out;
 }
 
 .a-lastmove[data-published] .a-lastmove__card {
@@ -1000,6 +1001,7 @@ body:has(.a-night) {
   border-radius: var(--radius-tile);
   border: 2px solid var(--accent-dim);
   background: radial-gradient(circle at 50% 50%, rgba(240, 166, 70, 0.18), transparent 60%), linear-gradient(180deg, #1c1b20, #0e0e11);
+  position: relative;
 }
 
 .a-lottery__face b {
@@ -1015,13 +1017,13 @@ body:has(.a-night) {
 
 .a-lottery__card[data-safe] .a-lottery__face {
   border-color: var(--accent);
-  animation: a-turn 500ms ease-out both;
+  animation: a-turn 500ms ease-out;
 }
 
 .a-lottery__card[data-red] .a-lottery__face {
   border-color: var(--danger);
   background: linear-gradient(180deg, #4a1218, #1a0609);
-  animation: a-turn 500ms ease-out both;
+  animation: a-turn 500ms ease-out;
 }
 
 .a-lottery__card[data-red] .a-lottery__face b,
@@ -1288,10 +1290,39 @@ from {
   }
 }
 
+/* A card's turn: its back swings edge-on, then the face swings in (the back layer hides at the half). */
 @keyframes a-turn {
-from {
+  0% {
+    transform: perspective(600px) rotateY(0);
+    animation-timing-function: ease-in;
+  }
+  49.9% {
+    transform: perspective(600px) rotateY(90deg);
+    animation-timing-function: step-end;
+  }
+  50% {
+    transform: perspective(600px) rotateY(-90deg);
+    animation-timing-function: ease-out;
+  }
+  100% {
+    transform: perspective(600px) rotateY(0);
+  }
+}
+
+@keyframes a-back {
+  0%,
+  49.9% {
+    opacity: 1;
+  }
+  50%,
+  100% {
     opacity: 0;
-    transform: perspective(600px) rotateY(80deg);
+  }
+}
+
+@keyframes a-veil {
+  from {
+    opacity: 1;
   }
 }
 
@@ -1397,7 +1428,7 @@ from {
   inset-block-start: 50%;
   inset-inline-start: 50%;
   translate: 50% -50%;
-  font-size: 18px;
+  font-size: 20px;
   line-height: 1.5;
   padding: 0 calc(var(--space) * 2);
   border-radius: 8px;
@@ -1758,4 +1789,109 @@ from {
   inset-block-start: auto;
   inset-block-end: -14px;
   translate: 50% 0;
+}
+
+/* S18: night falls (a dusk veil clears, the lamp comes on at 400 ms), the outcome and the published card arrive, the
+   card backs show for the first half of a turn. Nothing here loops; every scene is 1 s or less and the veil is 600 ms. */
+.a-veil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(240, 166, 70, 0.3), var(--surface) 70%);
+  animation: a-veil 600ms ease-out;
+}
+
+/* The midday sleep is still: the lamp is simply on. */
+.a-midday .a-lamplight {
+  animation: none;
+}
+
+.a-back {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: inherit;
+  border: 2px solid var(--accent-dim);
+  background: linear-gradient(180deg, #1c1b20, #0e0e11);
+  opacity: 0;
+  pointer-events: none;
+  animation: a-back 600ms linear;
+}
+
+.a-lottery__face .a-back {
+  animation-duration: 500ms;
+}
+
+.a-back img {
+  inline-size: 56%;
+  max-block-size: 70%;
+  object-fit: contain;
+}
+
+.a-published {
+  position: relative;
+  animation: a-turn 600ms ease-out;
+}
+
+.a-outcome {
+  position: relative;
+  isolation: isolate;
+  animation: a-fade 400ms ease-out both;
+}
+
+.a-outcome[data-kind='eliminated']::before {
+  content: '';
+  position: absolute;
+  inset: -28px;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(closest-side, rgba(240, 166, 70, 0.28), transparent 80%);
+  animation: a-swell 600ms ease-out both;
+}
+
+/* The spotlight on a turn is the laptop's; a phone's turn screen does not move. */
+.a-spotlight::before {
+  animation: none;
+}
+
+.a-tv .a-spotlight::before {
+  animation: a-fade 500ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .a-back {
+    animation: none;
+  }
+
+  .a-published,
+  .a-outcome[data-kind='eliminated']::before {
+    animation-name: a-fade;
+  }
+}
+
+/* S18 (decision 7, the contrast measure on the reduced-motion shots): the out badge's blood is darker so the cream text
+   reads at 4.5:1 or more, the lottery's out line is a lighter red on the dark panel, and an out portrait is greyed and
+   muted rather than faded (a faded letter lost its contrast). */
+.a-tag--out {
+  background: #a81e2a;
+}
+
+.a-lottery__out {
+  color: #ff7a84;
+}
+
+.a-portrait[data-portrait-out] .avatar {
+  opacity: 1;
+  color: var(--muted);
+  border-color: var(--accent-dim);
+  filter: grayscale(1);
+}
+
+/* S18 fix round 1: the closed-vote pill on the midday screen reads 4.5:1 on the dark page. */
+.a-vote[data-visibility='closed'] {
+  color: #ff7a84;
 }

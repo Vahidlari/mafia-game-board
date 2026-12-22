@@ -4,6 +4,7 @@ import type { PublicView, RosterEntry } from '../../../../views/types.ts';
 import { toFaDigits } from '../../../shared/format.ts';
 import { t } from '../../../shared/i18n.ts';
 import { Name } from '../../../shared/Name.tsx';
+import { CardBack } from '../../../shared/ui/CardBack.tsx';
 
 export function Lottery({ view, roster }: { view: PublicView; roster: RosterEntry[] }) {
   const lottery = view.lottery;
@@ -22,6 +23,7 @@ export function Lottery({ view, roster }: { view: PublicView; roster: RosterEntr
           return (
             <li key={i} className="c-lottery__card" data-card={i + 1} data-red={pick?.red ? '' : undefined} data-safe={pick && !pick.red ? '' : undefined}>
               <span className="c-lottery__face">
+                {pick && <CardBack theme="c" className="c-back" />}
                 <b>{toFaDigits(i + 1)}</b>
                 {pick && <small>{t(pick.red ? 'public.lottery.red' : 'public.lottery.safe')}</small>}
                 {pick && (

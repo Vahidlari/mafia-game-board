@@ -29,7 +29,7 @@ export function End({ view, status }: { view: PublicView; status: Status }) {
           const won = p.publicRole !== undefined && ROLE_SIDE[p.publicRole] === winner;
           return (
             <li key={p.id} data-end-player={p.id} data-winner={won ? '' : undefined} data-alive={p.alive ? 'yes' : 'no'}>
-              <Polaroid p={p}>
+              <Polaroid p={p} audience="public">
                 {p.publicRole && <Emblem id={p.publicRole} />}
                 {won && <Stamp text={t('end.winner')} className="c-stamp--win" thump />}
               </Polaroid>

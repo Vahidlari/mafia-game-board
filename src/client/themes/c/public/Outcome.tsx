@@ -15,7 +15,7 @@ export function Outcome({ view, roster }: { view: PublicView; roster: RosterEntr
       ? t(people.length === 1 ? 'public.outcome.defenseOne' : 'public.outcome.defenseMany')
       : t(`public.outcome.${o.kind}`);
   return (
-    <section className="c-panel c-outcome c-file" data-outcome data-kind={o.kind}>
+    <section key={`${o.kind}-${ids.join(',')}`} className="c-panel c-outcome c-file" data-outcome data-kind={o.kind}>
       {people.length > 0 && (
         <ul className="c-chips">
           {people.map((p) => (

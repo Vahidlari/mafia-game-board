@@ -15,6 +15,7 @@ import { Night } from '../themes/b/public/Night.tsx';
 import { Recap } from '../themes/b/public/Recap.tsx';
 import { Waiting } from '../themes/b/public/Waiting.tsx';
 import '../themes/b/b.css';
+import { useSettle } from '../shared/motion.ts';
 import { useRecapPages } from './useRecapPages.ts';
 
 export type PublicLayouts = {
@@ -35,6 +36,7 @@ const publicB: PublicLayouts = { Waiting, Lobby, Board, Night, Morning, Day, Mid
 export function PublicApp({ view: raw, snapshot }: ScreenProps) {
   const view = raw as PublicView;
   const L = { a: publicA, b: publicB, c: publicC }[view.theme];
+  useSettle(snapshot);
   const recap = useRecapPages(view);
   if (view.ended) return recap.open ? <L.Recap view={view} recap={recap} /> : <L.End view={view} status={snapshot.status} />;
   if (view.phase === 'night') return <L.Night />;

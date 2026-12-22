@@ -1,0 +1,1068 @@
+
+Running 40 tests using 1 worker
+
+  ✘   1 [chromium] › tests/e2e/motion-phone.spec.ts:13:3 › [UX10] in theme a the drawer's phone turns the last-move card over once within 600 ms; a reopened phone shows it face up and still @S18 (1.6s)
+  ✘   2 [chromium] › tests/e2e/motion-phone.spec.ts:13:3 › [UX10] in theme b the drawer's phone turns the last-move card over once within 600 ms; a reopened phone shows it face up and still @S18 (10.3s)
+  ✘   3 [chromium] › tests/e2e/motion-phone.spec.ts:13:3 › [UX10] in theme c the drawer's phone turns the last-move card over once within 600 ms; a reopened phone shows it face up and still @S18 (2.9s)
+  ✘   4 [chromium] › tests/e2e/motion-phone.spec.ts:49:3 › [UX10] in theme a phones animate only the role card and the last-move card @S18 (21.5s)
+  ✘   5 [chromium] › tests/e2e/motion-phone.spec.ts:49:3 › [UX10] in theme b phones animate only the role card and the last-move card @S18 (10.6s)
+  ✘   6 [chromium] › tests/e2e/motion-phone.spec.ts:49:3 › [UX10] in theme c phones animate only the role card and the last-move card @S18 (21.5s)
+  ✓   7 [chromium] › tests/e2e/motion-phone.spec.ts:78:1 › [SECRECY:player] in every theme the last-move card's face is only in the drawer's DOM, and the role card's face only while it is held @S18 (4.0s)
+  ✘   8 [chromium] › tests/e2e/motion.spec.ts:49:3 › [UX10] in theme a each laptop scene starts within 1 s of God's command and ends within 4 s: night fall, dawn, a death in the morning, an elimination, the lottery flip, the published card and the end @S18 (24.7s)
+  ✘   9 [chromium] › tests/e2e/motion.spec.ts:49:3 › [UX10] in theme b each laptop scene starts within 1 s of God's command and ends within 4 s: night fall, dawn, a death in the morning, an elimination, the lottery flip, the published card and the end @S18 (24.8s)
+  ✘  10 [chromium] › tests/e2e/motion.spec.ts:49:3 › [UX10] in theme c each laptop scene starts within 1 s of God's command and ends within 4 s: night fall, dawn, a death in the morning, an elimination, the lottery flip, the published card and the end @S18 (24.8s)
+  ✘  11 [chromium] › tests/e2e/motion.spec.ts:82:3 › [UX10] in theme a no animation runs on the laptop without a God command in the second before it: players joining, timers running out, the midday sleep, a reload and a server restart @S18 (11.9s)
+  ✘  12 [chromium] › tests/e2e/motion.spec.ts:82:3 › [UX10] in theme b no animation runs on the laptop without a God command in the second before it: players joining, timers running out, the midday sleep, a reload and a server restart @S18 (11.9s)
+  ✘  13 [chromium] › tests/e2e/motion.spec.ts:82:3 › [UX10] in theme c no animation runs on the laptop without a God command in the second before it: players joining, timers running out, the midday sleep, a reload and a server restart @S18 (11.8s)
+  ✘  14 [chromium] › tests/e2e/motion.spec.ts:147:3 › [UX10] with reduced motion in theme a only opacity animates on the laptop and the phones, in every scene and on the role and last-move cards @S18 (30.4s)
+  ✘  15 [chromium] › tests/e2e/motion.spec.ts:147:3 › [UX10] with reduced motion in theme b only opacity animates on the laptop and the phones, in every scene and on the role and last-move cards @S18 (30.3s)
+  ✘  16 [chromium] › tests/e2e/motion.spec.ts:147:3 › [UX10] with reduced motion in theme c only opacity animates on the laptop and the phones, in every scene and on the role and last-move cards @S18 (30.4s)
+  ✘  17 [chromium] › tests/e2e/motion.spec.ts:187:3 › [UX14] in theme a the laptop's lobby line is a narration line that changes only when a player joins @S18 (10.3s)
+  ✘  18 [chromium] › tests/e2e/motion.spec.ts:187:3 › [UX14] in theme b the laptop's lobby line is a narration line that changes only when a player joins @S18 (10.4s)
+  ✘  19 [chromium] › tests/e2e/motion.spec.ts:187:3 › [UX14] in theme c the laptop's lobby line is a narration line that changes only when a player joins @S18 (10.3s)
+  ✘  20 [chromium] › tests/e2e/motion.spec.ts:219:1 › [SECRECY:public] in every theme the laptop's DOM holds no lottery face before God calls its number and no card name or text before God publishes it @S18 (421ms)
+  ✘  21 [webkit] › tests/e2e/motion-phone.spec.ts:13:3 › [UX10] in theme a the drawer's phone turns the last-move card over once within 600 ms; a reopened phone shows it face up and still @S18 (2.6s)
+  ✘  22 [webkit] › tests/e2e/motion-phone.spec.ts:13:3 › [UX10] in theme b the drawer's phone turns the last-move card over once within 600 ms; a reopened phone shows it face up and still @S18 (10.8s)
+  ✘  23 [webkit] › tests/e2e/motion-phone.spec.ts:13:3 › [UX10] in theme c the drawer's phone turns the last-move card over once within 600 ms; a reopened phone shows it face up and still @S18 (3.4s)
+  ✘  24 [webkit] › tests/e2e/motion-phone.spec.ts:49:3 › [UX10] in theme a phones animate only the role card and the last-move card @S18 (22.5s)
+  ✘  25 [webkit] › tests/e2e/motion-phone.spec.ts:49:3 › [UX10] in theme b phones animate only the role card and the last-move card @S18 (11.3s)
+  ✘  26 [webkit] › tests/e2e/motion-phone.spec.ts:49:3 › [UX10] in theme c phones animate only the role card and the last-move card @S18 (22.3s)
+  ✓  27 [webkit] › tests/e2e/motion-phone.spec.ts:78:1 › [SECRECY:player] in every theme the last-move card's face is only in the drawer's DOM, and the role card's face only while it is held @S18 (6.4s)
+  ✘  28 [webkit] › tests/e2e/motion.spec.ts:49:3 › [UX10] in theme a each laptop scene starts within 1 s of God's command and ends within 4 s: night fall, dawn, a death in the morning, an elimination, the lottery flip, the published card and the end @S18 (25.2s)
+  ✘  29 [webkit] › tests/e2e/motion.spec.ts:49:3 › [UX10] in theme b each laptop scene starts within 1 s of God's command and ends within 4 s: night fall, dawn, a death in the morning, an elimination, the lottery flip, the published card and the end @S18 (25.4s)
+  ✘  30 [webkit] › tests/e2e/motion.spec.ts:49:3 › [UX10] in theme c each laptop scene starts within 1 s of God's command and ends within 4 s: night fall, dawn, a death in the morning, an elimination, the lottery flip, the published card and the end @S18 (25.3s)
+  ✘  31 [webkit] › tests/e2e/motion.spec.ts:82:3 › [UX10] in theme a no animation runs on the laptop without a God command in the second before it: players joining, timers running out, the midday sleep, a reload and a server restart @S18 (12.7s)
+  ✘  32 [webkit] › tests/e2e/motion.spec.ts:82:3 › [UX10] in theme b no animation runs on the laptop without a God command in the second before it: players joining, timers running out, the midday sleep, a reload and a server restart @S18 (12.4s)
+  ✘  33 [webkit] › tests/e2e/motion.spec.ts:82:3 › [UX10] in theme c no animation runs on the laptop without a God command in the second before it: players joining, timers running out, the midday sleep, a reload and a server restart @S18 (12.3s)
+  ✘  34 [webkit] › tests/e2e/motion.spec.ts:147:3 › [UX10] with reduced motion in theme a only opacity animates on the laptop and the phones, in every scene and on the role and last-move cards @S18 (31.3s)
+  ✘  35 [webkit] › tests/e2e/motion.spec.ts:147:3 › [UX10] with reduced motion in theme b only opacity animates on the laptop and the phones, in every scene and on the role and last-move cards @S18 (31.2s)
+  ✘  36 [webkit] › tests/e2e/motion.spec.ts:147:3 › [UX10] with reduced motion in theme c only opacity animates on the laptop and the phones, in every scene and on the role and last-move cards @S18 (31.2s)
+  ✘  37 [webkit] › tests/e2e/motion.spec.ts:187:3 › [UX14] in theme a the laptop's lobby line is a narration line that changes only when a player joins @S18 (10.8s)
+  ✘  38 [webkit] › tests/e2e/motion.spec.ts:187:3 › [UX14] in theme b the laptop's lobby line is a narration line that changes only when a player joins @S18 (10.8s)
+  ✘  39 [webkit] › tests/e2e/motion.spec.ts:187:3 › [UX14] in theme c the laptop's lobby line is a narration line that changes only when a player joins @S18 (10.9s)
+  ✘  40 [webkit] › tests/e2e/motion.spec.ts:219:1 › [SECRECY:public] in every theme the laptop's DOM holds no lottery face before God calls its number and no card name or text before God publishes it @S18 (994ms)
+
+
+  1) [chromium] › tests/e2e/motion-phone.spec.ts:13:3 › [UX10] in theme a the drawer's phone turns the last-move card over once within 600 ms; a reopened phone shows it face up and still @S18 
+
+    Error: the back turns away with the card
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      32 |       expect(s.endTime, lineOf(s)).toBeLessThanOrEqual(600);
+      33 |     }
+    > 34 |     if (theme !== 'c') expect(mine.some((s) => s.scopes.includes('[data-card-back]')), 'the back turns away with the card').toBe(true);
+         |                                                                                                                             ^
+      35 |     // Played once: nothing new starts on the card while it stays.
+      36 |     const count = motion.seen.length;
+      37 |     await drawer.waitForTimeout(1500);
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/motion-phone.spec.ts:34:125
+
+    Error Context: reports/playwright/motion-phone--UX10-in-them-b9cf6-ws-it-face-up-and-still-S18-chromium/error-context.md
+
+  2) [chromium] › tests/e2e/motion-phone.spec.ts:13:3 › [UX10] in theme b the drawer's phone turns the last-move card over once within 600 ms; a reopened phone shows it face up and still @S18 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-layout]').first()
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-layout]').first() with timeout 10000ms
+      - waiting for locator('[data-layout]').first()
+
+
+      20 |     const motion: Motion = { seen: [], label: 'drawer' };
+      21 |     const drawer = await phoneOf(device, srv, D, (p) => watchMotion(p, motion));
+    > 22 |     await expect(drawer.locator('[data-layout]').first()).toBeVisible();
+         |                                                           ^
+      23 |     await vote(node, 'accusation', { [D]: 'need' });
+      24 |     await vote(node, 'elimination', { [D]: 'need' });
+      25 |     await node.send('drawCard', { playerId: D });
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/motion-phone.spec.ts:22:59
+
+    Error Context: reports/playwright/motion-phone--UX10-in-them-414ef-ws-it-face-up-and-still-S18-chromium/error-context.md
+
+  3) [chromium] › tests/e2e/motion-phone.spec.ts:13:3 › [UX10] in theme c the drawer's phone turns the last-move card over once within 600 ms; a reopened phone shows it face up and still @S18 
+
+    Error: nothing runs on the reopened phone
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 2
+
+      41 |     await expect(drawer.locator('[data-last-move]')).toBeVisible();
+      42 |     await expect(drawer.locator('[data-last-move]')).toContainText(cardTodo('greenPath'));
+    > 43 |     expect(await drawer.evaluate(() => document.getAnimations().filter((a) => (a.playState as string) === 'running').length), 'nothing runs on the reopened phone').toBe(0);
+         |                                                                                                                                                                     ^
+      44 |     for (const back of await drawer.locator('[data-card-back]').all()) expect(await back.evaluate((el) => getComputedStyle(el).opacity), 'the back is gone').toBe('0');
+      45 |   });
+      46 | }
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/motion-phone.spec.ts:43:165
+
+    Error Context: reports/playwright/motion-phone--UX10-in-them-408f8-ws-it-face-up-and-still-S18-chromium/error-context.md
+
+  4) [chromium] › tests/e2e/motion-phone.spec.ts:49:3 › [UX10] in theme a phones animate only the role card and the last-move card @S18 
+
+    Error: speaker: a-fade on div.a-spotlight::before (opacity) ends 500 ms
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      70 |     await holder.waitForTimeout(1200);
+      71 |     const allowed = ['[data-role-card]', '[data-role-face]', '[data-last-move]'];
+    > 72 |     for (const m of motions) for (const s of m.seen) expect(s.scopes.some((x) => allowed.includes(x)), lineOf(s)).toBe(true);
+         |                                                                                                                   ^
+      73 |     expect(motions.find((m) => m.label === 'holder')?.seen.length, 'the role card still opens with a move').toBeGreaterThan(0);
+      74 |     expect(motions.find((m) => m.label === 'drawer')?.seen.length, 'the last-move card still turns').toBeGreaterThan(0);
+      75 |   });
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/motion-phone.spec.ts:72:115
+
+    Error Context: reports/playwright/motion-phone--UX10-in-them-27e32--and-the-last-move-card-S18-chromium/error-context.md
+
+  5) [chromium] › tests/e2e/motion-phone.spec.ts:49:3 › [UX10] in theme b phones animate only the role card and the last-move card @S18 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-layout]').first()
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-layout]').first() with timeout 10000ms
+      - waiting for locator('[data-layout]').first()
+
+
+      62 |     await phoneOf(device, srv, drawerOf(node), watch('drawer'));
+      63 |     await phoneOf(device, srv, livingWithout(node, SMALL, 2), watch('speaker'));
+    > 64 |     await expect(holder.locator('[data-layout]').first()).toBeVisible();
+         |                                                           ^
+      65 |     await holder.locator('[data-role-card]').hover();
+      66 |     await holder.mouse.down();
+      67 |     await expect(holder.locator('[data-role-face]')).toBeVisible();
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/motion-phone.spec.ts:64:59
+
+    Error Context: reports/playwright/motion-phone--UX10-in-them-ccc0c--and-the-last-move-card-S18-chromium/error-context.md
+
+  6) [chromium] › tests/e2e/motion-phone.spec.ts:49:3 › [UX10] in theme c phones animate only the role card and the last-move card @S18 
+
+    Error: holder: c-thump on span.c-stamp.c-stamp--thump.c-stamp--out (transform,opacity) ends 180 ms
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      70 |     await holder.waitForTimeout(1200);
+      71 |     const allowed = ['[data-role-card]', '[data-role-face]', '[data-last-move]'];
+    > 72 |     for (const m of motions) for (const s of m.seen) expect(s.scopes.some((x) => allowed.includes(x)), lineOf(s)).toBe(true);
+         |                                                                                                                   ^
+      73 |     expect(motions.find((m) => m.label === 'holder')?.seen.length, 'the role card still opens with a move').toBeGreaterThan(0);
+      74 |     expect(motions.find((m) => m.label === 'drawer')?.seen.length, 'the last-move card still turns').toBeGreaterThan(0);
+      75 |   });
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/motion-phone.spec.ts:72:115
+
+    Error Context: reports/playwright/motion-phone--UX10-in-them-07e2d--and-the-last-move-card-S18-chromium/error-context.md
+
+  7) [chromium] › tests/e2e/motion.spec.ts:49:3 › [UX10] in theme a each laptop scene starts within 1 s of God's command and ends within 4 s: night fall, dawn, a death in the morning, an elimination, the lottery flip, the published card and the end @S18 
+
+    Error: elimination: an animation of [data-outcome] starts within 1 s of applyVote
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0
+    Received:   0
+
+      63 |       expect(cmd, `the command of ${name}`).toBeTruthy();
+      64 |       const mine = motion.seen.filter((s) => s.scopes.includes(scope) && s.at >= (cmd?.at ?? 0) - 15 && s.at - (cmd?.at ?? 0) <= START_WITHIN);
+    > 65 |       expect(mine.length, `${name}: an animation of ${scope} starts within 1 s of ${cmd?.type}`).toBeGreaterThan(0);
+         |                                                                                                  ^
+      66 |       for (const s of mine) {
+      67 |         expect(s.endTime, `${name}: ${lineOf(s)}`).toBeLessThanOrEqual(END_WITHIN);
+      68 |         expect(s.cancelledAt !== undefined || s.finishedAt !== undefined, `${name}: ${lineOf(s)} has finished or was removed`).toBe(true);
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/motion.spec.ts:65:98
+
+    Error Context: reports/playwright/motion--UX10-in-theme-a-ea-2c34f-lished-card-and-the-end-S18-chromium/error-context.md
+
+  8) [chromium] › tests/e2e/motion.spec.ts:49:3 › [UX10] in theme b each laptop scene starts within 1 s of God's command and ends within 4 s: night fall, dawn, a death in the morning, an elimination, the lottery flip, the published card and the end @S18 
+
+    Error: elimination: an animation of [data-outcome] starts within 1 s of applyVote
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0
+    Received:   0
+
+      63 |       expect(cmd, `the command of ${name}`).toBeTruthy();
+      64 |       const mine = motion.seen.filter((s) => s.scopes.includes(scope) && s.at >= (cmd?.at ?? 0) - 15 && s.at - (cmd?.at ?? 0) <= START_WITHIN);
+    > 65 |       expect(mine.length, `${name}: an animation of ${scope} starts within 1 s of ${cmd?.type}`).toBeGreaterThan(0);
+         |                                                                                                  ^
+      66 |       for (const s of mine) {
+      67 |         expect(s.endTime, `${name}: ${lineOf(s)}`).toBeLessThanOrEqual(END_WITHIN);
+      68 |         expect(s.cancelledAt !== undefined || s.finishedAt !== undefined, `${name}: ${lineOf(s)} has finished or was removed`).toBe(true);
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/motion.spec.ts:65:98
+
+    Error Context: reports/playwright/motion--UX10-in-theme-b-ea-116df-lished-card-and-the-end-S18-chromium/error-context.md
+
+  9) [chromium] › tests/e2e/motion.spec.ts:49:3 › [UX10] in theme c each laptop scene starts within 1 s of God's command and ends within 4 s: night fall, dawn, a death in the morning, an elimination, the lottery flip, the published card and the end @S18 
+
+    Error: night: an animation of [data-screen="night"] starts within 1 s of callNight
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0
+    Received:   0
+
+      63 |       expect(cmd, `the command of ${name}`).toBeTruthy();
+      64 |       const mine = motion.seen.filter((s) => s.scopes.includes(scope) && s.at >= (cmd?.at ?? 0) - 15 && s.at - (cmd?.at ?? 0) <= START_WITHIN);
+    > 65 |       expect(mine.length, `${name}: an animation of ${scope} starts within 1 s of ${cmd?.type}`).toBeGreaterThan(0);
+         |                                                                                                  ^
+      66 |       for (const s of mine) {
+      67 |         expect(s.endTime, `${name}: ${lineOf(s)}`).toBeLessThanOrEqual(END_WITHIN);
+      68 |         expect(s.cancelledAt !== undefined || s.finishedAt !== undefined, `${name}: ${lineOf(s)} has finished or was removed`).toBe(true);
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/motion.spec.ts:65:98
+
+    Error Context: reports/playwright/motion--UX10-in-theme-c-ea-4fd78-lished-card-and-the-end-S18-chromium/error-context.md
+
+  10) [chromium] › tests/e2e/motion.spec.ts:82:3 › [UX10] in theme a no animation runs on the laptop without a God command in the second before it: players joining, timers running out, the midday sleep, a reload and a server restart @S18 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-screen="lobby"] [data-lobby-line]')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-screen="lobby"] [data-lobby-line]') with timeout 10000ms
+      - waiting for locator('[data-screen="lobby"] [data-lobby-line]')
+
+
+      90 |     // Players join from their phones: no God command.
+      91 |     await phone('رضا');
+    > 92 |     await expect(screen.locator('[data-screen="lobby"] [data-lobby-line]')).toBeVisible();
+         |                                                                             ^
+      93 |     await screen.waitForTimeout(1500);
+      94 |     await phone('نگار');
+      95 |     await screen.waitForTimeout(1500);
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/motion.spec.ts:92:77
+
+    Error Context: reports/playwright/motion--UX10-in-theme-a-no-8127e-ad-and-a-server-restart-S18-chromium/error-context.md
+
+  11) [chromium] › tests/e2e/motion.spec.ts:82:3 › [UX10] in theme b no animation runs on the laptop without a God command in the second before it: players joining, timers running out, the midday sleep, a reload and a server restart @S18 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-screen="lobby"] [data-lobby-line]')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-screen="lobby"] [data-lobby-line]') with timeout 10000ms
+      - waiting for locator('[data-screen="lobby"] [data-lobby-line]')
+
+
+      90 |     // Players join from their phones: no God command.
+      91 |     await phone('رضا');
+    > 92 |     await expect(screen.locator('[data-screen="lobby"] [data-lobby-line]')).toBeVisible();
+         |                                                                             ^
+      93 |     await screen.waitForTimeout(1500);
+      94 |     await phone('نگار');
+      95 |     await screen.waitForTimeout(1500);
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/motion.spec.ts:92:77
+
+    Error Context: reports/playwright/motion--UX10-in-theme-b-no-e03c6-ad-and-a-server-restart-S18-chromium/error-context.md
+
+  12) [chromium] › tests/e2e/motion.spec.ts:82:3 › [UX10] in theme c no animation runs on the laptop without a God command in the second before it: players joining, timers running out, the midday sleep, a reload and a server restart @S18 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-screen="lobby"] [data-lobby-line]')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-screen="lobby"] [data-lobby-line]') with timeout 10000ms
+      - waiting for locator('[data-screen="lobby"] [data-lobby-line]')
+
+
+      90 |     // Players join from their phones: no God command.
+      91 |     await phone('رضا');
+    > 92 |     await expect(screen.locator('[data-screen="lobby"] [data-lobby-line]')).toBeVisible();
+         |                                                                             ^
+      93 |     await screen.waitForTimeout(1500);
+      94 |     await phone('نگار');
+      95 |     await screen.waitForTimeout(1500);
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/motion.spec.ts:92:77
+
+    Error Context: reports/playwright/motion--UX10-in-theme-c-no-9de02-ad-and-a-server-restart-S18-chromium/error-context.md
+
+  13) [chromium] › tests/e2e/motion.spec.ts:147:3 › [UX10] with reduced motion in theme a only opacity animates on the laptop and the phones, in every scene and on the role and last-move cards @S18 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-last-move]')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-last-move]') with timeout 10000ms
+      - waiting for locator('[data-last-move]')
+
+
+      168 |     await holder.mouse.up();
+      169 |     await scenes(node, tag);
+    > 170 |     await expect(drawer.locator('[data-last-move]')).toBeVisible();
+          |                                                      ^
+      171 |     await screen.waitForTimeout(1000);
+      172 |     let count = 0;
+      173 |     for (const m of motions) {
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/motion.spec.ts:170:54
+
+    Error Context: reports/playwright/motion--UX10-with-reduced--e97f1-ole-and-last-move-cards-S18-chromium/error-context.md
+
+  14) [chromium] › tests/e2e/motion.spec.ts:147:3 › [UX10] with reduced motion in theme b only opacity animates on the laptop and the phones, in every scene and on the role and last-move cards @S18 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-last-move]')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-last-move]') with timeout 10000ms
+      - waiting for locator('[data-last-move]')
+
+
+      168 |     await holder.mouse.up();
+      169 |     await scenes(node, tag);
+    > 170 |     await expect(drawer.locator('[data-last-move]')).toBeVisible();
+          |                                                      ^
+      171 |     await screen.waitForTimeout(1000);
+      172 |     let count = 0;
+      173 |     for (const m of motions) {
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/motion.spec.ts:170:54
+
+    Error Context: reports/playwright/motion--UX10-with-reduced--d2ecc-ole-and-last-move-cards-S18-chromium/error-context.md
+
+  15) [chromium] › tests/e2e/motion.spec.ts:147:3 › [UX10] with reduced motion in theme c only opacity animates on the laptop and the phones, in every scene and on the role and last-move cards @S18 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-last-move]')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-last-move]') with timeout 10000ms
+      - waiting for locator('[data-last-move]')
+
+
+      168 |     await holder.mouse.up();
+      169 |     await scenes(node, tag);
+    > 170 |     await expect(drawer.locator('[data-last-move]')).toBeVisible();
+          |                                                      ^
+      171 |     await screen.waitForTimeout(1000);
+      172 |     let count = 0;
+      173 |     for (const m of motions) {
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/motion.spec.ts:170:54
+
+    Error Context: reports/playwright/motion--UX10-with-reduced--8791d-ole-and-last-move-cards-S18-chromium/error-context.md
+
+  16) [chromium] › tests/e2e/motion.spec.ts:187:3 › [UX14] in theme a the laptop's lobby line is a narration line that changes only when a player joins @S18 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: locator('[data-lobby-line]')
+    Expected: "چند نفر هنوز توی راهن و بازی بی‌اونا مزه نداره."
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" locator('[data-lobby-line]') with timeout 10000ms
+      - waiting for locator('[data-lobby-line]')
+
+
+      204 |     for (let n = 1; n <= 4; n++) {
+      205 |       await node.send('addPlayer', { newProfile: { name: NAMES[n], avatar: null } });
+    > 206 |       await expect(line).toHaveText(narration('lobbyWaiting', n));
+          |                          ^
+      207 |       expect(lines).toContain((await line.innerText()).trim());
+      208 |       // Idle: the line stays, and nothing on it animates.
+      209 |       await screen.waitForTimeout(1200);
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/motion.spec.ts:206:26
+
+    Error Context: reports/playwright/motion--UX14-in-theme-a-th-67808-nly-when-a-player-joins-S18-chromium/error-context.md
+
+  17) [chromium] › tests/e2e/motion.spec.ts:187:3 › [UX14] in theme b the laptop's lobby line is a narration line that changes only when a player joins @S18 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: locator('[data-lobby-line]')
+    Expected: "چند نفر هنوز توی راهن و بازی بی‌اونا مزه نداره."
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" locator('[data-lobby-line]') with timeout 10000ms
+      - waiting for locator('[data-lobby-line]')
+
+
+      204 |     for (let n = 1; n <= 4; n++) {
+      205 |       await node.send('addPlayer', { newProfile: { name: NAMES[n], avatar: null } });
+    > 206 |       await expect(line).toHaveText(narration('lobbyWaiting', n));
+          |                          ^
+      207 |       expect(lines).toContain((await line.innerText()).trim());
+      208 |       // Idle: the line stays, and nothing on it animates.
+      209 |       await screen.waitForTimeout(1200);
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/motion.spec.ts:206:26
+
+    Error Context: reports/playwright/motion--UX14-in-theme-b-th-d4dfb-nly-when-a-player-joins-S18-chromium/error-context.md
+
+  18) [chromium] › tests/e2e/motion.spec.ts:187:3 › [UX14] in theme c the laptop's lobby line is a narration line that changes only when a player joins @S18 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: locator('[data-lobby-line]')
+    Expected: "چند نفر هنوز توی راهن و بازی بی‌اونا مزه نداره."
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" locator('[data-lobby-line]') with timeout 10000ms
+      - waiting for locator('[data-lobby-line]')
+
+
+      204 |     for (let n = 1; n <= 4; n++) {
+      205 |       await node.send('addPlayer', { newProfile: { name: NAMES[n], avatar: null } });
+    > 206 |       await expect(line).toHaveText(narration('lobbyWaiting', n));
+          |                          ^
+      207 |       expect(lines).toContain((await line.innerText()).trim());
+      208 |       // Idle: the line stays, and nothing on it animates.
+      209 |       await screen.waitForTimeout(1200);
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/motion.spec.ts:206:26
+
+    Error Context: reports/playwright/motion--UX14-in-theme-c-th-f459e-nly-when-a-player-joins-S18-chromium/error-context.md
+
+  19) [chromium] › tests/e2e/motion.spec.ts:219:1 › [SECRECY:public] in every theme the laptop's DOM holds no lottery face before God calls its number and no card name or text before God publishes it @S18 
+
+    Error: a: the called card turns from a back
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 0
+
+      243 |     await expect(screen.locator('[data-lottery] [data-card="2"]:is([data-red], [data-safe])')).toHaveCount(0);
+      244 |     expect((await screen.locator('[data-lottery] [data-card="2"]').innerText()).trim(), `${theme}: the other card is still face down`).toMatch(/^[۰-۹]+$/);
+    > 245 |     expect(await one.locator('[data-card-back]').count(), `${theme}: the called card turns from a back`).toBe(1);
+          |                                                                                                          ^
+      246 |     if (gameOf(node).published.lottery?.picks.every((p) => !p.red)) await node.send('pickLottery', { playerId: B, card: 2 });
+      247 |     const red = gameOf(node).published.lottery?.picks.find((p) => p.red)?.playerId as string;
+      248 |     for (const text of await screen.locator('[data-card-back]').allInnerTexts()) expect(text.trim(), `${theme}: a card back has no text`).toBe('');
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/motion.spec.ts:245:106
+
+    Error Context: reports/playwright/motion--SECRECY-public-in--d550d-before-God-publishes-it-S18-chromium/error-context.md
+
+  20) [webkit] › tests/e2e/motion-phone.spec.ts:13:3 › [UX10] in theme a the drawer's phone turns the last-move card over once within 600 ms; a reopened phone shows it face up and still @S18 
+
+    Error: the back turns away with the card
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      32 |       expect(s.endTime, lineOf(s)).toBeLessThanOrEqual(600);
+      33 |     }
+    > 34 |     if (theme !== 'c') expect(mine.some((s) => s.scopes.includes('[data-card-back]')), 'the back turns away with the card').toBe(true);
+         |                                                                                                                             ^
+      35 |     // Played once: nothing new starts on the card while it stays.
+      36 |     const count = motion.seen.length;
+      37 |     await drawer.waitForTimeout(1500);
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/motion-phone.spec.ts:34:125
+
+    Error Context: reports/playwright/motion-phone--UX10-in-them-b9cf6-ws-it-face-up-and-still-S18-webkit/error-context.md
+
+  21) [webkit] › tests/e2e/motion-phone.spec.ts:13:3 › [UX10] in theme b the drawer's phone turns the last-move card over once within 600 ms; a reopened phone shows it face up and still @S18 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-layout]').first()
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-layout]').first() with timeout 10000ms
+      - waiting for locator('[data-layout]').first()
+
+
+      20 |     const motion: Motion = { seen: [], label: 'drawer' };
+      21 |     const drawer = await phoneOf(device, srv, D, (p) => watchMotion(p, motion));
+    > 22 |     await expect(drawer.locator('[data-layout]').first()).toBeVisible();
+         |                                                           ^
+      23 |     await vote(node, 'accusation', { [D]: 'need' });
+      24 |     await vote(node, 'elimination', { [D]: 'need' });
+      25 |     await node.send('drawCard', { playerId: D });
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/motion-phone.spec.ts:22:59
+
+    Error Context: reports/playwright/motion-phone--UX10-in-them-414ef-ws-it-face-up-and-still-S18-webkit/error-context.md
+
+  22) [webkit] › tests/e2e/motion-phone.spec.ts:13:3 › [UX10] in theme c the drawer's phone turns the last-move card over once within 600 ms; a reopened phone shows it face up and still @S18 
+
+    Error: nothing runs on the reopened phone
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 2
+
+      41 |     await expect(drawer.locator('[data-last-move]')).toBeVisible();
+      42 |     await expect(drawer.locator('[data-last-move]')).toContainText(cardTodo('greenPath'));
+    > 43 |     expect(await drawer.evaluate(() => document.getAnimations().filter((a) => (a.playState as string) === 'running').length), 'nothing runs on the reopened phone').toBe(0);
+         |                                                                                                                                                                     ^
+      44 |     for (const back of await drawer.locator('[data-card-back]').all()) expect(await back.evaluate((el) => getComputedStyle(el).opacity), 'the back is gone').toBe('0');
+      45 |   });
+      46 | }
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/motion-phone.spec.ts:43:165
+
+    Error Context: reports/playwright/motion-phone--UX10-in-them-408f8-ws-it-face-up-and-still-S18-webkit/error-context.md
+
+  23) [webkit] › tests/e2e/motion-phone.spec.ts:49:3 › [UX10] in theme a phones animate only the role card and the last-move card @S18 
+
+    Error: speaker: a-fade on div.a-spotlight::before (opacity) ends 500 ms
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      70 |     await holder.waitForTimeout(1200);
+      71 |     const allowed = ['[data-role-card]', '[data-role-face]', '[data-last-move]'];
+    > 72 |     for (const m of motions) for (const s of m.seen) expect(s.scopes.some((x) => allowed.includes(x)), lineOf(s)).toBe(true);
+         |                                                                                                                   ^
+      73 |     expect(motions.find((m) => m.label === 'holder')?.seen.length, 'the role card still opens with a move').toBeGreaterThan(0);
+      74 |     expect(motions.find((m) => m.label === 'drawer')?.seen.length, 'the last-move card still turns').toBeGreaterThan(0);
+      75 |   });
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/motion-phone.spec.ts:72:115
+
+    Error Context: reports/playwright/motion-phone--UX10-in-them-27e32--and-the-last-move-card-S18-webkit/error-context.md
+
+  24) [webkit] › tests/e2e/motion-phone.spec.ts:49:3 › [UX10] in theme b phones animate only the role card and the last-move card @S18 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-layout]').first()
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-layout]').first() with timeout 10000ms
+      - waiting for locator('[data-layout]').first()
+
+
+      62 |     await phoneOf(device, srv, drawerOf(node), watch('drawer'));
+      63 |     await phoneOf(device, srv, livingWithout(node, SMALL, 2), watch('speaker'));
+    > 64 |     await expect(holder.locator('[data-layout]').first()).toBeVisible();
+         |                                                           ^
+      65 |     await holder.locator('[data-role-card]').hover();
+      66 |     await holder.mouse.down();
+      67 |     await expect(holder.locator('[data-role-face]')).toBeVisible();
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/motion-phone.spec.ts:64:59
+
+    Error Context: reports/playwright/motion-phone--UX10-in-them-ccc0c--and-the-last-move-card-S18-webkit/error-context.md
+
+  25) [webkit] › tests/e2e/motion-phone.spec.ts:49:3 › [UX10] in theme c phones animate only the role card and the last-move card @S18 
+
+    Error: holder: c-thump on span.c-stamp.c-stamp--thump.c-stamp--out (transform,opacity) ends 180 ms
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      70 |     await holder.waitForTimeout(1200);
+      71 |     const allowed = ['[data-role-card]', '[data-role-face]', '[data-last-move]'];
+    > 72 |     for (const m of motions) for (const s of m.seen) expect(s.scopes.some((x) => allowed.includes(x)), lineOf(s)).toBe(true);
+         |                                                                                                                   ^
+      73 |     expect(motions.find((m) => m.label === 'holder')?.seen.length, 'the role card still opens with a move').toBeGreaterThan(0);
+      74 |     expect(motions.find((m) => m.label === 'drawer')?.seen.length, 'the last-move card still turns').toBeGreaterThan(0);
+      75 |   });
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/motion-phone.spec.ts:72:115
+
+    Error Context: reports/playwright/motion-phone--UX10-in-them-07e2d--and-the-last-move-card-S18-webkit/error-context.md
+
+  26) [webkit] › tests/e2e/motion.spec.ts:49:3 › [UX10] in theme a each laptop scene starts within 1 s of God's command and ends within 4 s: night fall, dawn, a death in the morning, an elimination, the lottery flip, the published card and the end @S18 
+
+    Error: elimination: an animation of [data-outcome] starts within 1 s of applyVote
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0
+    Received:   0
+
+      63 |       expect(cmd, `the command of ${name}`).toBeTruthy();
+      64 |       const mine = motion.seen.filter((s) => s.scopes.includes(scope) && s.at >= (cmd?.at ?? 0) - 15 && s.at - (cmd?.at ?? 0) <= START_WITHIN);
+    > 65 |       expect(mine.length, `${name}: an animation of ${scope} starts within 1 s of ${cmd?.type}`).toBeGreaterThan(0);
+         |                                                                                                  ^
+      66 |       for (const s of mine) {
+      67 |         expect(s.endTime, `${name}: ${lineOf(s)}`).toBeLessThanOrEqual(END_WITHIN);
+      68 |         expect(s.cancelledAt !== undefined || s.finishedAt !== undefined, `${name}: ${lineOf(s)} has finished or was removed`).toBe(true);
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/motion.spec.ts:65:98
+
+    Error Context: reports/playwright/motion--UX10-in-theme-a-ea-2c34f-lished-card-and-the-end-S18-webkit/error-context.md
+
+  27) [webkit] › tests/e2e/motion.spec.ts:49:3 › [UX10] in theme b each laptop scene starts within 1 s of God's command and ends within 4 s: night fall, dawn, a death in the morning, an elimination, the lottery flip, the published card and the end @S18 
+
+    Error: elimination: an animation of [data-outcome] starts within 1 s of applyVote
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0
+    Received:   0
+
+      63 |       expect(cmd, `the command of ${name}`).toBeTruthy();
+      64 |       const mine = motion.seen.filter((s) => s.scopes.includes(scope) && s.at >= (cmd?.at ?? 0) - 15 && s.at - (cmd?.at ?? 0) <= START_WITHIN);
+    > 65 |       expect(mine.length, `${name}: an animation of ${scope} starts within 1 s of ${cmd?.type}`).toBeGreaterThan(0);
+         |                                                                                                  ^
+      66 |       for (const s of mine) {
+      67 |         expect(s.endTime, `${name}: ${lineOf(s)}`).toBeLessThanOrEqual(END_WITHIN);
+      68 |         expect(s.cancelledAt !== undefined || s.finishedAt !== undefined, `${name}: ${lineOf(s)} has finished or was removed`).toBe(true);
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/motion.spec.ts:65:98
+
+    Error Context: reports/playwright/motion--UX10-in-theme-b-ea-116df-lished-card-and-the-end-S18-webkit/error-context.md
+
+  28) [webkit] › tests/e2e/motion.spec.ts:49:3 › [UX10] in theme c each laptop scene starts within 1 s of God's command and ends within 4 s: night fall, dawn, a death in the morning, an elimination, the lottery flip, the published card and the end @S18 
+
+    Error: night: an animation of [data-screen="night"] starts within 1 s of callNight
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0
+    Received:   0
+
+      63 |       expect(cmd, `the command of ${name}`).toBeTruthy();
+      64 |       const mine = motion.seen.filter((s) => s.scopes.includes(scope) && s.at >= (cmd?.at ?? 0) - 15 && s.at - (cmd?.at ?? 0) <= START_WITHIN);
+    > 65 |       expect(mine.length, `${name}: an animation of ${scope} starts within 1 s of ${cmd?.type}`).toBeGreaterThan(0);
+         |                                                                                                  ^
+      66 |       for (const s of mine) {
+      67 |         expect(s.endTime, `${name}: ${lineOf(s)}`).toBeLessThanOrEqual(END_WITHIN);
+      68 |         expect(s.cancelledAt !== undefined || s.finishedAt !== undefined, `${name}: ${lineOf(s)} has finished or was removed`).toBe(true);
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/motion.spec.ts:65:98
+
+    Error Context: reports/playwright/motion--UX10-in-theme-c-ea-4fd78-lished-card-and-the-end-S18-webkit/error-context.md
+
+  29) [webkit] › tests/e2e/motion.spec.ts:82:3 › [UX10] in theme a no animation runs on the laptop without a God command in the second before it: players joining, timers running out, the midday sleep, a reload and a server restart @S18 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-screen="lobby"] [data-lobby-line]')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-screen="lobby"] [data-lobby-line]') with timeout 10000ms
+      - waiting for locator('[data-screen="lobby"] [data-lobby-line]')
+
+
+      90 |     // Players join from their phones: no God command.
+      91 |     await phone('رضا');
+    > 92 |     await expect(screen.locator('[data-screen="lobby"] [data-lobby-line]')).toBeVisible();
+         |                                                                             ^
+      93 |     await screen.waitForTimeout(1500);
+      94 |     await phone('نگار');
+      95 |     await screen.waitForTimeout(1500);
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/motion.spec.ts:92:77
+
+    Error Context: reports/playwright/motion--UX10-in-theme-a-no-8127e-ad-and-a-server-restart-S18-webkit/error-context.md
+
+  30) [webkit] › tests/e2e/motion.spec.ts:82:3 › [UX10] in theme b no animation runs on the laptop without a God command in the second before it: players joining, timers running out, the midday sleep, a reload and a server restart @S18 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-screen="lobby"] [data-lobby-line]')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-screen="lobby"] [data-lobby-line]') with timeout 10000ms
+      - waiting for locator('[data-screen="lobby"] [data-lobby-line]')
+
+
+      90 |     // Players join from their phones: no God command.
+      91 |     await phone('رضا');
+    > 92 |     await expect(screen.locator('[data-screen="lobby"] [data-lobby-line]')).toBeVisible();
+         |                                                                             ^
+      93 |     await screen.waitForTimeout(1500);
+      94 |     await phone('نگار');
+      95 |     await screen.waitForTimeout(1500);
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/motion.spec.ts:92:77
+
+    Error Context: reports/playwright/motion--UX10-in-theme-b-no-e03c6-ad-and-a-server-restart-S18-webkit/error-context.md
+
+  31) [webkit] › tests/e2e/motion.spec.ts:82:3 › [UX10] in theme c no animation runs on the laptop without a God command in the second before it: players joining, timers running out, the midday sleep, a reload and a server restart @S18 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-screen="lobby"] [data-lobby-line]')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-screen="lobby"] [data-lobby-line]') with timeout 10000ms
+      - waiting for locator('[data-screen="lobby"] [data-lobby-line]')
+
+
+      90 |     // Players join from their phones: no God command.
+      91 |     await phone('رضا');
+    > 92 |     await expect(screen.locator('[data-screen="lobby"] [data-lobby-line]')).toBeVisible();
+         |                                                                             ^
+      93 |     await screen.waitForTimeout(1500);
+      94 |     await phone('نگار');
+      95 |     await screen.waitForTimeout(1500);
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/motion.spec.ts:92:77
+
+    Error Context: reports/playwright/motion--UX10-in-theme-c-no-9de02-ad-and-a-server-restart-S18-webkit/error-context.md
+
+  32) [webkit] › tests/e2e/motion.spec.ts:147:3 › [UX10] with reduced motion in theme a only opacity animates on the laptop and the phones, in every scene and on the role and last-move cards @S18 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-last-move]')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-last-move]') with timeout 10000ms
+      - waiting for locator('[data-last-move]')
+
+
+      168 |     await holder.mouse.up();
+      169 |     await scenes(node, tag);
+    > 170 |     await expect(drawer.locator('[data-last-move]')).toBeVisible();
+          |                                                      ^
+      171 |     await screen.waitForTimeout(1000);
+      172 |     let count = 0;
+      173 |     for (const m of motions) {
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/motion.spec.ts:170:54
+
+    Error Context: reports/playwright/motion--UX10-with-reduced--e97f1-ole-and-last-move-cards-S18-webkit/error-context.md
+
+  33) [webkit] › tests/e2e/motion.spec.ts:147:3 › [UX10] with reduced motion in theme b only opacity animates on the laptop and the phones, in every scene and on the role and last-move cards @S18 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-last-move]')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-last-move]') with timeout 10000ms
+      - waiting for locator('[data-last-move]')
+
+
+      168 |     await holder.mouse.up();
+      169 |     await scenes(node, tag);
+    > 170 |     await expect(drawer.locator('[data-last-move]')).toBeVisible();
+          |                                                      ^
+      171 |     await screen.waitForTimeout(1000);
+      172 |     let count = 0;
+      173 |     for (const m of motions) {
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/motion.spec.ts:170:54
+
+    Error Context: reports/playwright/motion--UX10-with-reduced--d2ecc-ole-and-last-move-cards-S18-webkit/error-context.md
+
+  34) [webkit] › tests/e2e/motion.spec.ts:147:3 › [UX10] with reduced motion in theme c only opacity animates on the laptop and the phones, in every scene and on the role and last-move cards @S18 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-last-move]')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-last-move]') with timeout 10000ms
+      - waiting for locator('[data-last-move]')
+
+
+      168 |     await holder.mouse.up();
+      169 |     await scenes(node, tag);
+    > 170 |     await expect(drawer.locator('[data-last-move]')).toBeVisible();
+          |                                                      ^
+      171 |     await screen.waitForTimeout(1000);
+      172 |     let count = 0;
+      173 |     for (const m of motions) {
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/motion.spec.ts:170:54
+
+    Error Context: reports/playwright/motion--UX10-with-reduced--8791d-ole-and-last-move-cards-S18-webkit/error-context.md
+
+  35) [webkit] › tests/e2e/motion.spec.ts:187:3 › [UX14] in theme a the laptop's lobby line is a narration line that changes only when a player joins @S18 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: locator('[data-lobby-line]')
+    Expected: "چند نفر هنوز توی راهن و بازی بی‌اونا مزه نداره."
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" locator('[data-lobby-line]') with timeout 10000ms
+      - waiting for locator('[data-lobby-line]')
+
+
+      204 |     for (let n = 1; n <= 4; n++) {
+      205 |       await node.send('addPlayer', { newProfile: { name: NAMES[n], avatar: null } });
+    > 206 |       await expect(line).toHaveText(narration('lobbyWaiting', n));
+          |                          ^
+      207 |       expect(lines).toContain((await line.innerText()).trim());
+      208 |       // Idle: the line stays, and nothing on it animates.
+      209 |       await screen.waitForTimeout(1200);
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/motion.spec.ts:206:26
+
+    Error Context: reports/playwright/motion--UX14-in-theme-a-th-67808-nly-when-a-player-joins-S18-webkit/error-context.md
+
+  36) [webkit] › tests/e2e/motion.spec.ts:187:3 › [UX14] in theme b the laptop's lobby line is a narration line that changes only when a player joins @S18 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: locator('[data-lobby-line]')
+    Expected: "چند نفر هنوز توی راهن و بازی بی‌اونا مزه نداره."
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" locator('[data-lobby-line]') with timeout 10000ms
+      - waiting for locator('[data-lobby-line]')
+
+
+      204 |     for (let n = 1; n <= 4; n++) {
+      205 |       await node.send('addPlayer', { newProfile: { name: NAMES[n], avatar: null } });
+    > 206 |       await expect(line).toHaveText(narration('lobbyWaiting', n));
+          |                          ^
+      207 |       expect(lines).toContain((await line.innerText()).trim());
+      208 |       // Idle: the line stays, and nothing on it animates.
+      209 |       await screen.waitForTimeout(1200);
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/motion.spec.ts:206:26
+
+    Error Context: reports/playwright/motion--UX14-in-theme-b-th-d4dfb-nly-when-a-player-joins-S18-webkit/error-context.md
+
+  37) [webkit] › tests/e2e/motion.spec.ts:187:3 › [UX14] in theme c the laptop's lobby line is a narration line that changes only when a player joins @S18 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: locator('[data-lobby-line]')
+    Expected: "چند نفر هنوز توی راهن و بازی بی‌اونا مزه نداره."
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" locator('[data-lobby-line]') with timeout 10000ms
+      - waiting for locator('[data-lobby-line]')
+
+
+      204 |     for (let n = 1; n <= 4; n++) {
+      205 |       await node.send('addPlayer', { newProfile: { name: NAMES[n], avatar: null } });
+    > 206 |       await expect(line).toHaveText(narration('lobbyWaiting', n));
+          |                          ^
+      207 |       expect(lines).toContain((await line.innerText()).trim());
+      208 |       // Idle: the line stays, and nothing on it animates.
+      209 |       await screen.waitForTimeout(1200);
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/motion.spec.ts:206:26
+
+    Error Context: reports/playwright/motion--UX14-in-theme-c-th-f459e-nly-when-a-player-joins-S18-webkit/error-context.md
+
+  38) [webkit] › tests/e2e/motion.spec.ts:219:1 › [SECRECY:public] in every theme the laptop's DOM holds no lottery face before God calls its number and no card name or text before God publishes it @S18 
+
+    Error: a: the called card turns from a back
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 0
+
+      243 |     await expect(screen.locator('[data-lottery] [data-card="2"]:is([data-red], [data-safe])')).toHaveCount(0);
+      244 |     expect((await screen.locator('[data-lottery] [data-card="2"]').innerText()).trim(), `${theme}: the other card is still face down`).toMatch(/^[۰-۹]+$/);
+    > 245 |     expect(await one.locator('[data-card-back]').count(), `${theme}: the called card turns from a back`).toBe(1);
+          |                                                                                                          ^
+      246 |     if (gameOf(node).published.lottery?.picks.every((p) => !p.red)) await node.send('pickLottery', { playerId: B, card: 2 });
+      247 |     const red = gameOf(node).published.lottery?.picks.find((p) => p.red)?.playerId as string;
+      248 |     for (const text of await screen.locator('[data-card-back]').allInnerTexts()) expect(text.trim(), `${theme}: a card back has no text`).toBe('');
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/motion.spec.ts:245:106
+
+    Error Context: reports/playwright/motion--SECRECY-public-in--d550d-before-God-publishes-it-S18-webkit/error-context.md
+
+  38 failed
+    [chromium] › tests/e2e/motion-phone.spec.ts:13:3 › [UX10] in theme a the drawer's phone turns the last-move card over once within 600 ms; a reopened phone shows it face up and still @S18 
+    [chromium] › tests/e2e/motion-phone.spec.ts:13:3 › [UX10] in theme b the drawer's phone turns the last-move card over once within 600 ms; a reopened phone shows it face up and still @S18 
+    [chromium] › tests/e2e/motion-phone.spec.ts:13:3 › [UX10] in theme c the drawer's phone turns the last-move card over once within 600 ms; a reopened phone shows it face up and still @S18 
+    [chromium] › tests/e2e/motion-phone.spec.ts:49:3 › [UX10] in theme a phones animate only the role card and the last-move card @S18 
+    [chromium] › tests/e2e/motion-phone.spec.ts:49:3 › [UX10] in theme b phones animate only the role card and the last-move card @S18 
+    [chromium] › tests/e2e/motion-phone.spec.ts:49:3 › [UX10] in theme c phones animate only the role card and the last-move card @S18 
+    [chromium] › tests/e2e/motion.spec.ts:49:3 › [UX10] in theme a each laptop scene starts within 1 s of God's command and ends within 4 s: night fall, dawn, a death in the morning, an elimination, the lottery flip, the published card and the end @S18 
+    [chromium] › tests/e2e/motion.spec.ts:49:3 › [UX10] in theme b each laptop scene starts within 1 s of God's command and ends within 4 s: night fall, dawn, a death in the morning, an elimination, the lottery flip, the published card and the end @S18 
+    [chromium] › tests/e2e/motion.spec.ts:49:3 › [UX10] in theme c each laptop scene starts within 1 s of God's command and ends within 4 s: night fall, dawn, a death in the morning, an elimination, the lottery flip, the published card and the end @S18 
+    [chromium] › tests/e2e/motion.spec.ts:82:3 › [UX10] in theme a no animation runs on the laptop without a God command in the second before it: players joining, timers running out, the midday sleep, a reload and a server restart @S18 
+    [chromium] › tests/e2e/motion.spec.ts:82:3 › [UX10] in theme b no animation runs on the laptop without a God command in the second before it: players joining, timers running out, the midday sleep, a reload and a server restart @S18 
+    [chromium] › tests/e2e/motion.spec.ts:82:3 › [UX10] in theme c no animation runs on the laptop without a God command in the second before it: players joining, timers running out, the midday sleep, a reload and a server restart @S18 
+    [chromium] › tests/e2e/motion.spec.ts:147:3 › [UX10] with reduced motion in theme a only opacity animates on the laptop and the phones, in every scene and on the role and last-move cards @S18 
+    [chromium] › tests/e2e/motion.spec.ts:147:3 › [UX10] with reduced motion in theme b only opacity animates on the laptop and the phones, in every scene and on the role and last-move cards @S18 
+    [chromium] › tests/e2e/motion.spec.ts:147:3 › [UX10] with reduced motion in theme c only opacity animates on the laptop and the phones, in every scene and on the role and last-move cards @S18 
+    [chromium] › tests/e2e/motion.spec.ts:187:3 › [UX14] in theme a the laptop's lobby line is a narration line that changes only when a player joins @S18 
+    [chromium] › tests/e2e/motion.spec.ts:187:3 › [UX14] in theme b the laptop's lobby line is a narration line that changes only when a player joins @S18 
+    [chromium] › tests/e2e/motion.spec.ts:187:3 › [UX14] in theme c the laptop's lobby line is a narration line that changes only when a player joins @S18 
+    [chromium] › tests/e2e/motion.spec.ts:219:1 › [SECRECY:public] in every theme the laptop's DOM holds no lottery face before God calls its number and no card name or text before God publishes it @S18 
+    [webkit] › tests/e2e/motion-phone.spec.ts:13:3 › [UX10] in theme a the drawer's phone turns the last-move card over once within 600 ms; a reopened phone shows it face up and still @S18 
+    [webkit] › tests/e2e/motion-phone.spec.ts:13:3 › [UX10] in theme b the drawer's phone turns the last-move card over once within 600 ms; a reopened phone shows it face up and still @S18 
+    [webkit] › tests/e2e/motion-phone.spec.ts:13:3 › [UX10] in theme c the drawer's phone turns the last-move card over once within 600 ms; a reopened phone shows it face up and still @S18 
+    [webkit] › tests/e2e/motion-phone.spec.ts:49:3 › [UX10] in theme a phones animate only the role card and the last-move card @S18 
+    [webkit] › tests/e2e/motion-phone.spec.ts:49:3 › [UX10] in theme b phones animate only the role card and the last-move card @S18 
+    [webkit] › tests/e2e/motion-phone.spec.ts:49:3 › [UX10] in theme c phones animate only the role card and the last-move card @S18 
+    [webkit] › tests/e2e/motion.spec.ts:49:3 › [UX10] in theme a each laptop scene starts within 1 s of God's command and ends within 4 s: night fall, dawn, a death in the morning, an elimination, the lottery flip, the published card and the end @S18 
+    [webkit] › tests/e2e/motion.spec.ts:49:3 › [UX10] in theme b each laptop scene starts within 1 s of God's command and ends within 4 s: night fall, dawn, a death in the morning, an elimination, the lottery flip, the published card and the end @S18 
+    [webkit] › tests/e2e/motion.spec.ts:49:3 › [UX10] in theme c each laptop scene starts within 1 s of God's command and ends within 4 s: night fall, dawn, a death in the morning, an elimination, the lottery flip, the published card and the end @S18 
+    [webkit] › tests/e2e/motion.spec.ts:82:3 › [UX10] in theme a no animation runs on the laptop without a God command in the second before it: players joining, timers running out, the midday sleep, a reload and a server restart @S18 
+    [webkit] › tests/e2e/motion.spec.ts:82:3 › [UX10] in theme b no animation runs on the laptop without a God command in the second before it: players joining, timers running out, the midday sleep, a reload and a server restart @S18 
+    [webkit] › tests/e2e/motion.spec.ts:82:3 › [UX10] in theme c no animation runs on the laptop without a God command in the second before it: players joining, timers running out, the midday sleep, a reload and a server restart @S18 
+    [webkit] › tests/e2e/motion.spec.ts:147:3 › [UX10] with reduced motion in theme a only opacity animates on the laptop and the phones, in every scene and on the role and last-move cards @S18 
+    [webkit] › tests/e2e/motion.spec.ts:147:3 › [UX10] with reduced motion in theme b only opacity animates on the laptop and the phones, in every scene and on the role and last-move cards @S18 
+    [webkit] › tests/e2e/motion.spec.ts:147:3 › [UX10] with reduced motion in theme c only opacity animates on the laptop and the phones, in every scene and on the role and last-move cards @S18 
+    [webkit] › tests/e2e/motion.spec.ts:187:3 › [UX14] in theme a the laptop's lobby line is a narration line that changes only when a player joins @S18 
+    [webkit] › tests/e2e/motion.spec.ts:187:3 › [UX14] in theme b the laptop's lobby line is a narration line that changes only when a player joins @S18 
+    [webkit] › tests/e2e/motion.spec.ts:187:3 › [UX14] in theme c the laptop's lobby line is a narration line that changes only when a player joins @S18 
+    [webkit] › tests/e2e/motion.spec.ts:219:1 › [SECRECY:public] in every theme the laptop's DOM holds no lottery face before God calls its number and no card name or text before God publishes it @S18 
+  2 passed (10.8m)
+done
+
+=== Addendum: test 7 strengthened with the card back (it held on the first run, 2 passed above), run on the unchanged build ===
+
+Running 22 tests using 1 worker
+
+  ✓   1 [chromium] › tests/e2e/day-end.spec.ts:45:1 › [SECRECY:player] from dealing to before the end no phone's DOM holds a role name other than its own and the public ones, nor a card it did not draw before publishing 
+  ✓   2 [chromium] › tests/e2e/god-day-end.spec.ts:146:1 › [SECRECY:player] through a whole day no phone holds a role name other than its own and the public ones @S13 (1.4s)
+  ✓   3 [chromium] › tests/e2e/god-play.spec.ts:250:1 › [SECRECY:player] after close, a phone page shows no role name and holds no token for the game @S9 (399ms)
+  ✘   4 [chromium] › tests/e2e/motion-phone.spec.ts:78:1 › [SECRECY:player] in every theme the last-move card's face is only in the drawer's DOM, and the role card's face only while it is held @S18 (574ms)
+  ✓   5 [chromium] › tests/e2e/netcheck.spec.ts:158:3 › [SECRECY:player] player page never shows the God code or token @S2 (301ms)
+  ✓   6 [chromium] › tests/e2e/player-card.spec.ts:57:1 › [SECRECY:player] after automatic dealing no phone page ever holds another player's role name @S10 (870ms)
+  ✓   7 [chromium] › tests/e2e/player-card.spec.ts:77:1 › [SECRECY:player] with paper cards the phone shows no role until the introduction night ends @S10 (445ms)
+  ✓   8 [chromium] › tests/e2e/public-morning.spec.ts:37:1 › [SECRECY:player] no player page receives a view frame during the night steps; at morning the phone shows the roster and no role name @S11 (789ms)
+  ✓   9 [chromium] › tests/e2e/recap.spec.ts:187:1 › [SECRECY:player] in every theme, before «پایان بازی» no phone's DOM holds a recap item or a role name other than its own and the public ones @S17 (4.3s)
+  ✓  10 [chromium] › tests/e2e/theme-a-day.spec.ts:188:1 › [SECRECY:player] in theme A, from dealing to before the end no phone's DOM holds a role name other than its own and the public ones, nor a card it did not draw b
+  ✓  11 [chromium] › tests/e2e/theme-c-day.spec.ts:211:1 › [SECRECY:player] in theme C, from dealing to before the end no phone's DOM holds a role name other than its own and the public ones, nor a card it did not draw b
+  ✓  12 [webkit] › tests/e2e/day-end.spec.ts:45:1 › [SECRECY:player] from dealing to before the end no phone's DOM holds a role name other than its own and the public ones, nor a card it did not draw before publishing @S
+  ✓  13 [webkit] › tests/e2e/god-day-end.spec.ts:146:1 › [SECRECY:player] through a whole day no phone holds a role name other than its own and the public ones @S13 (2.0s)
+  ✓  14 [webkit] › tests/e2e/god-play.spec.ts:250:1 › [SECRECY:player] after close, a phone page shows no role name and holds no token for the game @S9 (681ms)
+  ✘  15 [webkit] › tests/e2e/motion-phone.spec.ts:78:1 › [SECRECY:player] in every theme the last-move card's face is only in the drawer's DOM, and the role card's face only while it is held @S18 (1.3s)
+  ✓  16 [webkit] › tests/e2e/netcheck.spec.ts:158:3 › [SECRECY:player] player page never shows the God code or token @S2 (863ms)
+  ✓  17 [webkit] › tests/e2e/player-card.spec.ts:57:1 › [SECRECY:player] after automatic dealing no phone page ever holds another player's role name @S10 (1.8s)
+  ✓  18 [webkit] › tests/e2e/player-card.spec.ts:77:1 › [SECRECY:player] with paper cards the phone shows no role until the introduction night ends @S10 (839ms)
+  ✓  19 [webkit] › tests/e2e/public-morning.spec.ts:37:1 › [SECRECY:player] no player page receives a view frame during the night steps; at morning the phone shows the roster and no role name @S11 (1.2s)
+  ✓  20 [webkit] › tests/e2e/recap.spec.ts:187:1 › [SECRECY:player] in every theme, before «پایان بازی» no phone's DOM holds a recap item or a role name other than its own and the public ones @S17 (5.7s)
+  ✓  21 [webkit] › tests/e2e/theme-a-day.spec.ts:188:1 › [SECRECY:player] in theme A, from dealing to before the end no phone's DOM holds a role name other than its own and the public ones, nor a card it did not draw bef
+  ✓  22 [webkit] › tests/e2e/theme-c-day.spec.ts:211:1 › [SECRECY:player] in theme C, from dealing to before the end no phone's DOM holds a role name other than its own and the public ones, nor a card it did not draw bef
+
+
+  1) [chromium] › tests/e2e/motion-phone.spec.ts:78:1 › [SECRECY:player] in every theme the last-move card's face is only in the drawer's DOM, and the role card's face only while it is held @S18 
+
+    Error: a: the drawer's card back
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 0
+
+      103 |     await expect(pd.locator('[data-last-move]')).toContainText(cardName('greenPath'));
+      104 |     // A and B turn the card over from its back: the back is in the drawer's DOM only, and holds no text.
+    > 105 |     expect(await pd.locator('[data-last-move] [data-card-back]').count(), `${theme}: the drawer's card back`).toBe(theme === 'c' ? 0 : 1);
+          |                                                                                                               ^
+      106 |     for (const back of await pd.locator('[data-last-move] [data-card-back]').all()) expect(((await back.textContent()) ?? '').trim(), `${theme}: a card back has no text`).toBe('');
+      107 |     await node.send('setCardChoice', { choice: { target: doc } });
+      108 |     await node.send('publishCard');
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/motion-phone.spec.ts:105:111
+
+    Error Context: reports/playwright/motion-phone--SECRECY-play-ffc92-e-only-while-it-is-held-S18-chromium/error-context.md
+
+  2) [webkit] › tests/e2e/motion-phone.spec.ts:78:1 › [SECRECY:player] in every theme the last-move card's face is only in the drawer's DOM, and the role card's face only while it is held @S18 
+
+    Error: a: the drawer's card back
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 0
+
+      103 |     await expect(pd.locator('[data-last-move]')).toContainText(cardName('greenPath'));
+      104 |     // A and B turn the card over from its back: the back is in the drawer's DOM only, and holds no text.
+    > 105 |     expect(await pd.locator('[data-last-move] [data-card-back]').count(), `${theme}: the drawer's card back`).toBe(theme === 'c' ? 0 : 1);
+          |                                                                                                               ^
+
+## S18 fix round 1 (verifier F1): test 2 with the call useSettle(snapshot) commented out of PublicApp.tsx (restored after)
+Running 3 tests using 1 worker
+  1) [chromium] › tests/e2e/motion.spec.ts:82:3 › [UX10] in theme a no animation runs on the laptop without a God command in the second before it: players joining, timers running out, the midday sleep, a reload and a server restart @S18 
+    Error: screen: a-fade on section.a-panel.a-outcome (opacity) ends 400 ms started 1358 ms after applyVote
+    expect(received).toBeLessThanOrEqual(expected)
+    Expected: <= 1000
+    Received:    1358
+      149 |       const cmd = commandOf(log, s);
+      150 |       const gap = cmd ? s.at - cmd.at : Infinity;
+    > 151 |       expect(gap, `${lineOf(s)} started ${gap} ms after ${cmd?.type}`).toBeLessThanOrEqual(START_WITHIN);
+          |                                                                        ^
+      152 |     }
+      153 |     // The midday sleep itself is still: nothing of it is animated.
+      154 |     expect(motion.seen.filter((s) => s.scopes.includes('[data-screen="midday"]')).map(lineOf)).toEqual([]);
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/motion.spec.ts:151:72
+    Error Context: reports/playwright/motion--UX10-in-theme-a-no-8127e-ad-and-a-server-restart-S18-chromium/error-context.md
+  2) [chromium] › tests/e2e/motion.spec.ts:82:3 › [UX10] in theme b no animation runs on the laptop without a God command in the second before it: players joining, timers running out, the midday sleep, a reload and a server restart @S18 
+
+## S18 fix round 1 (verifier F2): test 2 (theme b) with b.css's rule `.b-midday .b-spark { animation: none }` emptied, and test 3 (theme c) with the lottery faces taken out of c.css's reduced-motion block (both restored after)
+Running 2 tests using 1 worker
+  1) [chromium] › tests/e2e/motion.spec.ts:82:3 › [UX10] in theme b no animation runs on the laptop without a God command in the second before it: players joining, timers running out, the midday sleep, a reload and a server restart @S18 
+    Error: screen: b-twinkle on span.b-spark (opacity) ends 4000 ms started 2006 ms after startSpeaker
+    expect(received).toBeLessThanOrEqual(expected)
+    Expected: <= 1000
+    Received:    2006
+      149 |       const cmd = commandOf(log, s);
+      150 |       const gap = cmd ? s.at - cmd.at : Infinity;
+    > 151 |       expect(gap, `${lineOf(s)} started ${gap} ms after ${cmd?.type}`).toBeLessThanOrEqual(START_WITHIN);
+          |                                                                        ^
+      152 |     }
+      153 |     // The midday sleep itself is still: nothing of it is animated.
+      154 |     expect(motion.seen.filter((s) => s.scopes.includes('[data-screen="midday"]')).map(lineOf)).toEqual([]);
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/motion.spec.ts:151:72
+    Error Context: reports/playwright/motion--UX10-in-theme-b-no-e03c6-ad-and-a-server-restart-S18-chromium/error-context.md
+  2) [chromium] › tests/e2e/motion.spec.ts:159:3 › [UX10] with reduced motion in theme c only opacity animates on the laptop and the phones, in every scene and on the role and last-move cards @S18 
+    Error: screen: c-turn on span.c-lottery__face (transform) ends 500 ms
+    expect(received).toEqual(expected) // deep equality
+    - Expected  - 1
+    + Received  + 3
+    - Array []
+    + Array [
+    +   "transform",
+    + ]
+      187 |         count += 1;
+      188 |         const moving = s.props.filter((p) => p !== 'opacity');
+    > 189 |         expect(moving, lineOf(s)).toEqual([]);
+          |                                   ^
+      190 |         expect(s.props.some((p) => MOTION_PROPS.includes(p)), lineOf(s)).toBe(false);
+      191 |       }

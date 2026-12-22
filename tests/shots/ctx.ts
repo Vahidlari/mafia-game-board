@@ -25,6 +25,8 @@ export type OpenOptions = {
   /** A player token to put in localStorage, so the page is that player's phone. */
   player?: string;
   init?: (page: Page) => Promise<void>;
+  /** S18: the page asks for reduced motion (`prefers-reduced-motion: reduce`). */
+  reducedMotion?: boolean;
 };
 
 export type ThemeOf = 'a' | 'b' | 'c';
@@ -232,6 +234,7 @@ export async function createCtx(browser: Browser, external: string[]): Promise<{
         isMobile: s.phone,
         hasTouch: s.phone,
         locale: 'fa-IR',
+        ...(opts.reducedMotion ? { reducedMotion: 'reduce' as const } : {}),
       });
       contexts.push(context);
       const origin = url;

@@ -27,8 +27,8 @@ Keys in the terminal:
 
 While the server runs, the laptop and its display do not go to sleep (`caffeinate`, macOS).
 
-Until the screens are built (step S2), the server answers pages with an empty 404 and says so in the
-terminal; `npm run build` will build them.
+The pages are served from `dist/`: run `npm run build` once after `npm install`, and again after any change to the
+code.
 
 Where the server keeps its files: `data/` (change with `DATA_DIR=...`). Pages are served from `dist/`
 (change with `DIST_DIR=...`).
@@ -51,6 +51,36 @@ networks). If phones cannot reach the address even with the firewall open:
 2. Join the laptop and every other phone to that hotspot.
 3. Restart the server (`Ctrl+C`, then `npm run start`) and use the new address it prints.
 
+## Game night checklist
+
+The day before:
+
+- [ ] `npm install` and `npm run build` ran without errors on the laptop that hosts the night.
+- [ ] `npm run netcheck` on the venue's Wi-Fi (or the hotspot) with two phones: both show the same timer.
+- [ ] The laptop, God's phone and the players' phones are charged, or have a charger.
+
+Before the guests come:
+
+- [ ] `npm run start`; read the game address, the QR code and the 6-digit code in the terminal.
+- [ ] Allow `node` in the macOS firewall if it asks (see above).
+- [ ] The shared screen: open `<address>/screen` on the laptop and make it full screen, or mirror the laptop to the TV.
+- [ ] God's phone: scan the QR code (or type the 6-digit code on the God page). A spare phone can be paired too, but it must be approved from the connected God phone.
+
+When the guests arrive:
+
+- [ ] Everyone is on the same Wi-Fi as the laptop. If phones cannot reach the address, use the hotspot fallback.
+- [ ] Players scan the lobby QR code on the shared screen, or open the game address, and choose or add their name.
+
+During the game:
+
+- [ ] If God's phone is lost, press `g` in the terminal for a fresh code.
+- [ ] A phone that locks or loses the Wi-Fi reconnects by itself and shows the scene as it is now.
+- [ ] If the server stops, run `npm run start` again: the game resumes where it was.
+
+After the game:
+
+- [ ] `Ctrl+C` stops the server. Finished games are kept in `data/history/`.
+
 ## Network check
 
 ```sh
@@ -59,16 +89,16 @@ npm run netcheck
 
 Starts the server in network check mode: no game, only a demo timer that God can start, pause, resume and
 extend, and a count of connected devices. Use it to test a new Wi-Fi before a game night: every phone and the
-shared screen should show the same timer. Until the game itself is built, `npm run start` runs this mode too.
+shared screen should show the same timer. `npm run start` runs the game itself.
 
 ## Remote review
 
 ```sh
-npm run review          # both themes, about 12 minutes; `npm run review -- b` films theme B only
+npm run review          # all three themes, about 5 minutes; `npm run review -- b` films theme B only
 ```
 
 Plays a whole game by itself in Chromium on this Mac and films four screens side by side (God's phone, two player
-phones, the laptop), once in theme B and once in theme A. The result is the folder `build/review/` and the zip
+phones, the laptop), once in each of the three themes (B, A and C). The result is the folder `build/review/` and the zip
 `build/mafia-review.zip`. Unzip it and open `index.html` in a browser on a computer: no internet and no server are
 needed. Each stage has stills, a "play from here" button, a tick and a note box; the export button gives the notes as
 text to send back. It does not replace the practice night with real phones (real Wi-Fi, buzz, phone clocks).

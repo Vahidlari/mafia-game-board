@@ -2,7 +2,7 @@
   --bg: #ece2cb;
   --surface: #d6bd86;
   --ink: #1f1c17;
-  --muted: #7c7262;
+  --muted: #5c5242;
   --accent: #2e4a6b;
   --accent-2: #d6bd86;
   --danger: #b3261e;
@@ -36,4 +36,24 @@
   --frame-bg: var(--surface-2);
   --frame-border: 1px solid var(--accent-dim);
   --frame-shadow: 0 6px 18px rgba(31, 28, 23, 0.25);
+}
+
+/* S18 fix round 2: God's console loads only this file of theme C, so its two rules live here. In theme C the end roster and the add-player button are not faded to hold 4.5:1; a taken row or a
+   disabled button shows as dashed instead. */
+html[data-theme='c'] .end-players li[data-out] {
+  opacity: 1;
+  border-style: dashed;
+}
+
+html[data-theme='c'] .end-players li[data-out] .avatar {
+  filter: grayscale(1);
+}
+
+html[data-theme='c'] .btn--god.add-go:disabled {
+  opacity: 1;
+  border-style: dashed;
+}
+
+html:not([data-night])[data-theme='c'] .wakes__tag {
+  color: var(--ink);
 }

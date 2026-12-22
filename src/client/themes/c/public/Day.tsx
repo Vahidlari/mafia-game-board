@@ -119,7 +119,7 @@ export function Day({ view, status, offsetMs }: Props) {
       <ol className="c-strip c-day__roster">
         {roster.map((p) => (
           <li key={p.id} data-player={p.id} data-seat={p.seat ?? ''} data-alive={p.alive ? 'yes' : 'no'} data-speaking={speakingId !== undefined && p.id === speakingId ? '' : undefined}>
-            <Polaroid p={p}>{p.publicRole && <span className="c-tag">{roleName(p.publicRole)}</span>}</Polaroid>
+            <Polaroid p={p} audience="public">{p.publicRole && <span className="c-tag">{roleName(p.publicRole)}</span>}</Polaroid>
           </li>
         ))}
       </ol>

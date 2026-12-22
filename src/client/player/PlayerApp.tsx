@@ -15,6 +15,7 @@ import { Recap } from '../themes/b/player/Recap.tsx';
 import { Reference } from '../themes/b/player/Reference.tsx';
 import { Turn } from '../themes/b/player/Turn.tsx';
 import '../themes/b/b.css';
+import { useSettle } from '../shared/motion.ts';
 import { useBuzz } from './useBuzz.ts';
 import { useClosed } from './useClosed.ts';
 import { useJoin } from './useJoin.ts';
@@ -40,6 +41,7 @@ const playerB: PlayerLayouts = { Join, Lobby, Home, Turn, LastMove, Night, Refer
 
 export function PlayerApp({ view: raw, snapshot, conn, tapped }: ScreenProps) {
   const view = raw as JoinView | PlayerView;
+  useSettle(snapshot);
   const closed = useClosed(view);
   const join = useJoin(conn, snapshot.status);
   const inGame = view.kind === 'game' && view.phase !== 'night' && !!view.me;

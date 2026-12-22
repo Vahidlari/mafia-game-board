@@ -779,6 +779,7 @@ body:has(.c-night) {
   border-radius: var(--radius-tile);
   border: 2px solid var(--accent-dim);
   background: linear-gradient(180deg, #f7f1e3, #eee3c8);
+  position: relative;
 }
 
 .c-lottery__face b {
@@ -794,13 +795,13 @@ body:has(.c-night) {
 
 .c-lottery__card[data-safe] .c-lottery__face {
   border-color: var(--accent);
-  animation: c-turn 500ms ease-out both;
+  animation: c-turn 500ms ease-out;
 }
 
 .c-lottery__card[data-red] .c-lottery__face {
   border-color: var(--danger);
   background: linear-gradient(180deg, #f3d8d3, #e8bdb6);
-  animation: c-turn 500ms ease-out both;
+  animation: c-turn 500ms ease-out;
 }
 
 .c-lottery__card[data-red] .c-lottery__face b,
@@ -999,10 +1000,46 @@ from {
   }
 }
 
+/* A card's turn: its back swings edge-on, then the face swings in (the back layer hides at the half). */
 @keyframes c-turn {
-from {
+  0% {
+    transform: perspective(600px) rotateY(0);
+    animation-timing-function: ease-in;
+  }
+  49.9% {
+    transform: perspective(600px) rotateY(90deg);
+    animation-timing-function: step-end;
+  }
+  50% {
+    transform: perspective(600px) rotateY(-90deg);
+    animation-timing-function: ease-out;
+  }
+  100% {
+    transform: perspective(600px) rotateY(0);
+  }
+}
+
+@keyframes c-back {
+  0%,
+  49.9% {
+    opacity: 1;
+  }
+  50%,
+  100% {
     opacity: 0;
-    transform: perspective(600px) rotateY(80deg);
+  }
+}
+
+@keyframes c-veil {
+  from {
+    opacity: 1;
+  }
+}
+
+@keyframes c-shut {
+  from {
+    opacity: 0;
+    transform: translateY(-60%);
   }
 }
 
@@ -2373,9 +2410,10 @@ body:has(.c-night) {
 }
 
 .c-lottery__card[data-red] .c-lottery__face {
-  background: linear-gradient(180deg, #f7f1e3, #eee3c8);
+  background-color: #f2e7cf;
+  background-image: linear-gradient(180deg, #f7f1e3, #eee3c8);
   border-color: var(--danger);
-  animation: c-turn 500ms ease-out both;
+  animation: c-turn 500ms ease-out;
 }
 
 .c-lottery__card[data-red] .c-lottery__face b,
@@ -2997,4 +3035,107 @@ from {
    where `--accent-dim` is a dim border tone. */
 :where(html:not([data-night]))[data-theme='c'] .conn {
   color: var(--accent-dim);
+}
+
+/* S18: the desk goes carbon (the veil clears in 500 ms, the folder slides shut in 400 ms), the morning report, the day
+   outcome's file and the published card slide in; the lottery cards turn over from their back. The midday sleep is
+   still. Nothing loops; every scene is 600 ms or less. */
+.c-veil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: var(--bg);
+  animation: c-veil 500ms ease-out;
+}
+
+.c-night--tv:not(.c-midday) .c-folder {
+  animation: c-shut 400ms ease-out;
+}
+
+.c-morning .title,
+.c-morning .c-newsroll {
+  animation: c-slide 400ms ease-out;
+}
+
+.c-outcome.c-file,
+.c-published {
+  animation: c-slide 400ms ease-out;
+}
+
+.c-back {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: inherit;
+  border: 2px solid var(--accent-dim);
+  background: linear-gradient(180deg, #dcc58f, #cdb376);
+  opacity: 0;
+  pointer-events: none;
+  animation: c-back 500ms linear;
+}
+
+.c-back img {
+  inline-size: 56%;
+  max-block-size: 70%;
+  object-fit: contain;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .c-back {
+    animation: none;
+  }
+
+  .c-night--tv:not(.c-midday) .c-folder,
+  .c-morning .title,
+  .c-morning .c-newsroll,
+  .c-outcome.c-file,
+  .c-published,
+  .c-lottery__card[data-safe] .c-lottery__face,
+  .c-lottery__card[data-red] .c-lottery__face {
+    animation-name: c-fade;
+  }
+}
+
+/* S18 (decision 7): the lottery's out line sits on the tan panel, where the stamp red is 3.6:1; a darker red reads at
+   4.5:1 or more. The stamp itself keeps its red. */
+.c-lottery__out {
+  color: #8f1d17;
+}
+
+/* S18 contrast (decision 7): every text in theme C is at least 4.5:1. Out photos are greyed, not faded; a taken
+   name tile keeps full ink; the red texts on manila use the darker stamp red; the night counter is not dimmed. */
+[data-layout='c'] [data-alive='no'] > .avatar,
+[data-layout='c'] .c-row[data-alive='no'] .avatar {
+  opacity: 1;
+  filter: grayscale(1) brightness(0.85);
+}
+
+.c-tile:disabled {
+  opacity: 1;
+}
+
+.c-tile:disabled .avatar {
+  filter: grayscale(1);
+}
+
+.c-tile:disabled small {
+  color: var(--ink);
+}
+
+.c-silenced,
+[data-layout='c'] [data-side='mafia'] > .b-side {
+  color: #8f1d17;
+}
+
+/* The last ten seconds keep the stamp red digits (asserted by an earlier test); the paper behind them is lighter. */
+.c-fuse[data-last10] .c-fuse__timer {
+  background-color: #f0e8d5;
+}
+
+.c-night__n {
+  opacity: 1;
 }

@@ -16,7 +16,7 @@ const phoneOf = async (ctx: Ctx, playerId: string): Promise<Page> => ctx.open('p
 const tvOf = (ctx: Ctx): Promise<Page> => ctx.open('public', 'tv');
 
 /** The nth living player in seat order who is not one of the Mayor, the Psychiatrist or the Doctor. */
-async function plain(ctx: Ctx, n: number): Promise<string> {
+export async function plain(ctx: Ctx, n: number): Promise<string> {
   const g = await gameOf(ctx);
   return g.seats.filter((id) => {
     const p = g.players.find((x) => x.id === id);
@@ -24,14 +24,14 @@ async function plain(ctx: Ctx, n: number): Promise<string> {
   })[n];
 }
 
-async function vote(ctx: Ctx, kind: 'accusation' | 'elimination', ids: string[], counts?: number[]): Promise<void> {
+export async function vote(ctx: Ctx, kind: 'accusation' | 'elimination', ids: string[], counts?: number[]): Promise<void> {
   await ctx.god('openVote', { kind });
   const need = thresholds(await gameOf(ctx))[kind];
   await ctx.god('setVoteCounts', { counts: Object.fromEntries(ids.map((id, i) => [id, counts?.[i] ?? need])) });
 }
 
 /** dayTen with the first plain player voted out and the card drawn (Beautiful Mind), not yet published. */
-async function drawn(ctx: Ctx): Promise<string> {
+export async function drawn(ctx: Ctx): Promise<string> {
   await ctx.startGame('dayTimer');
   const out = await plain(ctx, 0);
   await vote(ctx, 'accusation', [out]);
@@ -42,7 +42,7 @@ async function drawn(ctx: Ctx): Promise<string> {
   return out;
 }
 
-async function published(ctx: Ctx): Promise<string> {
+export async function published(ctx: Ctx): Promise<string> {
   const out = await drawn(ctx);
   const target = await plain(ctx, 0);
   await ctx.god('setCardChoice', { choice: { target, role: 'doctor' } });
@@ -58,7 +58,7 @@ async function turn(ctx: Ctx, extraMs: number): Promise<void> {
 }
 
 /** The tied pair, with the lottery shuffled. */
-async function lottery(ctx: Ctx): Promise<string[]> {
+export async function lottery(ctx: Ctx): Promise<string[]> {
   await ctx.startGame('dayTimer');
   const ids = [await plain(ctx, 0), await plain(ctx, 1)];
   await vote(ctx, 'accusation', ids);
@@ -178,6 +178,18 @@ export const dayPublicStates: State[] = [
     await ctx.god('applyVote');
     const page = await tvOf(ctx);
     await page.waitForSelector('[data-outcome]');
+    return page;
+  }),
+  // S18 fix round 1: the elimination moment, after a vote that puts a player out.
+  tv('day-eliminated', async (ctx) => {
+    await ctx.startGame('dayTimer');
+    const ids = [await plain(ctx, 0)];
+    await vote(ctx, 'accusation', ids);
+    await ctx.god('applyVote');
+    await vote(ctx, 'elimination', ids);
+    await ctx.god('applyVote');
+    const page = await tvOf(ctx);
+    await page.waitForSelector('[data-outcome][data-kind="eliminated"]');
     return page;
   }),
   tv('midday', async (ctx) => {
