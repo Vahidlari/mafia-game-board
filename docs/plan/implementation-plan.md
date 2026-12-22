@@ -247,7 +247,7 @@ user's approval at `/build-step` (at most two, worktrees, see Global rules).
 | S17 | Recap and session history | M6 | W15 | S14 | core | `src/engine/recap.ts`, `tests/engine/recap/`, `src/views/`, `src/server/store/`, `src/client/god/`, `src/client/player/`, `src/client/public/`, `src/client/themes/`, `src/client/fa.json`, `content/narration.json`, `tests/views/`, `tests/protocol/`, `tests/e2e/`, `tests/shots/`, `tests/fixtures/games/`, `src/server/game/room.ts` | V(S17) |
 | S18 | Motion and finish | M6 | W16 | S16, S17 | standard | `src/client/` except `src/client/shared/net/`, `README.md`, `tests/e2e/`, `tests/shots/` | H(S18) |
 | S23 | God reveals the full recap after the end | M6 | W17 | S17 | core | `src/engine/`, `tests/engine/`, `tests/fixtures/`, `src/views/`, `tests/views/`, `src/protocol/`, `tests/protocol/`, `src/server/game/room.ts`, `src/server/store/`, `docs/design/rules.md`, `src/client/god/`, `src/client/fa.json`, `tests/e2e/`, `tests/shots/`, `src/client/themes/recap/rows.ts`, `src/client/themes/recap/recap.css`, `docs/architecture/architecture.md` | V(S23) |
-| S24 | Role portraits on the role card and God's show-role sheet | M6 | W18 | S16, S18 | standard | `assets/portraits/`, `assets/manifest.json`, `tests/assets/`, `src/client/shared/art.ts`, `src/client/shared/ui/`, `src/client/themes/`, `src/client/god/`, `src/client/player/`, `src/client/fa.json`, `tests/e2e/`, `tests/shots/` | V(S24) |
+| S24 | Role portraits on the role card and God's show-role sheet | M6 | W18 | S16, S18 | standard | `assets/portraits/`, `assets/manifest.json`, `tests/assets/`, `src/client/shared/art.ts`, `src/client/shared/ui/`, `src/client/themes/`, `src/client/god/`, `src/client/player/`, `src/client/fa.json`, `tests/e2e/`, `tests/shots/`, `docs/design/ux-spec.md` | V(S24) |
 
 "Except" entries are not prefixes the gate understands: `plans/ACTIVE` lists the allowed prefixes (for example
 `src/client/god/`, `src/client/shared/ui/`), and the verifier fails a step that changed an excepted path.
@@ -1121,7 +1121,7 @@ before `GameEnded`, new Persian strings other than the one control.
 **Tier:** standard
 **Rules:** —
 **UX:** UX1, UX10, UX11
-**Owned paths:** `assets/portraits/`, `assets/manifest.json`, `tests/assets/`, `src/client/shared/art.ts`, `src/client/shared/ui/`, `src/client/themes/`, `src/client/god/`, `src/client/player/`, `src/client/fa.json`, `tests/e2e/`, `tests/shots/`
+**Owned paths:** `assets/portraits/`, `assets/manifest.json`, `tests/assets/`, `src/client/shared/art.ts`, `src/client/shared/ui/`, `src/client/themes/`, `src/client/god/`, `src/client/player/`, `src/client/fa.json`, `tests/e2e/`, `tests/shots/`, `docs/design/ux-spec.md` (UX9, UX11 and the Artwork brief), widened at the user's approval 2026-12-22
 **Arms:** —
 **Goal.** The user decided on 2026-12-22 (after a product-designer review) to use the funny Gemini role portraits. The player's
 own role card on the phone and God's show-role sheet show the role's portrait as the hero, in all three themes, with the
