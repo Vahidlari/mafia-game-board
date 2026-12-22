@@ -251,6 +251,7 @@ user's approval at `/build-step` (at most two, worktrees, see Global rules).
 | S25 | Record physical last-move cards | M6 | W19 | S24 | core | `src/engine/`, `tests/engine/`, `tests/fixtures/`, `src/protocol/`, `tests/protocol/`, `src/client/god/`, `src/client/fa.json`, `tests/e2e/`, `tests/shots/` | V(S25) |
 | S26 | Confirm the night shot | M6 | W20 | S25 | standard | `src/client/god/`, `src/client/fa.json`, `tests/e2e/`, `tests/shots/` | V(S26) |
 | S27 | Removing and deleting players | M6 | W21 | S26 | standard | `src/client/god/`, `src/client/fa.json`, `tests/e2e/`, `tests/shots/` | V(S27) |
+| S28 | Terminal lists every address | M6 | W22 | S24 | standard | `src/server/app.ts`, `src/server/terminal.ts`, `content/terminal.json`, `tests/protocol/terminal.test.ts`, `README.md` | V(S28) |
 
 "Except" entries are not prefixes the gate understands: `plans/ACTIVE` lists the allowed prefixes (for example
 `src/client/god/`, `src/client/shared/ui/`), and the verifier fails a step that changed an excepted path.
@@ -1297,6 +1298,29 @@ ready for the real night.
   join list no longer show them.
 **Verification.** `scripts/verify.sh S27`; `verifier`; `ui-reviewer` for the changed God screens.
 **Human check.** None (V gate); the user tries it on devices or in the review recording, and reads the new Persian strings.
+
+## Step S28 — Terminal lists every address
+**Milestone:** M6 — Recap, history and polish
+**Tier:** standard
+**Rules:** —
+**UX:** —
+**Owned paths:** `src/server/app.ts`, `src/server/terminal.ts`, `content/terminal.json`, `tests/protocol/terminal.test.ts`, `README.md` (the planner may add `tests/protocol/connection.test.ts` or another test that reads the terminal lines, as a decision for the user)
+**Arms:** —
+**Goal.** Requested by the user on 2026-12-22: `npm run start` prints the game address, God's QR code and the 6-digit code, but not the shared screen's address, so the owner must know to add `/screen`. The terminal block should list every address, each with a label: players (the join address and its QR code), the shared screen (`<address>/screen`) and God (the page address, the QR code and the 6-digit code).
+**In scope.**
+- New labelled lines in the terminal block (labels in `content/terminal.json`, English like the others; new keys in `TERMINAL_KEYS`), in a clear order, with the same address host and port as today; the QR code for the players' join address in the terminal.
+- `tests/protocol/terminal.test.ts` updated for the new keys and the order (it pins the key list; this is why the step is not a `/tweak`); no placeholder left unfilled; no Persian letter in the terminal text.
+- README: the Start section and the «Game night checklist» lines that tell the owner to read the address, so they match the new output.
+**Out of scope.** Any client screen, the protocol, the gateway or sessions, new Persian strings, a clickable or colour-coded terminal, a TV or cast helper, changing how the God code or the new-code key works.
+**Mandatory reading.** `CLAUDE.md`; `src/server/app.ts` (the terminal block), `src/server/terminal.ts`, `content/terminal.json`, `tests/protocol/terminal.test.ts`, the README Start and checklist sections.
+**Tasks.** Test first (the new lines and order, failing), then the keys and strings, then the block in `app.ts`, then the README.
+**Acceptance.**
+- [ ] The terminal output lists the players' address with its QR code, the shared screen's address and God's address, QR code and 6-digit code, each under its own label, in one readable order.
+- [ ] The shared screen's address is `<players' address>/screen` with the same host and port.
+- [ ] The terminal test pins the new keys and order; every earlier terminal line is still printed; nothing else about the God code, the new-code key or the netcheck mode changed.
+- [ ] The README matches what the terminal prints.
+**Verification.** `scripts/verify.sh S28`; `verifier`. No UI review (no screen changes).
+**Human check.** None (V gate); the user runs `npm run start` once and reads the terminal.
 
 ## Out of scope
 - Sound of any kind, the audio aid for God (UX12, spec 6A); vibration stays.
