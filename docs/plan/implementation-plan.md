@@ -247,6 +247,7 @@ user's approval at `/build-step` (at most two, worktrees, see Global rules).
 | S17 | Recap and session history | M6 | W15 | S14 | core | `src/engine/recap.ts`, `tests/engine/recap/`, `src/views/`, `src/server/store/`, `src/client/god/`, `src/client/player/`, `src/client/public/`, `src/client/themes/`, `src/client/fa.json`, `content/narration.json`, `tests/views/`, `tests/protocol/`, `tests/e2e/`, `tests/shots/`, `tests/fixtures/games/`, `src/server/game/room.ts` | V(S17) |
 | S18 | Motion and finish | M6 | W16 | S16, S17 | standard | `src/client/` except `src/client/shared/net/`, `README.md`, `tests/e2e/`, `tests/shots/` | H(S18) |
 | S23 | God reveals the full recap after the end | M6 | W17 | S17 | core | `src/engine/`, `tests/engine/`, `tests/fixtures/`, `src/views/`, `tests/views/`, `src/protocol/`, `tests/protocol/`, `src/server/game/room.ts`, `src/server/store/`, `docs/design/rules.md`, `src/client/god/`, `src/client/fa.json`, `tests/e2e/`, `tests/shots/`, `src/client/themes/recap/rows.ts`, `src/client/themes/recap/recap.css`, `docs/architecture/architecture.md` | V(S23) |
+| S24 | Role portraits on the role card and God's show-role sheet | M6 | W18 | S16, S18 | standard | `assets/portraits/`, `assets/manifest.json`, `tests/assets/`, `src/client/shared/art.ts`, `src/client/shared/ui/`, `src/client/themes/`, `src/client/god/`, `src/client/player/`, `src/client/fa.json`, `tests/e2e/`, `tests/shots/` | V(S24) |
 
 "Except" entries are not prefixes the gate understands: `plans/ACTIVE` lists the allowed prefixes (for example
 `src/client/god/`, `src/client/shared/ui/`), and the verifier fails a step that changed an excepted path.
@@ -1114,6 +1115,44 @@ before `GameEnded`, new Persian strings other than the one control.
 - [ ] The new string is in `fa.json` only, and the user reviewed its wording.
 **Verification.** `scripts/verify.sh S23`; `verifier` (rules and secrecy review); `ui-reviewer` for the changed God screen.
 **Human check.** None (V gate); the user tries it in the review recording or on devices.
+
+## Step S24 — Role portraits on the role card and God's show-role sheet
+**Milestone:** M6 — Recap, history and polish
+**Tier:** standard
+**Rules:** —
+**UX:** UX1, UX10, UX11
+**Owned paths:** `assets/portraits/`, `assets/manifest.json`, `tests/assets/`, `src/client/shared/art.ts`, `src/client/shared/ui/`, `src/client/themes/`, `src/client/god/`, `src/client/player/`, `src/client/fa.json`, `tests/e2e/`, `tests/shots/`
+**Arms:** —
+**Goal.** The user decided on 2026-12-22 (after a product-designer review) to use the funny Gemini role portraits. The player's
+own role card on the phone and God's show-role sheet show the role's portrait as the hero, in all three themes, with the
+line-art emblem kept beside it as a small seal. The English role-name caption baked into the portraits stays as it is (the
+user's decision). The portrait sits beside the emblem, never instead of it.
+**In scope.**
+- Assets: convert the two new raw JPEGs (`assets/gemeni-generated/roles/detective.jpeg`, `professional.jpeg`; the folder is
+  untracked and stays so) to `assets/portraits/detective.webp` and `professional.webp` with the same rules as the 12 others
+  (512×512 WebP, at most 80 KB, no metadata, named by role id); add a `portraits` key to `assets/manifest.json` and keep
+  `tests/assets` green. A role with no portrait falls back to its emblem in the same frame size.
+- The player's role card (themes A, B, C) and God's show-role sheet: the portrait framed by theme (A round medallion with an
+  amber rim and a dark vignette, B arched portrait on navy, C Polaroid with tape and the stamp), the emblem as a small seal
+  or stamp. Fixed-size frame so nothing shifts; the portrait is decoded before the card flip (S18's two-sided flip) and the
+  emblem shows until it is ready or if it fails; empty alt text (the Persian role name is the text).
+- Secrecy: a phone requests only its own role's file and only after the deal; never preload the 12; no portrait per seat; the
+  laptop (public screen) and every other screen request nothing. A test records the requests of a phone and of the laptop.
+**Out of scope.** The end-of-game roster, the out reveal, God's seat sheet, the role reference list, the lobby and deal, the
+lottery and card scenes, a new theme, regenerating or cropping the portraits, new Persian strings (none expected).
+**Mandatory reading.** `CLAUDE.md`; `plans/S18/verification.md` (card flips, contrast and layout lessons);
+`docs/design/ux-spec.md` UX1, UX10, UX11; `src/client/shared/art.ts`, `src/client/shared/ui/Emblem.tsx`, `CardBack.tsx`;
+the three themes' `player/RoleCard.tsx`; God's show-role sheet; `tests/assets/art.test.ts`.
+**Tasks.** Tests first (assets, the request log, the three themes' role cards), then the assets, the shared Portrait
+component, the three frames, God's sheet, then e2e and shots.
+**Acceptance.**
+- [ ] 14 portraits in `assets/portraits/`, each passing the asset test; the manifest lists them.
+- [ ] The role card of a phone shows its own role's portrait and emblem seal in A, B and C; God's show-role sheet likewise;
+  a role without a portrait shows the emblem in the same frame.
+- [ ] A phone loads only its own role's portrait file after the deal; the laptop and other phones load none (request-log test).
+- [ ] No Persian is added outside `fa.json`; the card flip, reduced motion, 15 px phone text and 4.5:1 contrast still hold.
+**Verification.** `scripts/verify.sh S24`; `verifier`; `ui-reviewer` for the new role cards and God's sheet.
+**Human check.** None (V gate); the user looks at the review recording or devices.
 
 ## Step S16 — Theme C layouts
 **Milestone:** M5 — Themes A and C
