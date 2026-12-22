@@ -246,7 +246,7 @@ user's approval at `/build-step` (at most two, worktrees, see Global rules).
 | S16 | Theme C layouts | M5 | W14 | S15 | standard | `src/client/themes/c/`, `src/client/fa.json`, `tests/e2e/`, `tests/shots/`, `src/client/player/PlayerApp.tsx`, `src/client/public/PublicApp.tsx`, `src/client/god/themes.ts`, `tests/review/game.spec.ts` | H(S16) |
 | S17 | Recap and session history | M6 | W15 | S14 | core | `src/engine/recap.ts`, `tests/engine/recap/`, `src/views/`, `src/server/store/`, `src/client/god/`, `src/client/player/`, `src/client/public/`, `src/client/themes/`, `src/client/fa.json`, `content/narration.json`, `tests/views/`, `tests/protocol/`, `tests/e2e/`, `tests/shots/`, `tests/fixtures/games/`, `src/server/game/room.ts` | V(S17) |
 | S18 | Motion and finish | M6 | W16 | S16, S17 | standard | `src/client/` except `src/client/shared/net/`, `README.md`, `tests/e2e/`, `tests/shots/` | H(S18) |
-| S23 | God reveals the full recap after the end | M6 | W17 | S17 | core | `src/engine/`, `tests/engine/`, `tests/fixtures/`, `src/views/`, `tests/views/`, `src/protocol/`, `tests/protocol/`, `src/server/game/room.ts`, `src/server/store/`, `docs/design/rules.md`, `src/client/god/`, `src/client/fa.json`, `tests/e2e/`, `tests/shots/` | V(S23) |
+| S23 | God reveals the full recap after the end | M6 | W17 | S17 | core | `src/engine/`, `tests/engine/`, `tests/fixtures/`, `src/views/`, `tests/views/`, `src/protocol/`, `tests/protocol/`, `src/server/game/room.ts`, `src/server/store/`, `docs/design/rules.md`, `src/client/god/`, `src/client/fa.json`, `tests/e2e/`, `tests/shots/`, `src/client/themes/recap/rows.ts`, `src/client/themes/recap/recap.css`, `docs/architecture/architecture.md` | V(S23) |
 
 "Except" entries are not prefixes the gate understands: `plans/ACTIVE` lists the allowed prefixes (for example
 `src/client/god/`, `src/client/shared/ui/`), and the verifier fails a step that changed an excepted path.
@@ -1077,7 +1077,7 @@ after the step (`npm run review`) so the user can see it.
 **Tier:** core
 **Rules:** R16, R19, R34 (changed by this step)
 **UX:** UX8
-**Owned paths:** `src/engine/`, `tests/engine/`, `tests/fixtures/`, `src/views/`, `tests/views/`, `src/protocol/`, `tests/protocol/`, `src/server/game/room.ts`, `src/server/store/`, `docs/design/rules.md`, `src/client/god/`, `src/client/fa.json`, `tests/e2e/`, `tests/shots/`
+**Owned paths:** `src/engine/`, `tests/engine/`, `tests/fixtures/`, `src/views/`, `tests/views/`, `src/protocol/`, `tests/protocol/`, `src/server/game/room.ts`, `src/server/store/`, `docs/design/rules.md`, `src/client/god/`, `src/client/fa.json`, `tests/e2e/`, `tests/shots/`, `src/client/themes/recap/rows.ts`, `src/client/themes/recap/recap.css` (the room's no-effect notes) and `docs/architecture/architecture.md` (one Events row), widened at the user's approval 2026-12-22
 **Arms:** —
 **Goal.** The user decided on 2026-12-22 (after S17): once the game has ended, everything may be shown to everyone, but God approves it.
 Today the recap that phones and the laptop get after «پایان بازی» leaves out the Dizziness pick, the dizzy player's acts
