@@ -822,6 +822,13 @@ html[data-night] .sheet {
   flex: 1;
   min-inline-size: 0;
 }
+/* S26: a long name goes whole onto a second line and the button keeps its height. */
+.shot-label {
+  line-height: 1.25;
+}
+.shot-label bdi {
+  white-space: nowrap;
+}
 .night-tools__btn {
   flex-shrink: 0;
   min-block-size: var(--touch-god);

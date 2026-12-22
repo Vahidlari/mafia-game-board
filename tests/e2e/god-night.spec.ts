@@ -204,15 +204,21 @@ test('[F2] fast mode advances 1.2 s after a tap on a real step; undo in the toas
   const node = await nodeGod(god);
   await firstNight(node, TWELVE, 12, { fastMode: true });
   await onStep(god, 'mafia');
-  const started = Date.now();
+  // UX16: the shot waits for the button.
   await god.locator(`[data-tile="${byRole(node, 'doctor')}"]`).click();
+  await god.waitForTimeout(2000);
+  await onStep(god, 'mafia');
+  await next(god);
   await onStep(god, 'drLecter');
-  expect(Date.now() - started).toBeGreaterThanOrEqual(1100);
   await god.locator('[data-tile="none"]').click();
   await god.locator('.undo-toast .undo-btn').click();
   await god.waitForTimeout(2000);
   await onStep(god, 'drLecter');
   expect(gameOf(node).night?.cursor).toBe(1);
+  const started = Date.now();
+  await god.locator('[data-tile="none"]').click();
+  await onStep(god, 'joker');
+  expect(Date.now() - started).toBeGreaterThanOrEqual(1100);
   await walk(node, {}, 'detective');
   await onStep(god, 'detective');
   await god.locator(`[data-tile="${byRole(node, 'joker')}"]`).click();

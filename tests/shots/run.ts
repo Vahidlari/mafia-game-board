@@ -2,7 +2,7 @@
 //   <view>-<size>[-<state>].png, visible-text.json, layout-a.json, layout-b.json, layout-c.json, layout-recap.json,
 //   motion-s18.json (the `-rm` shots), contrast-c.json (every `-c` shot), external-requests.json; S23: dom-s23.json,
 //   layout-s23.json and layout-recap-pages-revealed.json; S24: dom-s24.json and layout-s24.json;
-//   S25: layout-s25.json
+//   S25: layout-s25.json; S26: layout-s26.json
 import { execSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
@@ -18,6 +18,7 @@ import { themeCStates } from './states/themeC.ts';
 import { isMotionState, motionStates } from './states/motion.ts';
 import { isS24, measurePortrait, portraitStates, smallInSurface } from './states/portraits.ts';
 import { cardPickStates, isS25, measureCardPick } from './states/cardPick.ts';
+import { confirmShotStates, isS26, measureShot } from './states/confirmShot.ts';
 import { everyRecapPage, everyRevealedPage, godNightStatesC, isGodNightC, isRecapLayout, isS23Dom, isS23Phone, recapStates, revealStates } from './states/recap.ts';
 
 const out = path.resolve(process.env.SHOTS_DIR ?? 'reports/shots');
@@ -130,8 +131,8 @@ function measureRecap(page: Page): Promise<Omit<RecapLayoutEntry, 'name' | 'view
  * given as `color(srgb ...)` (what `color-mix()` computes to) are read too; a colour in any other form is listed as
  * unreadable, never skipped.
  */
-function measureContrast(page: Page): Promise<{ low: { text: string; ratio: number; color: string; background: string; el?: string }[]; checked: number }> {
-  return page.evaluate(() => {
+function measureContrast(page: Page, within = 'body'): Promise<{ low: { text: string; ratio: number; color: string; background: string; el?: string }[]; checked: number }> {
+  return page.evaluate((scope) => {
     type C = [number, number, number, number];
     let unread: string;
     const parse = (v: string): C => {
@@ -179,7 +180,7 @@ function measureContrast(page: Page): Promise<{ low: { text: string; ratio: numb
     const low: { text: string; ratio: number; color: string; background: string; el?: string }[] = [];
     let checked = 0;
     const where = (e: Element) => `${e.tagName.toLowerCase()}.${[...e.classList].join('.')} < ${e.parentElement?.tagName.toLowerCase()}.${[...(e.parentElement?.classList ?? [])].join('.')}`;
-    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    const walker = document.createTreeWalker(document.querySelector(scope) as Element, NodeFilter.SHOW_TEXT);
     for (let n = walker.nextNode(); n; n = walker.nextNode()) {
       const el = n.parentElement;
       const text = (n.textContent ?? '').trim();
@@ -203,7 +204,7 @@ function measureContrast(page: Page): Promise<{ low: { text: string; ratio: numb
       else if (ratio < 4.5) low.push({ text: text.slice(0, 30), ratio, color: cs.color, background: `rgb(${bg.slice(0, 3).map(Math.round).join(', ')})`, el: where(el) });
     }
     return { low, checked };
-  });
+  }, within);
 }
 
 /**
@@ -351,10 +352,12 @@ const domS24: ({ name: string } & Awaited<ReturnType<typeof measurePortrait>>)[]
 const layoutS24: { name: string; viewport: { width: number; height: number }; small: string[]; faceOut: string[]; scrollX: boolean; frame: [number, number] | null; imgBox: [number, number] | null }[] = [];
 /** S25: God's list of paper cards: order, boxes, text size, sideways scroll and the names' contrast. */
 const layoutS25: ({ name: string } & Awaited<ReturnType<typeof measureCardPick>> & { contrast: { checked: number; low: { text: string; ratio: number }[] } })[] = [];
+/** S26: God's confirm button: its box, the label, the name on one line, sideways scroll and the label's contrast. */
+const layoutS26: ({ name: string } & Awaited<ReturnType<typeof measureShot>> & { contrast: { checked: number; low: { text: string; ratio: number }[] } })[] = [];
 const problems: string[] = [];
 const browser = await chromium.launch();
 try {
-  for (const state of [...netcheckStates, ...godStates, ...nightStates, ...dayStates, ...playerStates, ...publicStates, ...themeAStates, ...themeCStates, ...recapStates, ...godNightStatesC, ...motionStates, ...revealStates, ...portraitStates, ...cardPickStates]) {
+  for (const state of [...netcheckStates, ...godStates, ...nightStates, ...dayStates, ...playerStates, ...publicStates, ...themeAStates, ...themeCStates, ...recapStates, ...godNightStatesC, ...motionStates, ...revealStates, ...portraitStates, ...cardPickStates, ...confirmShotStates]) {
     const name = [state.view, state.size, state.state].filter(Boolean).join('-');
     // A working filter for iterating on one theme: SHOTS_ONLY=-c keeps only the names that match it.
     if (process.env.SHOTS_ONLY && !new RegExp(process.env.SHOTS_ONLY).test(name)) continue;
@@ -402,6 +405,7 @@ try {
       if (isS25(state)) {
         layoutS25.push({ name, ...(await measureCardPick(page)), contrast: { checked: contrast.checked, low: contrast.low.map((l) => ({ text: l.text, ratio: l.ratio })) } });
       }
+      if (isS26(state)) layoutS26.push({ name, ...(await measureShot(page)), contrast: await measureContrast(page, '[data-action="next"]') });
       if (isS23Phone(state)) layoutS23.push({ name, viewport: page.viewportSize() ?? { width: 0, height: 0 }, small: await smallPhoneText(page) });
       if (isRecapLayout(state)) layoutRecap.push({ name, viewport: page.viewportSize() ?? { width: 0, height: 0 }, ...(await measureRecap(page)) });
       if (state.view === 'public' && state.state?.endsWith('-c')) {
@@ -478,6 +482,7 @@ writeFileSync(path.join(out, 'dom-s23.json'), JSON.stringify(domS23, null, 2));
 writeFileSync(path.join(out, 'dom-s24.json'), JSON.stringify(domS24, null, 2));
 writeFileSync(path.join(out, 'layout-s24.json'), JSON.stringify(layoutS24, null, 2));
 writeFileSync(path.join(out, 'layout-s25.json'), JSON.stringify(layoutS25, null, 2));
+writeFileSync(path.join(out, 'layout-s26.json'), JSON.stringify(layoutS26, null, 2));
 writeFileSync(path.join(out, 'layout-s23.json'), JSON.stringify(layoutS23, null, 2));
 writeFileSync(path.join(out, 'layout-recap-pages-revealed.json'), JSON.stringify(revealedEveryPage, null, 2));
 writeFileSync(path.join(out, 'external-requests.json'), JSON.stringify([...new Set(external)], null, 2));

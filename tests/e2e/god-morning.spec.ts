@@ -116,6 +116,7 @@ test('[R26] a player who is out cannot be picked as the start seat and is marked
   const victim = byRole(node, 'simpleCitizen', 0);
   await walk(node, { mafia: victim });
   await node.send('confirmNight');
+  await god.locator('[data-row]').first().waitFor();
   const rows = await god.locator('[data-row]').count();
   for (let i = 0; i < rows; i++) {
     await god.locator('[data-action="publish"]').click();

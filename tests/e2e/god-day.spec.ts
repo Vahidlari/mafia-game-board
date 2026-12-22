@@ -235,5 +235,12 @@ test('[F2] fast mode switched on from the menu during the day advances the next 
   await node.send('callNight');
   await onStep(god, 'mafia');
   await god.locator(`[data-tile="${byRole(node, 'doctor')}"]`).click();
+  // UX16: the shot waits for the button.
+  await god.waitForTimeout(2000);
+  expect(gameOf(node).night?.cursor).toBe(0);
+  await god.locator('[data-action="next"]').click();
   await expect.poll(() => gameOf(node).night?.cursor, { timeout: 5000 }).toBe(1);
+  await onStep(god, 'drLecter');
+  await god.locator('[data-tile="none"]').click();
+  await expect.poll(() => gameOf(node).night?.cursor, { timeout: 5000 }).toBe(2);
 });

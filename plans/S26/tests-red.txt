@@ -1,0 +1,383 @@
+
+Running 20 tests using 1 worker
+
+  ✘   1 [chromium] › tests/e2e/confirm-shot.spec.ts:31:1 › [UX16] fast mode on: the mafia step stays after each tap until God presses the button, and the last player tapped is the one shot @S26 (942ms)
+  ✘   2 [chromium] › tests/e2e/confirm-shot.spec.ts:36:1 › [UX16] fast mode off: the mafia step stays after each tap until God presses the button, and the last player tapped is the one shot @S26 (514ms)
+  ✘   3 [chromium] › tests/e2e/confirm-shot.spec.ts:41:1 › [UX16] the button says next with nothing selected, names the tapped player, follows another tap, no shot, an undo and a reload @S26 (553ms)
+  ✘   4 [chromium] › tests/e2e/confirm-shot.spec.ts:65:1 › [UX16] undo after confirming returns to the mafia step with the same player on the button, and fast mode does not move it on @S26 (543ms)
+  ✘   5 [chromium] › tests/e2e/confirm-shot.spec.ts:81:1 › [UX16] with 12-character names in themes A, B and C the button keeps its size and place, holds the whole label and nothing scrolls sideways at 390 px @S26 (619ms)
+  ✓   6 [chromium] › tests/e2e/confirm-shot.spec.ts:113:1 › [UX16] other steps keep the plain next button after a tap, and fast mode still moves on the Final Shot drawer's step and Dr. Lecter's @S26 (3.5s)
+  ✘   7 [chromium] › tests/e2e/confirm-shot.spec.ts:144:1 › [UX16] on a Final Shot night the mafia button says next until God taps no shot; on a Sleepwalker night it names the tapped player @S26 (592ms)
+  ✘   8 [chromium] › tests/e2e/god-day.spec.ts:223:1 › [F2] fast mode switched on from the menu during the day advances the next night's steps @S13 (2.9s)
+  ✓   9 [chromium] › tests/e2e/god-morning.spec.ts:112:1 › [R26] a player who is out cannot be picked as the start seat and is marked out @S11 (368ms)
+  ✘  10 [chromium] › tests/e2e/god-night.spec.ts:201:1 › [F2] fast mode advances 1.2 s after a tap on a real step; undo in the toast keeps the step; fake wakes and the Detective's step wait for Next @S11 (12.5s)
+  ✘  11 [webkit] › tests/e2e/confirm-shot.spec.ts:31:1 › [UX16] fast mode on: the mafia step stays after each tap until God presses the button, and the last player tapped is the one shot @S26 (1.6s)
+  ✘  12 [webkit] › tests/e2e/confirm-shot.spec.ts:36:1 › [UX16] fast mode off: the mafia step stays after each tap until God presses the button, and the last player tapped is the one shot @S26 (799ms)
+  ✘  13 [webkit] › tests/e2e/confirm-shot.spec.ts:41:1 › [UX16] the button says next with nothing selected, names the tapped player, follows another tap, no shot, an undo and a reload @S26 (793ms)
+  ✘  14 [webkit] › tests/e2e/confirm-shot.spec.ts:65:1 › [UX16] undo after confirming returns to the mafia step with the same player on the button, and fast mode does not move it on @S26 (845ms)
+  ✘  15 [webkit] › tests/e2e/confirm-shot.spec.ts:81:1 › [UX16] with 12-character names in themes A, B and C the button keeps its size and place, holds the whole label and nothing scrolls sideways at 390 px @S26 (993ms)
+  ✓  16 [webkit] › tests/e2e/confirm-shot.spec.ts:113:1 › [UX16] other steps keep the plain next button after a tap, and fast mode still moves on the Final Shot drawer's step and Dr. Lecter's @S26 (3.7s)
+  ✘  17 [webkit] › tests/e2e/confirm-shot.spec.ts:144:1 › [UX16] on a Final Shot night the mafia button says next until God taps no shot; on a Sleepwalker night it names the tapped player @S26 (750ms)
+  ✘  18 [webkit] › tests/e2e/god-day.spec.ts:223:1 › [F2] fast mode switched on from the menu during the day advances the next night's steps @S13 (3.1s)
+  ✓  19 [webkit] › tests/e2e/god-morning.spec.ts:112:1 › [R26] a player who is out cannot be picked as the start seat and is marked out @S11 (726ms)
+  ✘  20 [webkit] › tests/e2e/god-night.spec.ts:201:1 › [F2] fast mode advances 1.2 s after a tap on a real step; undo in the toast keeps the step; fake wakes and the Detective's step wait for Next @S11 (12.6s)
+
+
+  1) [chromium] › tests/e2e/confirm-shot.spec.ts:31:1 › [UX16] fast mode on: the mafia step stays after each tap until God presses the button, and the last player tapped is the one shot @S26 
+
+    Error: missing string: god.night.confirmShot
+
+       at ../../src/client/shared/i18n.ts:20
+
+      18 | const missing = (key: string): string => {
+      19 |   if (import.meta.env?.PROD) return key;
+    > 20 |   throw new Error(`missing string: ${key}`);
+         |         ^
+      21 | };
+      22 |
+      23 | export function t(key: string, params?: Record<string, Param>): string {
+        at missing (/Users/vahid/MyProjects/mafia-game-board/src/client/shared/i18n.ts:20:9)
+        at t (/Users/vahid/MyProjects/mafia-game-board/src/client/shared/i18n.ts:24:31)
+        at shotText (/Users/vahid/MyProjects/mafia-game-board/tests/e2e/s26-helpers.ts:50:56)
+        at confirmShot (/Users/vahid/MyProjects/mafia-game-board/tests/e2e/confirm-shot.spec.ts:19:42)
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/confirm-shot.spec.ts:33:3
+
+    Error Context: reports/playwright/confirm-shot--UX16-fast-mo-9468f--tapped-is-the-one-shot-S26-chromium/error-context.md
+
+  2) [chromium] › tests/e2e/confirm-shot.spec.ts:36:1 › [UX16] fast mode off: the mafia step stays after each tap until God presses the button, and the last player tapped is the one shot @S26 
+
+    Error: missing string: god.night.confirmShot
+
+       at ../../src/client/shared/i18n.ts:20
+
+      18 | const missing = (key: string): string => {
+      19 |   if (import.meta.env?.PROD) return key;
+    > 20 |   throw new Error(`missing string: ${key}`);
+         |         ^
+      21 | };
+      22 |
+      23 | export function t(key: string, params?: Record<string, Param>): string {
+        at missing (/Users/vahid/MyProjects/mafia-game-board/src/client/shared/i18n.ts:20:9)
+        at t (/Users/vahid/MyProjects/mafia-game-board/src/client/shared/i18n.ts:24:31)
+        at shotText (/Users/vahid/MyProjects/mafia-game-board/tests/e2e/s26-helpers.ts:50:56)
+        at confirmShot (/Users/vahid/MyProjects/mafia-game-board/tests/e2e/confirm-shot.spec.ts:19:42)
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/confirm-shot.spec.ts:38:3
+
+    Error Context: reports/playwright/confirm-shot--UX16-fast-mo-9d55c--tapped-is-the-one-shot-S26-chromium/error-context.md
+
+  3) [chromium] › tests/e2e/confirm-shot.spec.ts:41:1 › [UX16] the button says next with nothing selected, names the tapped player, follows another tap, no shot, an undo and a reload @S26 
+
+    Error: missing string: god.night.confirmShot
+
+       at ../../src/client/shared/i18n.ts:20
+
+      18 | const missing = (key: string): string => {
+      19 |   if (import.meta.env?.PROD) return key;
+    > 20 |   throw new Error(`missing string: ${key}`);
+         |         ^
+      21 | };
+      22 |
+      23 | export function t(key: string, params?: Record<string, Param>): string {
+        at missing (/Users/vahid/MyProjects/mafia-game-board/src/client/shared/i18n.ts:20:9)
+        at t (/Users/vahid/MyProjects/mafia-game-board/src/client/shared/i18n.ts:24:31)
+        at shotText (/Users/vahid/MyProjects/mafia-game-board/tests/e2e/s26-helpers.ts:50:56)
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/confirm-shot.spec.ts:49:40
+
+    Error Context: reports/playwright/confirm-shot--UX16-the-but-27c8f-ot-an-undo-and-a-reload-S26-chromium/error-context.md
+
+  4) [chromium] › tests/e2e/confirm-shot.spec.ts:65:1 › [UX16] undo after confirming returns to the mafia step with the same player on the button, and fast mode does not move it on @S26 
+
+    Error: missing string: god.night.confirmShot
+
+       at ../../src/client/shared/i18n.ts:20
+
+      18 | const missing = (key: string): string => {
+      19 |   if (import.meta.env?.PROD) return key;
+    > 20 |   throw new Error(`missing string: ${key}`);
+         |         ^
+      21 | };
+      22 |
+      23 | export function t(key: string, params?: Record<string, Param>): string {
+        at missing (/Users/vahid/MyProjects/mafia-game-board/src/client/shared/i18n.ts:20:9)
+        at t (/Users/vahid/MyProjects/mafia-game-board/src/client/shared/i18n.ts:24:31)
+        at shotText (/Users/vahid/MyProjects/mafia-game-board/tests/e2e/s26-helpers.ts:50:56)
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/confirm-shot.spec.ts:72:40
+
+    Error Context: reports/playwright/confirm-shot--UX16-undo-af-d907a-ode-does-not-move-it-on-S26-chromium/error-context.md
+
+  5) [chromium] › tests/e2e/confirm-shot.spec.ts:81:1 › [UX16] with 12-character names in themes A, B and C the button keeps its size and place, holds the whole label and nothing scrolls sideways at 390 px @S26 
+
+    Error: missing string: god.night.confirmShot
+
+       at ../../src/client/shared/i18n.ts:20
+
+      18 | const missing = (key: string): string => {
+      19 |   if (import.meta.env?.PROD) return key;
+    > 20 |   throw new Error(`missing string: ${key}`);
+         |         ^
+      21 | };
+      22 |
+      23 | export function t(key: string, params?: Record<string, Param>): string {
+        at missing (/Users/vahid/MyProjects/mafia-game-board/src/client/shared/i18n.ts:20:9)
+        at t (/Users/vahid/MyProjects/mafia-game-board/src/client/shared/i18n.ts:24:31)
+        at shotText (/Users/vahid/MyProjects/mafia-game-board/tests/e2e/s26-helpers.ts:50:56)
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/confirm-shot.spec.ts:95:44
+
+    Error Context: reports/playwright/confirm-shot--UX16-with-12-a2d79-olls-sideways-at-390-px-S26-chromium/error-context.md
+
+  6) [chromium] › tests/e2e/confirm-shot.spec.ts:144:1 › [UX16] on a Final Shot night the mafia button says next until God taps no shot; on a Sleepwalker night it names the tapped player @S26 
+
+    Error: missing string: god.night.confirmShot
+
+       at ../../src/client/shared/i18n.ts:20
+
+      18 | const missing = (key: string): string => {
+      19 |   if (import.meta.env?.PROD) return key;
+    > 20 |   throw new Error(`missing string: ${key}`);
+         |         ^
+      21 | };
+      22 |
+      23 | export function t(key: string, params?: Record<string, Param>): string {
+        at missing (/Users/vahid/MyProjects/mafia-game-board/src/client/shared/i18n.ts:20:9)
+        at t (/Users/vahid/MyProjects/mafia-game-board/src/client/shared/i18n.ts:24:31)
+        at shotText (/Users/vahid/MyProjects/mafia-game-board/tests/e2e/s26-helpers.ts:50:56)
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/confirm-shot.spec.ts:155:40
+
+    Error Context: reports/playwright/confirm-shot--UX16-on-a-Fi-3f356-names-the-tapped-player-S26-chromium/error-context.md
+
+  7) [chromium] › tests/e2e/god-day.spec.ts:223:1 › [F2] fast mode switched on from the menu during the day advances the next night's steps @S13 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 1
+
+      238 |   // UX16: the shot waits for the button.
+      239 |   await god.waitForTimeout(2000);
+    > 240 |   expect(gameOf(node).night?.cursor).toBe(0);
+          |                                      ^
+      241 |   await god.locator('[data-action="next"]').click();
+      242 |   await expect.poll(() => gameOf(node).night?.cursor, { timeout: 5000 }).toBe(1);
+      243 |   await onStep(god, 'drLecter');
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/god-day.spec.ts:240:38
+
+    Error Context: reports/playwright/god-day--F2-fast-mode-swit-ac788--the-next-night-s-steps-S13-chromium/error-context.md
+
+  8) [chromium] › tests/e2e/god-night.spec.ts:201:1 › [F2] fast mode advances 1.2 s after a tap on a real step; undo in the toast keeps the step; fake wakes and the Detective's step wait for Next @S11 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator: locator('[data-screen="night-step"]')
+    Expected pattern: /:mafia$/
+    Received string:  "1:drLecter"
+    Timeout: 10000ms
+
+    Call log:
+      - Expect "toHaveAttribute" locator('[data-screen="night-step"]') with timeout 10000ms
+      - waiting for locator('[data-screen="night-step"]')
+        24 × locator resolved to <div data-step="1:drLecter" data-screen="night-step" class="god-scroll night-step">…</div>
+           - unexpected value "1:drLecter"
+
+
+       at s11-helpers.ts:61
+
+      59 | /** Waits until the console shows the step of this slot. */
+      60 | export async function onStep(page: Page, slot: string): Promise<void> {
+    > 61 |   await expect(stepBox(page)).toHaveAttribute('data-step', new RegExp(`:${slot}$`));
+         |                               ^
+      62 | }
+      63 |
+      64 | export const next = (page: Page) => page.locator('[data-action="next"]').click();
+        at onStep (/Users/vahid/MyProjects/mafia-game-board/tests/e2e/s11-helpers.ts:61:31)
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/god-night.spec.ts:210:9
+
+    Error Context: reports/playwright/god-night--F2-fast-mode-ad-b6ed4-ve-s-step-wait-for-Next-S11-chromium/error-context.md
+
+  9) [webkit] › tests/e2e/confirm-shot.spec.ts:31:1 › [UX16] fast mode on: the mafia step stays after each tap until God presses the button, and the last player tapped is the one shot @S26 
+
+    Error: missing string: god.night.confirmShot
+
+       at ../../src/client/shared/i18n.ts:20
+
+      18 | const missing = (key: string): string => {
+      19 |   if (import.meta.env?.PROD) return key;
+    > 20 |   throw new Error(`missing string: ${key}`);
+         |         ^
+      21 | };
+      22 |
+      23 | export function t(key: string, params?: Record<string, Param>): string {
+        at missing (/Users/vahid/MyProjects/mafia-game-board/src/client/shared/i18n.ts:20:9)
+        at t (/Users/vahid/MyProjects/mafia-game-board/src/client/shared/i18n.ts:24:31)
+        at shotText (/Users/vahid/MyProjects/mafia-game-board/tests/e2e/s26-helpers.ts:50:56)
+        at confirmShot (/Users/vahid/MyProjects/mafia-game-board/tests/e2e/confirm-shot.spec.ts:19:42)
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/confirm-shot.spec.ts:33:3
+
+    Error Context: reports/playwright/confirm-shot--UX16-fast-mo-9468f--tapped-is-the-one-shot-S26-webkit/error-context.md
+
+  10) [webkit] › tests/e2e/confirm-shot.spec.ts:36:1 › [UX16] fast mode off: the mafia step stays after each tap until God presses the button, and the last player tapped is the one shot @S26 
+
+    Error: missing string: god.night.confirmShot
+
+       at ../../src/client/shared/i18n.ts:20
+
+      18 | const missing = (key: string): string => {
+      19 |   if (import.meta.env?.PROD) return key;
+    > 20 |   throw new Error(`missing string: ${key}`);
+         |         ^
+      21 | };
+      22 |
+      23 | export function t(key: string, params?: Record<string, Param>): string {
+        at missing (/Users/vahid/MyProjects/mafia-game-board/src/client/shared/i18n.ts:20:9)
+        at t (/Users/vahid/MyProjects/mafia-game-board/src/client/shared/i18n.ts:24:31)
+        at shotText (/Users/vahid/MyProjects/mafia-game-board/tests/e2e/s26-helpers.ts:50:56)
+        at confirmShot (/Users/vahid/MyProjects/mafia-game-board/tests/e2e/confirm-shot.spec.ts:19:42)
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/confirm-shot.spec.ts:38:3
+
+    Error Context: reports/playwright/confirm-shot--UX16-fast-mo-9d55c--tapped-is-the-one-shot-S26-webkit/error-context.md
+
+  11) [webkit] › tests/e2e/confirm-shot.spec.ts:41:1 › [UX16] the button says next with nothing selected, names the tapped player, follows another tap, no shot, an undo and a reload @S26 
+
+    Error: missing string: god.night.confirmShot
+
+       at ../../src/client/shared/i18n.ts:20
+
+      18 | const missing = (key: string): string => {
+      19 |   if (import.meta.env?.PROD) return key;
+    > 20 |   throw new Error(`missing string: ${key}`);
+         |         ^
+      21 | };
+      22 |
+      23 | export function t(key: string, params?: Record<string, Param>): string {
+        at missing (/Users/vahid/MyProjects/mafia-game-board/src/client/shared/i18n.ts:20:9)
+        at t (/Users/vahid/MyProjects/mafia-game-board/src/client/shared/i18n.ts:24:31)
+        at shotText (/Users/vahid/MyProjects/mafia-game-board/tests/e2e/s26-helpers.ts:50:56)
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/confirm-shot.spec.ts:49:40
+
+    Error Context: reports/playwright/confirm-shot--UX16-the-but-27c8f-ot-an-undo-and-a-reload-S26-webkit/error-context.md
+
+  12) [webkit] › tests/e2e/confirm-shot.spec.ts:65:1 › [UX16] undo after confirming returns to the mafia step with the same player on the button, and fast mode does not move it on @S26 
+
+    Error: missing string: god.night.confirmShot
+
+       at ../../src/client/shared/i18n.ts:20
+
+      18 | const missing = (key: string): string => {
+      19 |   if (import.meta.env?.PROD) return key;
+    > 20 |   throw new Error(`missing string: ${key}`);
+         |         ^
+      21 | };
+      22 |
+      23 | export function t(key: string, params?: Record<string, Param>): string {
+        at missing (/Users/vahid/MyProjects/mafia-game-board/src/client/shared/i18n.ts:20:9)
+        at t (/Users/vahid/MyProjects/mafia-game-board/src/client/shared/i18n.ts:24:31)
+        at shotText (/Users/vahid/MyProjects/mafia-game-board/tests/e2e/s26-helpers.ts:50:56)
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/confirm-shot.spec.ts:72:40
+
+    Error Context: reports/playwright/confirm-shot--UX16-undo-af-d907a-ode-does-not-move-it-on-S26-webkit/error-context.md
+
+  13) [webkit] › tests/e2e/confirm-shot.spec.ts:81:1 › [UX16] with 12-character names in themes A, B and C the button keeps its size and place, holds the whole label and nothing scrolls sideways at 390 px @S26 
+
+    Error: missing string: god.night.confirmShot
+
+       at ../../src/client/shared/i18n.ts:20
+
+      18 | const missing = (key: string): string => {
+      19 |   if (import.meta.env?.PROD) return key;
+    > 20 |   throw new Error(`missing string: ${key}`);
+         |         ^
+      21 | };
+      22 |
+      23 | export function t(key: string, params?: Record<string, Param>): string {
+        at missing (/Users/vahid/MyProjects/mafia-game-board/src/client/shared/i18n.ts:20:9)
+        at t (/Users/vahid/MyProjects/mafia-game-board/src/client/shared/i18n.ts:24:31)
+        at shotText (/Users/vahid/MyProjects/mafia-game-board/tests/e2e/s26-helpers.ts:50:56)
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/confirm-shot.spec.ts:95:44
+
+    Error Context: reports/playwright/confirm-shot--UX16-with-12-a2d79-olls-sideways-at-390-px-S26-webkit/error-context.md
+
+  14) [webkit] › tests/e2e/confirm-shot.spec.ts:144:1 › [UX16] on a Final Shot night the mafia button says next until God taps no shot; on a Sleepwalker night it names the tapped player @S26 
+
+    Error: missing string: god.night.confirmShot
+
+       at ../../src/client/shared/i18n.ts:20
+
+      18 | const missing = (key: string): string => {
+      19 |   if (import.meta.env?.PROD) return key;
+    > 20 |   throw new Error(`missing string: ${key}`);
+         |         ^
+      21 | };
+      22 |
+      23 | export function t(key: string, params?: Record<string, Param>): string {
+        at missing (/Users/vahid/MyProjects/mafia-game-board/src/client/shared/i18n.ts:20:9)
+        at t (/Users/vahid/MyProjects/mafia-game-board/src/client/shared/i18n.ts:24:31)
+        at shotText (/Users/vahid/MyProjects/mafia-game-board/tests/e2e/s26-helpers.ts:50:56)
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/confirm-shot.spec.ts:155:40
+
+    Error Context: reports/playwright/confirm-shot--UX16-on-a-Fi-3f356-names-the-tapped-player-S26-webkit/error-context.md
+
+  15) [webkit] › tests/e2e/god-day.spec.ts:223:1 › [F2] fast mode switched on from the menu during the day advances the next night's steps @S13 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 1
+
+      238 |   // UX16: the shot waits for the button.
+      239 |   await god.waitForTimeout(2000);
+    > 240 |   expect(gameOf(node).night?.cursor).toBe(0);
+          |                                      ^
+      241 |   await god.locator('[data-action="next"]').click();
+      242 |   await expect.poll(() => gameOf(node).night?.cursor, { timeout: 5000 }).toBe(1);
+      243 |   await onStep(god, 'drLecter');
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/god-day.spec.ts:240:38
+
+    Error Context: reports/playwright/god-day--F2-fast-mode-swit-ac788--the-next-night-s-steps-S13-webkit/error-context.md
+
+  16) [webkit] › tests/e2e/god-night.spec.ts:201:1 › [F2] fast mode advances 1.2 s after a tap on a real step; undo in the toast keeps the step; fake wakes and the Detective's step wait for Next @S11 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator: locator('[data-screen="night-step"]')
+    Expected pattern: /:mafia$/
+    Received string:  "1:drLecter"
+    Timeout: 10000ms
+
+    Call log:
+      - Expect "toHaveAttribute" locator('[data-screen="night-step"]') with timeout 10000ms
+      - waiting for locator('[data-screen="night-step"]')
+        24 × locator resolved to <div data-step="1:drLecter" data-screen="night-step" class="god-scroll night-step">…</div>
+           - unexpected value "1:drLecter"
+
+
+       at s11-helpers.ts:61
+
+      59 | /** Waits until the console shows the step of this slot. */
+      60 | export async function onStep(page: Page, slot: string): Promise<void> {
+    > 61 |   await expect(stepBox(page)).toHaveAttribute('data-step', new RegExp(`:${slot}$`));
+         |                               ^
+      62 | }
+      63 |
+      64 | export const next = (page: Page) => page.locator('[data-action="next"]').click();
+        at onStep (/Users/vahid/MyProjects/mafia-game-board/tests/e2e/s11-helpers.ts:61:31)
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/god-night.spec.ts:210:9
+
+    Error Context: reports/playwright/god-night--F2-fast-mode-ad-b6ed4-ve-s-step-wait-for-Next-S11-webkit/error-context.md
+
+  16 failed
+    [chromium] › tests/e2e/confirm-shot.spec.ts:31:1 › [UX16] fast mode on: the mafia step stays after each tap until God presses the button, and the last player tapped is the one shot @S26 
+    [chromium] › tests/e2e/confirm-shot.spec.ts:36:1 › [UX16] fast mode off: the mafia step stays after each tap until God presses the button, and the last player tapped is the one shot @S26 
+    [chromium] › tests/e2e/confirm-shot.spec.ts:41:1 › [UX16] the button says next with nothing selected, names the tapped player, follows another tap, no shot, an undo and a reload @S26 
+    [chromium] › tests/e2e/confirm-shot.spec.ts:65:1 › [UX16] undo after confirming returns to the mafia step with the same player on the button, and fast mode does not move it on @S26 
+    [chromium] › tests/e2e/confirm-shot.spec.ts:81:1 › [UX16] with 12-character names in themes A, B and C the button keeps its size and place, holds the whole label and nothing scrolls sideways at 390 px @S26 
+    [chromium] › tests/e2e/confirm-shot.spec.ts:144:1 › [UX16] on a Final Shot night the mafia button says next until God taps no shot; on a Sleepwalker night it names the tapped player @S26 
+    [chromium] › tests/e2e/god-day.spec.ts:223:1 › [F2] fast mode switched on from the menu during the day advances the next night's steps @S13 
+    [chromium] › tests/e2e/god-night.spec.ts:201:1 › [F2] fast mode advances 1.2 s after a tap on a real step; undo in the toast keeps the step; fake wakes and the Detective's step wait for Next @S11 
+    [webkit] › tests/e2e/confirm-shot.spec.ts:31:1 › [UX16] fast mode on: the mafia step stays after each tap until God presses the button, and the last player tapped is the one shot @S26 
+    [webkit] › tests/e2e/confirm-shot.spec.ts:36:1 › [UX16] fast mode off: the mafia step stays after each tap until God presses the button, and the last player tapped is the one shot @S26 
+    [webkit] › tests/e2e/confirm-shot.spec.ts:41:1 › [UX16] the button says next with nothing selected, names the tapped player, follows another tap, no shot, an undo and a reload @S26 
+    [webkit] › tests/e2e/confirm-shot.spec.ts:65:1 › [UX16] undo after confirming returns to the mafia step with the same player on the button, and fast mode does not move it on @S26 
+    [webkit] › tests/e2e/confirm-shot.spec.ts:81:1 › [UX16] with 12-character names in themes A, B and C the button keeps its size and place, holds the whole label and nothing scrolls sideways at 390 px @S26 
+    [webkit] › tests/e2e/confirm-shot.spec.ts:144:1 › [UX16] on a Final Shot night the mafia button says next until God taps no shot; on a Sleepwalker night it names the tapped player @S26 
+    [webkit] › tests/e2e/god-day.spec.ts:223:1 › [F2] fast mode switched on from the menu during the day advances the next night's steps @S13 
+    [webkit] › tests/e2e/god-night.spec.ts:201:1 › [F2] fast mode advances 1.2 s after a tap on a real step; undo in the toast keeps the step; fake wakes and the Detective's step wait for Next @S11 
+  4 passed (59.7s)

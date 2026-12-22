@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import { advise, holderOf, inputAt, roleOf, ROLES, sideOf, validInputAt, type Chip } from '../../../engine/index.ts';
 import { cardName, roleName } from '../../shared/content.ts';
 import { toFaDigits } from '../../shared/format.ts';
-import { t } from '../../shared/i18n.ts';
+import { t, Text } from '../../shared/i18n.ts';
 import { Name } from '../../shared/Name.tsx';
 import { Emblem } from '../../shared/ui/Emblem.tsx';
 import { useFastMode } from '../fast.ts';
@@ -35,9 +35,10 @@ export function Step({ god, last, toast, tools }: { god: GameGod; last: Sent | n
   const intro = step.kind === 'introMafia' || step.kind === 'introRole';
   const advice = advise(game, i);
   const action = step.kind === 'role' ? ROLES[step.roleId].action : null;
-  // Never on a fake wake, the Detective's step (God gestures the answer) or a registration step.
+  // Never on the mafia step (UX16: God confirms the shot with the button), a fake wake, the Detective's step (God
+  // gestures the answer) or a registration step.
   const [fast] = useFastMode(game);
-  useFastAdvance(god, last, fast && !intro && !advice.fake && action?.kind !== 'ask');
+  useFastAdvance(god, last, fast && !intro && step.kind !== 'mafia' && !advice.fake && action?.kind !== 'ask');
 
   const players = game.seats.map((id) => game.players.find((p) => p.id === id) as Player);
   const byId = (id: string) => players.find((p) => p.id === id) as Player;
@@ -52,6 +53,17 @@ export function Step({ god, last, toast, tools }: { god: GameGod; last: Sent | n
   const chosen = input?.target ? tiles.find((x) => x.playerId === input.target) : undefined;
   const notes = advice.notes.filter((c) => !isAnswer(c));
   const noShot = step.kind === 'mafia' || (step.kind === 'card' && step.card === 'finalShot');
+
+  // UX16: on the mafia step the button says what it confirms.
+  const nextLabel = () => {
+    if (step.kind !== 'mafia' || !input) return t('god.next');
+    if (!input.target) return t('god.night.confirmNoShot');
+    return (
+      <span className="shot-label">
+        <Text k="god.night.confirmShot" params={{ name: <Name>{byId(input.target).name}</Name> }} />
+      </span>
+    );
+  };
 
   const wakes = (): Player[] => {
     if (step.kind === 'card') return [byId(step.playerId)];
@@ -152,7 +164,7 @@ export function Step({ god, last, toast, tools }: { god: GameGod; last: Sent | n
         {toast}
         <div className="night-bar">
           <button className="btn btn--primary" type="button" data-action="next" onClick={() => god.send('advanceStep')}>
-            {t('god.next')}
+            {nextLabel()}
           </button>
           {tools}
         </div>
