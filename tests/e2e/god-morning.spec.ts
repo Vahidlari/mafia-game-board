@@ -108,3 +108,22 @@ test('[UX1] a win after the night shows the banner on God\'s console only; holdi
   await god.mouse.up();
   await expect(banner).toHaveCount(0);
 });
+
+test('[R26] a player who is out cannot be picked as the start seat and is marked out @S11', async ({ godConsole, nodeGod }) => {
+  const god = await godConsole();
+  const node = await nodeGod(god);
+  await firstNight(node);
+  const victim = byRole(node, 'simpleCitizen', 0);
+  await walk(node, { mafia: victim });
+  await node.send('confirmNight');
+  const rows = await god.locator('[data-row]').count();
+  for (let i = 0; i < rows; i++) {
+    await god.locator('[data-action="publish"]').click();
+    await expect.poll(() => gameOf(node).published.morning.length).toBe(i + 1);
+  }
+  const seat = gameOf(node).seats.indexOf(victim) + 1;
+  const out = god.locator(`[data-start-seat="${seat}"]`);
+  await expect(out).toBeDisabled();
+  await expect(out).toContainText(t('god.night.out'));
+  await expect(god.locator('[data-start-seat]:disabled')).toHaveCount(1);
+});
