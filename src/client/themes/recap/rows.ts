@@ -1,6 +1,6 @@
 // The recap's lines (S17), theme-neutral: each item of a round becomes one or two lines, a string key with its params.
 // Player names stay names (drawn in `<Name>` by `RecapLine`); lists are joined with `recap.sep`. The actor's role is
-// read from the roster, where every role is public after the end. God's lines add the "no effect" notes.
+// read from the roster, where every role is public after the end. Void items add the "no effect" notes (S23).
 import type { RecapItemView, RecapRoundView, RecapView, RosterEntry } from '../../../views/types.ts';
 import { cardName } from '../../shared/content.ts';
 import { t } from '../../shared/i18n.ts';
@@ -14,7 +14,7 @@ export type Row = {
   kind: string;
   act?: string;
   role?: RoleId;
-  /** God only: an act or a Mayor call that had no effect. */
+  /** An act or a Mayor call that had no effect: God's always, every screen's once God revealed the full recap (S23). */
   suffix?: 'recap.void' | 'recap.noEffect';
 };
 export type Audience = 'god' | 'room';
@@ -35,7 +35,9 @@ const OUT: Record<Extract<RecapItemView, { kind: 'out' }>['cause'], string> = {
   other: 'recap.out.other',
 };
 
-export function recapRows(round: RecapRoundView, roster: readonly RosterEntry[], audience: Audience): Row[] {
+/** A round's lines. Since S23 the audience no longer changes them (the recap it gets decides); it stays in the type for
+ * the call sites. */
+export const recapRows: (round: RecapRoundView, roster: readonly RosterEntry[], audience: Audience) => Row[] = (round, roster) => {
   const byId = new Map(roster.map((p) => [p.id, p]));
   const name = (id: string | undefined): RowParam => ({ name: (id && byId.get(id)?.name) || '' });
   const names = (ids: string[]): RowParam => ({ names: ids.map((id) => byId.get(id)?.name ?? '') });
@@ -45,7 +47,8 @@ export function recapRows(round: RecapRoundView, roster: readonly RosterEntry[],
     const out: Row = { key: row.key, params: row.params, kind: row.kind };
     if (row.act) out.act = row.act;
     if (row.role) out.role = row.role;
-    if (row.suffix && audience === 'god') out.suffix = row.suffix;
+    // The note follows the item's `void` mark, which only God's recap or a revealed one carries (S23).
+    if (row.suffix) out.suffix = row.suffix;
     rows.push(out);
   };
   for (const item of round.items) {
@@ -102,7 +105,7 @@ export function recapRows(round: RecapRoundView, roster: readonly RosterEntry[],
     rows.push({ key, params: {}, kind: 'note' });
   }
   return rows;
-}
+};
 
 /** The round's header: the introduction night, night n or day n (Persian digits through `t`). */
 export function roundHead(round: RecapRoundView): RoundRows['head'] {

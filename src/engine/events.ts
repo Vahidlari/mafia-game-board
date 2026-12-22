@@ -87,6 +87,8 @@ export type EventPayloads = {
   NightCalled: Record<string, never>;
   // End
   GameEnded: { winner: Side };
+  /** God revealed the full recap to every screen (S23). */
+  RecapRevealed: Record<string, never>;
 };
 
 export type EventType = keyof EventPayloads;

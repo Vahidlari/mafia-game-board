@@ -1759,3 +1759,39 @@ html[data-night] .avatar {
 :where(html:not([data-night]))[data-theme='c'] .history__theme {
   color: var(--accent-dim);
 }
+
+/* S23: God's end screen and its reveal button. Nothing on the page is under 15 px (the topbar's connection label, the
+   ribbon, the roster, the labels, the hint and the undo toast), and the roster's out rows are not faded, so their text
+   holds 4.5:1 in every theme: an out row is dashed and its avatar grey, as theme C has done since S18. */
+.page:has(> .end) .topbar .conn,
+.page:has(> .end) .ribbon,
+.end .setting__label,
+.end .hint,
+.end .wakes__tag,
+.end-players .emblem,
+.end ~ .god-actions .undo-toast {
+  font-size: 15px;
+}
+.end .who--small .avatar {
+  font-size: 15px;
+}
+.end .who--small .seat__n {
+  inline-size: 26px;
+  block-size: 26px;
+  font-size: 15px;
+}
+.end-players li[data-out] {
+  opacity: 1;
+  border-style: dashed;
+}
+.end-players li[data-out] .avatar {
+  filter: grayscale(1);
+}
+.end .wakes__tag {
+  color: var(--ink);
+}
+.end ~ .god-actions [data-action='reveal-recap'] {
+  inline-size: 100%;
+  min-block-size: max(48px, var(--god-primary));
+  font-size: 20px;
+}

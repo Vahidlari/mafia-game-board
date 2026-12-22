@@ -102,6 +102,20 @@
   font-size: 1.2em;
 }
 
+/* S23: after God's reveal a phone shows the no-effect notes; on the phone's recap page nothing is under 15 px (the
+   notes, the roles, and the header's seat and connection labels). */
+.recap--phone .recap-line__note,
+.recap--phone .recap-line__role,
+.recap--god .recap-line__note,
+.recap--god .recap-line__role {
+  font-size: max(15px, 0.9em);
+}
+
+.recap--phone > header small,
+.recap--phone > header .conn {
+  font-size: 15px;
+}
+
 .recap-back {
   align-self: stretch;
 }
@@ -304,6 +318,18 @@
 
 [data-theme='c'] .recap--god .recap-line__note {
   color: var(--danger);
+}
+
+/* S23: the revealed room recap's notes, in the red ink God's notes use (the pale caution ink fails on paper). */
+:where(html:not([data-night]))[data-theme='c'] .recap-line__note {
+  color: var(--danger);
+}
+
+/* On the phone the rounds sit on the darker manila, where that red falls under 4.5:1: the note takes the dark pencil
+   ink, in bold to stand apart from the role. */
+:where(html:not([data-night]))[data-theme='c'] .recap--phone .recap-line__note {
+  color: var(--accent-dim);
+  font-weight: 700;
 }
 
 [data-layout='c'].recap--tv .recap-line[data-recap-item='winner'] {

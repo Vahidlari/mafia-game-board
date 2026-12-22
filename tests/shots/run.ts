@@ -1,6 +1,7 @@
 // `npm run shots`: photographs every state in Chromium and writes, into $SHOTS_DIR (default reports/shots/):
 //   <view>-<size>[-<state>].png, visible-text.json, layout-a.json, layout-b.json, layout-c.json, layout-recap.json,
-//   motion-s18.json (the `-rm` shots), contrast-c.json (every `-c` shot), external-requests.json
+//   motion-s18.json (the `-rm` shots), contrast-c.json (every `-c` shot), external-requests.json; S23: dom-s23.json,
+//   layout-s23.json and layout-recap-pages-revealed.json
 import { execSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
@@ -14,7 +15,7 @@ import { measureC, type CBoxes } from './measureC.ts';
 import { themeAStates } from './states/themeA.ts';
 import { themeCStates } from './states/themeC.ts';
 import { isMotionState, motionStates } from './states/motion.ts';
-import { everyRecapPage, godNightStatesC, isGodNightC, isRecapLayout, recapStates } from './states/recap.ts';
+import { everyRecapPage, everyRevealedPage, godNightStatesC, isGodNightC, isRecapLayout, isS23Dom, isS23Phone, recapStates, revealStates } from './states/recap.ts';
 
 const out = path.resolve(process.env.SHOTS_DIR ?? 'reports/shots');
 
@@ -261,6 +262,33 @@ function measureMotion(page: Page): Promise<Pick<MotionEntry, 'bottom' | 'scroll
   });
 }
 
+/** S23: the reveal's markers in a shot: Dizziness rows, void rows and the reveal button. */
+type DomEntry = { name: string; dizziness: number; void: number; reveal: number };
+const countS23 = (page: Page): Promise<Omit<DomEntry, 'name'>> =>
+  page.evaluate(() => ({
+    dizziness: document.querySelectorAll('[data-act="dizziness"]').length,
+    void: document.querySelectorAll('[data-recap-void]').length,
+    reveal: document.querySelectorAll('[data-action="reveal-recap"]').length,
+  }));
+
+/** S23: every rendered text under 15 px on the whole page (scrolled out of view included). */
+const smallPhoneText = (page: Page): Promise<string[]> =>
+  page.evaluate(() => {
+    const small: string[] = [];
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+      const el = n.parentElement;
+      const text = (n.textContent ?? '').trim();
+      if (!text || !el || el.closest('script, style, noscript')) continue;
+      const r = el.getBoundingClientRect();
+      const cs = getComputedStyle(el);
+      if (r.width === 0 || r.height === 0 || cs.visibility === 'hidden' || cs.display === 'none') continue;
+      const size = parseFloat(cs.fontSize);
+      if (size < 15) small.push(`${size}px ${text.slice(0, 30)}`);
+    }
+    return small;
+  });
+
 /** Visible text, title, labels, placeholders and alt text; elements with data-latin are left out. */
 function collectText(page: Page): Promise<string[]> {
   return page.evaluate(() => {
@@ -311,10 +339,14 @@ const contrastA: { name: string; low: { text: string; ratio: number; color: stri
 const contrastB: { name: string; low: { text: string; ratio: number; color: string; background: string; el?: string }[]; checked: number }[] = [];
 /** S18: the reduced-motion shots, measured. */
 const motionS18: MotionEntry[] = [];
+/** S23: the reveal's markers per state, the phone texts under 15 px, and every page of the revealed laptop recap. */
+const domS23: DomEntry[] = [];
+const layoutS23: { name: string; viewport: { width: number; height: number }; small: string[] }[] = [];
+const revealedEveryPage: (RecapLayoutEntry & { theme: string; game: string; page: number; pages: number })[] = [];
 const problems: string[] = [];
 const browser = await chromium.launch();
 try {
-  for (const state of [...netcheckStates, ...godStates, ...nightStates, ...dayStates, ...playerStates, ...publicStates, ...themeAStates, ...themeCStates, ...recapStates, ...godNightStatesC, ...motionStates]) {
+  for (const state of [...netcheckStates, ...godStates, ...nightStates, ...dayStates, ...playerStates, ...publicStates, ...themeAStates, ...themeCStates, ...recapStates, ...godNightStatesC, ...motionStates, ...revealStates]) {
     const name = [state.view, state.size, state.state].filter(Boolean).join('-');
     // A working filter for iterating on one theme: SHOTS_ONLY=-c keeps only the names that match it.
     if (process.env.SHOTS_ONLY && !new RegExp(process.env.SHOTS_ONLY).test(name)) continue;
@@ -346,6 +378,8 @@ try {
         console.log(`shot ${name}`);
         continue;
       }
+      if (isS23Dom(state)) domS23.push({ name, ...(await countS23(page)) });
+      if (isS23Phone(state)) layoutS23.push({ name, viewport: page.viewportSize() ?? { width: 0, height: 0 }, small: await smallPhoneText(page) });
       if (isRecapLayout(state)) layoutRecap.push({ name, viewport: page.viewportSize() ?? { width: 0, height: 0 }, ...(await measureRecap(page)) });
       if (state.view === 'public' && state.state?.endsWith('-c')) {
         layoutC.push({ name, viewport: page.viewportSize() ?? { width: 0, height: 0 }, ...(await measureC(page)) });
@@ -383,6 +417,26 @@ try {
       }
     }
   }
+  // S23: every page of the revealed recap of endRecap in every theme.
+  if (!process.env.SHOTS_ONLY || new RegExp(process.env.SHOTS_ONLY).test('public-tv-recap-revealed')) {
+    for (const run of everyRevealedPage) {
+      const { ctx, close } = await createCtx(browser, external);
+      try {
+        const page = await run.open(ctx);
+        const pages = Number(await page.locator('[data-recap-page]').getAttribute('data-pages'));
+        for (let n = 1; n <= pages; n++) {
+          await page.waitForSelector(`[data-recap-page][data-page="${n}"]`);
+          revealedEveryPage.push({ theme: run.theme, game: 'endRecap', page: n, pages, name: `public-tv-recap-revealed-${run.theme}-p${n}`, viewport: page.viewportSize() ?? { width: 0, height: 0 }, ...(await measureRecap(page)) });
+          await page.keyboard.press('ArrowLeft');
+        }
+        console.log(`revealed pages ${run.theme}: ${pages}`);
+      } catch (e) {
+        problems.push(`revealed recap pages ${run.theme}: ${(e as Error).message}`);
+      } finally {
+        await close();
+      }
+    }
+  }
 } finally {
   await browser.close();
 }
@@ -397,6 +451,9 @@ writeFileSync(path.join(out, 'motion-s18.json'), JSON.stringify(motionS18, null,
 writeFileSync(path.join(out, 'contrast-c.json'), JSON.stringify(contrastC, null, 2));
 writeFileSync(path.join(out, 'contrast-a.json'), JSON.stringify(contrastA, null, 2));
 writeFileSync(path.join(out, 'contrast-b.json'), JSON.stringify(contrastB, null, 2));
+writeFileSync(path.join(out, 'dom-s23.json'), JSON.stringify(domS23, null, 2));
+writeFileSync(path.join(out, 'layout-s23.json'), JSON.stringify(layoutS23, null, 2));
+writeFileSync(path.join(out, 'layout-recap-pages-revealed.json'), JSON.stringify(revealedEveryPage, null, 2));
 writeFileSync(path.join(out, 'external-requests.json'), JSON.stringify([...new Set(external)], null, 2));
 if (problems.length) {
   for (const p of problems) console.error(`shots: ${p}`);

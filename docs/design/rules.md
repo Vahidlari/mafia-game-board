@@ -307,10 +307,12 @@ Examples:
 - A card is drawn by a player eliminated during the day (by the elimination vote or by the Mayor), at the end of
   the day, after the win check (R3). Players who die at night draw nothing.
 - The card is shown on the drawer's phone and on God's console. Its name and effect reach the public screen
-  only when God publishes them. Secret choices (Dizziness, R19) are never published.
+  only when God publishes them. Secret choices (Dizziness, R19) are never published while the game runs.
+- After the end, the recap on every screen names every drawn card, its drawer and its open choice (R34); the
+  Dizziness pick waits for God's reveal (R19).
 
 **Change from spec:** "once per game" and the Mayor case are new. **(unverified)** that the show used each card
-once per game.
+once per game. The recap after the end and God's reveal are new (S17, S23).
 
 Examples:
 - Given the deck holds Insomnia and Final Shot, when Insomnia was drawn on day 2, then on day 3 the draw can only
@@ -318,6 +320,8 @@ Examples:
 - Given all enabled cards have been drawn, when a player is eliminated by vote, then no card is drawn.
 - Given the Mayor eliminates a defendant directly, when the day ends, then that player draws a card.
 - Given a player dies at night, when the morning is published, then he draws no card.
+- Given Green Path and Dizziness were drawn and the game has ended, when a phone shows the recap before God
+  reveals everything, then it shows both cards and the Green Path choice but not the Dizziness pick.
 
 ### R17 — Green Path
 The drawer names one living player. In the next day's accusation vote that player cannot be accused: God's vote
@@ -344,8 +348,10 @@ Examples:
 
 ### R19 — Dizziness
 - The drawer acts at the start of the coming night, alone, in the same first step as a Final Shot (R14), and
-  picks one living player in secret. Only God knows who; the chosen player is not told, and nothing is ever
-  published about the choice.
+  picks one living player in secret. Only God knows who; the chosen player is not told, and nothing is
+  published about the choice while the game runs. After the end it stays off the phones and the laptop until
+  God reveals everything (R34); then every screen's recap shows the pick and marks the dizzy player's acts and
+  calls as having no effect.
 - The chosen player is ineffective for that night and the next day: any night action he takes that night has no
   effect (a limited use he spends is still spent, because he chose), any day power he uses the next day has no
   effect, and none of his votes the next day are counted. Passive traits stay (a Die-hard's shield, the
@@ -356,7 +362,7 @@ Examples:
 
 **Change from spec:** replaces both versions in spec 2 and spec 10 (one vote not counted; ability disabled for
 24 hours) with this one; the version setting is dropped. Settles master plan Q9: it is a temporary removed
-ability plus uncounted votes.
+ability plus uncounted votes. The reveal after the end is new (S23).
 
 Examples:
 - Given the Doctor is dizzy tonight, when he saves citizen C and the mafia shoot C, then C dies.
@@ -373,6 +379,10 @@ Examples:
 - Given the Mayor is dizzy on day 3, when he uses his power, then nothing happens and the power is spent.
 - Given the Die-hard with a whole shield is dizzy, when the mafia shoot him that night, then he lives and his
   shield breaks.
+- Given the Detective was dizzy on night 7 and the game has ended, when the laptop shows the recap before God
+  reveals everything, then night 7 has no Dizziness line and no line for the Detective.
+- Given the same game, when God reveals everything, then night 7 shows who made the Detective dizzy and his
+  question, marked as having no effect.
 
 ### R20 — Beautiful Mind
 - The drawer announces aloud one living player and one role. A mafia drawer may name only citizen-side roles.
@@ -665,13 +675,19 @@ Examples:
   players.
 - A role is public only after: a Die-hard inquiry list (R28, roles only, no names), a right Beautiful Mind guess
   (R20, that player's role), or the end of the game (God tapped "End game": every role, on every screen).
+- After the end, every screen also gets the recap of the game, night actions included, except the Dizziness
+  pick, the dizzy player's acts and every Mayor call but a cancel that took effect. God's end screen then offers
+  one action, «reveal everything», accepted once and only after the end; from then on every screen gets the
+  same full recap as God. God can undo it like any public action. Before the end none of this reaches any
+  screen but God's.
 - The public screen receives only what God has published (morning items, posted tallies, vote outcomes, cards)
-  and the public state of play (who is alive, seats, timers, the speaker). It never receives a dizzy player, a
-  shield, a mark, a use count or a night input.
+  and the public state of play (who is alive, seats, timers, the speaker). Until God reveals the recap after the
+  end, it never receives a dizzy player, a shield, a mark, a use count or a night input.
 - God's consoles receive everything.
 
 **Change from spec:** none in substance; spec 6 and 7 rules collected, with the end-of-game reveal and
-eliminated players made explicit.
+eliminated players made explicit. The recap on every screen after the end (S17) and God's reveal (S23) are
+new; the user asked for both.
 
 Examples:
 - Given automatic dealing, when the server sends any message to player P's phone during play, then it contains
@@ -682,6 +698,11 @@ Examples:
 - Given the Die-hard inquiry listed Doctor and Simple citizen, when the public screen shows the roster, then no
   role is attached to any name.
 - Given God taps "End game", when the public screen and every phone redraw, then every player's role is shown.
+- Given the game has not ended, when God sends the reveal, then it is refused and no screen changes.
+- Given God revealed everything, when he sends it again, then it is refused.
+- Given God revealed everything, when a phone reconnects, then its recap equals God's.
+- Given God revealed everything, when he undoes it, then phones and the laptop get the recap without the
+  Dizziness pick again.
 
 ## Role data points
 

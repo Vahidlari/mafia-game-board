@@ -1,7 +1,8 @@
 // The game room (S8): God's commands run as zod → server action or engine `decide` → append → save → `evolve`.
 // A failed save refuses `saveFailed` and changes nothing. Views come only from `viewFor` (A3). Claims live in the
 // sessions (decision 4); the room only tells them which players still exist. S17: `GameEnded` writes the history file
-// before the game file, undoing it removes the file, and the views get the recap once the game has ended.
+// before the game file, undoing it removes the file, and the views get the recap once the game has ended. S23: God's
+// reveal (`RecapRevealed`) needs nothing here: the views read it from the game, and it writes no history.
 import path from 'node:path';
 import { decide, evolve, fold, roleOf, type Actor, type Command, type Game, type GameEvent, type Reason } from '../../engine/index.ts';
 import { recap, type Recap } from '../../engine/recap.ts';

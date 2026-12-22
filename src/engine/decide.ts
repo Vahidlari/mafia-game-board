@@ -98,7 +98,14 @@ function plan(state: Game | null, command: Command, env: Env): Draft[] | Reason 
     return [draft('GameCreated', { gameId: c.payload.gameId, theme: c.payload.theme })];
   }
   if (!state) return { key: 'noGame' };
-  // After God ends the game nothing is accepted (UX1).
+  // S23: the reveal is the one command after the end, accepted once; in play it is out of turn.
+  if (c.type === 'revealRecap') {
+    if (!isObject(c.payload) || Object.keys(c.payload).length) return { key: 'badCommand' };
+    if (!state.ended) return { key: 'wrongPhase' };
+    if (state.ended.revealed) return { key: 'gameOver' };
+    return [draft('RecapRevealed', {})];
+  }
+  // After God ends the game nothing else is accepted (UX1).
   if (state.ended) return { key: 'gameOver' };
   if ((NOT_YET_COMMANDS as readonly string[]).includes(c.type)) return { key: 'notYet' };
   if (!isObject(c.payload)) return { key: 'badCommand' };

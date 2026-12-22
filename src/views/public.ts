@@ -1,7 +1,7 @@
 // The public screen's view (architecture "Audience filtering"): public play state and only what God published.
 // At night only the night number (decision 5; `n` and S19's `nightNumber`). With no game, or in the lobby, the join address and QR.
 import { defenseOrder, livingFromStart, playerById, silencedToday, todaysDraw, type Game } from '../engine/index.ts';
-import { roomRecap } from './recap.ts';
+import { fullRecap, roomRecap } from './recap.ts';
 import { phaseNumbers, publishedMorning, roster, timerView } from './shared.ts';
 import type { PublicView, ViewCtx } from './types.ts';
 
@@ -72,8 +72,8 @@ export function publicView(game: Game | null, ctx: ViewCtx): PublicView {
   if (morning.length) view.morning = morning;
   if (game.ended) {
     view.ended = { winner: game.ended.winner };
-    // S17: the timeline, after the end only, without the Dizziness pick (decision 3).
-    if (ctx.recap) view.recap = roomRecap(ctx.recap);
+    // S17: the timeline, after the end only, without the Dizziness pick until God reveals everything (S23).
+    if (ctx.recap) view.recap = game.ended.revealed ? fullRecap(ctx.recap) : roomRecap(ctx.recap);
   }
   return view;
 }

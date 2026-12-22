@@ -10,7 +10,7 @@ type Agree = { [T in EngineCommandType]: EnginePayloads[T] extends CommandPayloa
 test('[A4] every engine command has a strict schema whose payload type is the engine\'s', () => {
   expectTypeOf<Agree[EngineCommandType]>().toEqualTypeOf<true>();
   expectTypeOf<EngineCommandType | (typeof FILLED_COMMANDS)[number]>().toEqualTypeOf<CommandType>();
-  expect(Object.keys(ENGINE_PAYLOADS).length + FILLED_COMMANDS.length).toBe(38);
+  expect(Object.keys(ENGINE_PAYLOADS).length + FILLED_COMMANDS.length).toBe(39);
   expect(parseGodCommand('startDay', { startSeat: 1 })).toEqual({ kind: 'engine', type: 'startDay', payload: { startSeat: 1 } });
   expect(parseGodCommand('startDay', { startSeat: 1, audience: 'god' })).toBeNull();
   expect(parseGodCommand('deal', undefined)).toEqual({ kind: 'engine', type: 'deal', payload: {} });

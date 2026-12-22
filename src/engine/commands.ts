@@ -53,6 +53,8 @@ export type CommandPayloads = {
   publishCard: Empty;
   // End
   endGame: Empty;
+  /** After the end only: every screen gets God's full recap (S23, R34). */
+  revealRecap: Empty;
 };
 
 export type CommandType = keyof CommandPayloads;

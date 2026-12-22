@@ -1,5 +1,6 @@
 // After the held end-game tap (UX1): the winners and every player's role, in seat order; then the full recap (S17),
-// with the Dizziness pick and every act that had no effect.
+// with the Dizziness pick and every act that had no effect. One button shows that full recap on every screen (S23);
+// it goes once tapped and comes back if the reveal is undone.
 import { useMemo, type ReactNode } from 'react';
 import { roleOf } from '../../engine/index.ts';
 import type { RosterEntry } from '../../views/types.ts';
@@ -15,6 +16,7 @@ export function End({ god, toast }: { god: GameGod; toast: ReactNode }) {
   const { game } = god;
   const winner = game.ended?.winner === 'mafia' ? 'mafia' : 'citizens';
   const recap = god.view.recap;
+  const canReveal = !!recap && !game.ended?.revealed;
   const rounds = useMemo(() => {
     if (!recap) return [];
     const roster: RosterEntry[] = game.players.map((p) => {
@@ -50,7 +52,14 @@ export function End({ god, toast }: { god: GameGod; toast: ReactNode }) {
         )}
         <p className="hint">{t('god.end.close')}</p>
       </div>
-      <div className="god-actions">{toast}</div>
+      <div className="god-actions">
+        {canReveal && (
+          <button className="btn btn--primary" type="button" data-action="reveal-recap" onClick={() => god.send('revealRecap')}>
+            {t('god.end.reveal')}
+          </button>
+        )}
+        {toast}
+      </div>
     </>
   );
 }

@@ -18,6 +18,8 @@ export const HOLD_COMMANDS: readonly GodCommandType[] = [
   'drawCard',
   'publishCard',
   'endGame',
+  // S23: the full recap, once on every screen.
+  'revealRecap',
 ];
 
 /** `DeckShuffled` is the only event of a paper-card deal. */
@@ -36,4 +38,5 @@ export const HOLD_EVENTS: readonly string[] = [
   'CardDrawn',
   'CardPublished',
   'GameEnded',
+  'RecapRevealed',
 ] satisfies GameEvent['type'][];

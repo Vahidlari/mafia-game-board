@@ -131,7 +131,7 @@ applies them.
 | Night | `NightStarted{n, script, fakeWakePausesMs}`, `NightInputSet{step, choice}`, `NightStepAdvanced`, `OutcomeOverridden{line, outcome}`, `NightConfirmed{effects, lines}` where `effects` = deaths, shield breaks, spent uses, silence, purchase, dizziness, inquiry list |
 | Morning | `MorningItemPublished{item}` |
 | Day | `DayStarted{startSeat}`, `SpeakerStarted{playerId}`, `ChallengeStarted{playerId}`, `TimerPaused`, `TimerResumed`, `TimerExtended{ms}`, `TimerElapsed` (system), `VoteOpened{kind, visibility, accused}`, `VoteCountsSet{counts \| hands}`, `VoteApplied{outcome}`, `TallyPosted`, `MayorCalled{choice, effective}`, `LotteryShuffled{redIndex}`, `LotteryPicked{playerId, card}`, `Eliminated{playerId, cause}`, `CardDrawn{playerId, card}`, `CardChoiceSet{choice}`, `CardPublished`, `NightCalled` |
-| End | `GameEnded{winner}` |
+| End | `GameEnded{winner}`, `RecapRevealed{}` |
 
 The win hint is a selector (`winCheck`), not an event. God's "End game" tap writes `GameEnded` (R1, R3).
 Reasons and advisor chips are `{ key, params }`, and `fa.json` turns them into Persian. No Persian appears in

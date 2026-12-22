@@ -129,3 +129,79 @@ export const everyRecapPage: { theme: ThemeOf; game: 'endRecap' | 'endLong'; ope
     },
   })),
 );
+
+// S23: God's reveal of the full recap. God's end screen with the button, then after a real tap; a phone's recap and the
+// laptop's page with night 7 after a real `revealRecap` (the Dizziness pick and the no-effect note), in B, `-a`, `-c`.
+const godReveal = async (ctx: Ctx): Promise<Page> => {
+  await ctx.startGame('endRecap');
+  const page = await ctx.open('god', 'phone', { god: true });
+  await page.waitForSelector('[data-screen="end"] [data-recap]');
+  await page.waitForSelector('[data-action="reveal-recap"]');
+  return page;
+};
+
+const godRevealed = async (ctx: Ctx): Promise<Page> => {
+  const page = await godReveal(ctx);
+  await page.locator('[data-action="reveal-recap"]').click();
+  await page.waitForSelector('[data-action="reveal-recap"]', { state: 'detached' });
+  await page.locator('[data-recap] [data-recap-round="night-7"]').scrollIntoViewIfNeeded();
+  return page;
+};
+
+const phoneRevealed = async (ctx: Ctx): Promise<Page> => {
+  await ctx.startGame('endRecap');
+  await ctx.god('revealRecap');
+  const page = await ctx.open('player', 'phone', { player: ctx.playerToken('p5') });
+  await page.locator('[data-action="recap"]').click();
+  await page.waitForSelector('[data-screen="recap"] [data-recap-round="night-7"] [data-recap-void]');
+  await page.locator('[data-screen="recap"] [data-recap-round="night-7"]').scrollIntoViewIfNeeded();
+  return page;
+};
+
+/** The laptop's revealed recap, opened on page 1. */
+const tvRevealedOpen = async (ctx: Ctx): Promise<Page> => {
+  await ctx.startGame('endRecap');
+  await ctx.god('revealRecap');
+  const page = await ctx.open('public', 'tv');
+  await page.waitForSelector('[data-screen="end"] [data-recap-hint]');
+  await page.keyboard.press('Space');
+  await page.waitForSelector('[data-recap-page][data-page="1"]');
+  return page;
+};
+
+/** The laptop's revealed recap on the page that holds night 7. */
+const tvRevealed = async (ctx: Ctx): Promise<Page> => {
+  const page = await tvRevealedOpen(ctx);
+  const pages = Number(await page.locator('[data-recap-page]').getAttribute('data-pages'));
+  for (let n = 1; n <= pages; n++) {
+    await page.waitForSelector(`[data-recap-page][data-page="${n}"]`);
+    if (await page.locator('[data-recap-col][data-recap-round="night-7"]').count()) return page;
+    await page.keyboard.press('ArrowLeft');
+  }
+  throw new Error('no page holds night 7');
+};
+
+const s23: State[] = [
+  { view: 'god', size: 'phone', state: 'end-reveal', setup: godReveal },
+  { view: 'god', size: 'phone', state: 'end-revealed', setup: godRevealed },
+  { view: 'player', size: 'phone', state: 'end-recap-revealed', setup: phoneRevealed },
+  { view: 'public', size: 'tv', state: 'recap-revealed', setup: tvRevealed },
+];
+
+/** Every S23 state in themes B, A and C. */
+export const revealStates: State[] = (['b', 'a', 'c'] as const).flatMap((theme) => s23.map((s) => inTheme(s, theme)));
+
+/** The states counted into dom-s23.json: the S23 ones and the S17 recap states they are compared with. */
+export const isS23Dom = (s: State): boolean => revealStates.includes(s) || (recapStates.includes(s) && s.view !== 'god' && /^(end-recap|recap)(-[ac])?$/.test(s.state ?? ''));
+
+/** The phone states measured into layout-s23.json (every text under 15 px, the whole page). */
+export const isS23Phone = (s: State): boolean => revealStates.includes(s) && s.size === 'phone';
+
+/** The laptop's revealed recap of endRecap in every theme, opened on page 1, for the every-page measure. */
+export const everyRevealedPage: { theme: ThemeOf; open(ctx: Ctx): Promise<Page> }[] = (['a', 'b', 'c'] as const).map((theme) => ({
+  theme,
+  open: (ctx: Ctx) => {
+    ctx.theme = theme;
+    return tvRevealedOpen(ctx);
+  },
+}));

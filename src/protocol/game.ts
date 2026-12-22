@@ -116,6 +116,7 @@ export const ENGINE_PAYLOADS = {
   setCardChoice: obj({ choice: obj({ target: id, role: role.optional() }) }),
   publishCard: empty,
   endGame: empty,
+  revealRecap: empty,
 } satisfies Record<EngineCommandType, z.ZodType>;
 
 const newProfile = obj({ name, avatar });

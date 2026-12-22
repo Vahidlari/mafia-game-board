@@ -335,6 +335,8 @@ function apply(state: Game | null, event: GameEvent): Game {
     }
     case 'GameEnded':
       return withTimer({ ...state, ended: { winner: event.payload.winner } }, undefined);
+    case 'RecapRevealed':
+      return state.ended ? { ...state, ended: { winner: state.ended.winner, revealed: true } } : state;
   }
 }
 

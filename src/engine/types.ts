@@ -191,5 +191,6 @@ export type Game = {
   timer?: Timer;
   published: Published;
   winHint?: Side;
-  ended?: { winner: Side };
+  /** `revealed`: God showed the full recap to every screen (S23). */
+  ended?: { winner: Side; revealed?: true };
 };

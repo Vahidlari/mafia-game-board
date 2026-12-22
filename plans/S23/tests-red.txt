@@ -1,0 +1,135 @@
+# S23 tests run before any code (base 8633e6a). Only rules.md, the architecture row and the fa.json key god.end.reveal were edited at this point.
+
+## vitest: tests/engine/reveal.test.ts tests/views/reveal.test.ts tests/protocol/reveal.test.ts
+$ npx vitest run tests/engine/reveal.test.ts tests/views/reveal.test.ts tests/protocol/reveal.test.ts
+   × [SECRECY:player] on every prefix of end, endRecap and endLong, and each ended one plus the reveal: no recap key without GameEnded even with the whole game's ctx.recap, exactly roomRecap before the reveal, exactly God's recap after it, and leaks() is empty 8ms
+   × [SECRECY:public] on every prefix of end, endRecap and endLong, and each ended one plus the reveal: no recap key without GameEnded even with the whole game's ctx.recap, exactly roomRecap before the reveal, exactly God's recap after it, and leaks() is empty 2ms
+   × [R19] before the reveal night 7 of endRecap has no Dizziness act and no act of the dizzy Detective for a phone or the laptop; after it both have the pick and the void ask 3ms
+   × [R16] before the reveal a phone and the laptop see every drawn card with its open choice and no Dizziness pick 2ms
+   × [R34] the reveal changes God's view only in game.ended.revealed, and a dizzy Mayor's void cancel and every pass reach a phone and the laptop only after it 0ms
+   × [R19] recapRows gives a room row the no-effect note when its item is void and never otherwise 3ms
+   × [R34] the reveal is refused wrongPhase on every prefix of end and endRecap before GameEnded, and emits nothing 6ms
+   × [R34] after GameEnded the reveal emits one RecapRevealed and marks the end revealed with the winner unchanged 1ms
+   × [R34] a second reveal is refused gameOver, and every other command after the reveal is still refused gameOver 3ms
+   × [R34] folding the log without the reveal gives the unrevealed end again, field for field 0ms
+   × [A1] every fixture game folds as before with no revealed mark, and recap() is the same with or without RecapRevealed 13ms
+     ↓ [R34] revealRecap from a phone or the laptop is refused notAllowed, from God before the end wrongPhase, after a reveal gameOver, and a refusal sends no new frame
+     ↓ [SECRECY:player] over a real game no phone frame before the reveal holds a Dizziness act, a void mark or a Mayor pass, and every phone frame after it holds God's recap
+     ↓ [SECRECY:public] over a real game no laptop frame before the reveal holds a Dizziness act, a void mark or a Mayor pass, and every laptop frame after it holds God's recap
+     ↓ [R34] a phone and the laptop that reconnect after the reveal get the full recap in their first frame; after the reveal is undone every frame has the S17 recap and God's undo then removes GameEnded
+     ↓ [A6] the reveal leaves the history file byte for byte; after a restart the game file ending in RecapRevealed reads, is not reloaded, and God's history lists the game
+   × [A3] revealRecap with any payload key is refused badCommand 261ms
+ FAIL  tests/protocol/reveal.test.ts > a real game ended and revealed
+Error: revealRecap refused: {"key":"badCommand"}
+    116|       if (!ack.ok) throw new Error(`${type} refused: ${JSON.stringify(…
+⎯⎯⎯⎯⎯⎯ Failed Tests 12 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/engine/reveal.test.ts > [R34] the reveal is refused wrongPhase on every prefix of end and endRecap before GameEnded, and emits nothing
+AssertionError: end@1: expected { ok: false, …(1) } to deeply equal { ok: false, …(1) }
+    "refused": {
+     42|       expect(r, `${name}@${k}`).toEqual({ ok: false, refused: { key: '…
+ FAIL  tests/engine/reveal.test.ts > [R34] after GameEnded the reveal emits one RecapRevealed and marks the end revealed with the winner unchanged
+AssertionError: end: expected false to be true // Object.is equality
+ FAIL  tests/engine/reveal.test.ts > [R34] a second reveal is refused gameOver, and every other command after the reveal is still refused gameOver
+Error: revealRecap refused: {"key":"gameOver"}
+     19|   if (!state?.ended) throw new Error(`${name} has not ended`);
+     21|   if (!r.ok) throw new Error(`revealRecap refused: ${JSON.stringify(r.…
+ FAIL  tests/engine/reveal.test.ts > [R34] folding the log without the reveal gives the unrevealed end again, field for field
+Error: revealRecap refused: {"key":"gameOver"}
+     19|   if (!state?.ended) throw new Error(`${name} has not ended`);
+     21|   if (!r.ok) throw new Error(`revealRecap refused: ${JSON.stringify(r.…
+ FAIL  tests/engine/reveal.test.ts > [A1] every fixture game folds as before with no revealed mark, and recap() is the same with or without RecapRevealed
+AssertionError: expected { seq: +0 } to deeply equal { Object (id, seq, ...) }
+ FAIL  tests/protocol/reveal.test.ts > [A3] revealRecap with any payload key is refused badCommand
+Error: revealRecap refused: {"key":"badCommand"}
+    116|       if (!ack.ok) throw new Error(`${type} refused: ${JSON.stringify(…
+ FAIL  tests/views/reveal.test.ts > [SECRECY:player] on every prefix of end, endRecap and endLong, and each ended one plus the reveal: no recap key without GameEnded even with the whole game's ctx.recap, exactly roomRecap before the reveal, exactly God's recap after it, and leaks() is empty
+Error: revealRecap refused: {"key":"gameOver"}
+     49|   if (!r.ok) throw new Error(`revealRecap refused: ${JSON.stringify(r.…
+ FAIL  tests/views/reveal.test.ts > [SECRECY:public] on every prefix of end, endRecap and endLong, and each ended one plus the reveal: no recap key without GameEnded even with the whole game's ctx.recap, exactly roomRecap before the reveal, exactly God's recap after it, and leaks() is empty
+Error: revealRecap refused: {"key":"gameOver"}
+     49|   if (!r.ok) throw new Error(`revealRecap refused: ${JSON.stringify(r.…
+ FAIL  tests/views/reveal.test.ts > [R19] before the reveal night 7 of endRecap has no Dizziness act and no act of the dizzy Detective for a phone or the laptop; after it both have the pick and the void ask
+Error: revealRecap refused: {"key":"gameOver"}
+     49|   if (!r.ok) throw new Error(`revealRecap refused: ${JSON.stringify(r.…
+ FAIL  tests/views/reveal.test.ts > [R16] before the reveal a phone and the laptop see every drawn card with its open choice and no Dizziness pick
+Error: revealRecap refused: {"key":"gameOver"}
+     49|   if (!r.ok) throw new Error(`revealRecap refused: ${JSON.stringify(r.…
+ FAIL  tests/views/reveal.test.ts > [R34] the reveal changes God's view only in game.ended.revealed, and a dizzy Mayor's void cancel and every pass reach a phone and the laptop only after it
+Error: revealRecap refused: {"key":"gameOver"}
+     49|   if (!r.ok) throw new Error(`revealRecap refused: ${JSON.stringify(r.…
+ FAIL  tests/views/reveal.test.ts > [R19] recapRows gives a room row the no-effect note when its item is void and never otherwise
+AssertionError: room: expected [ null, null, null, null, null ] to deeply equal [ null, 'recap.void', null, …(2) ]
+ Test Files  3 failed (3)
+      Tests  12 failed | 5 skipped (17)
+
+## e2e @S23, Chromium (after npm run build)
+$ npm run e2e -- --grep "@S23" --project=chromium
+      22 |       await endedBy(srv, god);
+      23 |       const button = god.locator(REVEAL);
+    > 24 |       await expect(button).toHaveText(t('god.end.reveal'));
+         |                            ^
+      25 |       // Before the reveal: the S17 recap on the phone and the laptop.
+      26 |       await phone.locator('[data-action="recap"]').click();
+      27 |       const recap = phone.locator('[data-screen="recap"]');
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/reveal.spec.ts:24:28
+
+    Error Context: reports/playwright/reveal-theme-b-R34-in-them-a7510--brings-the-button-back-S23-chromium/error-context.md
+
+  3) [chromium] › tests/e2e/reveal.spec.ts:15:5 › theme c › [R34] in theme c after «پایان بازی» the phone and the laptop show no Dizziness pick; God taps «همه‌چی رو به همه نشون بده» and both show the pick and the no-effect note, the button is gone, a reloaded phone still shows them, and holding undo takes them off and brings the button back @S23 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: locator('[data-action="reveal-recap"]')
+    Expected: "همه‌چی رو به همه نشون بده"
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" locator('[data-action="reveal-recap"]') with timeout 10000ms
+      - waiting for locator('[data-action="reveal-recap"]')
+
+
+      22 |       await endedBy(srv, god);
+      23 |       const button = god.locator(REVEAL);
+    > 24 |       await expect(button).toHaveText(t('god.end.reveal'));
+         |                            ^
+      25 |       // Before the reveal: the S17 recap on the phone and the laptop.
+      26 |       await phone.locator('[data-action="recap"]').click();
+      27 |       const recap = phone.locator('[data-screen="recap"]');
+        at /Users/vahid/MyProjects/mafia-game-board/tests/e2e/reveal.spec.ts:24:28
+
+    Error Context: reports/playwright/reveal-theme-c-R34-in-them-18029--brings-the-button-back-S23-chromium/error-context.md
+
+  3 failed
+    [chromium] › tests/e2e/reveal.spec.ts:15:5 › theme a › [R34] in theme a after «پایان بازی» the phone and the laptop show no Dizziness pick; God taps «همه‌چی رو به همه نشون بده» and both show the pick and the no-effect note, the button is gone, a reloaded phone still shows them, and holding undo takes them off and brings the button back @S23 
+    [chromium] › tests/e2e/reveal.spec.ts:15:5 › theme b › [R34] in theme b after «پایان بازی» the phone and the laptop show no Dizziness pick; God taps «همه‌چی رو به همه نشون بده» and both show the pick and the no-effect note, the button is gone, a reloaded phone still shows them, and holding undo takes them off and brings the button back @S23 
+    [chromium] › tests/e2e/reveal.spec.ts:15:5 › theme c › [R34] in theme c after «پایان بازی» the phone and the laptop show no Dizziness pick; God taps «همه‌چی رو به همه نشون بده» and both show the pick and the no-effect note, the button is gone, a reloaded phone still shows them, and holding undo takes them off and brings the button back @S23 
+
+## Secrecy tests on a deliberate leak (after the code; reverted right after)
+player.ts and public.ts were changed for this run only to send the full recap in the whole ended branch:
+  view.recap = fullRecap(ctx.recap) ?? roomRecap(ctx.recap);
+$ npx vitest run tests/views/reveal.test.ts tests/protocol/reveal.test.ts -t SECRECY
+     ↓ [R34] revealRecap from a phone or the laptop is refused notAllowed, from God before the end wrongPhase, after a reveal gameOver, and a refusal sends no new frame
+     × [SECRECY:player] over a real game no phone frame before the reveal holds a Dizziness act, a void mark or a Mayor pass, and every phone frame after it holds God's recap 5ms
+     × [SECRECY:public] over a real game no laptop frame before the reveal holds a Dizziness act, a void mark or a Mayor pass, and every laptop frame after it holds God's recap 1ms
+     ↓ [R34] a phone and the laptop that reconnect after the reveal get the full recap in their first frame; after the reveal is undone every frame has the S17 recap and God's undo then removes GameEnded
+     ↓ [A6] the reveal leaves the history file byte for byte; after a restart the game file ending in RecapRevealed reads, is not reloaded, and God's history lists the game
+   ↓ [A3] revealRecap with any payload key is refused badCommand
+   × [SECRECY:player] on every prefix of end, endRecap and endLong, and each ended one plus the reveal: no recap key without GameEnded even with the whole game's ctx.recap, exactly roomRecap before the reveal, exactly God's recap after it, and leaks() is empty 644ms
+   × [SECRECY:public] on every prefix of end, endRecap and endLong, and each ended one plus the reveal: no recap key without GameEnded even with the whole game's ctx.recap, exactly roomRecap before the reveal, exactly God's recap after it, and leaks() is empty 215ms
+   ↓ [R19] before the reveal night 7 of endRecap has no Dizziness act and no act of the dizzy Detective for a phone or the laptop; after it both have the pick and the void ask
+   ↓ [R16] before the reveal a phone and the laptop see every drawn card with its open choice and no Dizziness pick
+   ↓ [R34] the reveal changes God's view only in game.ended.revealed, and a dizzy Mayor's void cancel and every pass reach a phone and the laptop only after it
+   ↓ [R19] recapRows gives a room row the no-effect note when its item is void and never otherwise
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/views/reveal.test.ts > [SECRECY:player] on every prefix of end, endRecap and endLong, and each ended one plus the reveal: no recap key without GameEnded even with the whole game's ctx.recap, exactly roomRecap before the reveal, exactly God's recap after it, and leaks() is empty
+AssertionError: expected [ …(12) ] to deeply equal []
+ FAIL  tests/views/reveal.test.ts > [SECRECY:public] on every prefix of end, endRecap and endLong, and each ended one plus the reveal: no recap key without GameEnded even with the whole game's ctx.recap, exactly roomRecap before the reveal, exactly God's recap after it, and leaks() is empty
+AssertionError: expected [ Array(1) ] to deeply equal []
+ FAIL  tests/protocol/reveal.test.ts > a real game ended and revealed > [SECRECY:player] over a real game no phone frame before the reveal holds a Dizziness act, a void mark or a Mayor pass, and every phone frame after it holds God's recap
+AssertionError: p1: expected [ 'mayor pass', 'mayor pass', …(2) ] to deeply equal []
+ FAIL  tests/protocol/reveal.test.ts > a real game ended and revealed > [SECRECY:public] over a real game no laptop frame before the reveal holds a Dizziness act, a void mark or a Mayor pass, and every laptop frame after it holds God's recap
+(both files restored from copies; git diff shows only the planned revealed switch)
+
+## Test fix made after the first green run
+tests/protocol/reveal.test.ts test 15 expected God's undo target type 'revealRecap'; the view's undo.type is the first event's type (store/game.ts undoPlan), so it now expects 'RecapRevealed'. Same assertion, the right name.

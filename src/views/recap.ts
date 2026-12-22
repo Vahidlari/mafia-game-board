@@ -1,6 +1,6 @@
 // The recap as each audience may see it after the end (S17 decisions 2, 3, 6), built field by field. God: everything.
 // Phones and the laptop: the same timeline without the Dizziness pick, without the dizzy player's acts (`void`), and
-// without any Mayor call but an effective cancel (R16, R19: the Dizziness choice is never published).
+// without any Mayor call but an effective cancel (R16, R19), until God reveals everything (S23, R34): then the full one.
 import type { Recap, RecapItem } from '../engine/recap.ts';
 import type { RecapItemView, RecapView } from './types.ts';
 
@@ -53,8 +53,11 @@ function copy(r: Recap, keep: (i: RecapItem) => boolean): RecapView {
   };
 }
 
-/** God's recap: every item. */
-export const godRecap = (r: Recap): RecapView => copy(r, () => true);
+/** The full recap: every item. God's always; every screen's once God revealed it (S23). */
+export const fullRecap = (r: Recap): RecapView => copy(r, () => true);
+
+/** God's recap. */
+export const godRecap = fullRecap;
 
 /** What a phone or the laptop may see of an item. */
 function roomMay(i: RecapItem): boolean {

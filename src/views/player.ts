@@ -2,7 +2,7 @@
 // roster; the speaker; this morning's published items; the end; the day and night numbers (S19). At night only the
 // theme, the phase and the night number (decision 5, S19 decision 3). After the end the recap (S17).
 import { roleOf, type Game, type Player } from '../engine/index.ts';
-import { roomRecap } from './recap.ts';
+import { fullRecap, roomRecap } from './recap.ts';
 import { ownTimer, phaseNumbers, publishedMorning, roster, visibleAlive } from './shared.ts';
 import type { PlayerView, ViewCtx } from './types.ts';
 
@@ -35,8 +35,8 @@ export function playerView(game: Game, p: Player, ctx: ViewCtx): PlayerView {
   if (morning.length) view.morning = morning;
   if (game.ended) {
     view.ended = { winner: game.ended.winner };
-    // S17: the timeline, after the end only, without the Dizziness pick (decision 3).
-    if (ctx.recap) view.recap = roomRecap(ctx.recap);
+    // S17: the timeline, after the end only, without the Dizziness pick until God reveals everything (S23).
+    if (ctx.recap) view.recap = game.ended.revealed ? fullRecap(ctx.recap) : roomRecap(ctx.recap);
   }
   return view;
 }
