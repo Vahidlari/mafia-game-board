@@ -248,6 +248,9 @@ user's approval at `/build-step` (at most two, worktrees, see Global rules).
 | S18 | Motion and finish | M6 | W16 | S16, S17 | standard | `src/client/` except `src/client/shared/net/`, `README.md`, `tests/e2e/`, `tests/shots/` | H(S18) |
 | S23 | God reveals the full recap after the end | M6 | W17 | S17 | core | `src/engine/`, `tests/engine/`, `tests/fixtures/`, `src/views/`, `tests/views/`, `src/protocol/`, `tests/protocol/`, `src/server/game/room.ts`, `src/server/store/`, `docs/design/rules.md`, `src/client/god/`, `src/client/fa.json`, `tests/e2e/`, `tests/shots/`, `src/client/themes/recap/rows.ts`, `src/client/themes/recap/recap.css`, `docs/architecture/architecture.md` | V(S23) |
 | S24 | Role portraits on the role card and God's show-role sheet | M6 | W18 | S16, S18 | standard | `assets/portraits/`, `assets/manifest.json`, `tests/assets/`, `src/client/shared/art.ts`, `src/client/shared/ui/`, `src/client/themes/`, `src/client/god/`, `src/client/player/`, `src/client/fa.json`, `tests/e2e/`, `tests/shots/`, `docs/design/ux-spec.md` | V(S24) |
+| S25 | Record physical last-move cards | M6 | W19 | S24 | core | `src/engine/`, `tests/engine/`, `tests/fixtures/`, `src/protocol/`, `tests/protocol/`, `src/client/god/`, `src/client/fa.json`, `tests/e2e/`, `tests/shots/` | V(S25) |
+| S26 | Confirm the night shot | M6 | W20 | S25 | standard | `src/client/god/`, `src/client/fa.json`, `tests/e2e/`, `tests/shots/` | V(S26) |
+| S27 | Removing and deleting players | M6 | W21 | S26 | standard | `src/client/god/`, `src/client/fa.json`, `tests/e2e/`, `tests/shots/` | V(S27) |
 
 "Except" entries are not prefixes the gate understands: `plans/ACTIVE` lists the allowed prefixes (for example
 `src/client/god/`, `src/client/shared/ui/`), and the verifier fails a step that changed an excepted path.
@@ -1228,6 +1231,72 @@ lines rotating from narration; `README.md` game-night checklist (start, pair, fi
 **Verification.** `scripts/verify.sh S18`; `ui-reviewer`.
 **Human check.** M6 device session: the real game night rehearsal in the chosen theme; the user confirms it is
 ready for the real night.
+
+## Step S25 — Record physical last-move cards
+**Milestone:** M6 — Recap, history and polish
+**Tier:** core
+**Rules:** R16
+**UX:** UX5, UX15
+**Owned paths:** `src/engine/`, `tests/engine/`, `tests/fixtures/`, `src/protocol/`, `tests/protocol/`, `src/client/god/`, `src/client/fa.json`, `tests/e2e/`, `tests/shots/`
+**Arms:** —
+**Goal.** Requested by the user on 2026-12-22: when roles are dealt with physical cards, the last-move cards are physical too and God only enters which card the player drew.
+**In scope.**
+- `drawCard` takes a card id with manual dealing (required; it must be switched on and not yet drawn) and refuses one with
+  automatic dealing. The `CardDrawn` event keeps its shape, so games already logged replay unchanged.
+- God's last-move panel with manual dealing: the available cards (art and name), one tap records; undo as today.
+- The waiting-for-the-card rule, choices, publishing, phone card and recap behave as they do now.
+**Out of scope.** A separate setup switch, changing the card effects, player phone or public screen changes, putting a card back into the deck.
+**Mandatory reading.** `CLAUDE.md`; `rules.md` R16 to R20, R31; `ux-spec.md` UX15; `src/engine/cards/`; `src/client/god/day/LastMove.tsx`.
+**Tasks.** Failing `[R16]` tests first, then engine and protocol, then the God panel, e2e and shots.
+**Acceptance.**
+- [ ] The new R16 examples pass as `[R16]` tests.
+- [ ] With manual dealing God is offered only enabled, undrawn cards, and the recorded card appears on the drawer's phone.
+- [ ] With automatic dealing nothing changes.
+**Verification.** `scripts/verify.sh S25`; `verifier` (rules and secrecy review); `ui-reviewer` for the last-move panel.
+**Human check.** None (V gate); the user tries it on devices or in the review recording, and reads the new Persian strings.
+
+## Step S26 — Confirm the night shot
+**Milestone:** M6 — Recap, history and polish
+**Tier:** standard
+**Rules:** —
+**UX:** UX16
+**Owned paths:** `src/client/god/`, `src/client/fa.json`, `tests/e2e/`, `tests/shots/`
+**Arms:** —
+**Goal.** Requested by the user on 2026-12-22: the mafia often change their mind after God taps a name, so the shot gets a final confirmation by God.
+**In scope.**
+- Mafia step only: the main button names the selected player ("confirm the shot on ...") or says "confirm no shot"; with
+  nothing selected it stays as today. Tapping another tile changes the selection and the label.
+- Fast mode never advances the mafia step by itself.
+**Out of scope.** Dialogs, other night steps (including the card drawer's Final Shot), the introduction night, engine or protocol changes.
+**Mandatory reading.** `CLAUDE.md`; `ux-spec.md` UX16, UX5; `src/client/god/night/Step.tsx`, `fast.ts`.
+**Tasks.** Failing e2e first, then the button and fast mode, then shots.
+**Acceptance.**
+- [ ] With fast mode on or off, the mafia step stays until God presses the button, and the last selection is the one kept.
+- [ ] The button names the selected player, or no shot, inside the 390 px layout with a 12-character name.
+**Verification.** `scripts/verify.sh S26`; `verifier`; `ui-reviewer` for the mafia step.
+**Human check.** None (V gate); the user tries it on devices or in the review recording, and reads the new Persian strings.
+
+## Step S27 — Removing and deleting players
+**Milestone:** M6 — Recap, history and polish
+**Tier:** standard
+**Rules:** —
+**UX:** UX17
+**Owned paths:** `src/client/god/`, `src/client/fa.json`, `tests/e2e/`, `tests/shots/`
+**Arms:** —
+**Goal.** Requested by the user on 2026-12-22: remove players from the saved data, and have them leave the public and God screens. Deleting exists (`deleteProfile`) but is hidden behind the rename button.
+**In scope.**
+- A clearly labelled edit and delete control on each saved profile in the add-player sheet.
+- The lobby player sheet gains press-and-hold "delete for good": `removePlayer`, then `deleteProfile`.
+- An e2e check that the removed player leaves the public screen, God's screen and the join list.
+**Out of scope.** Controls on the public screen, deleting during a dealt game, rewriting the session history, server or protocol changes (if one is needed, `BLOCKED:`).
+**Mandatory reading.** `CLAUDE.md`; `ux-spec.md` UX7, UX8, UX17; `src/client/god/AddSheet.tsx`, `PlayerSheet.tsx`; `deleteProfile` in `src/server/game/room.ts`.
+**Tasks.** Failing e2e first, then the two controls, then shots.
+**Acceptance.**
+- [ ] A saved profile can be deleted from a visibly labelled control, by press-and-hold.
+- [ ] From the lobby, one held action removes a player and deletes the profile; the public screen, God's screen and the
+  join list no longer show them.
+**Verification.** `scripts/verify.sh S27`; `verifier`; `ui-reviewer` for the changed God screens.
+**Human check.** None (V gate); the user tries it on devices or in the review recording, and reads the new Persian strings.
 
 ## Out of scope
 - Sound of any kind, the audio aid for God (UX12, spec 6A); vibration stays.

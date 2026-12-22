@@ -306,12 +306,17 @@ Examples:
   empty, no card is drawn.
 - A card is drawn by a player eliminated during the day (by the elimination vote or by the Mayor), at the end of
   the day, after the win check (R3). Players who die at night draw nothing.
+- With manual dealing (physical role cards, R31) the last-move cards are physical too: the drawer takes a card at
+  the table and God records which one it was. The app draws nothing. God is offered only the cards that are switched
+  on and not yet recorded. Everything after that (the phone, the choices, publishing) is the same. With automatic
+  dealing the app draws from its shuffled deck.
 - The card is shown on the drawer's phone and on God's console. Its name and effect reach the public screen
   only when God publishes them. Secret choices (Dizziness, R19) are never published while the game runs.
 - After the end, the recap on every screen names every drawn card, its drawer and its open choice (R34); the
   Dizziness pick waits for God's reveal (R19).
 
-**Change from spec:** "once per game" and the Mayor case are new. **(unverified)** that the show used each card
+**Change from spec:** "once per game", the Mayor case and recording physical cards are new (recording: the product
+manager, 2026-12-22). **(unverified)** that the show used each card
 once per game. The recap after the end and God's reveal are new (S17, S23).
 
 Examples:
@@ -320,6 +325,11 @@ Examples:
 - Given all enabled cards have been drawn, when a player is eliminated by vote, then no card is drawn.
 - Given the Mayor eliminates a defendant directly, when the day ends, then that player draws a card.
 - Given a player dies at night, when the morning is published, then he draws no card.
+- Given manual dealing and the eliminated player takes the Red Carpet card at the table, when God records Red
+  Carpet, then that player's draw is Red Carpet.
+- Given manual dealing and Insomnia was recorded on day 2, when a player is eliminated on day 3, then Insomnia is
+  not offered and recording it is refused.
+- Given automatic dealing, when God's command names a card, then it is refused.
 - Given Green Path and Dizziness were drawn and the game has ended, when a phone shows the recap before God
   reveals everything, then it shows both cards and the Green Path choice but not the Dizziness pick.
 

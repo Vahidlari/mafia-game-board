@@ -35,7 +35,7 @@ R31) → introduction night (R30) → day 1.
 
 **F2 — Night.** God taps "night" → public screen goes to its night scene; phones go dark → God's console runs
 the script one step per screen (R29): narrator line, who wakes (name, seat, role art), target tiles with advisor
-chips, "no action" tile, Next. Order: card drawer (Final Shot or Dizziness, if active) → Sleepwalker → mafia team →
+chips, "no action" tile, Next (on the mafia step it confirms the shot, UX16). Order: card drawer (Final Shot or Dizziness, if active) → Sleepwalker → mafia team →
 Dr. Lecter → Joker → Psychiatrist → Seller → Doctor → Detective (answer to give shown large) → Professional →
 Die-hard. Fake wakes are marked and carry a 5 to 9 s pause bar. → **Resolution screen** (private): each outcome
 with its reason ("Doctor saved the target", "Professional shot a citizen and dies"); God can override any line,
@@ -51,7 +51,8 @@ vote (R21): one counter per player in seat order, threshold shown live, Green Pa
 Red Carpet player added, R18): defense timers in seat order from the start seat → if two or more in defense: the
 midday sleep, Mayor call (R27), then the eyes-closed vote; if one: open vote → outcome offered as one Apply tap
 (to defense, eliminated, tie) → death lottery if tied (R23) → elimination → win hint if reached (R3, UX1) → the
-eliminated player's phone flips his last-move card; God enters any choice the card needs (R16 to R20) and
+eliminated player's phone flips his last-move card (with physical cards, God first records the card he took,
+UX15); God enters any choice the card needs (R16 to R20) and
 publishes the card when he wants → God taps "night".
 
 **F5 — End.** God taps "End game" on the win banner → public screen plays the end scene of the winning side →
@@ -333,6 +334,26 @@ and a fixed default with no memory.
   ever mocks an eliminated player or hints at a role.
 - The moderator is called «خدا» everywhere.
 **Rejected:** formal «شما» throughout (feels like a bank app), and plain functional narrator lines only (flat).
+
+### UX15 — Physical last-move cards are recorded, not drawn
+With manual dealing, where the app would offer "draw", God's console shows the cards still available (R16), and one
+tap records the one the player took. The usual undo applies (UX5). It follows the dealing mode; there is no
+separate setting.
+**Rejected:** the app drawing a virtual card while the roles are on the table (two sources of truth); a separate
+setup switch (one more choice for a case nobody asked for).
+
+### UX16 — The night shot is confirmed by its own button
+On the mafia step a tap only selects, and the mafia may change their mind. The main button names the choice
+(confirm the shot on that player, or confirm no shot) and moves the script on. Fast mode never moves this step on
+by itself.
+**Rejected:** a confirmation dialog (spec 6A forbids them); confirming every night step (slows the night).
+
+### UX17 — Removing and deleting players is visible
+Each saved profile in God's add-player sheet has a clearly labelled edit and delete control. In the lobby, a joined
+player's sheet offers "remove from this game" and, by press-and-hold, "delete for good" (remove, then delete the
+profile). A removed player leaves the public screen at once. A player in a dealt, unfinished game cannot be
+deleted. Deleting a profile does not rewrite the session history. The public screen has no controls (UX7).
+**Rejected:** a delete button on the laptop screen, which anyone in the room can reach.
 
 ## Persian vocabulary
 Fixed terms for every screen and content file. Approved by the product manager in topic 12.
